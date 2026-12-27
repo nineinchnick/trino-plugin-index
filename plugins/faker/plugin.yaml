@@ -1,0 +1,27 @@
+id: faker
+name: Faker
+plugin_types:
+- connector
+connector_name: faker
+description: The Faker connector generates random data matching a defined structure.
+  It uses the Datafaker library to make the generated data more realistic.
+source_type: builtin
+category: utility
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-faker
+docs_url: https://trino.io/docs/current/connector/faker.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- dml-ddl
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded

@@ -1,0 +1,28 @@
+id: google-sheets
+name: Google Sheets
+plugin_types:
+- connector
+connector_name: gsheets
+description: The Google Sheets connector allows reading and writing Google Sheets
+  spreadsheets as tables in Trino.
+source_type: builtin
+category: api-saas
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-google-sheets
+docs_url: https://trino.io/docs/current/connector/googlesheets.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Cloud IAM
+external_test_dependency:
+  kind: cloud-saas
+  backend: google-sheets
+  notes: Live tests require cloud credentials under -Pcloud-tests in CI

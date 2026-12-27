@@ -1,0 +1,338 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "spooling-filesystem",
+  "plugin_types" : [ "spooling-manager" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:26.440190091Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "spooling-manager" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 856
+    } ],
+    "config_properties" : [ {
+      "name" : "azure.access-key",
+      "sensitive" : true
+    }, {
+      "name" : "azure.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "azure.auth-type"
+    }, {
+      "name" : "azure.connection-pool-max-idle-time",
+      "description" : "Maximum idle time for pooled HTTP connections"
+    }, {
+      "name" : "azure.endpoint"
+    }, {
+      "name" : "azure.http-request-timeout",
+      "description" : "Maximum time for an HTTP request to complete"
+    }, {
+      "name" : "azure.max-http-connections",
+      "description" : "Maximum number of pooled HTTP connections"
+    }, {
+      "name" : "azure.max-http-requests",
+      "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
+    }, {
+      "name" : "azure.max-single-upload-size"
+    }, {
+      "name" : "azure.max-write-concurrency"
+    }, {
+      "name" : "azure.multipart-write-enabled",
+      "description" : "Enable multipart writes for large files"
+    }, {
+      "name" : "azure.oauth.client-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.endpoint",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.secret",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.tenant-id"
+    }, {
+      "name" : "azure.read-block-size"
+    }, {
+      "name" : "azure.user-assigned-managed-identity.client-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.user-assigned-managed-identity.resource-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.write-block-size"
+    }, {
+      "name" : "fs.azure.enabled"
+    }, {
+      "name" : "fs.gcs.enabled"
+    }, {
+      "name" : "fs.layout",
+      "description" : "File system layout for spooled segments storage"
+    }, {
+      "name" : "fs.layout.partitions",
+      "description" : "Number of file system partitions to use"
+    }, {
+      "name" : "fs.location"
+    }, {
+      "name" : "fs.s3.enabled"
+    }, {
+      "name" : "fs.segment.direct.ttl",
+      "description" : "Maximum duration for the client to retrieve spooled segment from the direct URI"
+    }, {
+      "name" : "fs.segment.encryption",
+      "description" : "Encrypt segments with ephemeral keys"
+    }, {
+      "name" : "fs.segment.explicit-ack",
+      "description" : "Enables deletion of segments on client acknowledgment"
+    }, {
+      "name" : "fs.segment.pruning.batch-size",
+      "description" : "Prune expired segments in batches of provided size"
+    }, {
+      "name" : "fs.segment.pruning.enabled",
+      "description" : "Prune expired segments periodically"
+    }, {
+      "name" : "fs.segment.pruning.interval",
+      "description" : "Interval to prune expired segments"
+    }, {
+      "name" : "fs.segment.ttl",
+      "description" : "Maximum duration for the client to retrieve spooled segment before it expires"
+    }, {
+      "name" : "gcs.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "gcs.auth-type"
+    }, {
+      "name" : "gcs.batch-size",
+      "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
+    }, {
+      "name" : "gcs.client.backoff-scale-factor",
+      "description" : "Scale factor for RPC retry delay"
+    }, {
+      "name" : "gcs.client.max-backoff-delay",
+      "description" : "Maximum delay between RPC retries."
+    }, {
+      "name" : "gcs.client.max-retries",
+      "description" : "Maximum number of RPC attempts"
+    }, {
+      "name" : "gcs.client.max-retry-time",
+      "description" : "Total time limit for an RPC to be retried"
+    }, {
+      "name" : "gcs.client.min-backoff-delay",
+      "description" : "Minimum delay between RPC retries"
+    }, {
+      "name" : "gcs.endpoint",
+      "description" : "Endpoint to use for GCS requests"
+    }, {
+      "name" : "gcs.json-key",
+      "sensitive" : true
+    }, {
+      "name" : "gcs.json-key-file-path",
+      "description" : "JSON key file used to access Google Cloud Storage"
+    }, {
+      "name" : "gcs.page-size",
+      "description" : "The maximum number of blobs to return per page."
+    }, {
+      "name" : "gcs.project-id"
+    }, {
+      "name" : "gcs.read-block-size",
+      "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
+    }, {
+      "name" : "gcs.write-block-size",
+      "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
+    }, {
+      "name" : "s3.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "s3.auth-type",
+      "description" : "Authentication mode for accessing S3"
+    }, {
+      "name" : "s3.aws-access-key"
+    }, {
+      "name" : "s3.aws-secret-key",
+      "sensitive" : true
+    }, {
+      "name" : "s3.canned-acl",
+      "description" : "Canned ACL (predefined grants) to manage access to objects"
+    }, {
+      "name" : "s3.checksum-algorithm",
+      "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
+    }, {
+      "name" : "s3.chunked-encoding-enabled",
+      "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
+    }, {
+      "name" : "s3.connection-max-idle-time",
+      "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
+    }, {
+      "name" : "s3.connection-ttl",
+      "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
+    }, {
+      "name" : "s3.cross-region-access",
+      "description" : "Enable S3 cross region access"
+    }, {
+      "name" : "s3.endpoint"
+    }, {
+      "name" : "s3.expect-continue-enabled",
+      "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
+    }, {
+      "name" : "s3.external-id",
+      "description" : "External ID for the IAM role trust policy when connecting to S3"
+    }, {
+      "name" : "s3.http-proxy"
+    }, {
+      "name" : "s3.http-proxy.non-proxy-hosts"
+    }, {
+      "name" : "s3.http-proxy.password",
+      "sensitive" : true
+    }, {
+      "name" : "s3.http-proxy.preemptive-basic-auth"
+    }, {
+      "name" : "s3.http-proxy.secure"
+    }, {
+      "name" : "s3.http-proxy.username"
+    }, {
+      "name" : "s3.iam-role",
+      "description" : "ARN of an IAM role to assume when connecting to S3"
+    }, {
+      "name" : "s3.max-connections"
+    }, {
+      "name" : "s3.max-error-retries"
+    }, {
+      "name" : "s3.path-style-access",
+      "description" : "Use path-style access for all requests to S3"
+    }, {
+      "name" : "s3.region"
+    }, {
+      "name" : "s3.requester-pays"
+    }, {
+      "name" : "s3.retry-mode",
+      "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
+    }, {
+      "name" : "s3.role-session-name",
+      "description" : "Role session name to use when connecting to S3"
+    }, {
+      "name" : "s3.security-mapping.colon-replacement",
+      "description" : "Value used in place of colon for IAM role name in extra credentials"
+    }, {
+      "name" : "s3.security-mapping.config-file",
+      "description" : "Path to the JSON security mappings file"
+    }, {
+      "name" : "s3.security-mapping.config-uri",
+      "description" : "HTTP URI of the JSON security mappings"
+    }, {
+      "name" : "s3.security-mapping.enabled"
+    }, {
+      "name" : "s3.security-mapping.iam-role-credential-name",
+      "description" : "Name of the extra credential used to provide IAM role"
+    }, {
+      "name" : "s3.security-mapping.json-pointer",
+      "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
+    }, {
+      "name" : "s3.security-mapping.kms-key-id-credential-name",
+      "description" : "Name of the extra credential used to provide KMS Key ID"
+    }, {
+      "name" : "s3.security-mapping.refresh-period",
+      "description" : "How often to refresh the security mapping configuration"
+    }, {
+      "name" : "s3.security-mapping.sse-customer-key-credential-name",
+      "description" : "Name of the extra credential used to provide SSE Customer key"
+    }, {
+      "name" : "s3.signer-type",
+      "description" : "AWS signing protocol to use while authenticating S3 requests"
+    }, {
+      "name" : "s3.socket-connect-timeout",
+      "description" : "Maximum time allowed for socket connect to complete before timing out"
+    }, {
+      "name" : "s3.socket-timeout",
+      "description" : "Maximum time allowed for socket reads/writes before timing out"
+    }, {
+      "name" : "s3.sse.customer-key",
+      "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
+      "sensitive" : true
+    }, {
+      "name" : "s3.sse.kms-key-id",
+      "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
+    }, {
+      "name" : "s3.sse.type"
+    }, {
+      "name" : "s3.storage-class",
+      "description" : "The S3 storage class to use when writing the data"
+    }, {
+      "name" : "s3.streaming.part-size",
+      "description" : "Part size for S3 streaming upload"
+    }, {
+      "name" : "s3.sts.endpoint"
+    }, {
+      "name" : "s3.sts.region"
+    }, {
+      "name" : "s3.tcp-keep-alive",
+      "description" : "Enable TCP keep alive on created connections"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

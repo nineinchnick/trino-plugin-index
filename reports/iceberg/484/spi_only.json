@@ -1,0 +1,629 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "iceberg",
+  "plugin_types" : [ "connector", "functions" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:41:48.219316141Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector", "functions" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 1917
+    } ],
+    "config_properties" : [ {
+      "name" : "azure.access-key",
+      "sensitive" : true
+    }, {
+      "name" : "azure.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "azure.auth-type"
+    }, {
+      "name" : "azure.connection-pool-max-idle-time",
+      "description" : "Maximum idle time for pooled HTTP connections"
+    }, {
+      "name" : "azure.endpoint"
+    }, {
+      "name" : "azure.http-request-timeout",
+      "description" : "Maximum time for an HTTP request to complete"
+    }, {
+      "name" : "azure.max-http-connections",
+      "description" : "Maximum number of pooled HTTP connections"
+    }, {
+      "name" : "azure.max-http-requests",
+      "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
+    }, {
+      "name" : "azure.max-single-upload-size"
+    }, {
+      "name" : "azure.max-write-concurrency"
+    }, {
+      "name" : "azure.multipart-write-enabled",
+      "description" : "Enable multipart writes for large files"
+    }, {
+      "name" : "azure.oauth.client-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.endpoint",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.secret",
+      "sensitive" : true
+    }, {
+      "name" : "azure.oauth.tenant-id"
+    }, {
+      "name" : "azure.read-block-size"
+    }, {
+      "name" : "azure.user-assigned-managed-identity.client-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.user-assigned-managed-identity.resource-id",
+      "sensitive" : true
+    }, {
+      "name" : "azure.write-block-size"
+    }, {
+      "name" : "gcs.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "gcs.auth-type"
+    }, {
+      "name" : "gcs.batch-size",
+      "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
+    }, {
+      "name" : "gcs.client.backoff-scale-factor",
+      "description" : "Scale factor for RPC retry delay"
+    }, {
+      "name" : "gcs.client.max-backoff-delay",
+      "description" : "Maximum delay between RPC retries."
+    }, {
+      "name" : "gcs.client.max-retries",
+      "description" : "Maximum number of RPC attempts"
+    }, {
+      "name" : "gcs.client.max-retry-time",
+      "description" : "Total time limit for an RPC to be retried"
+    }, {
+      "name" : "gcs.client.min-backoff-delay",
+      "description" : "Minimum delay between RPC retries"
+    }, {
+      "name" : "gcs.endpoint",
+      "description" : "Endpoint to use for GCS requests"
+    }, {
+      "name" : "gcs.json-key",
+      "sensitive" : true
+    }, {
+      "name" : "gcs.json-key-file-path",
+      "description" : "JSON key file used to access Google Cloud Storage"
+    }, {
+      "name" : "gcs.page-size",
+      "description" : "The maximum number of blobs to return per page."
+    }, {
+      "name" : "gcs.project-id"
+    }, {
+      "name" : "gcs.read-block-size",
+      "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
+    }, {
+      "name" : "gcs.write-block-size",
+      "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
+    }, {
+      "name" : "iceberg.add-files-procedure.enabled",
+      "description" : "Allow users to call the add_files procedure"
+    }, {
+      "name" : "iceberg.allowed-extra-properties",
+      "description" : "List of extra properties that are allowed to be set on Iceberg tables"
+    }, {
+      "name" : "iceberg.bucket-execution",
+      "description" : "Enable bucket-aware execution: use physical bucketing information to optimize queries"
+    }, {
+      "name" : "iceberg.catalog.type"
+    }, {
+      "name" : "iceberg.compression-codec"
+    }, {
+      "name" : "iceberg.delete-after-commit-enabled",
+      "description" : "Whether to delete old tracked metadata files after each table commit"
+    }, {
+      "name" : "iceberg.delete-schema-locations-fallback",
+      "description" : "Whether schema locations should be deleted when Trino can't determine whether they contain external files."
+    }, {
+      "name" : "iceberg.domain-compaction-threshold",
+      "description" : "Maximum ranges to allow in a tuple domain without compacting it"
+    }, {
+      "name" : "iceberg.dynamic-filtering.wait-timeout",
+      "description" : "Duration to wait for completion of dynamic filters during split generation"
+    }, {
+      "name" : "iceberg.encryption.kms-type",
+      "description" : "Key Management Service type for Iceberg table encryption"
+    }, {
+      "name" : "iceberg.encryption.plaintext-files-allowed-for-encrypted-tables",
+      "description" : "Allow reading unencrypted files in tables with encryption enabled"
+    }, {
+      "name" : "iceberg.expire-snapshots.min-retention",
+      "description" : "Minimal retention period for expire_snapshot procedure"
+    }, {
+      "name" : "iceberg.extended-statistics.collect-on-write",
+      "description" : "Collect extended statistics during writes"
+    }, {
+      "name" : "iceberg.file-delete-threads",
+      "description" : "Number of threads to use for deleting files when running the `expire_snapshots` or `remove_orphan_files` procedure, or when executing `DROP TABLE` queries"
+    }, {
+      "name" : "iceberg.file-format"
+    }, {
+      "name" : "iceberg.format-version",
+      "description" : "Default Iceberg table format version"
+    }, {
+      "name" : "iceberg.glue.cache-table-metadata"
+    }, {
+      "name" : "iceberg.hive-catalog-name",
+      "description" : "Catalog to redirect to when a Hive table is referenced"
+    }, {
+      "name" : "iceberg.hive-catalog.locking-enabled",
+      "description" : "Acquire locks when updating tables"
+    }, {
+      "name" : "iceberg.idle-writer-min-file-size",
+      "description" : "Minimum data written by a single partition writer before it can be consider as 'idle' and could be closed by the engine"
+    }, {
+      "name" : "iceberg.incremental-refresh-enabled",
+      "description" : "Enable Incremental refresh for MVs backed by Iceberg tables, when possible"
+    }, {
+      "name" : "iceberg.jdbc-catalog.catalog-name",
+      "description" : "Iceberg JDBC metastore catalog name"
+    }, {
+      "name" : "iceberg.jdbc-catalog.connection-password",
+      "description" : "Password for JDBC client",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.jdbc-catalog.connection-url",
+      "description" : "The URI to connect to the JDBC server",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.jdbc-catalog.connection-user",
+      "description" : "User name for JDBC client"
+    }, {
+      "name" : "iceberg.jdbc-catalog.default-warehouse-dir",
+      "description" : "The default warehouse directory to use for JDBC"
+    }, {
+      "name" : "iceberg.jdbc-catalog.driver-class",
+      "description" : "JDBC driver class name"
+    }, {
+      "name" : "iceberg.jdbc-catalog.retryable-status-codes",
+      "description" : "On connection error to JDBC metastore, retry if it is one of these JDBC status codes"
+    }, {
+      "name" : "iceberg.jdbc-catalog.schema-version",
+      "description" : "JDBC catalog schema version"
+    }, {
+      "name" : "iceberg.materialized-views.hide-storage-table",
+      "description" : "Hide materialized view storage tables in metastore"
+    }, {
+      "name" : "iceberg.materialized-views.refresh-max-snapshots-to-expire",
+      "description" : "Maximum number of snapshots to remove during materialized view refresh"
+    }, {
+      "name" : "iceberg.materialized-views.refresh-snapshot-retention-period",
+      "description" : "Retention threshold to use when expiring snapshots during materialized view refresh"
+    }, {
+      "name" : "iceberg.materialized-views.storage-schema",
+      "description" : "Schema for creating materialized views storage tables"
+    }, {
+      "name" : "iceberg.max-commit-retry",
+      "description" : "Number of times to retry a commit before failing"
+    }, {
+      "name" : "iceberg.max-partitions-per-writer",
+      "description" : "Maximum number of partitions per writer"
+    }, {
+      "name" : "iceberg.max-previous-versions",
+      "description" : "The number of old metadata files to keep"
+    }, {
+      "name" : "iceberg.max-split-size",
+      "description" : "Target maximum split size for Iceberg tables"
+    }, {
+      "name" : "iceberg.metadata-cache.enabled",
+      "description" : "Enables in-memory caching of metadata files on coordinator if fs.cache.enabled is not set to true"
+    }, {
+      "name" : "iceberg.metadata.parallelism",
+      "description" : "Limits metadata enumeration calls parallelism"
+    }, {
+      "name" : "iceberg.metadata.virtual-threads-enabled",
+      "description" : "Run blocking metadata enumeration I/O on virtual threads"
+    }, {
+      "name" : "iceberg.minimum-assigned-split-weight",
+      "description" : "Minimum weight that a split can be assigned"
+    }, {
+      "name" : "iceberg.nessie-catalog.authentication.token",
+      "description" : "The token to use with BEARER authentication",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.nessie-catalog.authentication.type",
+      "description" : "The authentication type to use"
+    }, {
+      "name" : "iceberg.nessie-catalog.client-api-version",
+      "description" : "Client API version to use"
+    }, {
+      "name" : "iceberg.nessie-catalog.connection-timeout",
+      "description" : "The connection timeout for the client."
+    }, {
+      "name" : "iceberg.nessie-catalog.default-warehouse-dir",
+      "description" : "The default warehouse to use for Nessie"
+    }, {
+      "name" : "iceberg.nessie-catalog.enable-compression",
+      "description" : "Configure whether compression should be enabled or not."
+    }, {
+      "name" : "iceberg.nessie-catalog.read-timeout",
+      "description" : "The read timeout for the client."
+    }, {
+      "name" : "iceberg.nessie-catalog.ref",
+      "description" : "The default Nessie reference to work on"
+    }, {
+      "name" : "iceberg.nessie-catalog.uri",
+      "description" : "The URI to connect to the Nessie server"
+    }, {
+      "name" : "iceberg.object-store-layout.enabled",
+      "description" : "Enable the Iceberg object store file layout"
+    }, {
+      "name" : "iceberg.parquet-footer-cache.memory.max-size",
+      "description" : "Maximum size of the in-memory Parquet footer cache"
+    }, {
+      "name" : "iceberg.parquet-footer-cache.type",
+      "description" : "Type of cache to use for Parquet footer metadata"
+    }, {
+      "name" : "iceberg.planning-threads",
+      "description" : "Number of threads to use for metadata scans in planning"
+    }, {
+      "name" : "iceberg.projection-pushdown-enabled",
+      "description" : "Read only required fields from a row type"
+    }, {
+      "name" : "iceberg.query-partition-filter-required",
+      "description" : "Require a filter on at least one partition column"
+    }, {
+      "name" : "iceberg.query-partition-filter-required-schemas",
+      "description" : "List of schemas for which filter on partition column is enforced"
+    }, {
+      "name" : "iceberg.register-table-procedure.enabled",
+      "description" : "Allow users to call the register_table procedure"
+    }, {
+      "name" : "iceberg.remove-orphan-files.min-retention",
+      "description" : "Minimal retention period for remove_orphan_files procedure"
+    }, {
+      "name" : "iceberg.rest-catalog.case-insensitive-name-matching",
+      "description" : "Match object names case-insensitively"
+    }, {
+      "name" : "iceberg.rest-catalog.case-insensitive-name-matching.cache-max-size",
+      "description" : "Maximum number of entries in the case insensitive object mapping cache"
+    }, {
+      "name" : "iceberg.rest-catalog.case-insensitive-name-matching.cache-ttl",
+      "description" : "Duration to keep case insensitive object mapping prior to eviction"
+    }, {
+      "name" : "iceberg.rest-catalog.case-insensitive-name-matching.namespace-cache.enabled",
+      "description" : "Cache the full list of tables/views per namespace to avoid repeated listings during case insensitive resolution"
+    }, {
+      "name" : "iceberg.rest-catalog.case-insensitive-name-matching.namespace-cache.max-size",
+      "description" : "Maximum total number of table or view identifiers retained across namespaces in the case insensitive listing cache"
+    }, {
+      "name" : "iceberg.rest-catalog.connection-timeout",
+      "description" : "Maximum time allowed for socket connect to complete before timing out"
+    }, {
+      "name" : "iceberg.rest-catalog.google-json-key",
+      "description" : "Google Cloud service account key in JSON format, used to authenticate with the Iceberg REST catalog",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.rest-catalog.google-json-key-file-path",
+      "description" : "Path to a Google Cloud service account key file in JSON format, used to authenticate with the Iceberg REST catalog"
+    }, {
+      "name" : "iceberg.rest-catalog.google-project-id",
+      "description" : "Google project ID"
+    }, {
+      "name" : "iceberg.rest-catalog.http-headers",
+      "description" : "Additional HTTP headers to attach to REST catalog requests"
+    }, {
+      "name" : "iceberg.rest-catalog.max-retries",
+      "description" : "Maximum number of retry attempts for failed REST catalog HTTP requests"
+    }, {
+      "name" : "iceberg.rest-catalog.metrics-reporting-enabled",
+      "description" : "Report table scan and commit metrics to the REST catalog server"
+    }, {
+      "name" : "iceberg.rest-catalog.nested-namespace-enabled",
+      "description" : "Support querying objects under nested namespace"
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.credential",
+      "description" : "The credential to exchange for a token in the OAuth2 client credentials flow with the server",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.scope",
+      "description" : "The scope which will be used for interactions with the server"
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.server-uri",
+      "description" : "The endpoint to retrieve access token from OAuth2 Server"
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.token",
+      "description" : "The Bearer token which will be used for interactions with the server",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.token-exchange-enabled",
+      "description" : "Controls whether to use the token exchange flow to acquire new tokens"
+    }, {
+      "name" : "iceberg.rest-catalog.oauth2.token-refresh-enabled",
+      "description" : "Controls whether a token should be refreshed if information about its expiration time is available"
+    }, {
+      "name" : "iceberg.rest-catalog.prefix",
+      "description" : "The prefix for the resource path to use with the REST catalog server"
+    }, {
+      "name" : "iceberg.rest-catalog.security",
+      "description" : "Authorization protocol to use when communicating with the REST catalog server"
+    }, {
+      "name" : "iceberg.rest-catalog.server-assigned-table-location-enabled",
+      "description" : "Let the REST catalog server assign locations for created tables instead of computing a default location from the namespace location"
+    }, {
+      "name" : "iceberg.rest-catalog.session",
+      "description" : "Type of REST catalog sessionType to use when communicating with REST catalog Server"
+    }, {
+      "name" : "iceberg.rest-catalog.session-timeout",
+      "description" : "Duration to keep authentication session in cache"
+    }, {
+      "name" : "iceberg.rest-catalog.signing-name",
+      "description" : "AWS SigV4 signing service name"
+    }, {
+      "name" : "iceberg.rest-catalog.snapshot-loading-mode",
+      "description" : "Load all table snapshots eagerly (ALL), or only branch/tag-referenced snapshots with lazy loading of the remaining ones (REFS)"
+    }, {
+      "name" : "iceberg.rest-catalog.socket-timeout",
+      "description" : "Maximum time allowed for socket reads/writes before timing out"
+    }, {
+      "name" : "iceberg.rest-catalog.uri",
+      "description" : "The URI to the REST server"
+    }, {
+      "name" : "iceberg.rest-catalog.vended-credentials-enabled",
+      "description" : "Use credentials provided by the REST backend for file system access"
+    }, {
+      "name" : "iceberg.rest-catalog.view-endpoints-enabled",
+      "description" : "Enable view endpoints"
+    }, {
+      "name" : "iceberg.rest-catalog.warehouse",
+      "description" : "The warehouse location/identifier to use with the REST catalog server"
+    }, {
+      "name" : "iceberg.security"
+    }, {
+      "name" : "iceberg.snowflake-catalog.account-uri",
+      "description" : "Snowflake JDBC URI"
+    }, {
+      "name" : "iceberg.snowflake-catalog.database",
+      "description" : "Snowflake database"
+    }, {
+      "name" : "iceberg.snowflake-catalog.password",
+      "description" : "Password for Snowflake",
+      "sensitive" : true
+    }, {
+      "name" : "iceberg.snowflake-catalog.role",
+      "description" : "Name of Snowflake role to use"
+    }, {
+      "name" : "iceberg.snowflake-catalog.user",
+      "description" : "Username for Snowflake"
+    }, {
+      "name" : "iceberg.sorted-writing-enabled",
+      "description" : "Enable sorted writing to tables with a specified sort order"
+    }, {
+      "name" : "iceberg.sorted-writing.local-staging-path",
+      "description" : "Use provided local directory for staging writes to sorted tables. Use ${USER} placeholder to use different location for each user"
+    }, {
+      "name" : "iceberg.split-manager-threads",
+      "description" : "Number of threads to use for generating splits"
+    }, {
+      "name" : "iceberg.table-statistics-enabled",
+      "description" : "Enable use of table statistics"
+    }, {
+      "name" : "iceberg.target-max-file-size",
+      "description" : "Target maximum size of written files; the actual size may be larger"
+    }, {
+      "name" : "iceberg.unique-table-location",
+      "description" : "Use randomized, unique table locations"
+    }, {
+      "name" : "iceberg.use-file-size-from-metadata"
+    }, {
+      "name" : "s3.application-id",
+      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+    }, {
+      "name" : "s3.auth-type",
+      "description" : "Authentication mode for accessing S3"
+    }, {
+      "name" : "s3.aws-access-key"
+    }, {
+      "name" : "s3.aws-secret-key",
+      "sensitive" : true
+    }, {
+      "name" : "s3.canned-acl",
+      "description" : "Canned ACL (predefined grants) to manage access to objects"
+    }, {
+      "name" : "s3.checksum-algorithm",
+      "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
+    }, {
+      "name" : "s3.chunked-encoding-enabled",
+      "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
+    }, {
+      "name" : "s3.connection-max-idle-time",
+      "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
+    }, {
+      "name" : "s3.connection-ttl",
+      "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
+    }, {
+      "name" : "s3.cross-region-access",
+      "description" : "Enable S3 cross region access"
+    }, {
+      "name" : "s3.endpoint"
+    }, {
+      "name" : "s3.expect-continue-enabled",
+      "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
+    }, {
+      "name" : "s3.external-id",
+      "description" : "External ID for the IAM role trust policy when connecting to S3"
+    }, {
+      "name" : "s3.http-proxy"
+    }, {
+      "name" : "s3.http-proxy.non-proxy-hosts"
+    }, {
+      "name" : "s3.http-proxy.password",
+      "sensitive" : true
+    }, {
+      "name" : "s3.http-proxy.preemptive-basic-auth"
+    }, {
+      "name" : "s3.http-proxy.secure"
+    }, {
+      "name" : "s3.http-proxy.username"
+    }, {
+      "name" : "s3.iam-role",
+      "description" : "ARN of an IAM role to assume when connecting to S3"
+    }, {
+      "name" : "s3.max-connections"
+    }, {
+      "name" : "s3.max-error-retries"
+    }, {
+      "name" : "s3.path-style-access",
+      "description" : "Use path-style access for all requests to S3"
+    }, {
+      "name" : "s3.region"
+    }, {
+      "name" : "s3.requester-pays"
+    }, {
+      "name" : "s3.retry-mode",
+      "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
+    }, {
+      "name" : "s3.role-session-name",
+      "description" : "Role session name to use when connecting to S3"
+    }, {
+      "name" : "s3.security-mapping.colon-replacement",
+      "description" : "Value used in place of colon for IAM role name in extra credentials"
+    }, {
+      "name" : "s3.security-mapping.config-file",
+      "description" : "Path to the JSON security mappings file"
+    }, {
+      "name" : "s3.security-mapping.config-uri",
+      "description" : "HTTP URI of the JSON security mappings"
+    }, {
+      "name" : "s3.security-mapping.enabled"
+    }, {
+      "name" : "s3.security-mapping.iam-role-credential-name",
+      "description" : "Name of the extra credential used to provide IAM role"
+    }, {
+      "name" : "s3.security-mapping.json-pointer",
+      "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
+    }, {
+      "name" : "s3.security-mapping.kms-key-id-credential-name",
+      "description" : "Name of the extra credential used to provide KMS Key ID"
+    }, {
+      "name" : "s3.security-mapping.refresh-period",
+      "description" : "How often to refresh the security mapping configuration"
+    }, {
+      "name" : "s3.security-mapping.sse-customer-key-credential-name",
+      "description" : "Name of the extra credential used to provide SSE Customer key"
+    }, {
+      "name" : "s3.signer-type",
+      "description" : "AWS signing protocol to use while authenticating S3 requests"
+    }, {
+      "name" : "s3.socket-connect-timeout",
+      "description" : "Maximum time allowed for socket connect to complete before timing out"
+    }, {
+      "name" : "s3.socket-timeout",
+      "description" : "Maximum time allowed for socket reads/writes before timing out"
+    }, {
+      "name" : "s3.sse.customer-key",
+      "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
+      "sensitive" : true
+    }, {
+      "name" : "s3.sse.kms-key-id",
+      "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
+    }, {
+      "name" : "s3.sse.type"
+    }, {
+      "name" : "s3.storage-class",
+      "description" : "The S3 storage class to use when writing the data"
+    }, {
+      "name" : "s3.streaming.part-size",
+      "description" : "Part size for S3 streaming upload"
+    }, {
+      "name" : "s3.sts.endpoint"
+    }, {
+      "name" : "s3.sts.region"
+    }, {
+      "name" : "s3.tcp-keep-alive",
+      "description" : "Enable TCP keep alive on created connections"
+    } ],
+    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createMaterializedView", "createSchema", "createTable", "createView", "executeDelete" ]
+  },
+  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "Cloud IAM", "AWS Credentials / IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dml_write" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "limit_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "projection_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "unsupported",
+      "profile" : "functions",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "views_mv" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements createMaterializedView, createView); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    }
+  }
+}

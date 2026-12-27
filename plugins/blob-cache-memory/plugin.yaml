@@ -1,0 +1,23 @@
+id: blob-cache-memory
+name: Memory Blob Cache
+plugin_types:
+- blob-cache
+description: In-memory blob caching manager for object-storage filesystems.
+source_type: builtin
+category: runtime
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-blob-cache-memory
+docs_url: https://trino.io/docs/current/object-storage/file-system-cache.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process

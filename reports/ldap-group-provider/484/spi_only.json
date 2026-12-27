@@ -1,0 +1,114 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "ldap-group-provider",
+  "plugin_types" : [ "group-provider" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:41:59.893000870Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "group-provider" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 819
+    } ],
+    "config_properties" : [ {
+      "name" : "ldap.admin-password",
+      "description" : "Bind password used for admin user. Example: password1234",
+      "sensitive" : true
+    }, {
+      "name" : "ldap.admin-user",
+      "description" : "Bind distinguished name for admin user. Example: CN=User Name,OU=CITY_OU,OU=STATE_OU,DC=domain,DC=domain_root"
+    }, {
+      "name" : "ldap.group-base-dn",
+      "description" : "Base distinguished name for groups. Example: dc=example,dc=com"
+    }, {
+      "name" : "ldap.group-name-attribute",
+      "description" : "Attribute from group documents used as the name. Example: cn"
+    }, {
+      "name" : "ldap.group-search-filter",
+      "description" : "Search filter for group documents. Example: (cn=trino_*)"
+    }, {
+      "name" : "ldap.group-search-member-attribute",
+      "description" : "Attribute from group documents used for filtering by member. Example: cn"
+    }, {
+      "name" : "ldap.use-group-filter",
+      "description" : "Enable group filtering"
+    }, {
+      "name" : "ldap.user-base-dn",
+      "description" : "Base distinguished name for users. Example: dc=example,dc=com"
+    }, {
+      "name" : "ldap.user-member-of-attribute",
+      "description" : "Group membership attribute in user documents. Example: memberOf"
+    }, {
+      "name" : "ldap.user-search-filter",
+      "description" : "Search filter for user documents, templated with the Trino username. Example: (cn={0})"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ "LDAP" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

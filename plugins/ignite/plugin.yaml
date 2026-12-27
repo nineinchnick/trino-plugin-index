@@ -1,0 +1,29 @@
+id: ignite
+name: Apache Ignite
+plugin_types:
+- connector
+connector_name: ignite
+description: The Ignite connector allows querying an Apache Ignite database from Trino.
+source_type: builtin
+category: nosql
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-ignite
+docs_url: https://trino.io/docs/current/connector/ignite.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

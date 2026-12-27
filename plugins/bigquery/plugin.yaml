@@ -1,0 +1,32 @@
+id: bigquery
+name: Google BigQuery
+plugin_types:
+- connector
+connector_name: bigquery
+description: Query data stored in Google BigQuery using the BigQuery Storage API.
+source_type: builtin
+category: warehouse
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-bigquery
+docs_url: https://trino.io/docs/current/connector/bigquery.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Cloud IAM
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: cloud-saas
+  backend: bigquery
+  notes: Live tests require cloud credentials under -Pcloud-tests in CI

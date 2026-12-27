@@ -1,0 +1,41 @@
+id: postgresql
+name: PostgreSQL
+plugin_types:
+- connector
+connector_name: postgresql
+description: Query and create tables in an external PostgreSQL database and join them
+  with other Trino catalogs.
+source_type: builtin
+category: rdbms
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-postgresql
+docs_url: https://trino.io/docs/current/connector/postgresql.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker
+verify_config:
+  scratch_schema: public
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  sample_ptf_query: SELECT * FROM TABLE(postgresql.system.query(query => 'SELECT 1
+    AS n'))
+  backend_container:
+    type: postgresql
+    image: docker.io/library/postgres:17-alpine
+    network_alias: postgres

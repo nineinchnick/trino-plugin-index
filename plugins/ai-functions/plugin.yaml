@@ -1,0 +1,26 @@
+id: ai-functions
+name: AI Functions
+plugin_types:
+- connector
+connector_name: ai
+description: "Built-in SQL functions for invoking LLMs (OpenAI, Anthropic, Ollama)\
+  \ from Trino queries."
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-ai-functions
+docs_url: https://trino.io/docs/current/functions/ai.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Token / API Key
+external_test_dependency:
+  kind: embedded
+  backend: In-process

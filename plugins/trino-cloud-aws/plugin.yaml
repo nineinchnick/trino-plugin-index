@@ -1,0 +1,51 @@
+id: trino-cloud-aws
+name: Trino Cloud (AWS)
+plugin_types:
+  - connector
+connector_name: aws
+description: Query and manage AWS cloud resources (EC2, S3, IAM, RDS, and more) using Trino SQL.
+source_type: third-party
+category: devops-infra
+status: experimental
+repository: https://github.com/nineinchnick/trino-cloud
+docs_url: https://github.com/nineinchnick/trino-cloud/blob/main/trino-cloud-aws/README.md
+license: Apache-2.0
+maintainers:
+  - nineinchnick
+profiles:
+  - lifecycle
+  - readonly
+  - dml-ddl
+artifact:
+  type: github-release-zip
+  repo: nineinchnick/trino-cloud
+  tag: v1.0
+  asset: trino-cloud-aws-1.0.zip
+  url: https://github.com/nineinchnick/trino-cloud/releases/download/v1.0/trino-cloud-aws-1.0.zip
+  target_trino_version: "484"
+  released_at: "2026-10-24"
+auth_methods:
+  - AWS Credentials / IAM
+  - Cloud IAM
+external_test_dependency:
+  kind: cloud-saas
+  backend: Amazon Web Services (AWS APIs)
+  emulator: LocalStack (configurable via aws.endpoint)
+  notes: Supports custom aws.endpoint for LocalStack emulation in CI without live AWS billing.
+declared_capabilities:
+  read:
+    state: partial
+    caveats:
+      - Covers selected AWS resource tables; requires corresponding IAM read permissions
+  dml_write:
+    state: partial
+    caveats:
+      - Resource-dependent INSERT / MERGE / DELETE support; can be disabled with aws.read-only=true
+  ddl:
+    state: na
+    caveats:
+      - Fixed schemas derived from AWS service resource models
+  views_mv:
+    state: na
+  fte:
+    state: unknown

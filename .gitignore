@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.DS_Store
+.trino-verify-cache/
+/trino-verify.jar

@@ -1,0 +1,30 @@
+id: geospatial
+name: Geospatial Functions
+plugin_types:
+- functions
+- types
+description: "OGC geospatial types (Geometry, SphericalGeography) and spatial SQL\
+  \ functions."
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-geospatial
+docs_url: https://trino.io/docs/current/functions/geospatial.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process
+verify_config:
+  expected_function_names:
+  - st_point
+  - st_distance
+  - st_contains

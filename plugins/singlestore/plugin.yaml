@@ -1,0 +1,31 @@
+id: singlestore
+name: SingleStore
+plugin_types:
+- connector
+connector_name: singlestore
+description: The SingleStore (formerly known as MemSQL) connector allows querying
+  and creating tables in an external SingleStore database.
+source_type: builtin
+category: rdbms
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-singlestore
+docs_url: https://trino.io/docs/current/connector/singlestore.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

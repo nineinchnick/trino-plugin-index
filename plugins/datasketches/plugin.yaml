@@ -1,0 +1,25 @@
+id: datasketches
+name: Apache DataSketches
+plugin_types:
+- connector
+connector_name: datasketches
+description: Probabilistic sketch types and aggregate functions powered by Apache
+  DataSketches.
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-datasketches
+docs_url: https://trino.io/docs/current/functions/aggregate.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process

@@ -1,0 +1,33 @@
+id: delta-lake
+name: Delta Lake
+plugin_types:
+- connector
+connector_name: delta_lake
+description: "Query and write data stored in the Delta Lake format, including Databricks\
+  \ Delta Lake transaction logs."
+source_type: builtin
+category: lakehouse
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-delta-lake
+docs_url: https://trino.io/docs/current/connector/delta-lake.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Azure AD / Entra ID
+- OAuth2
+- Username / Password
+- AWS Credentials / IAM
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / local service

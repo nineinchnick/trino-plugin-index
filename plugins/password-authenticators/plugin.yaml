@@ -1,0 +1,25 @@
+id: password-authenticators
+name: Password Authenticators
+plugin_types:
+- authenticator
+- group-provider
+description: "File, LDAP, and Salesforce password authentication providers for Trino."
+source_type: builtin
+category: security
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-password-authenticators
+docs_url: https://trino.io/docs/current/security/password-file.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- LDAP
+external_test_dependency:
+  kind: embedded
+  backend: In-process

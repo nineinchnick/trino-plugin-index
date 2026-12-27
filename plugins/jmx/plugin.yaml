@@ -1,0 +1,26 @@
+id: jmx
+name: JMX
+plugin_types:
+- connector
+connector_name: jmx
+description: Query Java Management Extensions (JMX) metrics from all nodes in a Trino
+  cluster for monitoring and debugging.
+source_type: builtin
+category: observability
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-jmx
+docs_url: https://trino.io/docs/current/connector/jmx.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded

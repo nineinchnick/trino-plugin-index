@@ -1,0 +1,93 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "tpcds",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:28.353204116Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 886
+    } ],
+    "config_properties" : [ {
+      "name" : "tpcds.split-count",
+      "description" : "Number of split to be created. If not specified the number of splits is computed as 'tpcds.splits-per-node * <number of active nodes>'"
+    }, {
+      "name" : "tpcds.splits-per-node"
+    }, {
+      "name" : "tpcds.with-no-sexism"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  }
+}

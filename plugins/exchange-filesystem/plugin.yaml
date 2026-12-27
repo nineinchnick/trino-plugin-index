@@ -1,0 +1,26 @@
+id: exchange-filesystem
+name: Filesystem Exchange Manager
+plugin_types:
+- exchange-manager
+description: "Spools fault-tolerant execution exchange data to S3, GCS, Azure, or\
+  \ local filesystems."
+source_type: builtin
+category: runtime
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-exchange-filesystem
+docs_url: https://trino.io/docs/current/admin/fault-tolerant-execution.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Azure AD / Entra ID
+- AWS Credentials / IAM
+external_test_dependency:
+  kind: embedded
+  backend: In-process

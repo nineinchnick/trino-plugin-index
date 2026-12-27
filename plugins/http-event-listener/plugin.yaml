@@ -1,0 +1,23 @@
+id: http-event-listener
+name: HTTP Event Listener
+plugin_types:
+- event-listener
+description: Streams Trino query lifecycle events over HTTP webhooks.
+source_type: builtin
+category: observability
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-http-event-listener
+docs_url: https://trino.io/docs/current/admin/event-listeners-http.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process

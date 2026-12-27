@@ -1,0 +1,25 @@
+id: opa
+name: Open Policy Agent (OPA)
+plugin_types:
+- access-control
+description: System access control plugin delegating authorization decisions to Open
+  Policy Agent.
+source_type: builtin
+category: security
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-opa
+docs_url: https://trino.io/docs/current/security/opa-access-control.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Cloud IAM
+external_test_dependency:
+  kind: container
+  backend: External service / Testcontainers

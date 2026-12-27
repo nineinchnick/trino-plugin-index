@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trino-plugin-index.github.io/schemas/quirks.schema.json",
+  "title": "Trino Plugin Verification Quirks",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plugin": { "type": "string" },
+    "connector": { "type": "string" },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hide": { "type": "boolean" },
+          "skip": { "type": "string" },
+          "partial_support": { "type": "boolean" },
+          "broken_upstream": { "type": "string" },
+          "caveats": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+id: cassandra
+name: Apache Cassandra
+plugin_types:
+- connector
+connector_name: cassandra
+description: The Cassandra connector allows querying data stored in Apache Cassandra.
+source_type: builtin
+category: nosql
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-cassandra
+docs_url: https://trino.io/docs/current/connector/cassandra.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

@@ -1,0 +1,5 @@
+plugin = "trino-openapi"
+
+[overrides."readonly.filter_pushdown"]
+partial_support = true
+caveats = ["Pushes down predicates mapped to OpenAPI query/path parameters only"]

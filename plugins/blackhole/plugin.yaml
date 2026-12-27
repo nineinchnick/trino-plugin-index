@@ -1,0 +1,26 @@
+id: blackhole
+name: Black Hole
+plugin_types:
+- connector
+connector_name: blackhole
+description: High-performance testing connector that discards writes like /dev/null
+  and returns empty or synthetic rows on reads.
+source_type: builtin
+category: utility
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-blackhole
+docs_url: https://trino.io/docs/current/connector/blackhole.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- dml-ddl
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded

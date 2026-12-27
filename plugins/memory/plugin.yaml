@@ -1,0 +1,31 @@
+id: memory
+name: Memory
+plugin_types:
+- connector
+connector_name: memory
+description: The Memory connector stores all data and metadata in RAM on workers and
+  both are discarded when Trino restarts.
+source_type: builtin
+category: utility
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-memory
+docs_url: https://trino.io/docs/current/connector/memory.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded
+verify_config:
+  sample_filter_column: id
+  sample_filter_literal: "1"

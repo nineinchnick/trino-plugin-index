@@ -1,0 +1,230 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "snowflake",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:24.408738685Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 1169
+    } ],
+    "config_properties" : [ {
+      "name" : "aggregation-pushdown.enabled",
+      "description" : "Enable aggregation pushdown"
+    }, {
+      "name" : "complex-expression-pushdown.enabled"
+    }, {
+      "name" : "connection-credential-file",
+      "description" : "Location of the file where credentials are present"
+    }, {
+      "name" : "connection-password",
+      "description" : "Password for JDBC client",
+      "sensitive" : true
+    }, {
+      "name" : "connection-url"
+    }, {
+      "name" : "connection-user",
+      "description" : "user name for JDBC client"
+    }, {
+      "name" : "credential-provider.type"
+    }, {
+      "name" : "decimal-default-scale",
+      "description" : "Default decimal scale for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
+    }, {
+      "name" : "decimal-mapping",
+      "description" : "Decimal mapping for unspecified and exceeding precision decimals. STRICT skips them. MAP_TO_NUMBER maps them to Trino NUMBER. ALLOW_OVERFLOW requires setting proper decimal scale and rounding mode"
+    }, {
+      "name" : "decimal-rounding-mode",
+      "description" : "Rounding mode for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
+    }, {
+      "name" : "deprecated.join-pushdown.with-expressions",
+      "description" : "Enable join pushdown with complex expressions"
+    }, {
+      "name" : "domain-compaction-threshold",
+      "description" : "Maximum ranges to allow in a tuple domain without compacting it"
+    }, {
+      "name" : "dynamic-filtering.enabled",
+      "description" : "Wait for dynamic filters before starting JDBC query"
+    }, {
+      "name" : "dynamic-filtering.wait-timeout",
+      "description" : "Duration to wait for completion of dynamic filters"
+    }, {
+      "name" : "experimental.join-pushdown.automatic.max-join-to-tables-ratio",
+      "description" : "If estimated join output size is greater than or equal to ratio * sum of table sizes, then join pushdown will not be performed"
+    }, {
+      "name" : "experimental.join-pushdown.automatic.max-table-size",
+      "description" : "Maximum table size to be considered for join pushdown"
+    }, {
+      "name" : "insert.non-transactional-insert.enabled",
+      "description" : "Enables support for non-transactional INSERT. This means that the write operation can fail and leave the table in an inconsistent state."
+    }, {
+      "name" : "jdbc-types-mapped-to-varchar"
+    }, {
+      "name" : "jdbc.bulk-list-columns.enabled"
+    }, {
+      "name" : "join-pushdown.enabled",
+      "description" : "Enable join pushdown"
+    }, {
+      "name" : "join-pushdown.strategy"
+    }, {
+      "name" : "keystore-file-path"
+    }, {
+      "name" : "keystore-password",
+      "sensitive" : true
+    }, {
+      "name" : "keystore-password-credential-name"
+    }, {
+      "name" : "keystore-password-credential-password"
+    }, {
+      "name" : "keystore-type"
+    }, {
+      "name" : "keystore-user-credential-name"
+    }, {
+      "name" : "keystore-user-credential-password"
+    }, {
+      "name" : "merge.non-transactional-merge.enabled",
+      "description" : "Enables support for non-transactional MERGE. This means that the write operation can fail and leave the table in an inconsistent state."
+    }, {
+      "name" : "metadata.cache-maximum-size",
+      "description" : "Maximum number of objects stored in the metadata cache"
+    }, {
+      "name" : "metadata.cache-missing",
+      "description" : "Determines if missing information will be cached"
+    }, {
+      "name" : "metadata.cache-ttl",
+      "description" : "Determines how long meta information will be cached"
+    }, {
+      "name" : "metadata.schemas.cache-ttl",
+      "description" : "Determines how long schema names list information will be cached"
+    }, {
+      "name" : "metadata.statistics.cache-ttl",
+      "description" : "Determines how long table statistics information will be cached"
+    }, {
+      "name" : "metadata.tables.cache-ttl",
+      "description" : "Determines how long table names list information will be cached"
+    }, {
+      "name" : "password-credential-name"
+    }, {
+      "name" : "query.comment-format",
+      "description" : "Format in which logs about query execution context should be added as comments sent through jdbc driver."
+    }, {
+      "name" : "query.reuse-connection",
+      "description" : "Enables reusing JDBC connection for metadata queries to data source within a single Trino query"
+    }, {
+      "name" : "snowflake.account"
+    }, {
+      "name" : "snowflake.database"
+    }, {
+      "name" : "snowflake.http-proxy",
+      "sensitive" : true
+    }, {
+      "name" : "snowflake.role"
+    }, {
+      "name" : "snowflake.warehouse"
+    }, {
+      "name" : "statistics.enabled"
+    }, {
+      "name" : "topn-pushdown.enabled",
+      "description" : "Enable TopN pushdown"
+    }, {
+      "name" : "unsupported-type-handling",
+      "description" : "Unsupported type handling strategy"
+    }, {
+      "name" : "user-credential-name"
+    }, {
+      "name" : "write.batch-size",
+      "description" : "Maximum number of rows to write in a single batch"
+    }, {
+      "name" : "write.parallelism",
+      "description" : "Maximum number of parallel write tasks"
+    } ],
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete" ]
+  },
+  "auth_methods" : [ "Username / Password", "mTLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dml_write" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyJoin); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "limit_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "projection_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "partial",
+      "profile" : "functions",
+      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "views_mv" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "SPI bytecode introspection"
+    }
+  }
+}

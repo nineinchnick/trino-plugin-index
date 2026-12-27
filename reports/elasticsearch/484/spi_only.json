@@ -1,0 +1,171 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "elasticsearch",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:41:19.492203558Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 1004
+    } ],
+    "config_properties" : [ {
+      "name" : "elasticsearch.aggregation-page-size",
+      "description" : "Maximum number of buckets returned with each aggregation request"
+    }, {
+      "name" : "elasticsearch.auth.password",
+      "sensitive" : true
+    }, {
+      "name" : "elasticsearch.auth.user"
+    }, {
+      "name" : "elasticsearch.aws.access-key"
+    }, {
+      "name" : "elasticsearch.aws.external-id",
+      "description" : "Optional external id to pass to AWS STS while assuming a role"
+    }, {
+      "name" : "elasticsearch.aws.iam-role",
+      "description" : "Optional AWS IAM role to assume for authenticating. If set, this role will be used to get credentials to sign requests to ES."
+    }, {
+      "name" : "elasticsearch.aws.region"
+    }, {
+      "name" : "elasticsearch.aws.secret-key",
+      "sensitive" : true
+    }, {
+      "name" : "elasticsearch.backoff-init-delay",
+      "description" : "Initial delay to wait between backpressure retries"
+    }, {
+      "name" : "elasticsearch.backoff-max-delay",
+      "description" : "Maximum delay to wait between backpressure retries"
+    }, {
+      "name" : "elasticsearch.connect-timeout",
+      "description" : "Elasticsearch connect timeout"
+    }, {
+      "name" : "elasticsearch.default-schema-name",
+      "description" : "Default schema name to use"
+    }, {
+      "name" : "elasticsearch.host"
+    }, {
+      "name" : "elasticsearch.http-thread-count",
+      "description" : "Number of threads handling HTTP connections to Elasticsearch"
+    }, {
+      "name" : "elasticsearch.ignore-publish-address"
+    }, {
+      "name" : "elasticsearch.max-http-connections",
+      "description" : "Maximum number of persistent HTTP connections to Elasticsearch"
+    }, {
+      "name" : "elasticsearch.max-retry-time",
+      "description" : "Maximum timeout in case of multiple retries"
+    }, {
+      "name" : "elasticsearch.node-refresh-interval",
+      "description" : "How often to refresh the list of available Elasticsearch nodes"
+    }, {
+      "name" : "elasticsearch.port"
+    }, {
+      "name" : "elasticsearch.request-timeout",
+      "description" : "Elasticsearch request timeout"
+    }, {
+      "name" : "elasticsearch.scroll-size",
+      "description" : "Scroll batch size"
+    }, {
+      "name" : "elasticsearch.scroll-timeout",
+      "description" : "Scroll timeout"
+    }, {
+      "name" : "elasticsearch.security"
+    }, {
+      "name" : "elasticsearch.tls.enabled"
+    }, {
+      "name" : "elasticsearch.tls.keystore-password",
+      "sensitive" : true
+    }, {
+      "name" : "elasticsearch.tls.keystore-path"
+    }, {
+      "name" : "elasticsearch.tls.truststore-password",
+      "sensitive" : true
+    }, {
+      "name" : "elasticsearch.tls.truststore-path"
+    }, {
+      "name" : "elasticsearch.tls.verify-hostnames"
+    } ],
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN" ]
+  },
+  "auth_methods" : [ "Username / Password", "AWS Credentials / IAM", "mTLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "limit_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "projection_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "partial",
+      "profile" : "functions",
+      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  }
+}

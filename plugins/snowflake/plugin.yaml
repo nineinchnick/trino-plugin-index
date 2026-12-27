@@ -1,0 +1,35 @@
+id: snowflake
+name: Snowflake
+plugin_types:
+- connector
+connector_name: snowflake
+description: "The Snowflake connector allows querying and creating tables in an external\
+  \ Snowflake account. This can be used to join data between different systems like\
+  \ Snowflake and Hive, or between two different Snowflake accounts."
+source_type: builtin
+category: warehouse
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-snowflake
+docs_url: https://trino.io/docs/current/connector/snowflake.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: cloud-saas
+  backend: Snowflake
+  emulator: fakesnow (DuckDB-backed)
+  notes: Live tests run only under -Pcloud-tests with sponsored SNOWFLAKE_PASSWORD;
+    TestSnowflakeFakesnowConnectorTest runs locally

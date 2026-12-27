@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trino-plugin-index.github.io/schemas/releases.schema.json",
+  "title": "Trino Plugin Release History",
+  "type": "object",
+  "required": ["schema_version", "plugin_id", "scanned_at", "releases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "plugin_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "scanned_at": { "type": "string", "format": "date-time" },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["version", "released_at"],
+        "additionalProperties": false,
+        "properties": {
+          "version": { "type": "string" },
+          "released_at": { "type": "string", "format": "date" },
+          "prerelease": { "type": "boolean" },
+          "download_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "asset_name": { "type": "string" },
+          "target_trino_version": { "type": "string" },
+          "compatible_trino_versions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "incompatible_trino_versions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "trino_compatibility": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": ["verified", "strict_version_mismatch", "incompatible", "declared", "inconclusive", "unavailable"]
+            }
+          },
+          "spi_verified": { "type": "boolean" },
+          "strict_spi_version_match": { "type": "boolean" },
+          "verification_error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

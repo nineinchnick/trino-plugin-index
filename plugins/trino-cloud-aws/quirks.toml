@@ -1,0 +1,5 @@
+plugin = "trino-cloud-aws"
+
+[overrides."readonly.filter_pushdown"]
+partial_support = true
+caveats = ["Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino"]

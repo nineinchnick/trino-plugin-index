@@ -1,0 +1,174 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "exchange-filesystem",
+  "plugin_types" : [ "exchange-manager" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:41:22.757250294Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "exchange-manager" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 852
+    } ],
+    "config_properties" : [ {
+      "name" : "exchange.azure.block-size",
+      "description" : "Block size for Azure High-Throughput Block Blob"
+    }, {
+      "name" : "exchange.azure.connection-acquisition-timeout",
+      "description" : "Maximum time to wait for a connection to be acquired from the Azure storage connection pool"
+    }, {
+      "name" : "exchange.azure.connection-string",
+      "sensitive" : true
+    }, {
+      "name" : "exchange.azure.endpoint",
+      "sensitive" : true
+    }, {
+      "name" : "exchange.azure.max-connections",
+      "description" : "Maximum number of concurrent HTTP connections in the Azure storage connection pool"
+    }, {
+      "name" : "exchange.azure.max-error-retries"
+    }, {
+      "name" : "exchange.azure.pending-acquire-max-count",
+      "description" : "Maximum number of pending connection acquire requests in the Azure storage connection pool. Should be set to at least exchange.azure.max-connections"
+    }, {
+      "name" : "exchange.base-directories",
+      "description" : "List of base directories separated by commas"
+    }, {
+      "name" : "exchange.file-listing-parallelism",
+      "description" : "Max parallelism of file listing calls when enumerating spooling files. The actual parallelism will depend on implementation"
+    }, {
+      "name" : "exchange.gcs.json-key",
+      "description" : "Your Google Cloud Platform service account key in JSON format. Not to be set together with `exchange.gcs.json-key-file-path`",
+      "sensitive" : true
+    }, {
+      "name" : "exchange.gcs.json-key-file-path",
+      "description" : "Path to the JSON file that contains your Google Cloud Platform service account key. Not to be set together with `exchange.gcs.json-key`"
+    }, {
+      "name" : "exchange.max-output-partition-count"
+    }, {
+      "name" : "exchange.max-page-storage-size",
+      "description" : "Max storage size of a page written to a sink, including the page itself and its size represented as an int"
+    }, {
+      "name" : "exchange.s3.async-client-concurrency"
+    }, {
+      "name" : "exchange.s3.async-client-connection-acquisition-timeout"
+    }, {
+      "name" : "exchange.s3.async-client-max-pending-connection-acquires"
+    }, {
+      "name" : "exchange.s3.aws-access-key"
+    }, {
+      "name" : "exchange.s3.aws-secret-key",
+      "sensitive" : true
+    }, {
+      "name" : "exchange.s3.endpoint"
+    }, {
+      "name" : "exchange.s3.external-id",
+      "description" : "External ID for the IAM role trust policy when connecting to S3"
+    }, {
+      "name" : "exchange.s3.iam-role",
+      "description" : "ARN of an IAM role to assume when connecting to S3"
+    }, {
+      "name" : "exchange.s3.max-error-retries"
+    }, {
+      "name" : "exchange.s3.path-style-access",
+      "description" : "Use path-style access for all request to S3"
+    }, {
+      "name" : "exchange.s3.region"
+    }, {
+      "name" : "exchange.s3.retry-mode"
+    }, {
+      "name" : "exchange.s3.sse.kms-key-id",
+      "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key for FTE"
+    }, {
+      "name" : "exchange.s3.sse.type",
+      "description" : "Type of S3 server-side encryption for FTE"
+    }, {
+      "name" : "exchange.s3.storage-class"
+    }, {
+      "name" : "exchange.s3.upload.part-size",
+      "description" : "Part size for S3 multi-part upload"
+    }, {
+      "name" : "exchange.sink-buffer-pool-min-size"
+    }, {
+      "name" : "exchange.sink-buffers-per-partition"
+    }, {
+      "name" : "exchange.sink-max-file-size",
+      "description" : "Max size of files written by exchange sinks"
+    }, {
+      "name" : "exchange.source-concurrent-readers"
+    }, {
+      "name" : "exchange.source-handle-target-data-size",
+      "description" : "Target size of the data referenced by a single source handle"
+    }, {
+      "name" : "exchange.source-max-files-per-reader"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ "Azure AD / Entra ID", "AWS Credentials / IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "resource-group-managers",
+  "plugin_types" : [ "resource-group-manager" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:20.010424011Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "resource-group-manager" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 878
+    } ],
+    "config_properties" : [ {
+      "name" : "jmx.base-name"
+    }, {
+      "name" : "resource-groups.config-db-password",
+      "description" : "Database password",
+      "sensitive" : true
+    }, {
+      "name" : "resource-groups.config-db-url"
+    }, {
+      "name" : "resource-groups.config-db-user",
+      "description" : "Database user name"
+    }, {
+      "name" : "resource-groups.config-file"
+    }, {
+      "name" : "resource-groups.db-migrations-enabled",
+      "description" : "Whether to run migrations on startup"
+    }, {
+      "name" : "resource-groups.exact-match-selector-enabled"
+    }, {
+      "name" : "resource-groups.max-refresh-interval",
+      "description" : "Time period for which the cluster will continue to accept queries after refresh failures cause configuration to become stale"
+    }, {
+      "name" : "resource-groups.refresh-interval",
+      "description" : "How often the cluster reloads from the database"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

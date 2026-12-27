@@ -1,0 +1,33 @@
+id: redshift
+name: Amazon Redshift
+plugin_types:
+- connector
+connector_name: redshift
+description: Query and create tables in an external Amazon Redshift cluster and join
+  them with other Trino catalogs.
+source_type: builtin
+category: warehouse
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-redshift
+docs_url: https://trino.io/docs/current/connector/redshift.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- AWS Credentials / IAM
+- mTLS
+external_test_dependency:
+  kind: cloud-saas
+  backend: redshift
+  notes: Live tests require cloud credentials under -Pcloud-tests in CI

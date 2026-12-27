@@ -1,0 +1,45 @@
+id: trino-git
+name: Trino Git
+plugin_types:
+  - connector
+connector_name: git
+description: Query Git repository commits, branches, tags, trees, files, and diffs as SQL tables.
+source_type: third-party
+category: devops-infra
+status: beta
+repository: https://github.com/nineinchnick/trino-git
+docs_url: https://github.com/nineinchnick/trino-git#readme
+license: Apache-2.0
+maintainers:
+  - nineinchnick
+profiles:
+  - lifecycle
+  - readonly
+artifact:
+  type: github-release-zip
+  repo: nineinchnick/trino-git
+  tag: v1.1
+  asset: trino-git-1.1.zip
+  url: https://github.com/nineinchnick/trino-git/releases/download/v1.1/trino-git-1.1.zip
+  target_trino_version: "484"
+  released_at: "2026-12-27"
+auth_methods:
+  - Username / Password
+  - Token / API Key
+external_test_dependency:
+  kind: embedded
+  backend: Local or public Git repository
+  notes: Can be tested offline against any local Git checkout or public HTTPS repo.
+declared_capabilities:
+  fte:
+    state: partial
+    caveats:
+      - Read-only connector; works with query retries on immutable commit history
+verify_config:
+  catalog_properties:
+    connector.name: git
+    git.url: https://github.com/nineinchnick/trino-plugin-index.git
+  sample_schema: default
+  sample_table: commits
+  sample_filter_column: author_name
+  sample_filter_literal: "'Jan Waś'"
