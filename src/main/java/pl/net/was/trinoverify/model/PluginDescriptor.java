@@ -131,12 +131,19 @@ public record PluginDescriptor(
             @JsonProperty("sample_filter_literal") String sampleFilterLiteral,
             @JsonProperty("sample_ptf_query") String samplePtfQuery,
             @JsonProperty("expected_function_names") List<String> expectedFunctionNames,
+            @JsonProperty("expected_groups") List<String> expectedGroups,
+            @JsonProperty("access_control_denied_query") String accessControlDeniedQuery,
+            @JsonProperty("trino_config_files") Map<String, String> trinoConfigFiles,
+            @JsonProperty("trino_jvm_options") List<String> trinoJvmOptions,
             @JsonProperty("backend_container") BackendContainerConfig backendContainer)
     {
         public VerifyConfig
         {
             catalogProperties = catalogProperties == null || catalogProperties.isEmpty() ? null : ImmutableMap.copyOf(catalogProperties);
             expectedFunctionNames = expectedFunctionNames == null || expectedFunctionNames.isEmpty() ? null : ImmutableList.copyOf(expectedFunctionNames);
+            expectedGroups = expectedGroups == null || expectedGroups.isEmpty() ? null : ImmutableList.copyOf(expectedGroups);
+            trinoConfigFiles = trinoConfigFiles == null || trinoConfigFiles.isEmpty() ? null : ImmutableMap.copyOf(trinoConfigFiles);
+            trinoJvmOptions = trinoJvmOptions == null || trinoJvmOptions.isEmpty() ? null : ImmutableList.copyOf(trinoJvmOptions);
         }
 
         @JsonIgnore
@@ -150,6 +157,10 @@ public record PluginDescriptor(
                     && sampleFilterLiteral == null
                     && samplePtfQuery == null
                     && expectedFunctionNames == null
+                    && expectedGroups == null
+                    && accessControlDeniedQuery == null
+                    && trinoConfigFiles == null
+                    && trinoJvmOptions == null
                     && backendContainer == null;
         }
     }
@@ -162,13 +173,31 @@ public record PluginDescriptor(
             @JsonProperty("database") String database,
             @JsonProperty("username") String username,
             @JsonProperty("password") String password,
-            @JsonProperty("env") Map<String, String> env)
+            @JsonProperty("env") Map<String, String> env,
+            @JsonProperty("wait_port") Integer waitPort,
+            @JsonProperty("wait_http") String waitHttp,
+            @JsonProperty("wait_http_body_contains") String waitHttpBodyContains,
+            @JsonProperty("command") List<String> command,
+            @JsonProperty("files") Map<String, String> files,
+            @JsonProperty("init_commands") List<List<String>> initCommands)
     {
         public BackendContainerConfig
         {
             requireNonNull(type, "type is null");
             requireNonNull(image, "image is null");
             env = env == null || env.isEmpty() ? null : ImmutableMap.copyOf(env);
+            command = command == null || command.isEmpty() ? null : ImmutableList.copyOf(command);
+            files = files == null || files.isEmpty() ? null : ImmutableMap.copyOf(files);
+            if (initCommands == null || initCommands.isEmpty()) {
+                initCommands = null;
+            }
+            else {
+                ImmutableList.Builder<List<String>> copy = ImmutableList.builder();
+                for (List<String> step : initCommands) {
+                    copy.add(ImmutableList.copyOf(step));
+                }
+                initCommands = copy.build();
+            }
         }
     }
 }
