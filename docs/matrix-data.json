@@ -1,6 +1,6 @@
 {
   "schema_version" : "1.0",
-  "generated_at" : "2026-12-27T16:04:46.881371393Z",
+  "generated_at" : "2026-12-27T20:06:44.050797677Z",
   "trino_versions" : [ "484", "483", "482", "481", "480", "479", "478", "477", "476", "475", "474", "473", "472", "471", "470", "403" ],
   "builtin_inventory" : {
     "470" : {
@@ -19077,47 +19077,48 @@
     "plugin_version" : "v0.4.1",
     "plugin_released_at" : "2026-11-18",
     "trino_version" : "476",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/motoserver/moto:latest",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:40.192805732Z",
+    "generated_at" : "2026-12-27T20:06:44.050797677Z",
     "auth_methods" : [ ],
     "external_test_dependency" : {
-      "kind" : "embedded",
-      "backend" : "Local filesystem or object storage"
+      "kind" : "container",
+      "backend" : "S3-compatible object storage (LocalStack / Moto) or local filesystem"
     },
     "capabilities" : {
       "aggregation_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Aggregation pushed down into TableScan"
       },
       "complex_types" : {
-        "state" : "unknown",
-        "profile" : "relational"
+        "state" : "partial",
+        "profile" : "relational",
+        "caveats" : [ "MAP(VARCHAR, INTEGER): unsupported", "ROW(a INTEGER, b VARCHAR): unsupported" ],
+        "evidence" : "Data type probes"
       },
       "ddl" : {
         "state" : "partial",
         "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "caveats" : [ "CREATE/DROP TABLE verified; ALTER TABLE and CREATE SCHEMA not probed" ],
+        "evidence" : "CREATE/DROP TABLE probe"
       },
       "dml_write" : {
         "state" : "partial",
         "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "caveats" : [ "MERGE not probed" ],
+        "evidence" : "Verified INSERT, DELETE, UPDATE row mutation(s)"
       },
       "filter_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Filter absorbed into TableScan"
       },
       "fte" : {
         "state" : "unknown",
@@ -19126,24 +19127,22 @@
       "join_pushdown" : {
         "state" : "unsupported",
         "profile" : "relational",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Join evaluated in Trino"
       },
       "limit_pushdown" : {
         "state" : "partial",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Partial limit pushdown"
       },
       "projection_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "TableScan projected only id"
       },
       "read" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+        "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_b39935f875ee\" LIMIT 5"
       },
       "table_functions" : {
         "state" : "na",
@@ -19152,7 +19151,7 @@
       "views_mv" : {
         "state" : "unsupported",
         "profile" : "dml-ddl",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Query failed (#20261227_200640_00124_qfvfw): This connector does not support creating views"
       }
     },
     "spi_compatibility" : {
@@ -19280,6 +19279,302 @@
       "description" : "Number of rows to batch before writing to Arrow"
     } ],
     "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable" ],
+    "type_mappings" : [ {
+      "trino_type" : "BOOLEAN",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "TINYINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "SMALLINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "INTEGER",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "BIGINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "REAL",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "DOUBLE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "DECIMAL(10, 2)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200635_00090_qfvfw): Unsupported Trino type for Arrow conversion: decimal(10,2)" ]
+    }, {
+      "trino_type" : "VARCHAR",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "CHAR(5)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200635_00095_qfvfw): Unsupported Trino type for Arrow conversion: char(5)" ]
+    }, {
+      "trino_type" : "VARBINARY",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "DATE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "TIME(3)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200636_00104_qfvfw): Unsupported Trino type for Arrow conversion: time(3)" ]
+    }, {
+      "trino_type" : "TIMESTAMP(3)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+    }, {
+      "trino_type" : "TIMESTAMP(6)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+    }, {
+      "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "ARRAY(INTEGER)",
+      "direction" : "roundtrip",
+      "state" : "full"
+    }, {
+      "trino_type" : "MAP(VARCHAR, INTEGER)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200639_00119_qfvfw): Unsupported Trino type for Arrow conversion: map(varchar, integer)" ]
+    }, {
+      "trino_type" : "ROW(a INTEGER, b VARCHAR)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200640_00121_qfvfw): ROW type write is not yet implemented" ]
+    }, {
+      "trino_type" : "UUID",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [ "Query failed (#20261227_200640_00123_qfvfw): Unsupported Trino type for Arrow conversion: uuid" ]
+    } ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 218,
+      "detail" : "Found catalog lance_trino"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 113,
+      "detail" : "1 schema(s)"
+    }, {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 149,
+      "detail" : "0 table(s) in default"
+    }, {
+      "id" : "dml_ddl.create_table",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 208,
+      "detail" : "Created temporary table"
+    }, {
+      "id" : "dml_ddl.insert",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 388,
+      "detail" : "Inserted and verified 2 rows"
+    }, {
+      "id" : "dml_ddl.delete",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 1031,
+      "detail" : "Deleted row and verified remaining count"
+    }, {
+      "id" : "dml_ddl.update",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 333,
+      "detail" : "Updated row and verified value"
+    }, {
+      "id" : "types.boolean",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 429,
+      "detail" : "returned boolean"
+    }, {
+      "id" : "types.tinyint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 385,
+      "detail" : "returned tinyint"
+    }, {
+      "id" : "types.smallint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 410,
+      "detail" : "returned smallint"
+    }, {
+      "id" : "types.integer",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 410,
+      "detail" : "returned integer"
+    }, {
+      "id" : "types.bigint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 389,
+      "detail" : "returned bigint"
+    }, {
+      "id" : "types.real",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 399,
+      "detail" : "returned real"
+    }, {
+      "id" : "types.double",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 386,
+      "detail" : "returned double"
+    }, {
+      "id" : "types.decimal",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 82,
+      "detail" : "Query failed (#20261227_200635_00090_qfvfw): Unsupported Trino type for Arrow conversion: decimal(10,2)"
+    }, {
+      "id" : "types.varchar",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 430,
+      "detail" : "returned varchar"
+    }, {
+      "id" : "types.char",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 83,
+      "detail" : "Query failed (#20261227_200635_00095_qfvfw): Unsupported Trino type for Arrow conversion: char(5)"
+    }, {
+      "id" : "types.varbinary",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 443,
+      "detail" : "returned varbinary"
+    }, {
+      "id" : "types.date",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 581,
+      "detail" : "returned date"
+    }, {
+      "id" : "types.time",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 145,
+      "detail" : "Query failed (#20261227_200636_00104_qfvfw): Unsupported Trino type for Arrow conversion: time(3)"
+    }, {
+      "id" : "types.timestamp_3",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 625,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+    }, {
+      "id" : "types.timestamp_6",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 601,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+    }, {
+      "id" : "types.timestamptz_3",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 840,
+      "detail" : "returned timestamp(3) with time zone"
+    }, {
+      "id" : "types.array",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 710,
+      "detail" : "returned array(integer)"
+    }, {
+      "id" : "types.map",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 191,
+      "detail" : "Query failed (#20261227_200639_00119_qfvfw): Unsupported Trino type for Arrow conversion: map(varchar, integer)"
+    }, {
+      "id" : "types.row",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 550,
+      "detail" : "Query failed (#20261227_200640_00121_qfvfw): ROW type write is not yet implemented"
+    }, {
+      "id" : "types.uuid",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 234,
+      "detail" : "Query failed (#20261227_200640_00123_qfvfw): Unsupported Trino type for Arrow conversion: uuid"
+    }, {
+      "id" : "dml_ddl.create_view",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 88,
+      "detail" : "Query failed (#20261227_200640_00124_qfvfw): This connector does not support creating views"
+    }, {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 125,
+      "detail" : "1 row(s)"
+    }, {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 128,
+      "detail" : "TableScan projected only id"
+    }, {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 241,
+      "detail" : "Filter absorbed into TableScan"
+    }, {
+      "id" : "relational.limit_pushdown",
+      "profile" : "relational",
+      "state" : "partial",
+      "duration_ms" : 123,
+      "detail" : "Partial limit pushdown"
+    }, {
+      "id" : "relational.aggregation_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 119,
+      "detail" : "Aggregation pushed down into TableScan"
+    }, {
+      "id" : "relational.join_pushdown",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 318,
+      "detail" : "Join evaluated in Trino"
+    } ],
     "releases" : [ {
       "version" : "v0.4.1",
       "released_at" : "2026-11-18",
@@ -19424,42 +19719,43 @@
       "plugin_version" : "v0.4.1",
       "plugin_released_at" : "2026-11-18",
       "trino_version" : "476",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/motoserver/moto:latest",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:40.192805732Z",
+      "generated_at" : "2026-12-27T20:06:44.050797677Z",
       "capabilities" : {
         "aggregation_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Aggregation pushed down into TableScan"
         },
         "complex_types" : {
-          "state" : "unknown",
-          "profile" : "relational"
+          "state" : "partial",
+          "profile" : "relational",
+          "caveats" : [ "MAP(VARCHAR, INTEGER): unsupported", "ROW(a INTEGER, b VARCHAR): unsupported" ],
+          "evidence" : "Data type probes"
         },
         "ddl" : {
           "state" : "partial",
           "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "caveats" : [ "CREATE/DROP TABLE verified; ALTER TABLE and CREATE SCHEMA not probed" ],
+          "evidence" : "CREATE/DROP TABLE probe"
         },
         "dml_write" : {
           "state" : "partial",
           "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "caveats" : [ "MERGE not probed" ],
+          "evidence" : "Verified INSERT, DELETE, UPDATE row mutation(s)"
         },
         "filter_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Filter absorbed into TableScan"
         },
         "fte" : {
           "state" : "unknown",
@@ -19468,24 +19764,22 @@
         "join_pushdown" : {
           "state" : "unsupported",
           "profile" : "relational",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Join evaluated in Trino"
         },
         "limit_pushdown" : {
           "state" : "partial",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Partial limit pushdown"
         },
         "projection_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "TableScan projected only id"
         },
         "read" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+          "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_b39935f875ee\" LIMIT 5"
         },
         "table_functions" : {
           "state" : "na",
@@ -19494,7 +19788,7 @@
         "views_mv" : {
           "state" : "unsupported",
           "profile" : "dml-ddl",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Query failed (#20261227_200640_00124_qfvfw): This connector does not support creating views"
         }
       },
       "spi_compatibility" : {
@@ -19580,7 +19874,303 @@
           "description" : "Number of rows to batch before writing to Arrow"
         } ],
         "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable" ]
-      }
+      },
+      "type_mappings" : [ {
+        "trino_type" : "BOOLEAN",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "TINYINT",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "SMALLINT",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "INTEGER",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "BIGINT",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "REAL",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "DOUBLE",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "DECIMAL(10, 2)",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200635_00090_qfvfw): Unsupported Trino type for Arrow conversion: decimal(10,2)" ]
+      }, {
+        "trino_type" : "VARCHAR",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "CHAR(5)",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200635_00095_qfvfw): Unsupported Trino type for Arrow conversion: char(5)" ]
+      }, {
+        "trino_type" : "VARBINARY",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "DATE",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "TIME(3)",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200636_00104_qfvfw): Unsupported Trino type for Arrow conversion: time(3)" ]
+      }, {
+        "trino_type" : "TIMESTAMP(3)",
+        "direction" : "roundtrip",
+        "state" : "broken_upstream",
+        "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+      }, {
+        "trino_type" : "TIMESTAMP(6)",
+        "direction" : "roundtrip",
+        "state" : "broken_upstream",
+        "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+      }, {
+        "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "ARRAY(INTEGER)",
+        "direction" : "roundtrip",
+        "state" : "full"
+      }, {
+        "trino_type" : "MAP(VARCHAR, INTEGER)",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200639_00119_qfvfw): Unsupported Trino type for Arrow conversion: map(varchar, integer)" ]
+      }, {
+        "trino_type" : "ROW(a INTEGER, b VARCHAR)",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200640_00121_qfvfw): ROW type write is not yet implemented" ]
+      }, {
+        "trino_type" : "UUID",
+        "direction" : "roundtrip",
+        "state" : "unsupported",
+        "caveats" : [ "Query failed (#20261227_200640_00123_qfvfw): Unsupported Trino type for Arrow conversion: uuid" ]
+      } ],
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 218,
+        "detail" : "Found catalog lance_trino"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 113,
+        "detail" : "1 schema(s)"
+      }, {
+        "id" : "lifecycle.show_tables",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 149,
+        "detail" : "0 table(s) in default"
+      }, {
+        "id" : "dml_ddl.create_table",
+        "profile" : "dml-ddl",
+        "state" : "full",
+        "duration_ms" : 208,
+        "detail" : "Created temporary table"
+      }, {
+        "id" : "dml_ddl.insert",
+        "profile" : "dml-ddl",
+        "state" : "full",
+        "duration_ms" : 388,
+        "detail" : "Inserted and verified 2 rows"
+      }, {
+        "id" : "dml_ddl.delete",
+        "profile" : "dml-ddl",
+        "state" : "full",
+        "duration_ms" : 1031,
+        "detail" : "Deleted row and verified remaining count"
+      }, {
+        "id" : "dml_ddl.update",
+        "profile" : "dml-ddl",
+        "state" : "full",
+        "duration_ms" : 333,
+        "detail" : "Updated row and verified value"
+      }, {
+        "id" : "types.boolean",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 429,
+        "detail" : "returned boolean"
+      }, {
+        "id" : "types.tinyint",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 385,
+        "detail" : "returned tinyint"
+      }, {
+        "id" : "types.smallint",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 410,
+        "detail" : "returned smallint"
+      }, {
+        "id" : "types.integer",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 410,
+        "detail" : "returned integer"
+      }, {
+        "id" : "types.bigint",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 389,
+        "detail" : "returned bigint"
+      }, {
+        "id" : "types.real",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 399,
+        "detail" : "returned real"
+      }, {
+        "id" : "types.double",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 386,
+        "detail" : "returned double"
+      }, {
+        "id" : "types.decimal",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 82,
+        "detail" : "Query failed (#20261227_200635_00090_qfvfw): Unsupported Trino type for Arrow conversion: decimal(10,2)"
+      }, {
+        "id" : "types.varchar",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 430,
+        "detail" : "returned varchar"
+      }, {
+        "id" : "types.char",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 83,
+        "detail" : "Query failed (#20261227_200635_00095_qfvfw): Unsupported Trino type for Arrow conversion: char(5)"
+      }, {
+        "id" : "types.varbinary",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 443,
+        "detail" : "returned varbinary"
+      }, {
+        "id" : "types.date",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 581,
+        "detail" : "returned date"
+      }, {
+        "id" : "types.time",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 145,
+        "detail" : "Query failed (#20261227_200636_00104_qfvfw): Unsupported Trino type for Arrow conversion: time(3)"
+      }, {
+        "id" : "types.timestamp_3",
+        "profile" : "relational",
+        "state" : "broken_upstream",
+        "duration_ms" : 625,
+        "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+        "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+      }, {
+        "id" : "types.timestamp_6",
+        "profile" : "relational",
+        "state" : "broken_upstream",
+        "duration_ms" : 601,
+        "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+        "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
+      }, {
+        "id" : "types.timestamptz_3",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 840,
+        "detail" : "returned timestamp(3) with time zone"
+      }, {
+        "id" : "types.array",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 710,
+        "detail" : "returned array(integer)"
+      }, {
+        "id" : "types.map",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 191,
+        "detail" : "Query failed (#20261227_200639_00119_qfvfw): Unsupported Trino type for Arrow conversion: map(varchar, integer)"
+      }, {
+        "id" : "types.row",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 550,
+        "detail" : "Query failed (#20261227_200640_00121_qfvfw): ROW type write is not yet implemented"
+      }, {
+        "id" : "types.uuid",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 234,
+        "detail" : "Query failed (#20261227_200640_00123_qfvfw): Unsupported Trino type for Arrow conversion: uuid"
+      }, {
+        "id" : "dml_ddl.create_view",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 88,
+        "detail" : "Query failed (#20261227_200640_00124_qfvfw): This connector does not support creating views"
+      }, {
+        "id" : "readonly.select_limit",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 125,
+        "detail" : "1 row(s)"
+      }, {
+        "id" : "readonly.column_pruning",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 128,
+        "detail" : "TableScan projected only id"
+      }, {
+        "id" : "readonly.filter_pushdown",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 241,
+        "detail" : "Filter absorbed into TableScan"
+      }, {
+        "id" : "relational.limit_pushdown",
+        "profile" : "relational",
+        "state" : "partial",
+        "duration_ms" : 123,
+        "detail" : "Partial limit pushdown"
+      }, {
+        "id" : "relational.aggregation_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 119,
+        "detail" : "Aggregation pushed down into TableScan"
+      }, {
+        "id" : "relational.join_pushdown",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 318,
+        "detail" : "Join evaluated in Trino"
+      } ]
     } ]
   }, {
     "id" : "ldap-group-provider",
@@ -22743,7 +23333,8 @@
     "auth_methods" : [ "Username / Password", "TLS" ],
     "external_test_dependency" : {
       "kind" : "container",
-      "backend" : "Open Policy Agent (OPA) server container"
+      "backend" : "Open Policy Agent (OPA) server container",
+      "notes" : "GitHub Release publishes only the unshaded plugin JAR without bundled runtime dependencies; container verification requires assembling a full plugin directory from Maven dependencies."
     },
     "capabilities" : {
       "aggregation_pushdown" : {
@@ -27056,14 +27647,15 @@
     "plugin_released_at" : "2026-11-22",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/library/redis:8.10.3",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:41.596625111Z",
+    "generated_at" : "2026-12-27T19:53:26.069029780Z",
     "auth_methods" : [ "Username / Password", "TLS" ],
     "external_test_dependency" : {
       "kind" : "container",
@@ -27071,32 +27663,26 @@
     },
     "capabilities" : {
       "aggregation_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Aggregation pushed down into TableScan"
       },
       "complex_types" : {
         "state" : "unknown",
         "profile" : "relational"
       },
       "ddl" : {
-        "state" : "partial",
-        "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginCreateTable, createTable); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "dml-ddl"
       },
       "dml_write" : {
-        "state" : "partial",
-        "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "dml-ddl"
       },
       "filter_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Filter absorbed into TableScan"
       },
       "fte" : {
         "state" : "unknown",
@@ -27105,36 +27691,30 @@
       "join_pushdown" : {
         "state" : "unsupported",
         "profile" : "relational",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Join evaluated in Trino"
       },
       "limit_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "LIMIT absorbed into TableScan"
       },
       "projection_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "TableScan projected only id"
       },
       "read" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+        "evidence" : "SELECT * FROM \"redis_sql_trino\".\"default\".\"items\" LIMIT 5"
       },
       "table_functions" : {
-        "state" : "partial",
-        "profile" : "functions",
-        "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "functions"
       },
       "views_mv" : {
-        "state" : "partial",
-        "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "dml-ddl"
       }
     },
     "spi_compatibility" : {
@@ -27358,6 +27938,67 @@
       "sensitive" : true
     } ],
     "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createTable", "createView" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 328,
+      "detail" : "Found catalog redis_sql_trino"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 146,
+      "detail" : "1 schema(s)"
+    }, {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 242,
+      "detail" : "1 table(s) in default"
+    }, {
+      "id" : "lifecycle.describe_table",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 246,
+      "detail" : "2 column(s)"
+    }, {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 152,
+      "detail" : "2 row(s)"
+    }, {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 77,
+      "detail" : "TableScan projected only id"
+    }, {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 155,
+      "detail" : "Filter absorbed into TableScan"
+    }, {
+      "id" : "relational.limit_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 57,
+      "detail" : "LIMIT absorbed into TableScan"
+    }, {
+      "id" : "relational.aggregation_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 71,
+      "detail" : "Aggregation pushed down into TableScan"
+    }, {
+      "id" : "relational.join_pushdown",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 164,
+      "detail" : "Join evaluated in Trino"
+    } ],
     "releases" : [ {
       "version" : "v0.4.3",
       "released_at" : "2026-11-22",
@@ -27498,42 +28139,37 @@
       "plugin_released_at" : "2026-11-22",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/library/redis:8.10.3",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:41.596625111Z",
+      "generated_at" : "2026-12-27T19:53:26.069029780Z",
       "capabilities" : {
         "aggregation_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Aggregation pushed down into TableScan"
         },
         "complex_types" : {
           "state" : "unknown",
           "profile" : "relational"
         },
         "ddl" : {
-          "state" : "partial",
-          "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginCreateTable, createTable); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "dml-ddl"
         },
         "dml_write" : {
-          "state" : "partial",
-          "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "dml-ddl"
         },
         "filter_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Filter absorbed into TableScan"
         },
         "fte" : {
           "state" : "unknown",
@@ -27542,36 +28178,30 @@
         "join_pushdown" : {
           "state" : "unsupported",
           "profile" : "relational",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Join evaluated in Trino"
         },
         "limit_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "LIMIT absorbed into TableScan"
         },
         "projection_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "TableScan projected only id"
         },
         "read" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+          "evidence" : "SELECT * FROM \"redis_sql_trino\".\"default\".\"items\" LIMIT 5"
         },
         "table_functions" : {
-          "state" : "partial",
-          "profile" : "functions",
-          "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "functions"
         },
         "views_mv" : {
-          "state" : "partial",
-          "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "dml-ddl"
         }
       },
       "spi_compatibility" : {
@@ -27705,7 +28335,68 @@
           "sensitive" : true
         } ],
         "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createTable", "createView" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 328,
+        "detail" : "Found catalog redis_sql_trino"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 146,
+        "detail" : "1 schema(s)"
+      }, {
+        "id" : "lifecycle.show_tables",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 242,
+        "detail" : "1 table(s) in default"
+      }, {
+        "id" : "lifecycle.describe_table",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 246,
+        "detail" : "2 column(s)"
+      }, {
+        "id" : "readonly.select_limit",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 152,
+        "detail" : "2 row(s)"
+      }, {
+        "id" : "readonly.column_pruning",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 77,
+        "detail" : "TableScan projected only id"
+      }, {
+        "id" : "readonly.filter_pushdown",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 155,
+        "detail" : "Filter absorbed into TableScan"
+      }, {
+        "id" : "relational.limit_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 57,
+        "detail" : "LIMIT absorbed into TableScan"
+      }, {
+        "id" : "relational.aggregation_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 71,
+        "detail" : "Aggregation pushed down into TableScan"
+      }, {
+        "id" : "relational.join_pushdown",
+        "profile" : "relational",
+        "state" : "unsupported",
+        "duration_ms" : 164,
+        "detail" : "Join evaluated in Trino"
+      } ]
     } ]
   }, {
     "id" : "resource-group-managers",
@@ -27967,14 +28658,15 @@
     "plugin_released_at" : "2026-11-23",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/library/python:3.13-alpine",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:45.278115918Z",
+    "generated_at" : "2026-12-27T20:00:23.122238948Z",
     "auth_methods" : [ "Token / API Key", "OAuth2" ],
     "external_test_dependency" : {
       "kind" : "container",
@@ -28166,6 +28858,19 @@
       "name" : "scim.user-filter-attribute",
       "description" : "SCIM User attribute that is matched against the Trino user name"
     } ],
+    "checks" : [ {
+      "id" : "lifecycle.server_ready",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 173,
+      "detail" : "SELECT 1 returned [[1]]"
+    }, {
+      "id" : "lifecycle.current_groups",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 72,
+      "detail" : "Verified resolved group(s): analysts, engineers"
+    } ],
     "releases" : [ {
       "version" : "v0.1.0",
       "released_at" : "2026-11-23",
@@ -28196,14 +28901,15 @@
       "plugin_released_at" : "2026-11-23",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/library/python:3.13-alpine",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:45.278115918Z",
+      "generated_at" : "2026-12-27T20:00:23.122238948Z",
       "capabilities" : {
         "aggregation_pushdown" : {
           "state" : "na",
@@ -28343,7 +29049,20 @@
           "description" : "SCIM User attribute that is matched against the Trino user name"
         } ],
         "implemented_hooks" : [ ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.server_ready",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 173,
+        "detail" : "SELECT 1 returned [[1]]"
+      }, {
+        "id" : "lifecycle.current_groups",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 72,
+        "detail" : "Verified resolved group(s): analysts, engineers"
+      } ]
     } ]
   }, {
     "id" : "session-property-managers",
@@ -31236,14 +31955,15 @@
     "plugin_released_at" : "2026-10-24",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "emulator",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/motoserver/moto:latest",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:42.826249808Z",
+    "generated_at" : "2026-12-27T19:54:10.732106189Z",
     "auth_methods" : [ "AWS Credentials / IAM", "Cloud IAM" ],
     "external_test_dependency" : {
       "kind" : "cloud-saas",
@@ -31257,24 +31977,25 @@
         "profile" : "relational"
       },
       "complex_types" : {
-        "state" : "unknown",
+        "state" : "na",
         "profile" : "relational"
       },
       "ddl" : {
-        "state" : "na",
-        "caveats" : [ "Fixed schemas derived from AWS service resource models" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "evidence" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
       },
       "dml_write" : {
-        "state" : "partial",
-        "caveats" : [ "Resource-dependent INSERT / MERGE / DELETE support; can be disabled with aws.read-only=true" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+        "evidence" : "INSERT/UPDATE/DELETE probes"
       },
       "filter_pushdown" : {
-        "state" : "partial",
+        "state" : "unsupported",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ],
+        "evidence" : "Filter evaluated in Trino (not pushed down)"
       },
       "fte" : {
         "state" : "unknown",
@@ -31285,28 +32006,27 @@
         "profile" : "relational"
       },
       "limit_pushdown" : {
-        "state" : "partial",
-        "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "relational"
       },
       "projection_pushdown" : {
-        "state" : "unsupported",
+        "state" : "full",
         "profile" : "readonly",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "TableScan projected only name"
       },
       "read" : {
-        "state" : "partial",
-        "caveats" : [ "Covers selected AWS resource tables; requires corresponding IAM read permissions" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "full",
+        "profile" : "readonly",
+        "evidence" : "SELECT * FROM \"trino_cloud_aws\".\"s3\".\"buckets\" LIMIT 5"
       },
       "table_functions" : {
         "state" : "na",
         "profile" : "functions"
       },
       "views_mv" : {
-        "state" : "na",
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "evidence" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
       }
     },
     "spi_compatibility" : {
@@ -31442,6 +32162,62 @@
       "sensitive" : true
     } ],
     "implemented_hooks" : [ "applyFilter", "applyLimit", "beginInsert", "beginMerge" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 400,
+      "detail" : "Found catalog trino_cloud_aws"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 132,
+      "detail" : "2 schema(s)"
+    }, {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 301,
+      "detail" : "4 table(s) in s3"
+    }, {
+      "id" : "lifecycle.describe_table",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 382,
+      "detail" : "4 column(s)"
+    }, {
+      "id" : "dml_ddl.create_table",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 26,
+      "detail" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
+    }, {
+      "id" : "dml_ddl.create_view",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 193,
+      "detail" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
+    }, {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 421,
+      "detail" : "1 row(s)"
+    }, {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 109,
+      "detail" : "TableScan projected only name"
+    }, {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "unsupported",
+      "duration_ms" : 227,
+      "detail" : "Filter evaluated in Trino (not pushed down)",
+      "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ]
+    } ],
     "releases" : [ {
       "version" : "v1.0",
       "released_at" : "2026-10-24",
@@ -31583,38 +32359,40 @@
       "plugin_released_at" : "2026-10-24",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "emulator",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/motoserver/moto:latest",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:42.826249808Z",
+      "generated_at" : "2026-12-27T19:54:10.732106189Z",
       "capabilities" : {
         "aggregation_pushdown" : {
           "state" : "na",
           "profile" : "relational"
         },
         "complex_types" : {
-          "state" : "unknown",
+          "state" : "na",
           "profile" : "relational"
         },
         "ddl" : {
-          "state" : "na",
-          "caveats" : [ "Fixed schemas derived from AWS service resource models" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "evidence" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
         },
         "dml_write" : {
-          "state" : "partial",
-          "caveats" : [ "Resource-dependent INSERT / MERGE / DELETE support; can be disabled with aws.read-only=true" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+          "evidence" : "INSERT/UPDATE/DELETE probes"
         },
         "filter_pushdown" : {
-          "state" : "partial",
+          "state" : "unsupported",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ],
+          "evidence" : "Filter evaluated in Trino (not pushed down)"
         },
         "fte" : {
           "state" : "unknown",
@@ -31625,28 +32403,27 @@
           "profile" : "relational"
         },
         "limit_pushdown" : {
-          "state" : "partial",
-          "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "relational"
         },
         "projection_pushdown" : {
-          "state" : "unsupported",
+          "state" : "full",
           "profile" : "readonly",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "TableScan projected only name"
         },
         "read" : {
-          "state" : "partial",
-          "caveats" : [ "Covers selected AWS resource tables; requires corresponding IAM read permissions" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "full",
+          "profile" : "readonly",
+          "evidence" : "SELECT * FROM \"trino_cloud_aws\".\"s3\".\"buckets\" LIMIT 5"
         },
         "table_functions" : {
           "state" : "na",
           "profile" : "functions"
         },
         "views_mv" : {
-          "state" : "na",
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "evidence" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
         }
       },
       "spi_compatibility" : {
@@ -31736,7 +32513,63 @@
           "sensitive" : true
         } ],
         "implemented_hooks" : [ "applyFilter", "applyLimit", "beginInsert", "beginMerge" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 400,
+        "detail" : "Found catalog trino_cloud_aws"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 132,
+        "detail" : "2 schema(s)"
+      }, {
+        "id" : "lifecycle.show_tables",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 301,
+        "detail" : "4 table(s) in s3"
+      }, {
+        "id" : "lifecycle.describe_table",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 382,
+        "detail" : "4 column(s)"
+      }, {
+        "id" : "dml_ddl.create_table",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 26,
+        "detail" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
+      }, {
+        "id" : "dml_ddl.create_view",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 193,
+        "detail" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
+      }, {
+        "id" : "readonly.select_limit",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 421,
+        "detail" : "1 row(s)"
+      }, {
+        "id" : "readonly.column_pruning",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 109,
+        "detail" : "TableScan projected only name"
+      }, {
+        "id" : "readonly.filter_pushdown",
+        "profile" : "readonly",
+        "state" : "unsupported",
+        "duration_ms" : 227,
+        "detail" : "Filter evaluated in Trino (not pushed down)",
+        "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ]
+      } ]
     } ]
   }, {
     "id" : "trino-git",
@@ -32304,14 +33137,15 @@
     "plugin_released_at" : "2026-10-24",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "emulator",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/library/python:3.13-alpine",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:44.469054013Z",
+    "generated_at" : "2026-12-27T19:54:32.821102914Z",
     "auth_methods" : [ "Username / Password", "Bearer Token", "Token / API Key", "OAuth2" ],
     "external_test_dependency" : {
       "kind" : "emulator",
@@ -32325,23 +33159,25 @@
         "profile" : "relational"
       },
       "complex_types" : {
-        "state" : "unknown",
+        "state" : "na",
         "profile" : "relational"
       },
       "ddl" : {
-        "state" : "na",
-        "caveats" : [ "Table schemas are generated dynamically from the OpenAPI specification" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "evidence" : "Query failed (#20261227_195430_00055_tvwbg): This connector does not support creating tables"
       },
       "dml_write" : {
-        "state" : "partial",
-        "caveats" : [ "Maps INSERT, UPDATE, and DELETE to POST, PUT/PATCH, and DELETE operations when present in the OpenAPI spec" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+        "evidence" : "INSERT/UPDATE/DELETE probes"
       },
       "filter_pushdown" : {
         "state" : "partial",
-        "caveats" : [ "Pushes down predicates matching OpenAPI path/query parameters; remaining filters run in Trino" ],
-        "evidence" : "Declared in plugin.yaml"
+        "profile" : "readonly",
+        "caveats" : [ "Pushes down predicates mapped to OpenAPI query/path parameters only" ],
+        "evidence" : "Filter absorbed into TableScan"
       },
       "fte" : {
         "state" : "partial",
@@ -32353,27 +33189,27 @@
         "profile" : "relational"
       },
       "limit_pushdown" : {
-        "state" : "partial",
-        "caveats" : [ "Supports LIMIT/TopN pushdown when endpoint pagination/sorting parameters are defined in OpenAPI spec" ],
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "na",
+        "profile" : "relational"
       },
       "projection_pushdown" : {
-        "state" : "unsupported",
+        "state" : "full",
         "profile" : "readonly",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "TableScan projected only id"
       },
       "read" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+        "evidence" : "SELECT * FROM \"trino_openapi\".\"default\".\"items\" LIMIT 5"
       },
       "table_functions" : {
         "state" : "na",
         "profile" : "functions"
       },
       "views_mv" : {
-        "state" : "na",
-        "evidence" : "Declared in plugin.yaml"
+        "state" : "unsupported",
+        "profile" : "dml-ddl",
+        "evidence" : "Query failed (#20261227_195430_00056_tvwbg): This connector does not support creating views"
       }
     },
     "spi_compatibility" : {
@@ -32663,6 +33499,62 @@
       "description" : "Comma-separated list of path prefixes, like /api/v1, left out of table names"
     } ],
     "implemented_hooks" : [ "applyFilter", "applyLimit", "applyTopN", "beginInsert", "beginMerge" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 337,
+      "detail" : "Found catalog trino_openapi"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 122,
+      "detail" : "1 schema(s)"
+    }, {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 202,
+      "detail" : "1 table(s) in default"
+    }, {
+      "id" : "lifecycle.describe_table",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 197,
+      "detail" : "2 column(s)"
+    }, {
+      "id" : "dml_ddl.create_table",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 19,
+      "detail" : "Query failed (#20261227_195430_00055_tvwbg): This connector does not support creating tables"
+    }, {
+      "id" : "dml_ddl.create_view",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 171,
+      "detail" : "Query failed (#20261227_195430_00056_tvwbg): This connector does not support creating views"
+    }, {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 116,
+      "detail" : "2 row(s)"
+    }, {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 64,
+      "detail" : "TableScan projected only id"
+    }, {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "partial",
+      "duration_ms" : 149,
+      "detail" : "Filter absorbed into TableScan",
+      "caveats" : [ "Pushes down predicates mapped to OpenAPI query/path parameters only" ]
+    } ],
     "releases" : [ {
       "version" : "v2.2",
       "released_at" : "2026-10-24",
@@ -32806,37 +33698,40 @@
       "plugin_released_at" : "2026-10-24",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "emulator",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/library/python:3.13-alpine",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:44.469054013Z",
+      "generated_at" : "2026-12-27T19:54:32.821102914Z",
       "capabilities" : {
         "aggregation_pushdown" : {
           "state" : "na",
           "profile" : "relational"
         },
         "complex_types" : {
-          "state" : "unknown",
+          "state" : "na",
           "profile" : "relational"
         },
         "ddl" : {
-          "state" : "na",
-          "caveats" : [ "Table schemas are generated dynamically from the OpenAPI specification" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "evidence" : "Query failed (#20261227_195430_00055_tvwbg): This connector does not support creating tables"
         },
         "dml_write" : {
-          "state" : "partial",
-          "caveats" : [ "Maps INSERT, UPDATE, and DELETE to POST, PUT/PATCH, and DELETE operations when present in the OpenAPI spec" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+          "evidence" : "INSERT/UPDATE/DELETE probes"
         },
         "filter_pushdown" : {
           "state" : "partial",
-          "caveats" : [ "Pushes down predicates matching OpenAPI path/query parameters; remaining filters run in Trino" ],
-          "evidence" : "Declared in plugin.yaml"
+          "profile" : "readonly",
+          "caveats" : [ "Pushes down predicates mapped to OpenAPI query/path parameters only" ],
+          "evidence" : "Filter absorbed into TableScan"
         },
         "fte" : {
           "state" : "partial",
@@ -32848,27 +33743,27 @@
           "profile" : "relational"
         },
         "limit_pushdown" : {
-          "state" : "partial",
-          "caveats" : [ "Supports LIMIT/TopN pushdown when endpoint pagination/sorting parameters are defined in OpenAPI spec" ],
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "na",
+          "profile" : "relational"
         },
         "projection_pushdown" : {
-          "state" : "unsupported",
+          "state" : "full",
           "profile" : "readonly",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "TableScan projected only id"
         },
         "read" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+          "evidence" : "SELECT * FROM \"trino_openapi\".\"default\".\"items\" LIMIT 5"
         },
         "table_functions" : {
           "state" : "na",
           "profile" : "functions"
         },
         "views_mv" : {
-          "state" : "na",
-          "evidence" : "Declared in plugin.yaml"
+          "state" : "unsupported",
+          "profile" : "dml-ddl",
+          "evidence" : "Query failed (#20261227_195430_00056_tvwbg): This connector does not support creating views"
         }
       },
       "spi_compatibility" : {
@@ -33035,7 +33930,63 @@
           "description" : "Comma-separated list of path prefixes, like /api/v1, left out of table names"
         } ],
         "implemented_hooks" : [ "applyFilter", "applyLimit", "applyTopN", "beginInsert", "beginMerge" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 337,
+        "detail" : "Found catalog trino_openapi"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 122,
+        "detail" : "1 schema(s)"
+      }, {
+        "id" : "lifecycle.show_tables",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 202,
+        "detail" : "1 table(s) in default"
+      }, {
+        "id" : "lifecycle.describe_table",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 197,
+        "detail" : "2 column(s)"
+      }, {
+        "id" : "dml_ddl.create_table",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 19,
+        "detail" : "Query failed (#20261227_195430_00055_tvwbg): This connector does not support creating tables"
+      }, {
+        "id" : "dml_ddl.create_view",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 171,
+        "detail" : "Query failed (#20261227_195430_00056_tvwbg): This connector does not support creating views"
+      }, {
+        "id" : "readonly.select_limit",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 116,
+        "detail" : "2 row(s)"
+      }, {
+        "id" : "readonly.column_pruning",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 64,
+        "detail" : "TableScan projected only id"
+      }, {
+        "id" : "readonly.filter_pushdown",
+        "profile" : "readonly",
+        "state" : "partial",
+        "duration_ms" : 149,
+        "detail" : "Filter absorbed into TableScan",
+        "caveats" : [ "Pushes down predicates mapped to OpenAPI query/path parameters only" ]
+      } ]
     } ]
   }, {
     "id" : "trino-s3file",
@@ -33052,18 +34003,19 @@
     "plugin_released_at" : "2026-12-27",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/motoserver/moto:latest",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:44.941781372Z",
+    "generated_at" : "2026-12-27T19:57:13.084775873Z",
     "auth_methods" : [ "AWS Credentials / IAM" ],
     "external_test_dependency" : {
       "kind" : "container",
-      "backend" : "S3-compatible object storage (MinIO / LocalStack)"
+      "backend" : "S3-compatible object storage (MinIO / LocalStack / Moto)"
     },
     "capabilities" : {
       "aggregation_pushdown" : {
@@ -33071,7 +34023,7 @@
         "profile" : "relational"
       },
       "complex_types" : {
-        "state" : "unknown",
+        "state" : "na",
         "profile" : "relational"
       },
       "ddl" : {
@@ -33110,10 +34062,9 @@
         "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
       },
       "table_functions" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "functions",
-        "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "SELECT * FROM TABLE(trino_s3file.json.load(path => 's3://testbucket/data.jsonl'))"
       },
       "views_mv" : {
         "state" : "na",
@@ -33166,6 +34117,25 @@
       "implemented_hooks" : [ "applyTableFunction" ]
     },
     "implemented_hooks" : [ "applyTableFunction" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 276,
+      "detail" : "Found catalog trino_s3file"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 101,
+      "detail" : "0 schema(s)"
+    }, {
+      "id" : "functions.table_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 466,
+      "detail" : "2 row(s)"
+    } ],
     "releases" : [ {
       "version" : "v0.11",
       "released_at" : "2026-12-27",
@@ -33294,21 +34264,22 @@
       "plugin_released_at" : "2026-12-27",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/motoserver/moto:latest",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:44.941781372Z",
+      "generated_at" : "2026-12-27T19:57:13.084775873Z",
       "capabilities" : {
         "aggregation_pushdown" : {
           "state" : "na",
           "profile" : "relational"
         },
         "complex_types" : {
-          "state" : "unknown",
+          "state" : "na",
           "profile" : "relational"
         },
         "ddl" : {
@@ -33347,10 +34318,9 @@
           "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
         },
         "table_functions" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "functions",
-          "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "SELECT * FROM TABLE(trino_s3file.json.load(path => 's3://testbucket/data.jsonl'))"
         },
         "views_mv" : {
           "state" : "na",
@@ -33401,7 +34371,26 @@
         } ],
         "config_properties" : [ ],
         "implemented_hooks" : [ "applyTableFunction" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 276,
+        "detail" : "Found catalog trino_s3file"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 101,
+        "detail" : "0 schema(s)"
+      }, {
+        "id" : "functions.table_function",
+        "profile" : "functions",
+        "state" : "full",
+        "duration_ms" : 466,
+        "detail" : "2 row(s)"
+      } ]
     } ]
   }, {
     "id" : "trino2trino",
@@ -33418,14 +34407,15 @@
     "plugin_released_at" : "2026-11-28",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/trinodb/trino:484",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:46.574131231Z",
+    "generated_at" : "2026-12-27T19:53:02.670140609Z",
     "auth_methods" : [ "Username / Password", "TLS", "mTLS" ],
     "external_test_dependency" : {
       "kind" : "container",
@@ -33433,65 +34423,54 @@
     },
     "capabilities" : {
       "aggregation_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Aggregation pushed down into TableScan"
       },
       "complex_types" : {
         "state" : "unknown",
         "profile" : "relational"
       },
       "ddl" : {
-        "state" : "partial",
-        "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "dml-ddl"
       },
       "dml_write" : {
-        "state" : "partial",
-        "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "dml-ddl"
       },
       "filter_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Filter absorbed into TableScan"
       },
       "fte" : {
         "state" : "unknown",
         "profile" : "lifecycle"
       },
       "join_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyJoin); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Join pushed down into connector"
       },
       "limit_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "relational",
-        "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "LIMIT absorbed into TableScan"
       },
       "projection_pushdown" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "TableScan projected only nationkey"
       },
       "read" : {
-        "state" : "partial",
+        "state" : "full",
         "profile" : "readonly",
-        "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+        "evidence" : "SELECT * FROM \"trino2trino\".\"tiny\".\"nation\" LIMIT 5"
       },
       "table_functions" : {
-        "state" : "partial",
-        "profile" : "functions",
-        "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "state" : "na",
+        "profile" : "functions"
       },
       "views_mv" : {
         "state" : "na",
@@ -33793,6 +34772,67 @@
       "description" : "Maximum number of parallel write tasks"
     } ],
     "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 320,
+      "detail" : "Found catalog trino2trino"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 1308,
+      "detail" : "9 schema(s)"
+    }, {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 623,
+      "detail" : "8 table(s) in tiny"
+    }, {
+      "id" : "lifecycle.describe_table",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 566,
+      "detail" : "4 column(s)"
+    }, {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 1738,
+      "detail" : "5 row(s)"
+    }, {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 324,
+      "detail" : "TableScan projected only nationkey"
+    }, {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 788,
+      "detail" : "Filter absorbed into TableScan"
+    }, {
+      "id" : "relational.limit_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 296,
+      "detail" : "LIMIT absorbed into TableScan"
+    }, {
+      "id" : "relational.aggregation_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 1926,
+      "detail" : "Aggregation pushed down into TableScan"
+    }, {
+      "id" : "relational.join_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 293,
+      "detail" : "Join pushed down into connector"
+    } ],
     "releases" : [ {
       "version" : "trino-484-r2",
       "released_at" : "2026-11-28",
@@ -33934,75 +34974,65 @@
       "plugin_released_at" : "2026-11-28",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/trinodb/trino:484",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:46.574131231Z",
+      "generated_at" : "2026-12-27T19:53:02.670140609Z",
       "capabilities" : {
         "aggregation_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Aggregation pushed down into TableScan"
         },
         "complex_types" : {
           "state" : "unknown",
           "profile" : "relational"
         },
         "ddl" : {
-          "state" : "partial",
-          "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "dml-ddl"
         },
         "dml_write" : {
-          "state" : "partial",
-          "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "dml-ddl"
         },
         "filter_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Filter absorbed into TableScan"
         },
         "fte" : {
           "state" : "unknown",
           "profile" : "lifecycle"
         },
         "join_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyJoin); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Join pushed down into connector"
         },
         "limit_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "relational",
-          "caveats" : [ "Static bytecode check only (implements applyLimit, applyTopN); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "LIMIT absorbed into TableScan"
         },
         "projection_pushdown" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "TableScan projected only nationkey"
         },
         "read" : {
-          "state" : "partial",
+          "state" : "full",
           "profile" : "readonly",
-          "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+          "evidence" : "SELECT * FROM \"trino2trino\".\"tiny\".\"nation\" LIMIT 5"
         },
         "table_functions" : {
-          "state" : "partial",
-          "profile" : "functions",
-          "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "state" : "na",
+          "profile" : "functions"
         },
         "views_mv" : {
           "state" : "na",
@@ -34177,7 +35207,68 @@
           "description" : "Maximum number of parallel write tasks"
         } ],
         "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 320,
+        "detail" : "Found catalog trino2trino"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 1308,
+        "detail" : "9 schema(s)"
+      }, {
+        "id" : "lifecycle.show_tables",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 623,
+        "detail" : "8 table(s) in tiny"
+      }, {
+        "id" : "lifecycle.describe_table",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 566,
+        "detail" : "4 column(s)"
+      }, {
+        "id" : "readonly.select_limit",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 1738,
+        "detail" : "5 row(s)"
+      }, {
+        "id" : "readonly.column_pruning",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 324,
+        "detail" : "TableScan projected only nationkey"
+      }, {
+        "id" : "readonly.filter_pushdown",
+        "profile" : "readonly",
+        "state" : "full",
+        "duration_ms" : 788,
+        "detail" : "Filter absorbed into TableScan"
+      }, {
+        "id" : "relational.limit_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 296,
+        "detail" : "LIMIT absorbed into TableScan"
+      }, {
+        "id" : "relational.aggregation_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 1926,
+        "detail" : "Aggregation pushed down into TableScan"
+      }, {
+        "id" : "relational.join_pushdown",
+        "profile" : "relational",
+        "state" : "full",
+        "duration_ms" : 293,
+        "detail" : "Join pushed down into connector"
+      } ]
     } ]
   }, {
     "id" : "viewzoo",
@@ -34195,14 +35286,15 @@
     "plugin_released_at" : "2026-10-21",
     "trino_version" : "484",
     "trino_released_at" : "2026-10-16",
-    "verification_tier" : "spi_only",
+    "verification_tier" : "container",
     "run_outcome" : "passed",
+    "backend_version" : "docker.io/library/postgres:17-alpine",
     "provenance" : {
       "tool" : "trino-verify/0.2.0-SNAPSHOT",
       "runner" : "cli",
       "submitted_by" : "nineinchnick"
     },
-    "generated_at" : "2026-12-27T16:04:46.881371393Z",
+    "generated_at" : "2026-12-27T19:52:24.938944004Z",
     "auth_methods" : [ ],
     "external_test_dependency" : {
       "kind" : "container",
@@ -34214,18 +35306,19 @@
         "profile" : "relational"
       },
       "complex_types" : {
-        "state" : "unknown",
+        "state" : "na",
         "profile" : "relational"
       },
       "ddl" : {
         "state" : "unsupported",
         "profile" : "dml-ddl",
-        "evidence" : "SPI bytecode introspection"
+        "evidence" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
       },
       "dml_write" : {
         "state" : "unsupported",
         "profile" : "dml-ddl",
-        "evidence" : "SPI bytecode introspection"
+        "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+        "evidence" : "INSERT/UPDATE/DELETE probes"
       },
       "filter_pushdown" : {
         "state" : "na",
@@ -34249,7 +35342,8 @@
       },
       "read" : {
         "state" : "na",
-        "profile" : "readonly"
+        "profile" : "readonly",
+        "caveats" : [ "Not a read connector" ]
       },
       "table_functions" : {
         "state" : "na",
@@ -34258,8 +35352,8 @@
       "views_mv" : {
         "state" : "partial",
         "profile" : "dml-ddl",
-        "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
-        "evidence" : "SPI bytecode introspection"
+        "caveats" : [ "CREATE VIEW verified; Materialized Views not probed" ],
+        "evidence" : "CREATE VIEW probe"
       }
     },
     "spi_compatibility" : {
@@ -34331,6 +35425,31 @@
       "name" : "viewzoo.storage_type"
     } ],
     "implemented_hooks" : [ "createView" ],
+    "checks" : [ {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 348,
+      "detail" : "Found catalog viewzoo"
+    }, {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 120,
+      "detail" : "0 schema(s)"
+    }, {
+      "id" : "dml_ddl.create_table",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 20,
+      "detail" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
+    }, {
+      "id" : "dml_ddl.create_view",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 175,
+      "detail" : "Created temporary view"
+    } ],
     "releases" : [ {
       "version" : "483a",
       "released_at" : "2026-10-21",
@@ -34349,32 +35468,34 @@
       "plugin_released_at" : "2026-10-21",
       "trino_version" : "484",
       "trino_released_at" : "2026-10-16",
-      "verification_tier" : "spi_only",
+      "verification_tier" : "container",
       "run_outcome" : "passed",
+      "backend_version" : "docker.io/library/postgres:17-alpine",
       "provenance" : {
         "tool" : "trino-verify/0.2.0-SNAPSHOT",
         "runner" : "cli",
         "submitted_by" : "nineinchnick"
       },
-      "generated_at" : "2026-12-27T16:04:46.881371393Z",
+      "generated_at" : "2026-12-27T19:52:24.938944004Z",
       "capabilities" : {
         "aggregation_pushdown" : {
           "state" : "na",
           "profile" : "relational"
         },
         "complex_types" : {
-          "state" : "unknown",
+          "state" : "na",
           "profile" : "relational"
         },
         "ddl" : {
           "state" : "unsupported",
           "profile" : "dml-ddl",
-          "evidence" : "SPI bytecode introspection"
+          "evidence" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
         },
         "dml_write" : {
           "state" : "unsupported",
           "profile" : "dml-ddl",
-          "evidence" : "SPI bytecode introspection"
+          "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+          "evidence" : "INSERT/UPDATE/DELETE probes"
         },
         "filter_pushdown" : {
           "state" : "na",
@@ -34398,7 +35519,8 @@
         },
         "read" : {
           "state" : "na",
-          "profile" : "readonly"
+          "profile" : "readonly",
+          "caveats" : [ "Not a read connector" ]
         },
         "table_functions" : {
           "state" : "na",
@@ -34407,8 +35529,8 @@
         "views_mv" : {
           "state" : "partial",
           "profile" : "dml-ddl",
-          "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
-          "evidence" : "SPI bytecode introspection"
+          "caveats" : [ "CREATE VIEW verified; Materialized Views not probed" ],
+          "evidence" : "CREATE VIEW probe"
         }
       },
       "spi_compatibility" : {
@@ -34466,7 +35588,32 @@
           "name" : "viewzoo.storage_type"
         } ],
         "implemented_hooks" : [ "createView" ]
-      }
+      },
+      "checks" : [ {
+        "id" : "lifecycle.show_catalogs",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 348,
+        "detail" : "Found catalog viewzoo"
+      }, {
+        "id" : "lifecycle.show_schemas",
+        "profile" : "lifecycle",
+        "state" : "full",
+        "duration_ms" : 120,
+        "detail" : "0 schema(s)"
+      }, {
+        "id" : "dml_ddl.create_table",
+        "profile" : "dml-ddl",
+        "state" : "unsupported",
+        "duration_ms" : 20,
+        "detail" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
+      }, {
+        "id" : "dml_ddl.create_view",
+        "profile" : "dml-ddl",
+        "state" : "full",
+        "duration_ms" : 175,
+        "detail" : "Created temporary view"
+      } ]
     } ]
   } ]
 }

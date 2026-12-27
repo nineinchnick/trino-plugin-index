@@ -1,0 +1,8 @@
+# Known upstream limitations in lance-trino v0.4.1 (Trino 476)
+plugin = "lance-trino"
+
+[overrides."types.timestamp_3"]
+broken_upstream = "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+
+[overrides."types.timestamp_6"]
+broken_upstream = "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"

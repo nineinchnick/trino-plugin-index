@@ -1,0 +1,156 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "viewzoo",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "483a",
+  "plugin_released_at" : "2026-10-21",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "backend_version" : "docker.io/library/postgres:17-alpine",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T19:52:24.938944004Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "474",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "476",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "480",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "482",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "483",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    } ],
+    "config_properties" : [ {
+      "name" : "viewzoo.dir"
+    }, {
+      "name" : "viewzoo.jdbc_password",
+      "sensitive" : true
+    }, {
+      "name" : "viewzoo.jdbc_url"
+    }, {
+      "name" : "viewzoo.jdbc_user"
+    }, {
+      "name" : "viewzoo.storage_type"
+    } ],
+    "implemented_hooks" : [ "createView" ]
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
+    },
+    "dml_write" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+      "evidence" : "INSERT/UPDATE/DELETE probes"
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "read" : {
+      "state" : "na",
+      "profile" : "readonly",
+      "caveats" : [ "Not a read connector" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "CREATE VIEW verified; Materialized Views not probed" ],
+      "evidence" : "CREATE VIEW probe"
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 348,
+    "detail" : "Found catalog viewzoo"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 120,
+    "detail" : "0 schema(s)"
+  }, {
+    "id" : "dml_ddl.create_table",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 20,
+    "detail" : "Query failed (#20261227_195222_00053_stv9k): This connector does not support creating tables"
+  }, {
+    "id" : "dml_ddl.create_view",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 175,
+    "detail" : "Created temporary view"
+  } ]
+}

@@ -25,3 +25,4 @@ auth_methods: []
 external_test_dependency:
   kind: container
   backend: Open Policy Agent (OPA) server container
+  notes: GitHub Release publishes only the unshaded plugin JAR without bundled runtime dependencies; container verification requires assembling a full plugin directory from Maven dependencies.

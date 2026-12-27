@@ -29,3 +29,19 @@ auth_methods:
 external_test_dependency:
   kind: container
   backend: Remote Trino cluster container
+verify_config:
+  catalog_properties:
+    connector.name: trino
+    connection-url: jdbc:trino://remote-trino:8080/tpch
+    connection-user: trino
+  sample_schema: tiny
+  sample_table: nation
+  sample_filter_column: nationkey
+  sample_filter_literal: "1"
+  backend_container:
+    type: generic
+    image: docker.io/trinodb/trino:484
+    network_alias: remote-trino
+    wait_port: 8080
+    wait_http: /v1/info
+    wait_http_body_contains: "\"starting\":false"

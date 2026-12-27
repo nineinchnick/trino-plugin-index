@@ -49,3 +49,22 @@ declared_capabilities:
     state: na
   fte:
     state: unknown
+verify_config:
+  catalog_properties:
+    connector.name: aws
+    aws.endpoint: http://moto:5000
+    aws.region: us-east-1
+    aws.access-key: test
+    aws.secret-key: test
+    aws.read-only: "true"
+  sample_schema: s3
+  sample_table: buckets
+  sample_filter_column: name
+  sample_filter_literal: "'verify-bucket'"
+  backend_container:
+    type: generic
+    image: docker.io/motoserver/moto:latest
+    network_alias: moto
+    wait_port: 5000
+    init_commands:
+      - ["python3", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:5000/verify-bucket', method='PUT')).read()"]

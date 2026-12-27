@@ -27,5 +27,29 @@ artifact:
   released_at: "2026-11-18"
 auth_methods: []
 external_test_dependency:
-  kind: embedded
-  backend: Local filesystem or object storage
+  kind: container
+  backend: S3-compatible object storage (LocalStack / Moto) or local filesystem
+verify_config:
+  catalog_properties:
+    connector.name: lance
+    lance.impl: dir
+    lance.root: s3://lancebucket/warehouse
+    lance.single_level_ns: "true"
+    lance.storage.allow_http: "true"
+    lance.storage.aws_endpoint: http://s3mock:5000
+    lance.storage.aws_region: us-east-1
+    lance.storage.aws_access_key_id: test
+    lance.storage.aws_secret_access_key: test
+    lance.storage.aws_s3_force_path_style: "true"
+  scratch_schema: default
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  trino_jvm_options:
+    - "--add-opens=java.base/java.nio=ALL-UNNAMED"
+  backend_container:
+    type: generic
+    image: docker.io/motoserver/moto:latest
+    network_alias: s3mock
+    wait_port: 5000
+    init_commands:
+      - ["python3", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:5000/lancebucket', method='PUT')).read()"]
