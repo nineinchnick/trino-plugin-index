@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:58:24.530784865Z",
+  "generated_at" : "2026-12-27T23:34:48.215862029Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },

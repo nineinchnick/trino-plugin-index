@@ -15,6 +15,7 @@ profiles:
   - lifecycle
   - readonly
   - relational
+  - functions
 artifact:
   type: github-release-zip
   repo: kkd927/trino2trino
@@ -38,6 +39,7 @@ verify_config:
   sample_table: nation
   sample_filter_column: nationkey
   sample_filter_literal: "1"
+  sample_ptf_query: "SELECT * FROM TABLE(trino2trino.system.query(query => 'SELECT 1 AS n'))"
   backend_container:
     type: generic
     image: docker.io/trinodb/trino:484

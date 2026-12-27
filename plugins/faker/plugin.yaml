@@ -16,6 +16,7 @@ maintainers:
 profiles:
 - lifecycle
 - readonly
+- relational
 - dml-ddl
 artifact:
   type: builtin

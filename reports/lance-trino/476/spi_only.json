@@ -7,9 +7,9 @@
   "trino_version" : "476",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:56:54.761969626Z",
+  "generated_at" : "2026-12-27T23:33:19.565365987Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "github-actions[bot]"
   },

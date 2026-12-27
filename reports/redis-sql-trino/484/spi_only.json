@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:56:56.036888569Z",
+  "generated_at" : "2026-12-27T23:33:20.803595412Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "github-actions[bot]"
   },
@@ -144,7 +144,7 @@
       "description" : "Redis connection username",
       "sensitive" : true
     } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createTable", "createView", "getTableStatistics" ]
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createTable", "createView", "dynamicFilter", "getTableStatistics" ]
   },
   "auth_methods" : [ "Username / Password", "TLS" ],
   "capabilities" : {
@@ -171,8 +171,9 @@
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {

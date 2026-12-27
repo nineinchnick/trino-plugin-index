@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:58:10.426371198Z",
+  "generated_at" : "2026-12-27T23:34:34.581231415Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -154,7 +154,7 @@
       "name" : "write.parallelism",
       "description" : "Maximum number of parallel write tasks"
     } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete", "getTableStatistics" ]
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "dynamicFilter", "executeDelete", "getTableStatistics" ]
   },
   "auth_methods" : [ "Username / Password", "mTLS" ],
   "capabilities" : {
@@ -181,8 +181,9 @@
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {

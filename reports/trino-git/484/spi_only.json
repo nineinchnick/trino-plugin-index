@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:56:57.640073277Z",
+  "generated_at" : "2026-12-27T23:33:22.403478899Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "github-actions[bot]"
   },
@@ -85,13 +85,14 @@
       "name" : "git.username",
       "description" : "Username used to authenticate to the git repository"
     } ],
-    "implemented_hooks" : [ "applyFilter" ]
+    "implemented_hooks" : [ "applyFilter", "dynamicFilter" ]
   },
   "auth_methods" : [ "Username / Password", "Token / API Key" ],
   "capabilities" : {
     "aggregation_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "complex_types" : {
       "state" : "unknown",
@@ -106,8 +107,10 @@
       "profile" : "dml-ddl"
     },
     "dynamic_filtering" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "partial",
@@ -121,12 +124,14 @@
       "evidence" : "Declared in plugin.yaml"
     },
     "join_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "limit_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
       "state" : "unsupported",

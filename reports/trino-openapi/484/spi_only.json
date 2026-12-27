@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:56:58.734565846Z",
+  "generated_at" : "2026-12-27T23:33:23.424010525Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "github-actions[bot]"
   },
@@ -180,13 +180,14 @@
       "name" : "trimmed-path-prefixes",
       "description" : "Comma-separated list of path prefixes, like /api/v1, left out of table names"
     } ],
-    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyTopN", "beginInsert", "beginMerge", "getTableStatistics" ]
+    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyTopN", "beginInsert", "beginMerge", "dynamicFilter", "getTableStatistics" ]
   },
   "auth_methods" : [ "Username / Password", "Bearer Token", "Token / API Key", "OAuth2" ],
   "capabilities" : {
     "aggregation_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "complex_types" : {
       "state" : "full",
@@ -203,8 +204,10 @@
       "evidence" : "Declared in plugin.yaml"
     },
     "dynamic_filtering" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "partial",
@@ -217,8 +220,9 @@
       "evidence" : "Declared in plugin.yaml"
     },
     "join_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "limit_pushdown" : {
       "state" : "partial",

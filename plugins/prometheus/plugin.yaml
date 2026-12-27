@@ -39,4 +39,5 @@ verify_config:
     image: docker.io/prom/prometheus:v3.2.1
     network_alias: prometheus
     wait_port: 9090
-    wait_http: /-/ready
+    wait_http: /api/v1/label/__name__/values
+    wait_http_body_contains: "\"up\""
