@@ -143,7 +143,7 @@ Actions workflow on every release:
 jobs:
   trino-verify:
     needs: build
-    uses: nineinchnick/trino-plugin-index/.github/workflows/verify-plugin-reusable.yml@v0.3.0
+    uses: nineinchnick/trino-plugin-index/.github/workflows/verify-plugin-reusable.yml@v0.4.0
     with:
       plugin_yaml: .github/trino-plugin.yaml
       bundle_artifact_name: plugin-zip
