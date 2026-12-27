@@ -12,8 +12,13 @@ on:
         required: false
         default: ""
         type: string
+      bundle_artifact_name:
+        description: "Optional GitHub Actions artifact name containing the freshly built plugin .zip/.jar"
+        required: false
+        default: ""
+        type: string
       bundle_path:
-        description: "Optional path to built plugin .zip/.jar inside the caller workspace"
+        description: "Optional path to built plugin .zip/.jar (relative to workspace or downloaded bundle_artifact_name)"
         required: false
         default: ""
         type: string
@@ -35,12 +40,22 @@ on:
       verifier_version:
         description: "trino-plugin-index release tag to download trino-verify.jar from"
         required: false
-        default: "v0.2.0"
+        default: "v0.3.0"
+        type: string
+      verifier_sha256:
+        description: "Optional expected SHA-256 hex digest of trino-verify.jar (verified against release .sha256 when omitted)"
+        required: false
+        default: ""
         type: string
       output_path:
         description: "Destination path for the generated JSON verification report"
         required: false
         default: "trino-verify-report.json"
+        type: string
+      artifact_name:
+        description: "Uploaded artifact name (defaults to trino-verify-report-<tier>-<trino_version>)"
+        required: false
+        default: ""
         type: string
 
 permissions:
@@ -49,6 +64,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,31 +75,67 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Download trino-verify CLI
+      - name: Download built plugin bundle artifact
+        if: inputs.bundle_artifact_name != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.bundle_artifact_name }}
+          path: .trino-verify-bundle
+
+      - name: Download and verify trino-verify CLI
         env:
           VERIFIER_VERSION: ${{ inputs.verifier_version }}
+          VERIFIER_SHA256: ${{ inputs.verifier_sha256 }}
         run: |
           if ! echo "$VERIFIER_VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$'; then
             echo "Invalid verifier_version: $VERIFIER_VERSION" >&2
             exit 1
           fi
-          curl -fsSL \
-            "https://github.com/nineinchnick/trino-plugin-index/releases/download/${VERIFIER_VERSION}/trino-verify.jar" \
-            -o trino-verify.jar
+          BASE_URL="https://github.com/nineinchnick/trino-plugin-index/releases/download/${VERIFIER_VERSION}"
+          curl -fsSL "${BASE_URL}/trino-verify.jar" -o trino-verify.jar
+          if [ -n "$VERIFIER_SHA256" ]; then
+            if ! echo "$VERIFIER_SHA256" | grep -Eq '^[a-fA-F0-9]{64}$'; then
+              echo "Invalid verifier_sha256: $VERIFIER_SHA256" >&2
+              exit 1
+            fi
+            echo "${VERIFIER_SHA256}  trino-verify.jar" | sha256sum -c -
+          elif curl -fsSL "${BASE_URL}/trino-verify.jar.sha256" -o trino-verify.jar.sha256; then
+            sha256sum -c trino-verify.jar.sha256
+          else
+            echo "Warning: release ${VERIFIER_VERSION} does not publish trino-verify.jar.sha256; pass verifier_sha256 to enforce checksum verification" >&2
+          fi
           chmod +x trino-verify.jar
 
       - name: Run trino-verify
         env:
           PLUGIN_YAML: ${{ inputs.plugin_yaml }}
           QUIRKS_TOML: ${{ inputs.quirks_toml }}
+          BUNDLE_ARTIFACT_NAME: ${{ inputs.bundle_artifact_name }}
           BUNDLE_PATH: ${{ inputs.bundle_path }}
           TRINO_VERSION: ${{ inputs.trino_version }}
           SPI_VERSIONS: ${{ inputs.spi_versions }}
           TIER: ${{ inputs.tier }}
           OUTPUT_PATH: ${{ inputs.output_path }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBMITTED_BY: ${{ github.repository_owner }}
           CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          if ! echo "$TRINO_VERSION" | grep -Eq '^[0-9]+(\.[0-9]+)*$'; then
+            echo "Invalid trino_version: $TRINO_VERSION" >&2
+            exit 1
+          fi
+          if ! echo "$SPI_VERSIONS" | grep -Eq '^[0-9]+(\.[0-9]+)*(,[0-9]+(\.[0-9]+)*)*$'; then
+            echo "Invalid spi_versions: $SPI_VERSIONS" >&2
+            exit 1
+          fi
+          case "$TIER" in
+            container|emulator|spi_only) ;;
+            *)
+              echo "Invalid tier: $TIER (expected container, emulator, or spi_only)" >&2
+              exit 1
+              ;;
+          esac
+
           ARGS=(
             verify
             --plugin "$PLUGIN_YAML"
@@ -96,11 +148,34 @@ jobs:
           if [ "$TIER" != "spi_only" ]; then
             ARGS+=(--trino-image "trinodb/trino:${TRINO_VERSION}")
           fi
-          if [ -n "$QUIRKS_TOML" ] && [ -f "$QUIRKS_TOML" ]; then
+          if [ -n "$QUIRKS_TOML" ]; then
+            if [ ! -f "$QUIRKS_TOML" ]; then
+              echo "Configured quirks_toml not found: $QUIRKS_TOML" >&2
+              exit 1
+            fi
             ARGS+=(--quirks "$QUIRKS_TOML")
           fi
-          if [ -n "$BUNDLE_PATH" ]; then
-            ARGS+=(--bundle "$BUNDLE_PATH")
+
+          RESOLVED_BUNDLE=""
+          if [ -n "$BUNDLE_ARTIFACT_NAME" ]; then
+            if [ -n "$BUNDLE_PATH" ]; then
+              RESOLVED_BUNDLE=".trino-verify-bundle/${BUNDLE_PATH}"
+            else
+              RESOLVED_BUNDLE=$(find .trino-verify-bundle -maxdepth 2 -type f \( -name '*.zip' -o -name '*.jar' \) | sort | head -n 1)
+            fi
+            if [ -z "$RESOLVED_BUNDLE" ] || [ ! -f "$RESOLVED_BUNDLE" ]; then
+              echo "No plugin bundle found in artifact ${BUNDLE_ARTIFACT_NAME}" >&2
+              exit 1
+            fi
+          elif [ -n "$BUNDLE_PATH" ]; then
+            if [ ! -e "$BUNDLE_PATH" ]; then
+              echo "Configured bundle_path not found: $BUNDLE_PATH" >&2
+              exit 1
+            fi
+            RESOLVED_BUNDLE="$BUNDLE_PATH"
+          fi
+          if [ -n "$RESOLVED_BUNDLE" ]; then
+            ARGS+=(--bundle "$RESOLVED_BUNDLE")
           fi
           java -jar trino-verify.jar "${ARGS[@]}"
 
@@ -108,6 +183,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: trino-verify-report
+          name: ${{ inputs.artifact_name != '' && inputs.artifact_name || format('trino-verify-report-{0}-{1}', inputs.tier, inputs.trino_version) }}
           path: ${{ inputs.output_path }}
           if-no-files-found: warn
