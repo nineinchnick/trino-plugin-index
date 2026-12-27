@@ -1410,7 +1410,23 @@ public final class VerificationRunner
                 .map(SpiVersionCheck::trinoVersion)
                 .sorted(ObjectMappers.versionComparator())
                 .collect(toImmutableList());
-        String targetTrinoVersion = sortedAllVersions.getLast();
+        List<String> sortedCompatibleVersions = checkedVersions.stream()
+                .filter(SpiVersionCheck::compatible)
+                .map(SpiVersionCheck::trinoVersion)
+                .sorted(ObjectMappers.versionComparator())
+                .collect(toImmutableList());
+
+        String declaredTarget = descriptor.artifact() == null ? null : descriptor.artifact().targetTrinoVersion();
+        String targetTrinoVersion;
+        if (!sortedCompatibleVersions.isEmpty()) {
+            targetTrinoVersion = sortedCompatibleVersions.getLast();
+        }
+        else if (declaredTarget != null && sortedAllVersions.contains(declaredTarget)) {
+            targetTrinoVersion = declaredTarget;
+        }
+        else {
+            targetTrinoVersion = sortedAllVersions.getLast();
+        }
 
         SpiVersionCheck targetCheck = checkedVersions.stream()
                 .filter(check -> targetTrinoVersion.equals(check.trinoVersion()))

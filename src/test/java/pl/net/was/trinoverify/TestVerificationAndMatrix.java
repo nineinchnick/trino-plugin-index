@@ -177,6 +177,18 @@ final class TestVerificationAndMatrix
                 </project>
                 """;
         assertThat(ReleaseScanner.parseTrinoVersionFromPom(pomXml)).contains("484");
+
+        String parentPomXml =
+                """
+                <project>
+                  <parent>
+                    <groupId>io.trino</groupId>
+                    <artifactId>trino-root</artifactId>
+                    <version>484</version>
+                  </parent>
+                </project>
+                """;
+        assertThat(ReleaseScanner.parseTrinoVersionFromPom(parentPomXml)).contains("484");
     }
 
     @Test

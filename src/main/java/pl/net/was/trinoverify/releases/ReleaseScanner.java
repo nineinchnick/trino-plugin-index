@@ -239,6 +239,17 @@ public final class ReleaseScanner
                 }
             }
 
+            NodeList parents = document.getElementsByTagName("parent");
+            for (int index = 0; index < parents.getLength(); index++) {
+                Element parent = (Element) parents.item(index);
+                if ("io.trino".equals(childText(parent, "groupId"))) {
+                    String resolved = resolveProperties(childText(parent, "version"), properties);
+                    if (NUMERIC_VERSION.matcher(resolved).matches()) {
+                        return Optional.of(resolved);
+                    }
+                }
+            }
+
             NodeList dependencies = document.getElementsByTagName("dependency");
             for (int index = 0; index < dependencies.getLength(); index++) {
                 Element dependency = (Element) dependencies.item(index);
@@ -325,7 +336,7 @@ public final class ReleaseScanner
     private static String deriveAssetPrefix(String pluginId, String configuredAsset)
     {
         if (configuredAsset != null && !configuredAsset.isBlank()) {
-            String stripped = configuredAsset.replaceFirst("-[0-9].*\\.zip$", "-");
+            String stripped = configuredAsset.replaceFirst("-[0-9].*\\.(zip|jar)$", "-");
             if (!stripped.equals(configuredAsset)) {
                 return stripped;
             }
@@ -339,6 +350,19 @@ public final class ReleaseScanner
             String name = asset.name() == null ? "" : asset.name();
             String url = asset.browserDownloadUrl() == null ? "" : asset.browserDownloadUrl();
             if (name.startsWith(prefix) && name.endsWith(".zip") && !url.isBlank()) {
+                return Optional.of(new AssetInfo(name, url));
+            }
+        }
+        for (GithubAsset asset : assets) {
+            String name = asset.name() == null ? "" : asset.name();
+            String url = asset.browserDownloadUrl() == null ? "" : asset.browserDownloadUrl();
+            if (name.startsWith(prefix)
+                    && name.endsWith(".jar")
+                    && !name.endsWith("-sources.jar")
+                    && !name.endsWith("-javadoc.jar")
+                    && !name.endsWith("-tests.jar")
+                    && !name.endsWith("-cli.jar")
+                    && !url.isBlank()) {
                 return Optional.of(new AssetInfo(name, url));
             }
         }
