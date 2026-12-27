@@ -144,6 +144,19 @@
           "type": "array",
           "items": { "type": "string" }
         },
+        "expected_groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "access_control_denied_query": { "type": "string" },
+        "trino_config_files": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "trino_jvm_options": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
         "backend_container": {
           "type": "object",
           "required": ["type", "image"],
@@ -161,6 +174,25 @@
             "env": {
               "type": "object",
               "additionalProperties": { "type": "string" }
+            },
+            "wait_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "wait_http": { "type": "string" },
+            "wait_http_body_contains": { "type": "string" },
+            "command": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "files": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            },
+            "init_commands": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              }
             }
           }
         }

@@ -129,6 +129,10 @@ final class TestVerificationAndMatrix
                 null,
                 null,
                 null,
+                null,
+                null,
+                null,
+                null,
                 null);
         assertThat(VerificationRunner.resolveScratchSchema(true, null, descriptorConfig)).isEmpty();
         assertThat(VerificationRunner.resolveScratchSchema(true, "verify_scratch", descriptorConfig)).isEqualTo("verify_scratch");
@@ -141,6 +145,14 @@ final class TestVerificationAndMatrix
         assertThat(VerificationRunner.computeRunOutcome(ImmutableList.of(
                 new CheckResult("lifecycle.server_ready", "lifecycle", SupportState.FULL, 10, "ok", null),
                 new CheckResult("readonly.select_limit", "readonly", SupportState.FULL, 10, "ok", null))))
+                .isEqualTo(RunOutcome.PASSED);
+        assertThat(VerificationRunner.computeRunOutcome(ImmutableList.of(
+                new CheckResult("lifecycle.server_ready", "lifecycle", SupportState.FULL, 10, "ok", null),
+                new CheckResult("lifecycle.current_groups", "lifecycle", SupportState.FULL, 10, "ok", null))))
+                .isEqualTo(RunOutcome.PASSED);
+        assertThat(VerificationRunner.computeRunOutcome(ImmutableList.of(
+                new CheckResult("lifecycle.server_ready", "lifecycle", SupportState.FULL, 10, "ok", null),
+                new CheckResult("lifecycle.access_control_enforcement", "lifecycle", SupportState.FULL, 10, "ok", null))))
                 .isEqualTo(RunOutcome.PASSED);
         assertThat(VerificationRunner.computeRunOutcome(ImmutableList.of(
                 new CheckResult("readonly.select_limit", "readonly", SupportState.FAILED, 10, "boom", null))))

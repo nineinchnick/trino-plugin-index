@@ -19,8 +19,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import org.intellij.lang.annotations.Language;
+import org.testcontainers.containers.Container.ExecResult;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.Network;
+import org.testcontainers.containers.wait.strategy.HttpWaitStrategy;
+import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.trino.TrinoContainer;
@@ -59,6 +62,7 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Struct;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
@@ -98,6 +102,10 @@ public final class VerificationRunner
     private static final int FILE_MODE_READABLE = 0644;
     private static final int DIR_MODE_EXECUTABLE = 0755;
     private static final int MAX_STAGED_ENTRIES = 10_000;
+    private static final int SERVER_READY_MAX_ATTEMPTS = 15;
+    private static final long SERVER_READY_RETRY_MILLIS = 1_000L;
+    private static final long DISCOVERY_SETTLE_MILLIS = 5_000L;
+    private static final Duration BACKEND_STARTUP_TIMEOUT = Duration.ofSeconds(120);
     private static final double FLOAT_TOLERANCE = 1e-4;
     private static final long NANOS_PER_MILLISECOND = 1_000_000L;
 
@@ -128,6 +136,16 @@ public final class VerificationRunner
             new TypeProbe("map", "MAP(VARCHAR, INTEGER)", "MAP(ARRAY['a'], ARRAY[1])", true, VerificationRunner::matchesExpectedMap),
             new TypeProbe("row", "ROW(a INTEGER, b VARCHAR)", "CAST(ROW(1, 'x') AS ROW(a INTEGER, b VARCHAR))", true, VerificationRunner::matchesExpectedRow),
             new TypeProbe("uuid", "UUID", "UUID '12151fd2-7586-11e9-8f9e-2a86e4085a59'", false, value -> value != null && "12151fd2-7586-11e9-8f9e-2a86e4085a59".equalsIgnoreCase(value.toString())));
+
+    private final Map<String, NonConnectorProbe> nonConnectorProbes = ImmutableMap.of(
+            "functions", this::probeFunctions,
+            "group-provider", this::probeGroupProvider,
+            "access-control", this::probeAccessControl);
+
+    private static final Set<String> SUBSTANTIVE_LIFECYCLE_CHECKS = ImmutableSet.of(
+            "lifecycle.show_functions",
+            "lifecycle.current_groups",
+            "lifecycle.access_control_enforcement");
 
     private final ArtifactClient artifactClient;
     private final SpiAnalyzer spiAnalyzer;
@@ -220,6 +238,7 @@ public final class VerificationRunner
                 }
                 try (Connection connection = openJdbcConnection(environment.jdbcUrl(), options.trinoUser())) {
                     trinoVersion = queryServerVersion(connection);
+                    waitForActiveWorker(connection);
                     capabilities = executeProfiles(
                             connection,
                             catalogName,
@@ -1060,36 +1079,19 @@ public final class VerificationRunner
             return new Observed(SupportState.FULL, "SELECT 1 returned %s".formatted(queryResult.rows()));
         }));
 
-        if (descriptor.pluginTypes().contains("functions")) {
-            VerifyConfig verifyConfig = descriptor.verifyConfig();
-            List<String> expectedFunctions = (verifyConfig != null && verifyConfig.expectedFunctionNames() != null)
-                    ? verifyConfig.expectedFunctionNames()
-                    : ImmutableList.of();
-            checks.add(runObservedCheck("lifecycle.show_functions", "lifecycle", quirks, () -> {
-                QueryResult queryResult = executeQuery(connection, "SHOW FUNCTIONS", SHOW_FUNCTIONS_MAX_ROWS);
-                Set<String> registered = new LinkedHashSet<>();
-                for (List<Object> row : queryResult.rows()) {
-                    if (!row.isEmpty() && row.getFirst() != null) {
-                        registered.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
-                    }
-                }
-                if (expectedFunctions.isEmpty()) {
-                    return new Observed(
-                            SupportState.INCONCLUSIVE,
-                            "SHOW FUNCTIONS returned %d functions; configure verify_config.expected_function_names to verify plugin registration"
-                                    .formatted(registered.size()));
-                }
-                List<String> missing = expectedFunctions.stream()
-                        .filter(functionName -> !registered.contains(functionName.toLowerCase(Locale.ROOT)))
-                        .collect(toImmutableList());
-                if (!missing.isEmpty()) {
-                    return new Observed(SupportState.FAILED, "Missing expected functions: %s".formatted(String.join(", ", missing)));
-                }
-                return new Observed(SupportState.FULL, "Verified %d registered function(s): %s".formatted(
-                        expectedFunctions.size(), String.join(", ", expectedFunctions)));
-            }));
+        VerifyConfig verifyConfig = descriptor.verifyConfig();
+        boolean probedExtension = false;
+
+        for (String pluginType : descriptor.pluginTypes()) {
+            NonConnectorProbe probe = nonConnectorProbes.get(pluginType);
+            if (probe == null) {
+                continue;
+            }
+            probedExtension = true;
+            checks.add(probe.run(connection, verifyConfig, quirks));
         }
-        else {
+
+        if (!probedExtension) {
             checks.add(new CheckResult(
                     "lifecycle.plugin_extension",
                     "lifecycle",
@@ -1104,6 +1106,87 @@ public final class VerificationRunner
             capabilities.put(key, CapabilityResult.of(SupportState.NA, null, ImmutableList.of("Non-connector Trino plugin"), null));
         }
         return capabilities.buildOrThrow();
+    }
+
+    private CheckResult probeFunctions(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    {
+        List<String> expectedFunctions = (verifyConfig != null && verifyConfig.expectedFunctionNames() != null)
+                ? verifyConfig.expectedFunctionNames()
+                : ImmutableList.of();
+        return runObservedCheck("lifecycle.show_functions", "lifecycle", quirks, () -> {
+            QueryResult queryResult = executeQuery(connection, "SHOW FUNCTIONS", SHOW_FUNCTIONS_MAX_ROWS);
+            Set<String> registered = new LinkedHashSet<>();
+            for (List<Object> row : queryResult.rows()) {
+                if (!row.isEmpty() && row.getFirst() != null) {
+                    registered.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
+                }
+            }
+            if (expectedFunctions.isEmpty()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "SHOW FUNCTIONS returned %d functions; configure verify_config.expected_function_names to verify plugin registration"
+                                .formatted(registered.size()));
+            }
+            List<String> missing = expectedFunctions.stream()
+                    .filter(functionName -> !registered.contains(functionName.toLowerCase(Locale.ROOT)))
+                    .collect(toImmutableList());
+            if (!missing.isEmpty()) {
+                return new Observed(SupportState.FAILED, "Missing expected functions: %s".formatted(String.join(", ", missing)));
+            }
+            return new Observed(SupportState.FULL, "Verified %d registered function(s): %s".formatted(
+                    expectedFunctions.size(), String.join(", ", expectedFunctions)));
+        });
+    }
+
+    private CheckResult probeGroupProvider(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    {
+        List<String> expectedGroups = (verifyConfig != null && verifyConfig.expectedGroups() != null)
+                ? verifyConfig.expectedGroups()
+                : ImmutableList.of();
+        return runObservedCheck("lifecycle.current_groups", "lifecycle", quirks, () -> {
+            QueryResult queryResult = executeQuery(connection, "SELECT current_groups()", SAMPLE_QUERY_MAX_ROWS);
+            Set<String> resolved = extractStringArray(queryResult);
+            if (expectedGroups.isEmpty()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "SELECT current_groups() returned %s; configure verify_config.expected_groups to verify resolution"
+                                .formatted(resolved));
+            }
+            List<String> missing = expectedGroups.stream()
+                    .filter(group -> !resolved.contains(group))
+                    .collect(toImmutableList());
+            if (!missing.isEmpty()) {
+                return new Observed(
+                        SupportState.FAILED,
+                        "Missing expected group(s) %s; resolved=%s".formatted(missing, resolved));
+            }
+            return new Observed(
+                    SupportState.FULL,
+                    "Verified resolved group(s): %s".formatted(String.join(", ", expectedGroups)));
+        });
+    }
+
+    private CheckResult probeAccessControl(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    {
+        String deniedQuery = verifyConfig == null ? null : verifyConfig.accessControlDeniedQuery();
+        return runObservedCheck("lifecycle.access_control_enforcement", "lifecycle", quirks, () -> {
+            if (deniedQuery == null || deniedQuery.isBlank()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.access_control_denied_query to verify policy enforcement");
+            }
+            try {
+                executeQuery(connection, deniedQuery, SAMPLE_QUERY_MAX_ROWS);
+                return new Observed(SupportState.FAILED, "Expected Access Denied for query: %s".formatted(deniedQuery));
+            }
+            catch (SQLException exception) {
+                String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+                if (message.contains("access denied") || message.contains("cannot ") || message.contains("permission")) {
+                    return new Observed(SupportState.FULL, "Access control denied query as expected");
+                }
+                throw exception;
+            }
+        });
     }
 
     private CheckResult runObservedCheck(
@@ -1167,7 +1250,7 @@ public final class VerificationRunner
             Map<String, String> catalogProperties,
             Path bundlePath,
             VerifyConfig verifyConfig)
-            throws IOException
+            throws IOException, InterruptedException
     {
         Network network = Network.newNetwork();
         GenericContainer<?> backend = null;
@@ -1192,10 +1275,12 @@ public final class VerificationRunner
                     backend = postgres;
                     postgres.start();
                     backendVersion = backendConfig.image();
-                    resolvedProperties.putIfAbsent("connector.name", "postgresql");
-                    resolvedProperties.putIfAbsent("connection-url", "jdbc:postgresql://%s:5432/%s".formatted(alias, postgres.getDatabaseName()));
-                    resolvedProperties.putIfAbsent("connection-user", postgres.getUsername());
-                    resolvedProperties.putIfAbsent("connection-password", postgres.getPassword());
+                    if (resolvedProperties.isEmpty() || "postgresql".equals(resolvedProperties.get("connector.name"))) {
+                        resolvedProperties.putIfAbsent("connector.name", "postgresql");
+                        resolvedProperties.putIfAbsent("connection-url", "jdbc:postgresql://%s:5432/%s".formatted(alias, postgres.getDatabaseName()));
+                        resolvedProperties.putIfAbsent("connection-user", postgres.getUsername());
+                        resolvedProperties.putIfAbsent("connection-password", postgres.getPassword());
+                    }
                 }
                 else {
                     GenericContainer<?> generic = new GenericContainer<>(DockerImageName.parse(backendConfig.image()))
@@ -1204,8 +1289,46 @@ public final class VerificationRunner
                     if (backendConfig.env() != null) {
                         backendConfig.env().forEach(generic::withEnv);
                     }
+                    if (backendConfig.command() != null) {
+                        generic.withCommand(backendConfig.command().toArray(String[]::new));
+                    }
+                    if (backendConfig.files() != null) {
+                        for (Map.Entry<String, String> fileEntry : backendConfig.files().entrySet()) {
+                            String containerPath = validateContainerAbsolutePath(fileEntry.getKey());
+                            generic.withCopyToContainer(
+                                    Transferable.of(fileEntry.getValue().getBytes(UTF_8), FILE_MODE_READABLE),
+                                    containerPath);
+                        }
+                    }
+                    if (backendConfig.waitPort() != null) {
+                        generic.withExposedPorts(backendConfig.waitPort());
+                        if (backendConfig.waitHttp() != null && !backendConfig.waitHttp().isBlank()) {
+                            HttpWaitStrategy httpWait = Wait.forHttp(backendConfig.waitHttp())
+                                    .forPort(backendConfig.waitPort());
+                            if (backendConfig.waitHttpBodyContains() != null && !backendConfig.waitHttpBodyContains().isBlank()) {
+                                String expectedSubstring = backendConfig.waitHttpBodyContains();
+                                httpWait = httpWait.forResponsePredicate(body -> body != null && body.contains(expectedSubstring));
+                            }
+                            generic.waitingFor(httpWait.withStartupTimeout(BACKEND_STARTUP_TIMEOUT));
+                        }
+                        else {
+                            generic.waitingFor(Wait.forListeningPort().withStartupTimeout(BACKEND_STARTUP_TIMEOUT));
+                        }
+                    }
                     backend = generic;
                     generic.start();
+                    if (backendConfig.initCommands() != null) {
+                        for (List<String> initCommand : backendConfig.initCommands()) {
+                            ExecResult execResult = generic.execInContainer(initCommand.toArray(String[]::new));
+                            if (execResult.getExitCode() != 0) {
+                                throw new IOException("Backend init command %s failed (exit %d): stdout=%s stderr=%s".formatted(
+                                        initCommand,
+                                        execResult.getExitCode(),
+                                        execResult.getStdout(),
+                                        execResult.getStderr()));
+                            }
+                        }
+                    }
                     backendVersion = backendConfig.image();
                 }
             }
@@ -1213,6 +1336,18 @@ public final class VerificationRunner
             trino = new TrinoContainer(
                     DockerImageName.parse(trinoImage).asCompatibleSubstituteFor("trinodb/trino"))
                     .withNetwork(network);
+
+            if (verifyConfig != null && verifyConfig.trinoConfigFiles() != null) {
+                for (Map.Entry<String, String> configEntry : verifyConfig.trinoConfigFiles().entrySet()) {
+                    String relativePath = validateTrinoConfigRelativePath(configEntry.getKey());
+                    trino.withCopyToContainer(
+                            Transferable.of(configEntry.getValue().getBytes(UTF_8), FILE_MODE_READABLE),
+                            "/etc/trino/" + relativePath);
+                }
+            }
+            if (verifyConfig != null && verifyConfig.trinoJvmOptions() != null) {
+                trino.withEnv("JAVA_TOOL_OPTIONS", String.join(" ", verifyConfig.trinoJvmOptions()));
+            }
 
             if (descriptor.isConnector() && !resolvedProperties.isEmpty()) {
                 StringBuilder propertiesText = new StringBuilder();
@@ -1232,7 +1367,7 @@ public final class VerificationRunner
             trino.start();
             return new ManagedEnvironment(network, backend, trino, stagedPluginDirectory, backendVersion);
         }
-        catch (IOException | RuntimeException failure) {
+        catch (IOException | InterruptedException | RuntimeException failure) {
             closeResourcesQuietly(failure, trino, backend, network, stagedPluginDirectory);
             throw failure;
         }
@@ -1320,13 +1455,50 @@ public final class VerificationRunner
     }
 
     private String queryServerVersion(Connection connection)
-            throws SQLException
+            throws SQLException, InterruptedException
     {
-        QueryResult result = executeQuery(connection, "SELECT version()", 1);
-        if (!result.rows().isEmpty() && !result.rows().getFirst().isEmpty() && result.rows().getFirst().getFirst() != null) {
-            return result.rows().getFirst().getFirst().toString().trim();
+        for (int attempt = 1; attempt <= SERVER_READY_MAX_ATTEMPTS; attempt++) {
+            try {
+                QueryResult result = executeQuery(connection, "SELECT version()", 1);
+                if (!result.rows().isEmpty() && !result.rows().getFirst().isEmpty() && result.rows().getFirst().getFirst() != null) {
+                    return result.rows().getFirst().getFirst().toString().trim();
+                }
+                return "unknown";
+            }
+            catch (SQLException exception) {
+                String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+                if (attempt < SERVER_READY_MAX_ATTEMPTS && (message.contains("still initializing") || message.contains("was 503"))) {
+                    Thread.sleep(SERVER_READY_RETRY_MILLIS);
+                    continue;
+                }
+                throw exception;
+            }
         }
         return "unknown";
+    }
+
+    private void waitForActiveWorker(Connection connection)
+            throws SQLException, InterruptedException
+    {
+        for (int attempt = 1; attempt <= SERVER_READY_MAX_ATTEMPTS; attempt++) {
+            try {
+                QueryResult result = executeQuery(connection, "SELECT count(*) FROM system.runtime.nodes WHERE state = 'active'", 1);
+                long activeNodes = result.rows().isEmpty() || result.rows().getFirst().isEmpty()
+                        ? 0
+                        : ((Number) result.rows().getFirst().getFirst()).longValue();
+                if (activeNodes >= 1) {
+                    // Allow one discovery refresh cycle so plugins querying NodeManager see the active worker
+                    Thread.sleep(DISCOVERY_SETTLE_MILLIS);
+                    return;
+                }
+            }
+            catch (SQLException exception) {
+                if (attempt == SERVER_READY_MAX_ATTEMPTS) {
+                    throw exception;
+                }
+            }
+            Thread.sleep(SERVER_READY_RETRY_MILLIS);
+        }
     }
 
     private JsonNode explainJson(Connection connection, @Language("SQL") String sql)
@@ -1377,6 +1549,43 @@ public final class VerificationRunner
             statement.setQueryTimeout(QUERY_TIMEOUT_SECONDS);
             statement.execute(sql);
         }
+    }
+
+    private static Set<String> extractStringArray(QueryResult queryResult)
+            throws SQLException
+    {
+        Set<String> values = new LinkedHashSet<>();
+        if (queryResult.rows().isEmpty() || queryResult.rows().getFirst().isEmpty()) {
+            return values;
+        }
+        Object first = queryResult.rows().getFirst().getFirst();
+        if (first instanceof Array sqlArray) {
+            Object raw = sqlArray.getArray();
+            if (raw instanceof Object[] elements) {
+                for (Object element : elements) {
+                    if (element != null) {
+                        values.add(element.toString());
+                    }
+                }
+            }
+        }
+        return values;
+    }
+
+    private static String validateContainerAbsolutePath(String path)
+    {
+        if (path == null || !path.startsWith("/") || path.contains("..") || path.contains("\0")) {
+            throw new IllegalArgumentException("Invalid container file path: %s".formatted(path));
+        }
+        return path;
+    }
+
+    private static String validateTrinoConfigRelativePath(String path)
+    {
+        if (path == null || path.isBlank() || path.startsWith("/") || path.contains("..") || path.contains("\\") || path.contains("\0")) {
+            throw new IllegalArgumentException("Invalid Trino config relative path: %s".formatted(path));
+        }
+        return path;
     }
 
     private static boolean isUnsupportedFeature(SQLException exception)
@@ -1531,7 +1740,7 @@ public final class VerificationRunner
                     || id.startsWith("dml_ddl.")
                     || id.startsWith("types.")
                     || id.startsWith("functions.")
-                    || id.equals("lifecycle.show_functions");
+                    || SUBSTANTIVE_LIFECYCLE_CHECKS.contains(id);
             return substantive && (check.state() == SupportState.FULL || check.state() == SupportState.PARTIAL);
         });
         if (!hasSubstantivePass) {
@@ -1775,6 +1984,12 @@ public final class VerificationRunner
         catch (IOException ignored) {
             // Best-effort temporary cleanup
         }
+    }
+
+    @FunctionalInterface
+    private interface NonConnectorProbe
+    {
+        CheckResult run(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks);
     }
 
     @FunctionalInterface
