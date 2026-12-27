@@ -34,20 +34,28 @@ verify_config:
       node-scheduler.include-coordinator=true
       discovery.uri=http://localhost:8080
       protocol.spooling.enabled=true
+      protocol.spooling.inlining.enabled=false
+      protocol.spooling.retrieval-mode=COORDINATOR_PROXY
       protocol.spooling.shared-secret-key=AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=
     spooling-manager.properties: |
       spooling-manager.name=filesystem
       fs.s3.enabled=true
       fs.location=s3://spooling-bucket/segments
+      fs.segment.explicit-ack=false
       s3.endpoint=http://moto:5000
       s3.region=us-east-1
       s3.aws-access-key=test
       s3.aws-secret-key=test
       s3.path-style-access=true
   spooling_probe_query: "SELECT nationkey, name FROM tpch.tiny.nation ORDER BY nationkey"
+  spooling_verify_command:
+    - python3
+    - -c
+    - "import boto3; s3 = boto3.client('s3', endpoint_url='http://127.0.0.1:5000', region_name='us-east-1', aws_access_key_id='test', aws_secret_access_key='test'); keys = [o['Key'] for o in s3.list_objects_v2(Bucket='spooling-bucket').get('Contents', [])]; assert keys, 'no spooled segments found'; print('segments=' + str(len(keys)) + ' ' + keys[0])"
+  spooling_expected_output: "segments="
   backend_container:
     type: generic
-    image: docker.io/motoserver/moto:latest
+    image: docker.io/motoserver/moto:5.2.7
     network_alias: moto
     wait_port: 5000
     init_commands:

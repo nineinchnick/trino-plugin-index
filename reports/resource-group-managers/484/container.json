@@ -8,11 +8,10 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:19:51.591050128Z",
+  "generated_at" : "2026-12-27T21:59:07.573682715Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "runner" : "cli"
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -75,7 +74,7 @@
     "id" : "lifecycle.resource_group_manager",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 247,
+    "duration_ms" : 242,
     "detail" : "Verified query routed to resource group global.verify"
   } ]
 }

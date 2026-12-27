@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-jtopen",
-  "scanned_at" : "2026-12-27T16:03:59.034929532Z",
+  "scanned_at" : "2026-12-27T22:03:46.640484391Z",
   "releases" : [ {
     "version" : "483",
     "released_at" : "2026-07-27",

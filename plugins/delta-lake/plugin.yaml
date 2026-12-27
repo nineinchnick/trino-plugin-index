@@ -50,7 +50,7 @@ verify_config:
   sample_filter_literal: "2"
   backend_container:
     type: generic
-    image: docker.io/motoserver/moto:latest
+    image: docker.io/motoserver/moto:5.2.7
     network_alias: moto
     wait_port: 5000
     init_commands:

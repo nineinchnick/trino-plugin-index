@@ -6,14 +6,13 @@
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
-  "backend_version" : "docker.io/motoserver/moto:latest",
+  "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:27:32.689757835Z",
+  "generated_at" : "2026-12-27T21:57:49.324662015Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "runner" : "cli"
   },
   "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
   "capabilities" : {
@@ -70,13 +69,13 @@
     "id" : "lifecycle.server_ready",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 37,
+    "duration_ms" : 50,
     "detail" : "SELECT 1 returned [[1]]"
   }, {
     "id" : "lifecycle.spooling_manager",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 1096,
-    "detail" : "Verified spooling-enabled query execution (25 row(s))"
+    "duration_ms" : 1424,
+    "detail" : "Verified spooled query execution (25 row(s)) and segment storage (segments=4 segments/01MAY1B5Q8Q8P5ECN9BERBFJYDC0FC9468730C2E93.json+zstd)"
   } ]
 }

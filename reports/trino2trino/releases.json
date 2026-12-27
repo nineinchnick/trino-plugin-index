@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino2trino",
-  "scanned_at" : "2026-12-27T16:03:12.281490131Z",
+  "scanned_at" : "2026-12-27T22:04:20.069993432Z",
   "releases" : [ {
     "version" : "trino-484-r2",
     "released_at" : "2026-11-28",
@@ -23,10 +23,13 @@
     "asset_name" : "trino-trino-483.zip",
     "target_trino_version" : "483",
     "compatible_trino_versions" : [ "483" ],
+    "incompatible_trino_versions" : [ "482" ],
     "trino_compatibility" : {
-      "483" : "declared"
+      "482" : "strict_version_mismatch",
+      "483" : "verified"
     },
-    "spi_verified" : false
+    "spi_verified" : true,
+    "strict_spi_version_match" : true
   }, {
     "version" : "trino-483-r3",
     "released_at" : "2026-11-20",
@@ -34,10 +37,13 @@
     "asset_name" : "trino-trino-483.zip",
     "target_trino_version" : "483",
     "compatible_trino_versions" : [ "483" ],
+    "incompatible_trino_versions" : [ "482" ],
     "trino_compatibility" : {
-      "483" : "declared"
+      "482" : "strict_version_mismatch",
+      "483" : "verified"
     },
-    "spi_verified" : false
+    "spi_verified" : true,
+    "strict_spi_version_match" : true
   }, {
     "version" : "trino-484-r1",
     "released_at" : "2026-11-19",

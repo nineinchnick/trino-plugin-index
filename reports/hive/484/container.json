@@ -8,11 +8,10 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:24:43.883736835Z",
+  "generated_at" : "2026-12-27T22:08:42.284384425Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "runner" : "cli"
   },
   "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Kerberos", "AWS Credentials / IAM", "Username / Password", "TLS" ],
   "capabilities" : {
@@ -29,8 +28,8 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "TRUNCATE TABLE unsupported or failed" ],
-      "evidence" : "CREATE/DROP TABLE verified with partial DDL support"
+      "caveats" : [ "TRUNCATE TABLE unsupported: Query failed (#20261227_220836_00058_vgtui): This connector does not support truncating tables" ],
+      "evidence" : "CREATE TABLE verified with partial DDL support"
     },
     "dml_write" : {
       "state" : "partial",
@@ -66,7 +65,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"hive\".\"verify_db\".\"trino_verify_tmp_cac295dfe5ea\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"hive\".\"verify_db\".\"trino_verify_tmp_2ca492399fed\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "unknown",
@@ -76,7 +75,7 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "CREATE VIEW verified; Materialized Views unsupported or failed" ],
+      "caveats" : [ "Materialized Views unsupported: Query failed (#20261227_220840_00151_vgtui): This connector does not support creating materialized views" ],
       "evidence" : "CREATE VIEW probe"
     }
   },
@@ -136,17 +135,17 @@
     "trino_type" : "TIME(3)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00122_48jbs): Unsupported Hive type: time(3)" ]
+    "caveats" : [ "Query failed (#20261227_220839_00114_vgtui): Unsupported Hive type: time(3)" ]
   }, {
     "trino_type" : "TIME(3) WITH TIME ZONE",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00123_48jbs): Unsupported Hive type: time(3) with time zone" ]
+    "caveats" : [ "Query failed (#20261227_220839_00115_vgtui): Unsupported Hive type: time(3) with time zone" ]
   }, {
     "trino_type" : "TIMESTAMP(0)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00124_48jbs): Incorrect timestamp precision for timestamp(0); the configured precision is MILLISECONDS; column name: v" ]
+    "caveats" : [ "Query failed (#20261227_220839_00116_vgtui): Incorrect timestamp precision for timestamp(0); the configured precision is MILLISECONDS; column name: v" ]
   }, {
     "trino_type" : "TIMESTAMP(3)",
     "direction" : "roundtrip",
@@ -155,37 +154,37 @@
     "trino_type" : "TIMESTAMP(6)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00129_48jbs): Incorrect timestamp precision for timestamp(6); the configured precision is MILLISECONDS; column name: v" ]
+    "caveats" : [ "Query failed (#20261227_220839_00121_vgtui): Incorrect timestamp precision for timestamp(6); the configured precision is MILLISECONDS; column name: v" ]
   }, {
     "trino_type" : "TIMESTAMP(9)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00130_48jbs): Incorrect timestamp precision for timestamp(9); the configured precision is MILLISECONDS; column name: v" ]
+    "caveats" : [ "Query failed (#20261227_220839_00122_vgtui): Incorrect timestamp precision for timestamp(9); the configured precision is MILLISECONDS; column name: v" ]
   }, {
     "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00131_48jbs): Unsupported Hive type: timestamp(3) with time zone" ]
+    "caveats" : [ "Query failed (#20261227_220839_00123_vgtui): Unsupported Hive type: timestamp(3) with time zone" ]
   }, {
     "trino_type" : "INTERVAL YEAR TO MONTH",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00132_48jbs): Unsupported Hive type: interval year(2) to month" ]
+    "caveats" : [ "Query failed (#20261227_220839_00124_vgtui): Unsupported Hive type: interval year(2) to month" ]
   }, {
     "trino_type" : "INTERVAL DAY TO SECOND",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00133_48jbs): Unsupported Hive type: interval day(2) to second(6)" ]
+    "caveats" : [ "Query failed (#20261227_220839_00125_vgtui): Unsupported Hive type: interval day(2) to second(6)" ]
   }, {
     "trino_type" : "JSON",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00134_48jbs): Unsupported Hive type: json" ]
+    "caveats" : [ "Query failed (#20261227_220839_00126_vgtui): Unsupported Hive type: json" ]
   }, {
     "trino_type" : "IPADDRESS",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212441_00135_48jbs): Unsupported Hive type: ipaddress" ]
+    "caveats" : [ "Query failed (#20261227_220839_00127_vgtui): Unsupported Hive type: ipaddress" ]
   }, {
     "trino_type" : "ARRAY(INTEGER)",
     "direction" : "roundtrip",
@@ -206,85 +205,85 @@
     "trino_type" : "UUID",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212442_00152_48jbs): Unsupported Hive type: uuid" ]
+    "caveats" : [ "Query failed (#20261227_220839_00144_vgtui): Unsupported Hive type: uuid" ]
   } ],
   "checks" : [ {
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 196,
+    "duration_ms" : 210,
     "detail" : "Found catalog hive"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 94,
+    "duration_ms" : 111,
     "detail" : "1 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 112,
+    "duration_ms" : 129,
     "detail" : "0 table(s) in verify_db"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 87,
+    "duration_ms" : 101,
     "detail" : "Created temporary table"
   }, {
     "id" : "dml_ddl.insert",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 563,
+    "duration_ms" : 571,
     "detail" : "Inserted and verified 2 rows"
   }, {
     "id" : "dml_ddl.delete",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 45,
-    "detail" : "Query failed (#20261227_212439_00058_48jbs): Modifying Hive table rows is only supported for transactional tables"
+    "duration_ms" : 52,
+    "detail" : "Query failed (#20261227_220836_00047_vgtui): Modifying Hive table rows is only supported for transactional tables"
   }, {
     "id" : "dml_ddl.update",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 16,
-    "detail" : "Query failed (#20261227_212439_00059_48jbs): Modifying Hive table rows is only supported for transactional tables"
+    "duration_ms" : 21,
+    "detail" : "Query failed (#20261227_220836_00048_vgtui): Modifying Hive table rows is only supported for transactional tables"
   }, {
     "id" : "dml_ddl.merge",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 25,
-    "detail" : "Query failed (#20261227_212439_00060_48jbs): Modifying Hive table rows is only supported for transactional tables"
+    "duration_ms" : 43,
+    "detail" : "Query failed (#20261227_220836_00049_vgtui): Modifying Hive table rows is only supported for transactional tables"
   }, {
     "id" : "dml_ddl.alter_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 49,
+    "duration_ms" : 84,
     "detail" : "Verified ALTER TABLE ADD/RENAME/DROP COLUMN"
   }, {
     "id" : "dml_ddl.truncate",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 132,
-    "detail" : "Query failed (#20261227_212439_00066_48jbs): This connector does not support truncating tables"
+    "duration_ms" : 128,
+    "detail" : "Query failed (#20261227_220836_00058_vgtui): This connector does not support truncating tables"
   }, {
     "id" : "dml_ddl.create_schema",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 22,
+    "duration_ms" : 25,
     "detail" : "Verified CREATE/DROP SCHEMA"
   }, {
     "id" : "types.boolean",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 185,
+    "duration_ms" : 229,
     "detail" : "returned boolean"
   }, {
     "id" : "types.tinyint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 171,
+    "duration_ms" : 234,
     "detail" : "returned tinyint"
   }, {
     "id" : "types.smallint",
@@ -296,37 +295,37 @@
     "id" : "types.integer",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 136,
+    "duration_ms" : 146,
     "detail" : "returned integer"
   }, {
     "id" : "types.bigint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 162,
+    "duration_ms" : 168,
     "detail" : "returned bigint"
   }, {
     "id" : "types.real",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 140,
+    "duration_ms" : 150,
     "detail" : "returned real"
   }, {
     "id" : "types.double",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 141,
+    "duration_ms" : 132,
     "detail" : "returned double"
   }, {
     "id" : "types.decimal",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 179,
+    "duration_ms" : 176,
     "detail" : "returned decimal(10,2)"
   }, {
     "id" : "types.decimal_38",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 154,
+    "duration_ms" : 162,
     "detail" : "returned decimal(38,10)"
   }, {
     "id" : "types.varchar",
@@ -338,187 +337,187 @@
     "id" : "types.char",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 139,
+    "duration_ms" : 168,
     "detail" : "returned char(5)"
   }, {
     "id" : "types.varbinary",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 151,
+    "duration_ms" : 143,
     "detail" : "returned varbinary"
   }, {
     "id" : "types.date",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 128,
+    "duration_ms" : 154,
     "detail" : "returned date"
   }, {
     "id" : "types.time",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 9,
-    "detail" : "Query failed (#20261227_212441_00122_48jbs): Unsupported Hive type: time(3)"
+    "duration_ms" : 10,
+    "detail" : "Query failed (#20261227_220839_00114_vgtui): Unsupported Hive type: time(3)"
   }, {
     "id" : "types.timetz_3",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 13,
-    "detail" : "Query failed (#20261227_212441_00123_48jbs): Unsupported Hive type: time(3) with time zone"
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_220839_00115_vgtui): Unsupported Hive type: time(3) with time zone"
   }, {
     "id" : "types.timestamp_0",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 5,
-    "detail" : "Query failed (#20261227_212441_00124_48jbs): Incorrect timestamp precision for timestamp(0); the configured precision is MILLISECONDS; column name: v"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_220839_00116_vgtui): Incorrect timestamp precision for timestamp(0); the configured precision is MILLISECONDS; column name: v"
   }, {
     "id" : "types.timestamp_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 120,
+    "duration_ms" : 140,
     "detail" : "returned timestamp(3)"
   }, {
     "id" : "types.timestamp_6",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 6,
-    "detail" : "Query failed (#20261227_212441_00129_48jbs): Incorrect timestamp precision for timestamp(6); the configured precision is MILLISECONDS; column name: v"
+    "duration_ms" : 10,
+    "detail" : "Query failed (#20261227_220839_00121_vgtui): Incorrect timestamp precision for timestamp(6); the configured precision is MILLISECONDS; column name: v"
   }, {
     "id" : "types.timestamp_9",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 7,
-    "detail" : "Query failed (#20261227_212441_00130_48jbs): Incorrect timestamp precision for timestamp(9); the configured precision is MILLISECONDS; column name: v"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_220839_00122_vgtui): Incorrect timestamp precision for timestamp(9); the configured precision is MILLISECONDS; column name: v"
   }, {
     "id" : "types.timestamptz_3",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 6,
-    "detail" : "Query failed (#20261227_212441_00131_48jbs): Unsupported Hive type: timestamp(3) with time zone"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_220839_00123_vgtui): Unsupported Hive type: timestamp(3) with time zone"
   }, {
     "id" : "types.interval_ym",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 7,
-    "detail" : "Query failed (#20261227_212441_00132_48jbs): Unsupported Hive type: interval year(2) to month"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_220839_00124_vgtui): Unsupported Hive type: interval year(2) to month"
   }, {
     "id" : "types.interval_ds",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 7,
-    "detail" : "Query failed (#20261227_212441_00133_48jbs): Unsupported Hive type: interval day(2) to second(6)"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_220839_00125_vgtui): Unsupported Hive type: interval day(2) to second(6)"
   }, {
     "id" : "types.json",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 8,
-    "detail" : "Query failed (#20261227_212441_00134_48jbs): Unsupported Hive type: json"
+    "duration_ms" : 7,
+    "detail" : "Query failed (#20261227_220839_00126_vgtui): Unsupported Hive type: json"
   }, {
     "id" : "types.ipaddress",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 6,
-    "detail" : "Query failed (#20261227_212441_00135_48jbs): Unsupported Hive type: ipaddress"
+    "duration_ms" : 11,
+    "detail" : "Query failed (#20261227_220839_00127_vgtui): Unsupported Hive type: ipaddress"
   }, {
     "id" : "types.array",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 117,
+    "duration_ms" : 128,
     "detail" : "returned array(integer)"
   }, {
     "id" : "types.map",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 132,
+    "duration_ms" : 118,
     "detail" : "returned map(varchar,integer)"
   }, {
     "id" : "types.row",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 178,
+    "duration_ms" : 175,
     "detail" : "returned row(a integer,b varchar)"
   }, {
     "id" : "types.nested_complex",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 112,
+    "duration_ms" : 110,
     "detail" : "returned array(row(id integer,name varchar))"
   }, {
     "id" : "types.uuid",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 6,
-    "detail" : "Query failed (#20261227_212442_00152_48jbs): Unsupported Hive type: uuid"
+    "duration_ms" : 7,
+    "detail" : "Query failed (#20261227_220839_00144_vgtui): Unsupported Hive type: uuid"
   }, {
     "id" : "types.null_roundtrip",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 105,
+    "duration_ms" : 112,
     "detail" : "Verified NULL value round-trip"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 23,
-    "detail" : "Created temporary view"
+    "duration_ms" : 42,
+    "detail" : "Created and dropped temporary view"
   }, {
     "id" : "dml_ddl.create_materialized_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
     "duration_ms" : 8,
-    "detail" : "Query failed (#20261227_212442_00159_48jbs): This connector does not support creating materialized views"
+    "detail" : "Query failed (#20261227_220840_00151_vgtui): This connector does not support creating materialized views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 33,
+    "duration_ms" : 35,
     "detail" : "2 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 46,
+    "duration_ms" : 50,
     "detail" : "TableScan projected only id"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "unsupported",
-    "duration_ms" : 91,
+    "duration_ms" : 101,
     "detail" : "Filter evaluated in Trino (not pushed down)"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 30,
+    "duration_ms" : 31,
     "detail" : "LIMIT evaluated in Trino"
   }, {
     "id" : "relational.topn_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 28,
+    "duration_ms" : 38,
     "detail" : "TopN evaluated in Trino"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 27,
+    "duration_ms" : 30,
     "detail" : "Aggregation evaluated in Trino"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 74,
+    "duration_ms" : 88,
     "detail" : "Join evaluated in Trino"
   }, {
     "id" : "fte.read",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 129,
+    "duration_ms" : 124,
     "detail" : "Task-level FTE SELECT returned 2 row(s)"
   }, {
     "id" : "fte.write",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 155,
+    "duration_ms" : 170,
     "detail" : "Task-level FTE CTAS verified"
   } ]
 }

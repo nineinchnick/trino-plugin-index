@@ -65,26 +65,26 @@ verify_config:
   sample_filter_literal: "'us-east-1'"
   dml_probe:
     insert_sql: >-
-      INSERT INTO "trino_cloud_aws"."ec2"."instances" (image_id, instance_type, ebs_optimized, tags)
+      INSERT INTO "${catalog}"."ec2"."instances" (image_id, instance_type, ebs_optimized, tags)
       VALUES ('ami-12345678', 't3.micro', true, MAP(ARRAY['Name'], ARRAY['verify-instance']))
     verify_insert_sql: >-
-      SELECT count(*) FROM "trino_cloud_aws"."ec2"."instances" WHERE tags['Name'] = 'verify-instance'
+      SELECT count(*) FROM "${catalog}"."ec2"."instances" WHERE tags['Name'] = 'verify-instance'
     capture_key_sql: >-
-      SELECT instance_id FROM "trino_cloud_aws"."ec2"."instances" WHERE tags['Name'] = 'verify-instance' LIMIT 1
+      SELECT instance_id FROM "${catalog}"."ec2"."instances" WHERE tags['Name'] = 'verify-instance' LIMIT 1
     update_sql: >-
-      UPDATE "trino_cloud_aws"."ec2"."instances" SET state_name = 'stopped'
+      UPDATE "${catalog}"."ec2"."instances" SET state_name = 'stopped'
       WHERE instance_id = '${key}'
     verify_update_sql: >-
-      SELECT state_name FROM "trino_cloud_aws"."ec2"."instances" WHERE instance_id = '${key}'
+      SELECT state_name FROM "${catalog}"."ec2"."instances" WHERE instance_id = '${key}'
     expected_update_value: stopped
     delete_sql: >-
-      DELETE FROM "trino_cloud_aws"."ec2"."instances"
+      DELETE FROM "${catalog}"."ec2"."instances"
       WHERE instance_id = '${key}'
     verify_delete_sql: >-
-      SELECT count(*) FROM "trino_cloud_aws"."ec2"."instances" WHERE instance_id = '${key}' AND state_name <> 'terminated'
+      SELECT count(*) FROM "${catalog}"."ec2"."instances" WHERE instance_id = '${key}' AND state_name <> 'terminated'
   backend_container:
     type: generic
-    image: docker.io/motoserver/moto:latest
+    image: docker.io/motoserver/moto:5.2.7
     network_alias: moto
     wait_port: 5000
     init_commands:

@@ -1,8 +1,22 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-openapi",
-  "scanned_at" : "2026-12-27T16:04:01.870540077Z",
+  "scanned_at" : "2026-12-27T22:03:56.439318433Z",
   "releases" : [ {
+    "version" : "v2.3",
+    "released_at" : "2026-12-27",
+    "download_url" : "https://github.com/nineinchnick/trino-openapi/releases/download/v2.3/trino-openapi-2.3.zip",
+    "asset_name" : "trino-openapi-2.3.zip",
+    "target_trino_version" : "484",
+    "compatible_trino_versions" : [ "484" ],
+    "incompatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "incompatible",
+      "484" : "verified"
+    },
+    "spi_verified" : true,
+    "strict_spi_version_match" : true
+  }, {
     "version" : "v2.2",
     "released_at" : "2026-10-24",
     "download_url" : "https://github.com/nineinchnick/trino-openapi/releases/download/v2.2/trino-openapi-2.2.zip",
@@ -34,12 +48,11 @@
     "download_url" : "https://github.com/nineinchnick/trino-openapi/releases/download/v2.0/trino-openapi-2.0.zip",
     "asset_name" : "trino-openapi-2.0.zip",
     "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "482", "483" ],
+    "compatible_trino_versions" : [ "483" ],
     "trino_compatibility" : {
-      "482" : "verified",
-      "483" : "verified"
+      "483" : "declared"
     },
-    "spi_verified" : true
+    "spi_verified" : false
   }, {
     "version" : "v1.87",
     "released_at" : "2026-10-18",
@@ -122,17 +135,6 @@
     "released_at" : "2025-06-20",
     "download_url" : "https://github.com/nineinchnick/trino-openapi/releases/download/v1.80/trino-openapi-1.80.zip",
     "asset_name" : "trino-openapi-1.80.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
-    },
-    "spi_verified" : false
-  }, {
-    "version" : "v1.79",
-    "released_at" : "2025-06-19",
-    "download_url" : "https://github.com/nineinchnick/trino-openapi/releases/download/v1.79/trino-openapi-1.79.zip",
-    "asset_name" : "trino-openapi-1.79.zip",
     "target_trino_version" : "476",
     "compatible_trino_versions" : [ "476" ],
     "trino_compatibility" : {

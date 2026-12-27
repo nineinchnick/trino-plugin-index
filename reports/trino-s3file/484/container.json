@@ -6,14 +6,13 @@
   "plugin_released_at" : "2026-12-27",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
-  "backend_version" : "docker.io/motoserver/moto:latest",
+  "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T19:57:13.084775873Z",
+  "generated_at" : "2026-12-27T22:10:54.614325152Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "runner" : "cli"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -119,19 +118,19 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 276,
+    "duration_ms" : 199,
     "detail" : "Found catalog trino_s3file"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 101,
+    "duration_ms" : 82,
     "detail" : "0 schema(s)"
   }, {
     "id" : "functions.table_function",
     "profile" : "functions",
     "state" : "full",
-    "duration_ms" : 466,
+    "duration_ms" : 428,
     "detail" : "2 row(s)"
   } ]
 }
