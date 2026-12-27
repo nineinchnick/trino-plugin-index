@@ -47,6 +47,8 @@ declared_capabilities:
       - Fixed schemas derived from AWS service resource models
   views_mv:
     state: na
+  complex_types:
+    state: full
   fte:
     state: unknown
 verify_config:
@@ -56,15 +58,34 @@ verify_config:
     aws.region: us-east-1
     aws.access-key: test
     aws.secret-key: test
-    aws.read-only: "true"
-  sample_schema: s3
-  sample_table: buckets
-  sample_filter_column: name
-  sample_filter_literal: "'verify-bucket'"
+    aws.read-only: "false"
+  sample_schema: ec2
+  sample_table: instances
+  sample_filter_column: region
+  sample_filter_literal: "'us-east-1'"
+  dml_probe:
+    insert_sql: >-
+      INSERT INTO "trino_cloud_aws"."ec2"."instances" (image_id, instance_type, ebs_optimized, tags)
+      VALUES ('ami-12345678', 't3.micro', true, MAP(ARRAY['Name'], ARRAY['verify-instance']))
+    verify_insert_sql: >-
+      SELECT count(*) FROM "trino_cloud_aws"."ec2"."instances" WHERE tags['Name'] = 'verify-instance'
+    capture_key_sql: >-
+      SELECT instance_id FROM "trino_cloud_aws"."ec2"."instances" WHERE tags['Name'] = 'verify-instance' LIMIT 1
+    update_sql: >-
+      UPDATE "trino_cloud_aws"."ec2"."instances" SET state_name = 'stopped'
+      WHERE instance_id = '${key}'
+    verify_update_sql: >-
+      SELECT state_name FROM "trino_cloud_aws"."ec2"."instances" WHERE instance_id = '${key}'
+    expected_update_value: stopped
+    delete_sql: >-
+      DELETE FROM "trino_cloud_aws"."ec2"."instances"
+      WHERE instance_id = '${key}'
+    verify_delete_sql: >-
+      SELECT count(*) FROM "trino_cloud_aws"."ec2"."instances" WHERE instance_id = '${key}' AND state_name <> 'terminated'
   backend_container:
     type: generic
     image: docker.io/motoserver/moto:latest
     network_alias: moto
     wait_port: 5000
     init_commands:
-      - ["python3", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:5000/verify-bucket', method='PUT')).read()"]
+      - ["python3", "-c", "import boto3; ec2 = boto3.client('ec2', endpoint_url='http://127.0.0.1:5000', region_name='us-east-1', aws_access_key_id='test', aws_secret_access_key='test'); ec2.run_instances(ImageId='ami-12345678', MinCount=1, MaxCount=1, InstanceType='t3.micro', TagSpecifications=[{'ResourceType': 'instance', 'Tags': [{'Key': 'Name', 'Value': 'seed-instance'}]}])"]
