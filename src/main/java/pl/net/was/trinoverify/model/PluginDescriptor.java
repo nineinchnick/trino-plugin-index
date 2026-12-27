@@ -130,6 +130,7 @@ public record PluginDescriptor(
             @JsonProperty("sample_filter_column") String sampleFilterColumn,
             @JsonProperty("sample_filter_literal") String sampleFilterLiteral,
             @JsonProperty("sample_ptf_query") String samplePtfQuery,
+            @JsonProperty("dml_probe") DmlProbeConfig dmlProbe,
             @JsonProperty("expected_function_names") List<String> expectedFunctionNames,
             @JsonProperty("expected_groups") List<String> expectedGroups,
             @JsonProperty("access_control_denied_query") String accessControlDeniedQuery,
@@ -156,6 +157,7 @@ public record PluginDescriptor(
                     && sampleFilterColumn == null
                     && sampleFilterLiteral == null
                     && samplePtfQuery == null
+                    && dmlProbe == null
                     && expectedFunctionNames == null
                     && expectedGroups == null
                     && accessControlDeniedQuery == null
@@ -164,6 +166,17 @@ public record PluginDescriptor(
                     && backendContainer == null;
         }
     }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record DmlProbeConfig(
+            @JsonProperty("insert_sql") String insertSql,
+            @JsonProperty("verify_insert_sql") String verifyInsertSql,
+            @JsonProperty("capture_key_sql") String captureKeySql,
+            @JsonProperty("update_sql") String updateSql,
+            @JsonProperty("verify_update_sql") String verifyUpdateSql,
+            @JsonProperty("expected_update_value") String expectedUpdateValue,
+            @JsonProperty("delete_sql") String deleteSql,
+            @JsonProperty("verify_delete_sql") String verifyDeleteSql) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record BackendContainerConfig(

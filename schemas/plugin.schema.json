@@ -140,6 +140,20 @@
         "sample_filter_column": { "type": "string" },
         "sample_filter_literal": { "type": "string" },
         "sample_ptf_query": { "type": "string" },
+        "dml_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "insert_sql": { "type": "string", "minLength": 1 },
+            "verify_insert_sql": { "type": "string", "minLength": 1 },
+            "capture_key_sql": { "type": "string", "minLength": 1 },
+            "update_sql": { "type": "string", "minLength": 1 },
+            "verify_update_sql": { "type": "string", "minLength": 1 },
+            "expected_update_value": { "type": "string" },
+            "delete_sql": { "type": "string", "minLength": 1 },
+            "verify_delete_sql": { "type": "string", "minLength": 1 }
+          }
+        },
         "expected_function_names": {
           "type": "array",
           "items": { "type": "string" }

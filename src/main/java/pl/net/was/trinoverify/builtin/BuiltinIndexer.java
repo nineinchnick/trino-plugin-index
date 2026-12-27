@@ -462,7 +462,7 @@ public final class BuiltinIndexer
             if (expectedFunctions == null || expectedFunctions.isEmpty()) {
                 return null;
             }
-            return new VerifyConfig(null, null, null, null, null, null, null, expectedFunctions, null, null, null, null, null);
+            return new VerifyConfig(null, null, null, null, null, null, null, null, expectedFunctions, null, null, null, null, null);
         }
         VerifyConfig merged = new VerifyConfig(
                 existing.catalogProperties(),
@@ -472,6 +472,7 @@ public final class BuiltinIndexer
                 existing.sampleFilterColumn(),
                 existing.sampleFilterLiteral(),
                 existing.samplePtfQuery(),
+                existing.dmlProbe(),
                 expectedFunctions,
                 existing.expectedGroups(),
                 existing.accessControlDeniedQuery(),
