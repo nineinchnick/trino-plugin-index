@@ -1,12 +1,12 @@
 # Trino Plugin Compatibility Matrix
 
-Generated at `2026-12-27T22:13:36.806336920Z` for 68 plugins.
+Generated at `2026-12-27T22:58:25.619084506Z` for 68 plugins.
 For interactive filtering, Trino version lookup, and per-type caveats,
 open `docs/index.html`.
 
 | Plugin                           | Plugin Types                  | Source      | Version      | Trino | Tier      | Read    | Filter  | DML     | DDL     | Complex Types | Auth                                       |
 | -------------------------------- | ----------------------------- | ----------- | ------------ | ----- | --------- | ------- | ------- | ------- | ------- | ------------- | ------------------------------------------ |
-| AI Functions                     | connector                     | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | ?             | Token / API Key                            |
+| AI Functions                     | connector                     | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key                            |
 | Alluxio Blob Cache               | blob-cache                    | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Amazon Redshift                  | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, AWS Credentials / IAM |
 | Apache Cassandra                 | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
@@ -16,7 +16,7 @@ open `docs/index.html`.
 | Apache Hudi                      | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Azure AD / Entra ID, OAuth2                |
 | Apache Iceberg                   | connector, functions          | builtin     | 484          | 484   | container | full    | no      | full    | full    | full          | Azure AD / Entra ID, OAuth2                |
 | Apache Ignite                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
-| Apache Kafka                     | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | no      | ?             | Username / Password, mTLS                  |
+| Apache Kafka                     | connector                     | builtin     | 484          | 484   | container | full    | no      | no      | no      | partial       | Username / Password, mTLS                  |
 | Apache Pinot                     | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Username / Password, mTLS                  |
 | Apache Ranger                    | access-control                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Black Hole                       | connector                     | builtin     | 484          | 484   | container | n/a     | n/a     | no      | partial | partial       | -                                          |
@@ -31,29 +31,29 @@ open `docs/index.html`.
 | Geospatial Functions             | functions, types              | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Google BigQuery                  | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Cloud IAM, Username / Password             |
 | Google Sheets                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | partial | n/a     | ?             | Cloud IAM                                  |
-| Grafana Loki                     | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | n/a     | n/a     | ?             | -                                          |
+| Grafana Loki                     | connector                     | builtin     | 484          | 484   | container | partial | no      | n/a     | n/a     | n/a           | -                                          |
 | HDFS Exchange Manager            | exchange-manager              | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | HTTP Event Listener              | event-listener                | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | IBM i Db2 (JTOpen)               | connector                     | third-party | 483          | 483   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
 | JMX                              | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | -                                          |
-| Kafka Event Listener             | event-listener                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
-| Lakehouse                        | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Azure AD / Entra ID, OAuth2                |
+| Kafka Event Listener             | event-listener                | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
+| Lakehouse                        | connector                     | builtin     | 484          | 484   | emulator  | full    | no      | full    | full    | full          | Azure AD / Entra ID, OAuth2                |
 | Lance                            | connector                     | third-party | v0.4.1       | 476   | container | full    | full    | full    | partial | partial       | -                                          |
-| LDAP Group Provider              | group-provider                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | LDAP                                       |
+| LDAP Group Provider              | group-provider                | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | LDAP                                       |
 | MariaDB                          | connector                     | builtin     | 484          | 484   | container | full    | full    | partial | full    | no            | Username / Password, mTLS                  |
 | Memory                           | connector                     | builtin     | 484          | 484   | container | full    | no      | partial | partial | full          | -                                          |
 | Memory Blob Cache                | blob-cache                    | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Ml                               | functions, types              | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | MongoDB                          | connector, functions, types   | builtin     | 484          | 484   | container | full    | full    | partial | partial | full          | mTLS                                       |
 | MySQL                            | connector                     | builtin     | 484          | 484   | container | full    | full    | partial | full    | no            | Username / Password, mTLS                  |
-| MySQL Event Listener             | event-listener                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
+| MySQL Event Listener             | event-listener                | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | OPA System Access Control (Rego) | access-control                | third-party | v0.1.0       | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | Username / Password, TLS                   |
 | Open Policy Agent (OPA)          | access-control                | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | Cloud IAM                                  |
-| OpenLineage Event Listener       | event-listener                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key                            |
+| OpenLineage Event Listener       | event-listener                | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key                            |
 | OpenSearch                       | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Username / Password, AWS Credentials / IAM |
 | Oracle                           | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
 | Password Authenticators          | authenticator, group-provider | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | LDAP                                       |
-| PostgreSQL                       | connector                     | builtin     | 484          | 484   | container | full    | full    | partial | full    | no            | Username / Password, mTLS                  |
+| PostgreSQL                       | connector                     | builtin     | 484          | 484   | container | full    | full    | full    | full    | no            | Username / Password, mTLS                  |
 | Prometheus                       | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | partial       | Username / Password, Token / API Key       |
 | Python Functions                 | language-function-engine      | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Redis                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | Username / Password, mTLS                  |

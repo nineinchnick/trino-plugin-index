@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:42:08.579753647Z",
+  "generated_at" : "2026-12-27T22:58:05.936661754Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -169,7 +169,7 @@
       "name" : "write.parallelism",
       "description" : "Maximum number of parallel write tasks"
     } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete" ]
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete", "getTableStatistics" ]
   },
   "auth_methods" : [ "Username / Password", "mTLS" ],
   "capabilities" : {
@@ -193,6 +193,11 @@
       "state" : "partial",
       "profile" : "dml-ddl",
       "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dynamic_filtering" : {
+      "state" : "unsupported",
+      "profile" : "relational",
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
@@ -233,6 +238,21 @@
       "profile" : "functions",
       "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
+    },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "unsupported",

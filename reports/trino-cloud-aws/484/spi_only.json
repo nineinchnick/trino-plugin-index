@@ -8,11 +8,11 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T16:04:42.826249808Z",
+  "generated_at" : "2026-12-27T22:56:57.230228410Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "submitted_by" : "github-actions[bot]"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -109,8 +109,8 @@
       "profile" : "relational"
     },
     "complex_types" : {
-      "state" : "unknown",
-      "profile" : "relational"
+      "state" : "full",
+      "evidence" : "Declared in plugin.yaml"
     },
     "ddl" : {
       "state" : "na",
@@ -121,6 +121,10 @@
       "state" : "partial",
       "caveats" : [ "Resource-dependent INSERT / MERGE / DELETE support; can be disabled with aws.read-only=true" ],
       "evidence" : "Declared in plugin.yaml"
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
     },
     "filter_pushdown" : {
       "state" : "partial",
@@ -155,6 +159,20 @@
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "na",

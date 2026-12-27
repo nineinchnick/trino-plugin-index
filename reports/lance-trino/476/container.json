@@ -8,9 +8,9 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:13:04.033202106Z",
+  "generated_at" : "2026-12-27T22:51:02.012380726Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
   },
   "spi_compatibility" : {
@@ -95,7 +95,7 @@
       "name" : "lance.write_batch_size",
       "description" : "Number of rows to batch before writing to Arrow"
     } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable" ]
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "getTableStatistics" ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -113,13 +113,18 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "ALTER TABLE unsupported: ALTER TABLE ADD/RENAME/DROP COLUMN unsupported", "CREATE/DROP SCHEMA unsupported: Query failed (#20261227_221254_00063_e9v5e): This connector does not support creating schemas" ],
+      "caveats" : [ "ALTER TABLE unsupported: ALTER TABLE ADD/RENAME/DROP COLUMN unsupported", "CREATE/DROP SCHEMA unsupported: Query failed (#20261227_225050_00074_sa23e): This connector does not support creating schemas" ],
       "evidence" : "CREATE TABLE verified with partial DDL support"
     },
     "dml_write" : {
       "state" : "full",
       "profile" : "dml-ddl",
       "evidence" : "Verified INSERT, DELETE, UPDATE, MERGE row mutations"
+    },
+    "dynamic_filtering" : {
+      "state" : "full",
+      "profile" : "relational",
+      "evidence" : "Dynamic filter pushed into TableScan"
     },
     "filter_pushdown" : {
       "state" : "full",
@@ -149,16 +154,32 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_37b0d6c91475\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_ffe9327d3db2\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
     },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "SHOW STATS returned statistics; ANALYZE unsupported or unverified" ],
+      "evidence" : "SHOW STATS returned row_count=2.0"
+    },
+    "time_travel" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "Verified FOR TIMESTAMP AS OF time-travel query (1 row(s))"
+    },
+    "transactions" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "Query failed (#20261227_225049_00063_sa23e): Catalog only supports writes using autocommit: lance_trino"
+    },
     "views_mv" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_221301_00146_e9v5e): This connector does not support creating views"
+      "evidence" : "Query failed (#20261227_225059_00157_sa23e): This connector does not support creating views"
     }
   },
   "type_mappings" : [ {
@@ -193,12 +214,12 @@
     "trino_type" : "DECIMAL(10, 2)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221256_00092_e9v5e): Unsupported Trino type for Arrow conversion: decimal(10,2)" ]
+    "caveats" : [ "Query failed (#20261227_225052_00103_sa23e): Unsupported Trino type for Arrow conversion: decimal(10,2)" ]
   }, {
     "trino_type" : "DECIMAL(38, 10)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221256_00093_e9v5e): Unsupported Trino type for Arrow conversion: decimal(38,10)" ]
+    "caveats" : [ "Query failed (#20261227_225052_00104_sa23e): Unsupported Trino type for Arrow conversion: decimal(38,10)" ]
   }, {
     "trino_type" : "VARCHAR",
     "direction" : "roundtrip",
@@ -207,7 +228,7 @@
     "trino_type" : "CHAR(5)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221256_00098_e9v5e): Unsupported Trino type for Arrow conversion: char(5)" ]
+    "caveats" : [ "Query failed (#20261227_225053_00109_sa23e): Unsupported Trino type for Arrow conversion: char(5)" ]
   }, {
     "trino_type" : "VARBINARY",
     "direction" : "roundtrip",
@@ -220,12 +241,12 @@
     "trino_type" : "TIME(3)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221257_00107_e9v5e): Unsupported Trino type for Arrow conversion: time(3)" ]
+    "caveats" : [ "Query failed (#20261227_225054_00118_sa23e): Unsupported Trino type for Arrow conversion: time(3)" ]
   }, {
     "trino_type" : "TIME(3) WITH TIME ZONE",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221257_00108_e9v5e): Unsupported Trino type for Arrow conversion: time(3) with time zone" ]
+    "caveats" : [ "Query failed (#20261227_225054_00119_sa23e): Unsupported Trino type for Arrow conversion: time(3) with time zone" ]
   }, {
     "trino_type" : "TIMESTAMP(0)",
     "direction" : "roundtrip",
@@ -254,22 +275,22 @@
     "trino_type" : "INTERVAL YEAR TO MONTH",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221259_00125_e9v5e): Unsupported Trino type for Arrow conversion: interval year to month" ]
+    "caveats" : [ "Query failed (#20261227_225056_00136_sa23e): Unsupported Trino type for Arrow conversion: interval year to month" ]
   }, {
     "trino_type" : "INTERVAL DAY TO SECOND",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221259_00126_e9v5e): Unsupported Trino type for Arrow conversion: interval day to second" ]
+    "caveats" : [ "Query failed (#20261227_225056_00137_sa23e): Unsupported Trino type for Arrow conversion: interval day to second" ]
   }, {
     "trino_type" : "JSON",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221259_00127_e9v5e): Unsupported Trino type for Arrow conversion: json" ]
+    "caveats" : [ "Query failed (#20261227_225056_00138_sa23e): Unsupported Trino type for Arrow conversion: json" ]
   }, {
     "trino_type" : "IPADDRESS",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221259_00128_e9v5e): Unsupported Trino type for Arrow conversion: ipaddress" ]
+    "caveats" : [ "Query failed (#20261227_225057_00139_sa23e): Unsupported Trino type for Arrow conversion: ipaddress" ]
   }, {
     "trino_type" : "ARRAY(INTEGER)",
     "direction" : "roundtrip",
@@ -278,12 +299,12 @@
     "trino_type" : "MAP(VARCHAR, INTEGER)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221259_00133_e9v5e): Unsupported Trino type for Arrow conversion: map(varchar, integer)" ]
+    "caveats" : [ "Query failed (#20261227_225057_00144_sa23e): Unsupported Trino type for Arrow conversion: map(varchar, integer)" ]
   }, {
     "trino_type" : "ROW(a INTEGER, b VARCHAR)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221300_00135_e9v5e): ROW type write is not yet implemented" ]
+    "caveats" : [ "Query failed (#20261227_225058_00146_sa23e): ROW type write is not yet implemented" ]
   }, {
     "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
     "direction" : "roundtrip",
@@ -293,324 +314,354 @@
     "trino_type" : "UUID",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_221300_00141_e9v5e): Unsupported Trino type for Arrow conversion: uuid" ]
+    "caveats" : [ "Query failed (#20261227_225058_00152_sa23e): Unsupported Trino type for Arrow conversion: uuid" ]
   } ],
   "checks" : [ {
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 186,
+    "duration_ms" : 206,
     "detail" : "Found catalog lance_trino"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 97,
+    "duration_ms" : 100,
     "detail" : "1 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 141,
+    "duration_ms" : 133,
     "detail" : "0 table(s) in default"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 188,
+    "duration_ms" : 164,
     "detail" : "Created temporary table"
   }, {
     "id" : "dml_ddl.insert",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 337,
+    "duration_ms" : 369,
     "detail" : "Inserted and verified 2 rows"
   }, {
     "id" : "dml_ddl.delete",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 799,
+    "duration_ms" : 793,
     "detail" : "Deleted row and verified remaining count"
   }, {
     "id" : "dml_ddl.update",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 289,
+    "duration_ms" : 287,
     "detail" : "Updated row and verified value"
   }, {
     "id" : "dml_ddl.merge",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 505,
+    "duration_ms" : 489,
     "detail" : "Merged matched update and unmatched insert rows"
+  }, {
+    "id" : "dml_ddl.analyze",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 27,
+    "detail" : "Query failed (#20261227_225049_00060_sa23e): This connector does not support analyze"
+  }, {
+    "id" : "dml_ddl.transactions",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 204,
+    "detail" : "Query failed (#20261227_225049_00063_sa23e): Catalog only supports writes using autocommit: lance_trino"
   }, {
     "id" : "dml_ddl.alter_table",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 160,
+    "duration_ms" : 169,
     "detail" : "ALTER TABLE ADD/RENAME/DROP COLUMN unsupported"
   }, {
     "id" : "dml_ddl.truncate",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 322,
+    "duration_ms" : 331,
     "detail" : "Verified TRUNCATE TABLE"
   }, {
     "id" : "dml_ddl.create_schema",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 9,
-    "detail" : "Query failed (#20261227_221254_00063_e9v5e): This connector does not support creating schemas"
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_225050_00074_sa23e): This connector does not support creating schemas"
   }, {
     "id" : "types.boolean",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 305,
+    "duration_ms" : 315,
     "detail" : "returned boolean"
   }, {
     "id" : "types.tinyint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 296,
+    "duration_ms" : 311,
     "detail" : "returned tinyint"
   }, {
     "id" : "types.smallint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 317,
+    "duration_ms" : 311,
     "detail" : "returned smallint"
   }, {
     "id" : "types.integer",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 298,
+    "duration_ms" : 300,
     "detail" : "returned integer"
   }, {
     "id" : "types.bigint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 288,
+    "duration_ms" : 333,
     "detail" : "returned bigint"
   }, {
     "id" : "types.real",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 324,
+    "duration_ms" : 363,
     "detail" : "returned real"
   }, {
     "id" : "types.double",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 283,
+    "duration_ms" : 373,
     "detail" : "returned double"
   }, {
     "id" : "types.decimal",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 56,
-    "detail" : "Query failed (#20261227_221256_00092_e9v5e): Unsupported Trino type for Arrow conversion: decimal(10,2)"
+    "duration_ms" : 91,
+    "detail" : "Query failed (#20261227_225052_00103_sa23e): Unsupported Trino type for Arrow conversion: decimal(10,2)"
   }, {
     "id" : "types.decimal_38",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 61,
-    "detail" : "Query failed (#20261227_221256_00093_e9v5e): Unsupported Trino type for Arrow conversion: decimal(38,10)"
+    "duration_ms" : 84,
+    "detail" : "Query failed (#20261227_225052_00104_sa23e): Unsupported Trino type for Arrow conversion: decimal(38,10)"
   }, {
     "id" : "types.varchar",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 310,
+    "duration_ms" : 392,
     "detail" : "returned varchar"
   }, {
     "id" : "types.char",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 69,
-    "detail" : "Query failed (#20261227_221256_00098_e9v5e): Unsupported Trino type for Arrow conversion: char(5)"
+    "duration_ms" : 102,
+    "detail" : "Query failed (#20261227_225053_00109_sa23e): Unsupported Trino type for Arrow conversion: char(5)"
   }, {
     "id" : "types.varbinary",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 303,
+    "duration_ms" : 429,
     "detail" : "returned varbinary"
   }, {
     "id" : "types.date",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 340,
+    "duration_ms" : 470,
     "detail" : "returned date"
   }, {
     "id" : "types.time",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 76,
-    "detail" : "Query failed (#20261227_221257_00107_e9v5e): Unsupported Trino type for Arrow conversion: time(3)"
+    "duration_ms" : 106,
+    "detail" : "Query failed (#20261227_225054_00118_sa23e): Unsupported Trino type for Arrow conversion: time(3)"
   }, {
     "id" : "types.timetz_3",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 83,
-    "detail" : "Query failed (#20261227_221257_00108_e9v5e): Unsupported Trino type for Arrow conversion: time(3) with time zone"
+    "duration_ms" : 108,
+    "detail" : "Query failed (#20261227_225054_00119_sa23e): Unsupported Trino type for Arrow conversion: time(3) with time zone"
   }, {
     "id" : "types.timestamp_0",
     "profile" : "relational",
     "state" : "broken_upstream",
-    "duration_ms" : 351,
+    "duration_ms" : 443,
     "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
     "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
   }, {
     "id" : "types.timestamp_3",
     "profile" : "relational",
     "state" : "broken_upstream",
-    "duration_ms" : 265,
+    "duration_ms" : 344,
     "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
     "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
   }, {
     "id" : "types.timestamp_6",
     "profile" : "relational",
     "state" : "broken_upstream",
-    "duration_ms" : 246,
+    "duration_ms" : 371,
     "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
     "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
   }, {
     "id" : "types.timestamp_9",
     "profile" : "relational",
     "state" : "broken_upstream",
-    "duration_ms" : 258,
+    "duration_ms" : 371,
     "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
     "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
   }, {
     "id" : "types.timestamptz_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 319,
+    "duration_ms" : 472,
     "detail" : "returned timestamp(3) with time zone"
   }, {
     "id" : "types.interval_ym",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 82,
-    "detail" : "Query failed (#20261227_221259_00125_e9v5e): Unsupported Trino type for Arrow conversion: interval year to month"
+    "duration_ms" : 113,
+    "detail" : "Query failed (#20261227_225056_00136_sa23e): Unsupported Trino type for Arrow conversion: interval year to month"
   }, {
     "id" : "types.interval_ds",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 86,
-    "detail" : "Query failed (#20261227_221259_00126_e9v5e): Unsupported Trino type for Arrow conversion: interval day to second"
+    "duration_ms" : 141,
+    "detail" : "Query failed (#20261227_225056_00137_sa23e): Unsupported Trino type for Arrow conversion: interval day to second"
   }, {
     "id" : "types.json",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 97,
-    "detail" : "Query failed (#20261227_221259_00127_e9v5e): Unsupported Trino type for Arrow conversion: json"
+    "duration_ms" : 142,
+    "detail" : "Query failed (#20261227_225056_00138_sa23e): Unsupported Trino type for Arrow conversion: json"
   }, {
     "id" : "types.ipaddress",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 93,
-    "detail" : "Query failed (#20261227_221259_00128_e9v5e): Unsupported Trino type for Arrow conversion: ipaddress"
+    "duration_ms" : 147,
+    "detail" : "Query failed (#20261227_225057_00139_sa23e): Unsupported Trino type for Arrow conversion: ipaddress"
   }, {
     "id" : "types.array",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 371,
+    "duration_ms" : 536,
     "detail" : "returned array(integer)"
   }, {
     "id" : "types.map",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 100,
-    "detail" : "Query failed (#20261227_221259_00133_e9v5e): Unsupported Trino type for Arrow conversion: map(varchar, integer)"
+    "duration_ms" : 153,
+    "detail" : "Query failed (#20261227_225057_00144_sa23e): Unsupported Trino type for Arrow conversion: map(varchar, integer)"
   }, {
     "id" : "types.row",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 313,
-    "detail" : "Query failed (#20261227_221300_00135_e9v5e): ROW type write is not yet implemented"
+    "duration_ms" : 469,
+    "detail" : "Query failed (#20261227_225058_00146_sa23e): ROW type write is not yet implemented"
   }, {
     "id" : "types.nested_complex",
     "profile" : "relational",
     "state" : "partial",
-    "duration_ms" : 445,
+    "duration_ms" : 458,
     "detail" : "returned array(row(id integer,name varchar)) ([null])",
     "caveats" : [ "Value changed across round-trip: returned [null]" ]
   }, {
     "id" : "types.uuid",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 108,
-    "detail" : "Query failed (#20261227_221300_00141_e9v5e): Unsupported Trino type for Arrow conversion: uuid"
+    "duration_ms" : 118,
+    "detail" : "Query failed (#20261227_225058_00152_sa23e): Unsupported Trino type for Arrow conversion: uuid"
   }, {
     "id" : "types.null_roundtrip",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 410,
+    "duration_ms" : 473,
     "detail" : "Verified NULL value round-trip"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 46,
-    "detail" : "Query failed (#20261227_221301_00146_e9v5e): This connector does not support creating views"
+    "duration_ms" : 48,
+    "detail" : "Query failed (#20261227_225059_00157_sa23e): This connector does not support creating views"
   }, {
     "id" : "dml_ddl.create_materialized_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
     "duration_ms" : 8,
-    "detail" : "Query failed (#20261227_221301_00147_e9v5e): This connector does not support creating materialized views"
+    "detail" : "Query failed (#20261227_225059_00158_sa23e): This connector does not support creating materialized views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 67,
+    "duration_ms" : 74,
     "detail" : "2 row(s)"
+  }, {
+    "id" : "readonly.table_statistics",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 80,
+    "detail" : "SHOW STATS returned row_count=2.0"
+  }, {
+    "id" : "readonly.time_travel",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 132,
+    "detail" : "Verified FOR TIMESTAMP AS OF time-travel query (1 row(s))"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 71,
+    "duration_ms" : 80,
     "detail" : "TableScan projected only id"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 143,
+    "duration_ms" : 159,
     "detail" : "Filter absorbed into TableScan"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "partial",
-    "duration_ms" : 66,
+    "duration_ms" : 68,
     "detail" : "Limit pushed to connector with residual Trino Limit"
   }, {
     "id" : "relational.topn_pushdown",
     "profile" : "relational",
     "state" : "partial",
-    "duration_ms" : 65,
+    "duration_ms" : 73,
     "detail" : "TopN partially pushed to connector with residual Trino TopN"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 63,
+    "duration_ms" : 62,
     "detail" : "Aggregation pushed down into TableScan"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 151,
+    "duration_ms" : 164,
     "detail" : "Join evaluated in Trino"
+  }, {
+    "id" : "relational.dynamic_filtering",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 117,
+    "detail" : "Dynamic filter pushed into TableScan"
   }, {
     "id" : "fte.read",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 191,
+    "duration_ms" : 193,
     "detail" : "Task-level FTE SELECT returned 2 row(s)"
   }, {
     "id" : "fte.write",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 370,
+    "duration_ms" : 371,
     "detail" : "Task-level FTE CTAS verified"
   } ]
 }

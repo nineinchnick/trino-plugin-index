@@ -29,5 +29,28 @@ auth_methods:
 - Username / Password
 - AWS Credentials / IAM
 external_test_dependency:
-  kind: container
-  backend: Testcontainers / local service
+  kind: emulator
+  backend: S3 object storage + file Hive metastore
+  emulator: Moto S3 emulator
+verify_config:
+  catalog_properties:
+    connector.name: lakehouse
+    hive.metastore: file
+    hive.metastore.catalog.dir: "s3://lakehouse-warehouse/"
+    fs.s3.enabled: "true"
+    s3.endpoint: http://moto:5000
+    s3.region: us-east-1
+    s3.aws-access-key: test
+    s3.aws-secret-key: test
+    s3.path-style-access: "true"
+  scratch_schema: verify_db
+  sample_schema: verify_db
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  backend_container:
+    type: generic
+    image: docker.io/motoserver/moto:5.2.7
+    network_alias: moto
+    wait_port: 5000
+    init_commands:
+      - ["python3", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:5000/lakehouse-warehouse', method='PUT')).read()"]

@@ -25,3 +25,10 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process / embedded
+verify_config:
+  catalog_properties:
+    connector.name: faker
+  scratch_schema: default
+  sample_schema: default
+  sample_filter_column: id
+  sample_filter_literal: "2"

@@ -8,11 +8,10 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:09:08.056647986Z",
+  "generated_at" : "2026-12-27T22:46:47.072797560Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "runner" : "cli"
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -32,6 +31,10 @@
       "state" : "na",
       "profile" : "dml-ddl"
     },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
     "filter_pushdown" : {
       "state" : "unsupported",
       "profile" : "readonly",
@@ -40,7 +43,7 @@
     "fte" : {
       "state" : "full",
       "profile" : "fte",
-      "evidence" : "Task-level FTE read verified (retry_policy=TASK)"
+      "evidence" : "Task-level FTE read verified on read-only connector (retry_policy=TASK)"
     },
     "join_pushdown" : {
       "state" : "na",
@@ -65,6 +68,20 @@
       "state" : "na",
       "profile" : "functions"
     },
+    "table_statistics" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "SHOW STATS returned row_count=2.0, 31 column(s) with stats"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "Query failed (#20261227_224645_00048_jsfme): This connector does not support versioned tables"
+    },
+    "transactions" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
     "views_mv" : {
       "state" : "na",
       "profile" : "dml-ddl"
@@ -74,13 +91,13 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 310,
+    "duration_ms" : 324,
     "detail" : "Found catalog tpcds"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 203,
+    "duration_ms" : 124,
     "detail" : "10 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
@@ -92,43 +109,55 @@
     "id" : "lifecycle.describe_table",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 310,
+    "duration_ms" : 226,
     "detail" : "31 column(s)"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 320,
+    "duration_ms" : 306,
     "detail" : "2 row(s)"
+  }, {
+    "id" : "readonly.table_statistics",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 343,
+    "detail" : "SHOW STATS returned row_count=2.0, 31 column(s) with stats"
+  }, {
+    "id" : "readonly.time_travel",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 81,
+    "detail" : "Query failed (#20261227_224645_00048_jsfme): This connector does not support versioned tables"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 162,
+    "duration_ms" : 77,
     "detail" : "TableScan projected only cc_call_center_sk"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "unsupported",
-    "duration_ms" : 253,
+    "duration_ms" : 205,
     "detail" : "Filter evaluated in Trino (not pushed down)"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 113,
+    "duration_ms" : 71,
     "detail" : "LIMIT evaluated in Trino"
   }, {
     "id" : "relational.topn_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 88,
+    "duration_ms" : 77,
     "detail" : "TopN evaluated in Trino"
   }, {
     "id" : "fte.read",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 323,
+    "duration_ms" : 255,
     "detail" : "Task-level FTE SELECT returned 2 row(s)"
   } ]
 }

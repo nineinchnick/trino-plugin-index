@@ -8,11 +8,11 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T16:04:43.278984688Z",
+  "generated_at" : "2026-12-27T22:56:57.640073277Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "submitted_by" : "github-actions[bot]"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -105,6 +105,10 @@
       "state" : "na",
       "profile" : "dml-ddl"
     },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
@@ -137,6 +141,20 @@
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "na",

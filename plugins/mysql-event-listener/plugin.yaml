@@ -20,4 +20,27 @@ artifact:
 auth_methods: []
 external_test_dependency:
   kind: container
-  backend: External service / Testcontainers
+  backend: MySQL 8.4 container
+verify_config:
+  trino_config_files:
+    event-listener.properties: |
+      event-listener.name=mysql
+      mysql-event-listener.db.url=jdbc:mysql://mysql:3306/trino_events?user=root&password=trino
+  event_listener_verify_command:
+    - mysql
+    - -uroot
+    - -ptrino
+    - -N
+    - -e
+    - "SELECT query FROM trino_events.trino_queries WHERE query LIKE '%trino_verify_event_probe%' LIMIT 1"
+  event_listener_expected_output: trino_verify_event_probe
+  backend_container:
+    type: generic
+    image: docker.io/library/mysql:8.4
+    network_alias: mysql
+    wait_port: 3306
+    env:
+      MYSQL_ROOT_PASSWORD: trino
+      MYSQL_DATABASE: trino_events
+    init_commands:
+      - ["sh", "-c", "for i in $(seq 1 30); do mysqladmin ping -h 127.0.0.1 -uroot -ptrino --silent && break; sleep 1; done"]

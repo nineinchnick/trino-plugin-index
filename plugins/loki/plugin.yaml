@@ -25,4 +25,21 @@ artifact:
 auth_methods: []
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: Grafana Loki 3.2 container
+verify_config:
+  catalog_properties:
+    connector.name: loki
+    loki.uri: http://loki:3100
+  sample_ptf_query: >-
+    SELECT count(*) FROM TABLE(loki.system.query_range(
+      '{job="trino-verify"}',
+      current_timestamp - INTERVAL '5' MINUTE,
+      current_timestamp
+    ))
+  backend_container:
+    type: generic
+    image: docker.io/grafana/loki:3.2.0
+    network_alias: loki
+    wait_port: 3100
+    wait_http: /ready
+    wait_http_body_contains: ready

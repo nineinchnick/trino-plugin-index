@@ -1,0 +1,219 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "kafka",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "backend_version" : "docker.io/redpandadata/redpanda:v24.3.12",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T22:48:36.609124151Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "runner" : "cli"
+  },
+  "auth_methods" : [ "Username / Password", "mTLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "ARRAY not present on sample table default.events", "ROW not present on sample table default.events" ],
+      "evidence" : "Verified complex type columns on default.events"
+    },
+    "ddl" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "Query failed (#20261227_224829_00061_qsjyv): This connector does not support creating tables"
+    },
+    "dml_write" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "caveats" : [ "No DML write probes executed" ]
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "filter_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "Filter evaluated in Trino (not pushed down)"
+    },
+    "fte" : {
+      "state" : "full",
+      "profile" : "fte",
+      "evidence" : "Task-level FTE read verified on read-only connector (retry_policy=TASK)"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "LIMIT evaluated in Trino"
+    },
+    "projection_pushdown" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "TableScan projected only id"
+    },
+    "read" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "SELECT * FROM \"kafka\".\"default\".\"events\" LIMIT 5"
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SHOW STATS returned only NULL statistics"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "Query failed (#20261227_224831_00066_qsjyv): This connector does not support versioned tables"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl",
+      "caveats" : [ "CREATE TABLE + INSERT required to probe multi-statement transactions" ]
+    },
+    "views_mv" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "Query failed (#20261227_224829_00062_qsjyv): This connector does not support creating views"
+    }
+  },
+  "type_mappings" : [ {
+    "trino_type" : "INTEGER",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "VARCHAR",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "BIGINT",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "BOOLEAN",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "TIMESTAMP(3)",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "MAP(VARCHAR,ARRAY(VARBINARY))",
+    "direction" : "read",
+    "state" : "full"
+  } ],
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 269,
+    "detail" : "Found catalog kafka"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 109,
+    "detail" : "1 schema(s)"
+  }, {
+    "id" : "lifecycle.show_tables",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 150,
+    "detail" : "1 table(s) in default"
+  }, {
+    "id" : "lifecycle.describe_table",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 206,
+    "detail" : "12 column(s)"
+  }, {
+    "id" : "dml_ddl.create_table",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_224829_00061_qsjyv): This connector does not support creating tables"
+  }, {
+    "id" : "dml_ddl.create_view",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 111,
+    "detail" : "Query failed (#20261227_224829_00062_qsjyv): This connector does not support creating views"
+  }, {
+    "id" : "dml_ddl.create_materialized_view",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 17,
+    "detail" : "Query failed (#20261227_224829_00063_qsjyv): This connector does not support creating materialized views"
+  }, {
+    "id" : "readonly.select_limit",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 1614,
+    "detail" : "3 row(s)"
+  }, {
+    "id" : "readonly.table_statistics",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 148,
+    "detail" : "SHOW STATS returned only NULL statistics"
+  }, {
+    "id" : "readonly.time_travel",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 80,
+    "detail" : "Query failed (#20261227_224831_00066_qsjyv): This connector does not support versioned tables"
+  }, {
+    "id" : "readonly.column_pruning",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 70,
+    "detail" : "TableScan projected only id"
+  }, {
+    "id" : "readonly.filter_pushdown",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 1187,
+    "detail" : "Filter evaluated in Trino (not pushed down)"
+  }, {
+    "id" : "relational.limit_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 58,
+    "detail" : "LIMIT evaluated in Trino"
+  }, {
+    "id" : "relational.topn_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 66,
+    "detail" : "TopN evaluated in Trino"
+  }, {
+    "id" : "types.map",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 116,
+    "detail" : "Read map(varchar,array(varbinary)) from events._headers"
+  }, {
+    "id" : "fte.read",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 1297,
+    "detail" : "Task-level FTE SELECT returned 3 row(s)"
+  } ]
+}

@@ -26,4 +26,48 @@ auth_methods:
 - mTLS
 external_test_dependency:
   kind: container
-  backend: Testcontainers / local service
+  backend: Redpanda Kafka-compatible broker container
+verify_config:
+  catalog_properties:
+    connector.name: kafka
+    kafka.nodes: redpanda:9092
+    kafka.table-names: default.events
+    kafka.table-description-dir: /etc/trino/kafka
+    kafka.hide-internal-columns: "false"
+  trino_config_files:
+    kafka/default.events.json: |
+      {
+        "tableName": "events",
+        "schemaName": "default",
+        "topicName": "events",
+        "message": {
+          "dataFormat": "json",
+          "fields": [
+            {"name": "id", "mapping": "id", "type": "INTEGER"},
+            {"name": "name", "mapping": "name", "type": "VARCHAR"}
+          ]
+        }
+      }
+  sample_schema: default
+  sample_table: events
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  backend_container:
+    type: generic
+    image: docker.io/redpandadata/redpanda:v24.3.12
+    network_alias: redpanda
+    wait_port: 9092
+    command:
+      - redpanda
+      - start
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --overprovisioned
+      - --kafka-addr
+      - internal://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092
+    init_commands:
+      - ["sh", "-c", "for i in $(seq 1 30); do rpk cluster info --brokers 127.0.0.1:9092 >/dev/null 2>&1 && break; sleep 1; done; rpk topic create events --brokers 127.0.0.1:9092 && printf '{\"id\":1,\"name\":\"alpha\"}\\n{\"id\":2,\"name\":\"beta\"}\\n{\"id\":3,\"name\":\"gamma\"}\\n' | rpk topic produce events --brokers 127.0.0.1:9092"]

@@ -22,4 +22,15 @@ external_test_dependency:
   kind: embedded
   backend: In-process
 verify_config:
-  blob_cache_verify_query: "SHOW TABLES FROM jmx.current LIKE '%memoryblobcache%'"
+  trino_config_files:
+    catalog/iceberg.properties: |
+      connector.name=iceberg
+      iceberg.catalog.type=testing_file_metastore
+      hive.metastore.catalog.dir=local:///iceberg-cache-warehouse
+      fs.local.enabled=true
+      local.location=/tmp
+  blob_cache_setup_sql:
+    - CREATE SCHEMA IF NOT EXISTS iceberg.cache_test
+    - CREATE TABLE iceberg.cache_test.cached_items AS SELECT id, 'value-' || CAST(id AS VARCHAR) AS val FROM UNNEST(sequence(1, 200)) AS u(id)
+  blob_cache_warmup_query: "SELECT count(*) FROM iceberg.cache_test.cached_items"
+  blob_cache_verify_query: "SELECT hitcount FROM jmx.current.\"io.trino.blob.cache.memory:name=memoryblobcache\""

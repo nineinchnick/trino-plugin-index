@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:41:26.159971714Z",
+  "generated_at" : "2026-12-27T22:57:27.486168564Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -42,7 +42,7 @@
       "name" : "faker.sequence-detection-enabled",
       "description" : "If true, when creating a table using existing data, columns with the number of distinct values close to\nthe number of rows are treated as sequences"
     } ],
-    "implemented_hooks" : [ "applyLimit", "beginCreateTable", "createSchema", "createTable", "createView" ]
+    "implemented_hooks" : [ "applyLimit", "beginCreateTable", "createSchema", "createTable", "createView", "getTableStatistics" ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -64,6 +64,10 @@
       "state" : "unsupported",
       "profile" : "dml-ddl",
       "evidence" : "SPI bytecode introspection"
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
     },
     "filter_pushdown" : {
       "state" : "unsupported",
@@ -97,6 +101,21 @@
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "partial",

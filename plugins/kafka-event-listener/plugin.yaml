@@ -20,4 +20,43 @@ artifact:
 auth_methods: []
 external_test_dependency:
   kind: container
-  backend: External service / Testcontainers
+  backend: Redpanda Kafka-compatible broker container
+verify_config:
+  trino_config_files:
+    event-listener.properties: |
+      event-listener.name=kafka
+      kafka-event-listener.broker-endpoints=redpanda:9092
+      kafka-event-listener.publish-created-event=false
+      kafka-event-listener.publish-completed-event=true
+      kafka-event-listener.completed-event.topic=trino-events
+  event_listener_verify_command:
+    - rpk
+    - topic
+    - consume
+    - trino-events
+    - --brokers
+    - 127.0.0.1:9092
+    - -o
+    - :end
+    - -f
+    - "%v\n"
+  event_listener_expected_output: trino_verify_event_probe
+  backend_container:
+    type: generic
+    image: docker.io/redpandadata/redpanda:v24.3.12
+    network_alias: redpanda
+    wait_port: 9092
+    command:
+      - redpanda
+      - start
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --overprovisioned
+      - --kafka-addr
+      - internal://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092
+    init_commands:
+      - ["sh", "-c", "for i in $(seq 1 30); do rpk cluster info --brokers 127.0.0.1:9092 >/dev/null 2>&1 && break; sleep 1; done; rpk topic create trino-events --brokers 127.0.0.1:9092"]

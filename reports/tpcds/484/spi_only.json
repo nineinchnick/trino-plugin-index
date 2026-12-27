@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:42:28.353204116Z",
+  "generated_at" : "2026-12-27T22:58:25.289493865Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -34,7 +34,7 @@
     }, {
       "name" : "tpcds.with-no-sexism"
     } ],
-    "implemented_hooks" : [ ]
+    "implemented_hooks" : [ "getTableStatistics" ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -53,6 +53,10 @@
     "dml_write" : {
       "state" : "na",
       "profile" : "dml-ddl"
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
     },
     "filter_pushdown" : {
       "state" : "unsupported",
@@ -84,6 +88,21 @@
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "na",

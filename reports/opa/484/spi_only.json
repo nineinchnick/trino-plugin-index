@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:42:05.342501219Z",
+  "generated_at" : "2026-12-27T22:58:02.926155837Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -77,6 +77,10 @@
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
     "filter_pushdown" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
@@ -102,6 +106,18 @@
       "caveats" : [ "Non-connector Trino plugin" ]
     },
     "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "transactions" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },
