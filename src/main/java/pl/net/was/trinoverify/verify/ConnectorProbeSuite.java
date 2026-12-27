@@ -260,15 +260,16 @@ final class ConnectorProbeSuite
                 capabilities.putIfAbsent("time_travel", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
             }
 
-            if (profiles.contains("relational") && !probeSchema.isBlank() && !probeTable.isBlank()) {
-                runRelationalProfile(connection, catalog, probeSchema, probeTable, probeColumns, quirks, checks, capabilities);
+            boolean probeRelational = profiles.contains("relational") || profiles.contains("readonly");
+            if (probeRelational && !probeSchema.isBlank() && !probeTable.isBlank()) {
+                runRelationalProfile(connection, catalog, probeSchema, probeTable, probeColumns, verifyConfig, quirks, checks, capabilities);
                 capabilities.putIfAbsent("complex_types", CapabilityResult.of(
                         SupportState.UNKNOWN,
                         "relational",
                         ImmutableList.of("No CREATE TABLE or complex-type sample columns available to probe"),
                         null));
             }
-            else if (!profiles.contains("relational")) {
+            else if (!probeRelational) {
                 for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types", "dynamic_filtering")) {
                     capabilities.putIfAbsent(key, CapabilityResult.of(SupportState.NA, "relational", null, null));
                 }
@@ -1094,6 +1095,7 @@ final class ConnectorProbeSuite
             String schema,
             String table,
             List<ColumnDefinition> columns,
+            VerifyConfig verifyConfig,
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks,
             Map<String, CapabilityResult> capabilities)
@@ -1113,7 +1115,14 @@ final class ConnectorProbeSuite
                 aggregationCheck.state(), "relational", aggregationCheck.caveats(), aggregationCheck.detail()));
 
         if (!columns.isEmpty()) {
-            String joinColumn = columns.getFirst().name();
+            String configuredFilterColumn = verifyConfig != null && verifyConfig.sampleFilterColumn() != null
+                    ? verifyConfig.sampleFilterColumn().trim()
+                    : "";
+            ColumnDefinition joinColumnDef = columns.stream()
+                    .filter(col -> !configuredFilterColumn.isBlank() && col.name().equalsIgnoreCase(configuredFilterColumn))
+                    .findFirst()
+                    .orElse(columns.getFirst());
+            String joinColumn = joinColumnDef.name();
             CheckResult joinCheck = executor.runObservedCheck(
                     "relational.join_pushdown",
                     "relational",
@@ -1127,7 +1136,7 @@ final class ConnectorProbeSuite
                     "relational.dynamic_filtering",
                     "relational",
                     quirks,
-                    () -> probeDynamicFiltering(connection, qualifiedTable, joinColumn));
+                    () -> probeDynamicFiltering(connection, catalog, qualifiedTable, joinColumnDef));
             checks.add(dynamicFilterCheck);
             capabilities.put("dynamic_filtering", CapabilityResult.of(
                     dynamicFilterCheck.state(), "relational", dynamicFilterCheck.caveats(), dynamicFilterCheck.detail()));
@@ -1140,14 +1149,56 @@ final class ConnectorProbeSuite
         }
     }
 
-    private Observed probeDynamicFiltering(Connection connection, String qualifiedTable, String joinColumn)
+    private Observed probeDynamicFiltering(Connection connection, String catalog, String qualifiedTable, ColumnDefinition joinColumn)
             throws SQLException
     {
-        String quoted = quoteIdentifier(joinColumn);
-        String sql = "SELECT a.%s FROM %s a JOIN (SELECT %s FROM %s LIMIT 1) b ON a.%s = b.%s"
-                .formatted(quoted, qualifiedTable, quoted, qualifiedTable, quoted, quoted);
-        PlanAnalysis analysis = VerificationRunner.analyzeExplainPlan(executor.explainJson(connection, sql), "dynamic_filter", "", "");
+        String quoted = quoteIdentifier(joinColumn.name());
+        String normalizedType = joinColumn.type().toLowerCase(Locale.ROOT);
+        String buildSubquery = buildDynamicFilterSubquery(catalog, normalizedType);
+        if (buildSubquery == null) {
+            String sql = "SELECT a.%s FROM %s a JOIN (SELECT %s FROM %s LIMIT 1) b ON a.%s = b.%s"
+                    .formatted(quoted, qualifiedTable, quoted, qualifiedTable, quoted, quoted);
+            PlanAnalysis analysis = VerificationRunner.analyzeExplainPlan(executor.explainJson(connection, sql), "dynamic_filter", "", "");
+            return new Observed(analysis.state(), analysis.detail());
+        }
+        String sql = "EXPLAIN ANALYZE SELECT a.%s FROM %s a JOIN (%s) b ON a.%s = b.k"
+                .formatted(quoted, qualifiedTable, buildSubquery, quoted);
+        QueryResult probeRowCheck = executor.executeQuery(connection, "SELECT %s FROM %s LIMIT 1".formatted(quoted, qualifiedTable), 1);
+        if (probeRowCheck.rows().isEmpty()) {
+            return new Observed(SupportState.INCONCLUSIVE, "Sample table is empty; cannot verify dynamic filter pruning");
+        }
+        QueryResult result = executor.executeQuery(connection, sql, 1);
+        String planText = result.rows().isEmpty() || result.rows().getFirst().isEmpty()
+                ? ""
+                : String.valueOf(result.rows().getFirst().getFirst());
+        PlanAnalysis analysis = VerificationRunner.analyzeDynamicFilterExecution(planText, catalog);
         return new Observed(analysis.state(), analysis.detail());
+    }
+
+    private static String buildDynamicFilterSubquery(String catalog, String normalizedType)
+    {
+        boolean useTpcds = "tpch".equalsIgnoreCase(catalog);
+        String sourceTable = useTpcds ? "tpcds.tiny.reason" : "tpch.tiny.nation";
+        String intExpr = useTpcds ? "r_reason_sk + 1000000" : "nationkey + 1000000";
+        String strExpr = useTpcds ? "concat('__trino_verify_no_match_', r_reason_id)" : "concat('__trino_verify_no_match_', name)";
+        if (normalizedType.equals("bigint") || normalizedType.equals("integer") || normalizedType.equals("int")) {
+            return "SELECT CAST(%s AS %s) AS k FROM %s LIMIT 1".formatted(intExpr, normalizedType, sourceTable);
+        }
+        if (normalizedType.equals("smallint")) {
+            String smallExpr = useTpcds ? "r_reason_sk + 30000" : "nationkey + 30000";
+            return "SELECT CAST(%s AS SMALLINT) AS k FROM %s LIMIT 1".formatted(smallExpr, sourceTable);
+        }
+        if (normalizedType.equals("tinyint")) {
+            String tinyExpr = useTpcds ? "r_reason_sk + 100" : "nationkey + 100";
+            return "SELECT CAST(%s AS TINYINT) AS k FROM %s LIMIT 1".formatted(tinyExpr, sourceTable);
+        }
+        if (normalizedType.equals("double") || normalizedType.equals("real")) {
+            return "SELECT CAST(%s AS %s) AS k FROM %s LIMIT 1".formatted(intExpr, normalizedType, sourceTable);
+        }
+        if (normalizedType.equals("varchar") || normalizedType.startsWith("varchar(")) {
+            return "SELECT CAST(%s AS %s) AS k FROM %s LIMIT 1".formatted(strExpr, normalizedType, sourceTable);
+        }
+        return null;
     }
 
     private Observed probeAggregationPushdown(Connection connection, String qualifiedTable)

@@ -869,11 +869,17 @@ public final class SpiAnalyzer
     {
         Set<String> hooks = new TreeSet<>();
         for (ClassSummary summary : bundle.classes().values()) {
-            if (!primaryJars.contains(summary.sourceJar()) || summary.interfaceType()) {
+            if (summary.interfaceType()) {
                 continue;
             }
             String internalName = summary.internalName();
             if (internalName.startsWith("io/trino/plugin/base/")) {
+                continue;
+            }
+            if (summary.metadataHooks().contains("dynamicFilter")) {
+                hooks.add("dynamicFilter");
+            }
+            if (!primaryJars.contains(summary.sourceJar())) {
                 continue;
             }
             if (!inheritsFrom(internalName, CONNECTOR_METADATA_INTERFACE, bundle.classes())) {
@@ -1224,8 +1230,10 @@ public final class SpiAnalyzer
                     String descriptor = invoke.type().stringValue();
                     boolean isStatic = invoke.opcode() == Opcode.INVOKESTATIC;
                     referencedClasses.add(owner);
-                    if (owner.equals("io/trino/spi/connector/DynamicFilter")
-                            && (name.equals("getCurrentPredicate") || name.equals("isBlocked") || name.equals("isAwaitable"))) {
+                    if ((owner.equals("io/trino/spi/connector/DynamicFilter")
+                            && (name.equals("getCurrentPredicate") || name.equals("isBlocked") || name.equals("isAwaitable")))
+                            || (owner.equals("io/trino/spi/connector/DynamicFilterSnapshot")
+                            && (name.equals("currentPredicate") || name.equals("isComplete")))) {
                         metadataHooks.add("dynamicFilter");
                     }
                     if (invoke.isInterface()) {
