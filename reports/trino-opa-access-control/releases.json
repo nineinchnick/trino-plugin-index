@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-opa-access-control",
-  "scanned_at" : "2026-12-27T16:03:59.517274697Z",
+  "scanned_at" : "2026-12-27T22:03:47.394552413Z",
   "releases" : [ {
     "version" : "v0.1.0",
     "released_at" : "2026-09-25",

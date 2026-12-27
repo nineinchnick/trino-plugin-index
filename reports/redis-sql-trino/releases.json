@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "redis-sql-trino",
-  "scanned_at" : "2026-12-27T16:03:35.760943565Z",
+  "scanned_at" : "2026-12-27T22:03:27.844737675Z",
   "releases" : [ {
     "version" : "v0.4.3",
     "released_at" : "2026-11-22",

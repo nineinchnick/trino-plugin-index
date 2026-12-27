@@ -15,7 +15,6 @@ maintainers:
 - trinodb
 profiles:
 - lifecycle
-- functions
 artifact:
   type: builtin
   target_trino_version: "484"
@@ -27,4 +26,5 @@ external_test_dependency:
 verify_config:
   catalog_properties:
     connector.name: datasketches
-  sample_ptf_query: "SELECT datasketches.theta.theta_sketch_cardinality(CAST(NULL AS VARBINARY))"
+  sample_function_query: "SELECT datasketches.theta.theta_sketch_cardinality(datasketches.theta.theta_sketch_union(sketch)) FROM (VALUES X'02030300001acc93020000000000000015f97dcbbd86a105c397fc1281709d1e', X'02030300001acc930200000000000000c397fc1281709d1eba40b3c1da06695d') t(sketch)"
+  expected_function_result: "3.0"

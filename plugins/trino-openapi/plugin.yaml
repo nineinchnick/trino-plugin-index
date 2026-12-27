@@ -19,11 +19,11 @@ profiles:
 artifact:
   type: github-release-zip
   repo: nineinchnick/trino-openapi
-  tag: v2.2
-  asset: trino-openapi-2.2.zip
-  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.2/trino-openapi-2.2.zip
+  tag: v2.3
+  asset: trino-openapi-2.3.zip
+  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.3/trino-openapi-2.3.zip
   target_trino_version: "484"
-  released_at: "2026-10-24"
+  released_at: "2026-12-27"
 auth_methods:
   - Username / Password
   - Bearer Token
@@ -78,19 +78,19 @@ verify_config:
     expected_status: 401
   dml_probe:
     insert_sql: >-
-      INSERT INTO "trino_openapi"."default"."items" (id, name, tags, labels, meta)
+      INSERT INTO "${catalog}"."default"."items" (id, name, tags, labels, meta)
       VALUES (3, 'gamma', ARRAY['new'], MAP(ARRAY['env'], ARRAY['ci']), CAST(ROW(30, 'inserted') AS ROW(score INTEGER, note VARCHAR)))
     verify_insert_sql: >-
-      SELECT count(*) FROM "trino_openapi"."default"."items" WHERE id = 3
+      SELECT count(*) FROM "${catalog}"."default"."items" WHERE id = 3
     update_sql: >-
-      UPDATE "trino_openapi"."default"."items" SET name = 'updated' WHERE id = 3
+      UPDATE "${catalog}"."default"."items" SET name = 'updated' WHERE id = 3
     verify_update_sql: >-
-      SELECT name FROM "trino_openapi"."default"."items" WHERE id = 3
+      SELECT name FROM "${catalog}"."default"."items" WHERE id = 3
     expected_update_value: updated
     delete_sql: >-
-      DELETE FROM "trino_openapi"."default"."items" WHERE id = 3
+      DELETE FROM "${catalog}"."default"."items" WHERE id = 3
     verify_delete_sql: >-
-      SELECT count(*) FROM "trino_openapi"."default"."items" WHERE id = 3
+      SELECT count(*) FROM "${catalog}"."default"."items" WHERE id = 3
   backend_container:
     type: generic
     image: docker.io/library/python:3.13-alpine

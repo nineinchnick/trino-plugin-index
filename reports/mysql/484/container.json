@@ -9,11 +9,10 @@
   "backend_version" : "docker.io/library/mysql:8.4",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:21:07.180647904Z",
+  "generated_at" : "2026-12-27T22:05:56.681572576Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "runner" : "cli"
   },
   "auth_methods" : [ "Username / Password", "mTLS" ],
   "capabilities" : {
@@ -36,7 +35,7 @@
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "MERGE unsupported or unverified" ],
+      "caveats" : [ "MERGE inconclusive: MERGE requires a backend primary key and non_transactional_merge=true" ],
       "evidence" : "Verified INSERT, DELETE, UPDATE row mutation(s)"
     },
     "filter_pushdown" : {
@@ -50,9 +49,9 @@
       "evidence" : "Task-level FTE read and write verified (retry_policy=TASK)"
     },
     "join_pushdown" : {
-      "state" : "unsupported",
+      "state" : "full",
       "profile" : "relational",
-      "evidence" : "Join evaluated in Trino"
+      "evidence" : "Join pushed down into connector (verified with join_pushdown_strategy=EAGER)"
     },
     "limit_pushdown" : {
       "state" : "full",
@@ -67,7 +66,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"mysql\".\"trino_verify\".\"trino_verify_tmp_c66b6421f934\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"mysql\".\"trino_verify\".\"trino_verify_tmp_bfd826c84dfa\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "full",
@@ -77,7 +76,7 @@
     "views_mv" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_212105_00155_rpcya): This connector does not support creating views"
+      "evidence" : "Query failed (#20261227_220554_00162_af7ca): This connector does not support creating views"
     }
   },
   "type_mappings" : [ {
@@ -85,7 +84,7 @@
     "native_type" : "tinyint",
     "direction" : "roundtrip",
     "state" : "partial",
-    "caveats" : [ "Coerced from BOOLEAN to tinyint on DDL; direct literal INSERT rejected" ]
+    "caveats" : [ "Coerced from BOOLEAN to tinyint on DDL; round-trip verified via CAST" ]
   }, {
     "trino_type" : "TINYINT",
     "direction" : "roundtrip",
@@ -142,7 +141,7 @@
     "trino_type" : "TIME(3) WITH TIME ZONE",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212103_00118_rpcya): Unsupported column type: time(3) with time zone" ]
+    "caveats" : [ "Query failed (#20261227_220552_00125_af7ca): Unsupported column type: time(3) with time zone" ]
   }, {
     "trino_type" : "TIMESTAMP(0)",
     "direction" : "roundtrip",
@@ -169,12 +168,12 @@
     "trino_type" : "INTERVAL YEAR TO MONTH",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00139_rpcya): Unsupported column type: interval year(2) to month" ]
+    "caveats" : [ "Query failed (#20261227_220553_00146_af7ca): Unsupported column type: interval year(2) to month" ]
   }, {
     "trino_type" : "INTERVAL DAY TO SECOND",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00140_rpcya): Unsupported column type: interval day(2) to second(6)" ]
+    "caveats" : [ "Query failed (#20261227_220553_00147_af7ca): Unsupported column type: interval day(2) to second(6)" ]
   }, {
     "trino_type" : "JSON",
     "direction" : "roundtrip",
@@ -183,207 +182,207 @@
     "trino_type" : "IPADDRESS",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00145_rpcya): Unsupported column type: ipaddress" ]
+    "caveats" : [ "Query failed (#20261227_220553_00152_af7ca): Unsupported column type: ipaddress" ]
   }, {
     "trino_type" : "ARRAY(INTEGER)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00146_rpcya): Unsupported column type: array(integer)" ]
+    "caveats" : [ "Query failed (#20261227_220553_00153_af7ca): Unsupported column type: array(integer)" ]
   }, {
     "trino_type" : "MAP(VARCHAR, INTEGER)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00147_rpcya): Unsupported column type: map(varchar, integer)" ]
+    "caveats" : [ "Query failed (#20261227_220553_00154_af7ca): Unsupported column type: map(varchar, integer)" ]
   }, {
     "trino_type" : "ROW(a INTEGER, b VARCHAR)",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00148_rpcya): Unsupported column type: row(\"a\" integer, \"b\" varchar)" ]
+    "caveats" : [ "Query failed (#20261227_220553_00155_af7ca): Unsupported column type: row(\"a\" integer, \"b\" varchar)" ]
   }, {
     "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00149_rpcya): Unsupported column type: array(row(\"id\" integer, \"name\" varchar))" ]
+    "caveats" : [ "Query failed (#20261227_220553_00156_af7ca): Unsupported column type: array(row(\"id\" integer, \"name\" varchar))" ]
   }, {
     "trino_type" : "UUID",
     "direction" : "roundtrip",
     "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_212104_00150_rpcya): Unsupported column type: uuid" ]
+    "caveats" : [ "Query failed (#20261227_220554_00157_af7ca): Unsupported column type: uuid" ]
   } ],
   "checks" : [ {
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 217,
+    "duration_ms" : 212,
     "detail" : "Found catalog mysql"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 318,
+    "duration_ms" : 101,
     "detail" : "2 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 123,
+    "duration_ms" : 107,
     "detail" : "0 table(s) in trino_verify"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 73,
+    "duration_ms" : 79,
     "detail" : "Created temporary table"
   }, {
     "id" : "dml_ddl.insert",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 517,
+    "duration_ms" : 518,
     "detail" : "Inserted and verified 2 rows"
   }, {
     "id" : "dml_ddl.delete",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 187,
+    "duration_ms" : 176,
     "detail" : "Deleted row and verified remaining count"
   }, {
     "id" : "dml_ddl.update",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 181,
+    "duration_ms" : 157,
     "detail" : "Updated row and verified value"
   }, {
     "id" : "dml_ddl.merge",
     "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 203,
-    "detail" : "Query failed (#20261227_212058_00051_rpcya): This connector does not support MERGE with transactional execution"
+    "state" : "inconclusive",
+    "duration_ms" : 321,
+    "detail" : "MERGE requires a backend primary key and non_transactional_merge=true"
   }, {
     "id" : "dml_ddl.alter_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 149,
+    "duration_ms" : 253,
     "detail" : "Verified ALTER TABLE ADD/RENAME/DROP COLUMN"
   }, {
     "id" : "dml_ddl.truncate",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 391,
+    "duration_ms" : 365,
     "detail" : "Verified TRUNCATE TABLE"
   }, {
     "id" : "dml_ddl.create_schema",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 68,
+    "duration_ms" : 53,
     "detail" : "Verified CREATE/DROP SCHEMA"
   }, {
     "id" : "types.boolean",
     "profile" : "relational",
     "state" : "partial",
-    "duration_ms" : 187,
-    "detail" : "coerced to tinyint on DDL",
-    "caveats" : [ "Coerced from BOOLEAN to tinyint on DDL; direct literal INSERT rejected" ]
+    "duration_ms" : 379,
+    "detail" : "coerced to tinyint (1)",
+    "caveats" : [ "Coerced from BOOLEAN to tinyint on DDL; round-trip verified via CAST" ]
   }, {
     "id" : "types.tinyint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 341,
+    "duration_ms" : 284,
     "detail" : "returned tinyint"
   }, {
     "id" : "types.smallint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 296,
+    "duration_ms" : 275,
     "detail" : "returned smallint"
   }, {
     "id" : "types.integer",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 279,
+    "duration_ms" : 263,
     "detail" : "returned integer"
   }, {
     "id" : "types.bigint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 305,
+    "duration_ms" : 279,
     "detail" : "returned bigint"
   }, {
     "id" : "types.real",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 290,
+    "duration_ms" : 273,
     "detail" : "returned real"
   }, {
     "id" : "types.double",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 302,
+    "duration_ms" : 260,
     "detail" : "returned double"
   }, {
     "id" : "types.decimal",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 314,
+    "duration_ms" : 263,
     "detail" : "returned decimal(10,2)"
   }, {
     "id" : "types.decimal_38",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 290,
+    "duration_ms" : 279,
     "detail" : "returned decimal(38,10)"
   }, {
     "id" : "types.varchar",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 289,
+    "duration_ms" : 242,
     "detail" : "returned varchar"
   }, {
     "id" : "types.char",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 317,
+    "duration_ms" : 242,
     "detail" : "returned char(5)"
   }, {
     "id" : "types.varbinary",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 255,
+    "duration_ms" : 234,
     "detail" : "returned varbinary"
   }, {
     "id" : "types.date",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 273,
+    "duration_ms" : 248,
     "detail" : "returned date"
   }, {
     "id" : "types.time",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 258,
+    "duration_ms" : 245,
     "detail" : "returned time(3)"
   }, {
     "id" : "types.timetz_3",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 23,
-    "detail" : "Query failed (#20261227_212103_00118_rpcya): Unsupported column type: time(3) with time zone"
+    "duration_ms" : 15,
+    "detail" : "Query failed (#20261227_220552_00125_af7ca): Unsupported column type: time(3) with time zone"
   }, {
     "id" : "types.timestamp_0",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 265,
+    "duration_ms" : 252,
     "detail" : "returned timestamp(0)"
   }, {
     "id" : "types.timestamp_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 251,
+    "duration_ms" : 231,
     "detail" : "returned timestamp(3)"
   }, {
     "id" : "types.timestamp_6",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 250,
+    "duration_ms" : 231,
     "detail" : "returned timestamp(6)"
   }, {
     "id" : "types.timestamp_9",
@@ -396,97 +395,97 @@
     "id" : "types.timestamptz_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 260,
+    "duration_ms" : 246,
     "detail" : "returned timestamp(3) with time zone"
   }, {
     "id" : "types.interval_ym",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 15,
-    "detail" : "Query failed (#20261227_212104_00139_rpcya): Unsupported column type: interval year(2) to month"
+    "duration_ms" : 16,
+    "detail" : "Query failed (#20261227_220553_00146_af7ca): Unsupported column type: interval year(2) to month"
   }, {
     "id" : "types.interval_ds",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 15,
-    "detail" : "Query failed (#20261227_212104_00140_rpcya): Unsupported column type: interval day(2) to second(6)"
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_220553_00147_af7ca): Unsupported column type: interval day(2) to second(6)"
   }, {
     "id" : "types.json",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 257,
+    "duration_ms" : 270,
     "detail" : "returned json"
   }, {
     "id" : "types.ipaddress",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 14,
-    "detail" : "Query failed (#20261227_212104_00145_rpcya): Unsupported column type: ipaddress"
+    "duration_ms" : 12,
+    "detail" : "Query failed (#20261227_220553_00152_af7ca): Unsupported column type: ipaddress"
   }, {
     "id" : "types.array",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 16,
-    "detail" : "Query failed (#20261227_212104_00146_rpcya): Unsupported column type: array(integer)"
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_220553_00153_af7ca): Unsupported column type: array(integer)"
   }, {
     "id" : "types.map",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 30,
-    "detail" : "Query failed (#20261227_212104_00147_rpcya): Unsupported column type: map(varchar, integer)"
+    "duration_ms" : 15,
+    "detail" : "Query failed (#20261227_220553_00154_af7ca): Unsupported column type: map(varchar, integer)"
   }, {
     "id" : "types.row",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 14,
-    "detail" : "Query failed (#20261227_212104_00148_rpcya): Unsupported column type: row(\"a\" integer, \"b\" varchar)"
+    "duration_ms" : 13,
+    "detail" : "Query failed (#20261227_220553_00155_af7ca): Unsupported column type: row(\"a\" integer, \"b\" varchar)"
   }, {
     "id" : "types.nested_complex",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 12,
-    "detail" : "Query failed (#20261227_212104_00149_rpcya): Unsupported column type: array(row(\"id\" integer, \"name\" varchar))"
+    "duration_ms" : 13,
+    "detail" : "Query failed (#20261227_220553_00156_af7ca): Unsupported column type: array(row(\"id\" integer, \"name\" varchar))"
   }, {
     "id" : "types.uuid",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 17,
-    "detail" : "Query failed (#20261227_212104_00150_rpcya): Unsupported column type: uuid"
+    "duration_ms" : 13,
+    "detail" : "Query failed (#20261227_220554_00157_af7ca): Unsupported column type: uuid"
   }, {
     "id" : "types.null_roundtrip",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 243,
+    "duration_ms" : 232,
     "detail" : "Verified NULL value round-trip"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 90,
-    "detail" : "Query failed (#20261227_212105_00155_rpcya): This connector does not support creating views"
+    "duration_ms" : 82,
+    "detail" : "Query failed (#20261227_220554_00162_af7ca): This connector does not support creating views"
   }, {
     "id" : "dml_ddl.create_materialized_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
     "duration_ms" : 10,
-    "detail" : "Query failed (#20261227_212105_00156_rpcya): This connector does not support creating materialized views"
+    "detail" : "Query failed (#20261227_220554_00163_af7ca): This connector does not support creating materialized views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 48,
+    "duration_ms" : 40,
     "detail" : "1 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 52,
+    "duration_ms" : 57,
     "detail" : "TableScan projected only id"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 85,
+    "duration_ms" : 81,
     "detail" : "Filter absorbed into TableScan"
   }, {
     "id" : "relational.limit_pushdown",
@@ -498,31 +497,31 @@
     "id" : "relational.topn_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 46,
+    "duration_ms" : 42,
     "detail" : "ORDER BY ... LIMIT absorbed into TableScan"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 43,
+    "duration_ms" : 42,
     "detail" : "Aggregation pushed down into TableScan"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 79,
-    "detail" : "Join evaluated in Trino"
+    "state" : "full",
+    "duration_ms" : 144,
+    "detail" : "Join pushed down into connector (verified with join_pushdown_strategy=EAGER)"
   }, {
     "id" : "fte.read",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 133,
+    "duration_ms" : 119,
     "detail" : "Task-level FTE SELECT returned 1 row(s)"
   }, {
     "id" : "fte.write",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 245,
+    "duration_ms" : 226,
     "detail" : "Task-level FTE CTAS verified"
   }, {
     "id" : "functions.table_function",

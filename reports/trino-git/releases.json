@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-git",
-  "scanned_at" : "2026-12-27T16:03:42.652902589Z",
+  "scanned_at" : "2026-12-27T22:03:40.650053303Z",
   "releases" : [ {
     "version" : "v1.1",
     "released_at" : "2026-12-27",

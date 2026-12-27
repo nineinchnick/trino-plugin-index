@@ -1,8 +1,21 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-s3file",
-  "scanned_at" : "2026-12-27T16:03:05.224982614Z",
+  "scanned_at" : "2026-12-27T22:04:06.873516022Z",
   "releases" : [ {
+    "version" : "v0.12",
+    "released_at" : "2026-12-27",
+    "download_url" : "https://github.com/marcbp/trino-s3file/releases/download/v0.12/trino-s3file-0.12.zip",
+    "asset_name" : "trino-s3file-0.12.zip",
+    "target_trino_version" : "484",
+    "compatible_trino_versions" : [ "484" ],
+    "incompatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "incompatible",
+      "484" : "verified"
+    },
+    "spi_verified" : true
+  }, {
     "version" : "v0.11",
     "released_at" : "2026-12-27",
     "download_url" : "https://github.com/marcbp/trino-s3file/releases/download/v0.11/trino-s3file-0.11.zip",
@@ -20,11 +33,12 @@
     "download_url" : "https://github.com/marcbp/trino-s3file/releases/download/v0.10/trino-s3file-0.10.zip",
     "asset_name" : "trino-s3file-0.10.zip",
     "target_trino_version" : "484",
-    "compatible_trino_versions" : [ "484" ],
+    "compatible_trino_versions" : [ "483", "484" ],
     "trino_compatibility" : {
-      "484" : "declared"
+      "483" : "verified",
+      "484" : "verified"
     },
-    "spi_verified" : false
+    "spi_verified" : true
   }, {
     "version" : "v0.9",
     "released_at" : "2026-10-19",

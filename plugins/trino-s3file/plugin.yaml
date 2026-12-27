@@ -40,7 +40,7 @@ verify_config:
   sample_ptf_query: "SELECT * FROM TABLE(trino_s3file.json.load(path => 's3://testbucket/data.jsonl'))"
   backend_container:
     type: generic
-    image: docker.io/motoserver/moto:latest
+    image: docker.io/motoserver/moto:5.2.7
     network_alias: s3mock
     wait_port: 5000
     files:
