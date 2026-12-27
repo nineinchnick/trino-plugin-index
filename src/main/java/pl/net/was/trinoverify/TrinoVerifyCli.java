@@ -191,8 +191,11 @@ public final class TrinoVerifyCli
         @Option(names = "--scratch-schema", description = "Dedicated scratch schema for mutable DML/DDL checks.")
         private String scratchSchema;
 
-        @Option(names = "--allow-custom-sql", description = "Allow executing descriptor-provided custom queries (e.g. sample_ptf_query) on live clusters.")
+        @Option(names = "--allow-custom-sql", description = "Allow executing descriptor-provided read queries (e.g. sample_ptf_query, non-connector SQL probes) on live clusters.")
         private boolean allowCustomSql;
+
+        @Option(names = "--allow-custom-write-sql", description = "Allow executing descriptor-provided write SQL (dml_probe) on live clusters.")
+        private boolean allowCustomWriteSql;
 
         @Option(names = "--plugin-version", description = "Explicit plugin version override.")
         private String pluginVersion;
@@ -222,6 +225,14 @@ public final class TrinoVerifyCli
                 effectiveQuirks = null;
             }
 
+            RegistryValidator validator = new RegistryValidator();
+            List<String> schemaErrors = validator.validatePluginDescriptor(pluginPath);
+            if (!schemaErrors.isEmpty()) {
+                System.err.println("Invalid plugin descriptor %s:".formatted(pluginPath));
+                schemaErrors.forEach(error -> System.err.println("  - " + error));
+                return 2;
+            }
+
             PluginDescriptor descriptor = ObjectMappers.yamlMapper().readValue(pluginPath.toFile(), PluginDescriptor.class);
             try (ArtifactClient client = new ArtifactClient(ArtifactClient.defaultCacheDirectory())) {
                 SpiAnalyzer analyzer = new SpiAnalyzer(client);
@@ -241,6 +252,7 @@ public final class TrinoVerifyCli
                         .catalogOverride(catalog)
                         .scratchSchema(scratchSchema)
                         .allowCustomSql(allowCustomSql)
+                        .allowCustomWriteSql(allowCustomWriteSql)
                         .pluginVersionOverride(pluginVersion)
                         .build();
 

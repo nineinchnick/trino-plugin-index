@@ -143,6 +143,14 @@
         "dml_probe": {
           "type": "object",
           "additionalProperties": false,
+          "minProperties": 1,
+          "dependentRequired": {
+            "insert_sql": ["verify_insert_sql"],
+            "update_sql": ["verify_update_sql"],
+            "delete_sql": ["verify_delete_sql"],
+            "merge_sql": ["verify_merge_sql"],
+            "expected_update_value": ["verify_update_sql"]
+          },
           "properties": {
             "insert_sql": { "type": "string", "minLength": 1 },
             "verify_insert_sql": { "type": "string", "minLength": 1 },
@@ -187,6 +195,7 @@
           "items": { "type": "string" }
         },
         "event_listener_expected_output": { "type": "string" },
+        "blob_cache_warmup_query": { "type": "string" },
         "blob_cache_verify_query": { "type": "string" },
         "expected_resource_group": { "type": "string" },
         "expected_session_properties": {
@@ -206,6 +215,12 @@
         "language_function_probe_sql": { "type": "string" },
         "expected_language_function_result": { "type": "string" },
         "spooling_probe_query": { "type": "string" },
+        "spooling_verify_command": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "spooling_expected_output": { "type": "string" },
         "trino_config_files": {
           "type": "object",
           "additionalProperties": { "type": "string" }
