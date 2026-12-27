@@ -1,0 +1,141 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "trino2trino",
+  "scanned_at" : "2026-12-27T16:03:12.281490131Z",
+  "releases" : [ {
+    "version" : "trino-484-r2",
+    "released_at" : "2026-11-28",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-484-r2/trino-trino-484.zip",
+    "asset_name" : "trino-trino-484.zip",
+    "target_trino_version" : "484",
+    "compatible_trino_versions" : [ "484" ],
+    "incompatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "incompatible",
+      "484" : "verified"
+    },
+    "spi_verified" : true,
+    "strict_spi_version_match" : true
+  }, {
+    "version" : "trino-483-r4",
+    "released_at" : "2026-11-28",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-483-r4/trino-trino-483.zip",
+    "asset_name" : "trino-trino-483.zip",
+    "target_trino_version" : "483",
+    "compatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-483-r3",
+    "released_at" : "2026-11-20",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-483-r3/trino-trino-483.zip",
+    "asset_name" : "trino-trino-483.zip",
+    "target_trino_version" : "483",
+    "compatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-484-r1",
+    "released_at" : "2026-11-19",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-484-r1/trino-trino-484.zip",
+    "asset_name" : "trino-trino-484.zip",
+    "target_trino_version" : "484",
+    "compatible_trino_versions" : [ "484" ],
+    "trino_compatibility" : {
+      "484" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-481-r3",
+    "released_at" : "2026-09-30",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-481-r3/trino-trino-481.zip",
+    "asset_name" : "trino-trino-481.zip",
+    "target_trino_version" : "481",
+    "compatible_trino_versions" : [ "481" ],
+    "trino_compatibility" : {
+      "481" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-482-r3",
+    "released_at" : "2026-09-29",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-482-r3/trino-trino-482.zip",
+    "asset_name" : "trino-trino-482.zip",
+    "target_trino_version" : "482",
+    "compatible_trino_versions" : [ "482" ],
+    "trino_compatibility" : {
+      "482" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-483-r2",
+    "released_at" : "2026-09-28",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-483-r2/trino-trino-483.zip",
+    "asset_name" : "trino-trino-483.zip",
+    "target_trino_version" : "483",
+    "compatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-483-r1",
+    "released_at" : "2026-07-29",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-483-r1/trino-trino-483.zip",
+    "asset_name" : "trino-trino-483.zip",
+    "target_trino_version" : "483",
+    "compatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-482-r2",
+    "released_at" : "2026-07-16",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-482-r2/trino-trino-482.zip",
+    "asset_name" : "trino-trino-482.zip",
+    "target_trino_version" : "482",
+    "compatible_trino_versions" : [ "482" ],
+    "trino_compatibility" : {
+      "482" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-481-r2",
+    "released_at" : "2026-07-16",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-481-r2/trino-trino-481.zip",
+    "asset_name" : "trino-trino-481.zip",
+    "target_trino_version" : "481",
+    "compatible_trino_versions" : [ "481" ],
+    "trino_compatibility" : {
+      "481" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-480-r2",
+    "released_at" : "2026-07-16",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-480-r2/trino-trino-480.zip",
+    "asset_name" : "trino-trino-480.zip",
+    "target_trino_version" : "480",
+    "compatible_trino_versions" : [ "480" ],
+    "trino_compatibility" : {
+      "480" : "declared"
+    },
+    "spi_verified" : false
+  }, {
+    "version" : "trino-479-r4",
+    "released_at" : "2026-07-16",
+    "download_url" : "https://github.com/kkd927/trino2trino/releases/download/trino-479-r4/trino-trino-479.zip",
+    "asset_name" : "trino-trino-479.zip",
+    "target_trino_version" : "479",
+    "compatible_trino_versions" : [ "479" ],
+    "trino_compatibility" : {
+      "479" : "declared"
+    },
+    "spi_verified" : false
+  } ]
+}

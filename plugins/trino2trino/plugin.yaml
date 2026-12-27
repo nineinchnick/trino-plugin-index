@@ -1,0 +1,31 @@
+id: trino2trino
+name: Trino-to-Trino
+plugin_types:
+  - connector
+description: Federate queries across remote Trino clusters through a JDBC-backed Trino-to-Trino connector.
+source_type: third-party
+category: utility
+status: beta
+repository: https://github.com/kkd927/trino2trino
+docs_url: https://github.com/kkd927/trino2trino#readme
+license: Apache-2.0
+maintainers:
+  - kkd927
+profiles:
+  - lifecycle
+  - readonly
+  - relational
+artifact:
+  type: github-release-zip
+  repo: kkd927/trino2trino
+  tag: trino-484-r2
+  asset: trino-trino-484.zip
+  url: https://github.com/kkd927/trino2trino/releases/download/trino-484-r2/trino-trino-484.zip
+  target_trino_version: "484"
+  released_at: "2026-11-28"
+auth_methods:
+  - Username / Password
+  - TLS
+external_test_dependency:
+  kind: container
+  backend: Remote Trino cluster container

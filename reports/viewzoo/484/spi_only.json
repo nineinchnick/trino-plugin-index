@@ -1,0 +1,128 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "viewzoo",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "483a",
+  "plugin_released_at" : "2026-10-21",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T16:04:46.881371393Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "474",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "476",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "480",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "482",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "483",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    }, {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 39
+    } ],
+    "config_properties" : [ {
+      "name" : "viewzoo.dir"
+    }, {
+      "name" : "viewzoo.jdbc_password",
+      "sensitive" : true
+    }, {
+      "name" : "viewzoo.jdbc_url"
+    }, {
+      "name" : "viewzoo.jdbc_user"
+    }, {
+      "name" : "viewzoo.storage_type"
+    } ],
+    "implemented_hooks" : [ "createView" ]
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dml_write" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "read" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    }
+  }
+}

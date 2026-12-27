@@ -1,0 +1,28 @@
+id: trino-scim-group-provider
+name: SCIM 2.0 Group Provider
+plugin_types:
+  - group-provider
+description: Resolve Trino user group memberships dynamically from an external SCIM 2.0 identity provider.
+source_type: third-party
+category: security
+status: beta
+repository: https://github.com/baptistegh/trino-scim-group-provider
+docs_url: https://github.com/baptistegh/trino-scim-group-provider#readme
+license: Apache-2.0
+maintainers:
+  - baptistegh
+profiles:
+  - lifecycle
+artifact:
+  type: github-release-zip
+  repo: baptistegh/trino-scim-group-provider
+  tag: v0.1.0
+  asset: trino-scim-group-provider-0.1.0.zip
+  url: https://github.com/baptistegh/trino-scim-group-provider/releases/download/v0.1.0/trino-scim-group-provider-0.1.0.zip
+  target_trino_version: "476"
+  released_at: "2026-11-23"
+auth_methods:
+  - Token / API Key
+external_test_dependency:
+  kind: container
+  backend: SCIM 2.0 identity provider / mock server

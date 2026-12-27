@@ -1,0 +1,31 @@
+id: redis-sql-trino
+name: Redis SQL (RediSearch)
+plugin_types:
+  - connector
+description: Real-time indexed SQL connector for Redis and RediSearch maintained by Redis Field Engineering.
+source_type: third-party
+category: nosql
+status: beta
+repository: https://github.com/redis-field-engineering/redis-sql-trino
+docs_url: https://github.com/redis-field-engineering/redis-sql-trino#readme
+license: MIT
+maintainers:
+  - redis-field-engineering
+profiles:
+  - lifecycle
+  - readonly
+  - relational
+artifact:
+  type: github-release-zip
+  repo: redis-field-engineering/redis-sql-trino
+  tag: v0.4.3
+  asset: redis-sql-trino-0.4.3.zip
+  url: https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.3/redis-sql-trino-0.4.3.zip
+  target_trino_version: "484"
+  released_at: "2026-11-22"
+auth_methods:
+  - Username / Password
+  - TLS
+external_test_dependency:
+  kind: container
+  backend: Redis Stack / RediSearch container

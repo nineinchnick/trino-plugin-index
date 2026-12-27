@@ -1,0 +1,32 @@
+id: trino-jtopen
+name: IBM i Db2 (JTOpen)
+plugin_types:
+  - connector
+description: Query IBM i (AS/400) Db2 databases through Trino using the JTOpen JDBC driver.
+source_type: third-party
+category: rdbms
+status: stable
+repository: https://github.com/wAVeckx/trino-jtopen
+docs_url: https://github.com/wAVeckx/trino-jtopen#readme
+license: Apache-2.0
+maintainers:
+  - wAVeckx
+profiles:
+  - lifecycle
+  - readonly
+  - relational
+  - dml-ddl
+artifact:
+  type: github-release-zip
+  repo: wAVeckx/trino-jtopen
+  tag: "483"
+  asset: trino-jtopen-483.zip
+  url: https://github.com/wAVeckx/trino-jtopen/releases/download/483/trino-jtopen-483.zip
+  target_trino_version: "483"
+  released_at: "2026-07-27"
+auth_methods:
+  - Username / Password
+external_test_dependency:
+  kind: cloud-saas
+  backend: IBM i (AS/400) Db2 system
+  notes: Requires a live IBM i Db2 instance for runtime query verification.
