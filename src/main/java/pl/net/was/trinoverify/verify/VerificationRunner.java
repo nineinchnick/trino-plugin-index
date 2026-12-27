@@ -36,6 +36,8 @@ import pl.net.was.trinoverify.http.ArtifactClient;
 import pl.net.was.trinoverify.model.ObjectMappers;
 import pl.net.was.trinoverify.model.PluginDescriptor;
 import pl.net.was.trinoverify.model.PluginDescriptor.ArtifactDescriptor;
+import pl.net.was.trinoverify.model.PluginDescriptor.AuthProbeConfig;
+import pl.net.was.trinoverify.model.PluginDescriptor.AuthenticatorProbeConfig;
 import pl.net.was.trinoverify.model.PluginDescriptor.BackendContainerConfig;
 import pl.net.was.trinoverify.model.PluginDescriptor.DeclaredCapability;
 import pl.net.was.trinoverify.model.PluginDescriptor.DmlProbeConfig;
@@ -55,6 +57,10 @@ import pl.net.was.trinoverify.spi.SpiAnalyzer;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Array;
@@ -127,28 +133,56 @@ public final class VerificationRunner
             new TypeProbe("real", "REAL", "REAL '1.5'", false, value -> doubleClose(value, 1.5)),
             new TypeProbe("double", "DOUBLE", "DOUBLE '3.25'", false, value -> doubleClose(value, 3.25)),
             new TypeProbe("decimal", "DECIMAL(10, 2)", "DECIMAL '123.45'", false, value -> decimalEquals(value, "123.45")),
+            new TypeProbe("decimal_38", "DECIMAL(38, 10)", "DECIMAL '12345678901234567890.1234567890'", false, value -> decimalEquals(value, "12345678901234567890.1234567890")),
             new TypeProbe("varchar", "VARCHAR", "'trino'", false, value -> "trino".equals(value)),
             new TypeProbe("char", "CHAR(5)", "CAST('abc' AS CHAR(5))", false, value -> value instanceof String text && text.trim().equals("abc")),
             new TypeProbe("varbinary", "VARBINARY", "X'deadbeef'", false, VerificationRunner::bytesMatchExpected),
             new TypeProbe("date", "DATE", "DATE '2026-01-15'", false, value -> value != null && value.toString().equals("2026-01-15")),
             new TypeProbe("time", "TIME(3)", "TIME '12:34:56.789'", false, value -> value != null && value.toString().startsWith("12:34:56")),
+            new TypeProbe("timetz_3", "TIME(3) WITH TIME ZONE", "TIME '12:34:56.789+00:00'", false, value -> value != null && value.toString().contains("12:34:56")),
+            new TypeProbe("timestamp_0", "TIMESTAMP(0)", "TIMESTAMP '2026-01-15 12:34:56'", false, value -> value != null && value.toString().contains("2026-01-15") && value.toString().contains("12:34:56")),
             new TypeProbe("timestamp_3", "TIMESTAMP(3)", "TIMESTAMP '2026-01-15 12:34:56.789'", false, value -> value != null && value.toString().contains("2026-01-15") && value.toString().contains("12:34:56.789")),
             new TypeProbe("timestamp_6", "TIMESTAMP(6)", "TIMESTAMP '2026-01-15 12:34:56.123456'", false, value -> value != null && value.toString().contains("2026-01-15") && value.toString().contains("12:34:56.123456")),
+            new TypeProbe("timestamp_9", "TIMESTAMP(9)", "TIMESTAMP '2026-01-15 12:34:56.123456789'", false, value -> value != null && value.toString().contains("2026-01-15") && value.toString().contains("12:34:56.123456789")),
             new TypeProbe("timestamptz_3", "TIMESTAMP(3) WITH TIME ZONE", "TIMESTAMP '2026-01-15 12:34:56.789 UTC'", false, value -> value != null && value.toString().contains("2026-01-15") && value.toString().contains("12:34:56.789")),
+            new TypeProbe("interval_ym", "INTERVAL YEAR TO MONTH", "INTERVAL '1-2' YEAR TO MONTH", false, value -> value != null && value.toString().contains("1-2")),
+            new TypeProbe("interval_ds", "INTERVAL DAY TO SECOND", "INTERVAL '1 02:03:04.567' DAY TO SECOND", false, value -> value != null && value.toString().contains("02:03:04")),
+            new TypeProbe("json", "JSON", "JSON '{\"k\":1}'", false, value -> value != null && value.toString().replace(" ", "").equals("{\"k\":1}")),
+            new TypeProbe("ipaddress", "IPADDRESS", "IPADDRESS '192.0.2.1'", false, value -> value != null && "192.0.2.1".equals(value.toString())),
             new TypeProbe("array", "ARRAY(INTEGER)", "ARRAY[1, 2, 3]", true, VerificationRunner::matchesExpectedArray),
             new TypeProbe("map", "MAP(VARCHAR, INTEGER)", "MAP(ARRAY['a'], ARRAY[1])", true, VerificationRunner::matchesExpectedMap),
             new TypeProbe("row", "ROW(a INTEGER, b VARCHAR)", "CAST(ROW(1, 'x') AS ROW(a INTEGER, b VARCHAR))", true, VerificationRunner::matchesExpectedRow),
+            new TypeProbe("nested_complex", "ARRAY(ROW(id INTEGER, name VARCHAR))", "ARRAY[CAST(ROW(1, 'x') AS ROW(id INTEGER, name VARCHAR))]", true, VerificationRunner::matchesExpectedNestedComplex),
             new TypeProbe("uuid", "UUID", "UUID '12151fd2-7586-11e9-8f9e-2a86e4085a59'", false, value -> value != null && "12151fd2-7586-11e9-8f9e-2a86e4085a59".equalsIgnoreCase(value.toString())));
 
-    private final Map<String, NonConnectorProbe> nonConnectorProbes = ImmutableMap.of(
-            "functions", this::probeFunctions,
-            "group-provider", this::probeGroupProvider,
-            "access-control", this::probeAccessControl);
+    private final Map<String, NonConnectorProbe> nonConnectorProbes = ImmutableMap.<String, NonConnectorProbe>builder()
+            .put("functions", this::probeFunctions)
+            .put("types", this::probeTypes)
+            .put("group-provider", this::probeGroupProvider)
+            .put("access-control", this::probeAccessControl)
+            .put("event-listener", this::probeEventListener)
+            .put("blob-cache", this::probeBlobCache)
+            .put("exchange-manager", this::probeExchangeManager)
+            .put("authenticator", this::probeAuthenticator)
+            .put("resource-group-manager", this::probeResourceGroupManager)
+            .put("session-property-manager", this::probeSessionPropertyManager)
+            .put("spooling-manager", this::probeSpoolingManager)
+            .put("language-function-engine", this::probeLanguageFunctionEngine)
+            .buildOrThrow();
 
     private static final Set<String> SUBSTANTIVE_LIFECYCLE_CHECKS = ImmutableSet.of(
             "lifecycle.show_functions",
+            "lifecycle.types",
             "lifecycle.current_groups",
-            "lifecycle.access_control_enforcement");
+            "lifecycle.access_control_enforcement",
+            "lifecycle.event_listener",
+            "lifecycle.blob_cache",
+            "lifecycle.exchange_manager",
+            "lifecycle.authenticator",
+            "lifecycle.resource_group_manager",
+            "lifecycle.session_property_manager",
+            "lifecycle.spooling_manager",
+            "lifecycle.language_function_engine");
 
     private final ArtifactClient artifactClient;
     private final SpiAnalyzer spiAnalyzer;
@@ -204,7 +238,7 @@ public final class VerificationRunner
         String detectedBackendVersion = options.backendVersion();
 
         if (hasLiveUrl) {
-            try (Connection connection = openJdbcConnection(options.trinoUrl(), options.trinoUser())) {
+            try (Connection connection = openJdbcConnection(options.trinoUrl(), options.trinoUser(), null)) {
                 trinoVersion = queryServerVersion(connection);
                 capabilities = executeProfiles(
                         connection,
@@ -213,6 +247,7 @@ public final class VerificationRunner
                         quirks,
                         checks,
                         typeMappings,
+                        null,
                         true,
                         options.scratchSchema(),
                         options.allowCustomSql());
@@ -239,7 +274,10 @@ public final class VerificationRunner
                 if ((detectedBackendVersion == null || detectedBackendVersion.isBlank()) && environment.backendVersion() != null) {
                     detectedBackendVersion = environment.backendVersion();
                 }
-                try (Connection connection = openJdbcConnection(environment.jdbcUrl(), options.trinoUser())) {
+                AuthenticatorProbeConfig authConfig = verifyConfig == null ? null : verifyConfig.authenticatorProbe();
+                String jdbcUser = authConfig != null ? authConfig.username() : options.trinoUser();
+                String jdbcPassword = authConfig != null ? authConfig.password() : null;
+                try (Connection connection = openJdbcConnection(environment.jdbcUrl(), jdbcUser, jdbcPassword)) {
                     trinoVersion = queryServerVersion(connection);
                     waitForActiveWorker(connection);
                     capabilities = executeProfiles(
@@ -249,6 +287,7 @@ public final class VerificationRunner
                             quirks,
                             checks,
                             typeMappings,
+                            environment,
                             false,
                             options.scratchSchema(),
                             true);
@@ -315,7 +354,8 @@ public final class VerificationRunner
         return switch (checkKind) {
             case "projection" -> analyzeProjectionPlan(scanNodes, projectedColumn, unselectedColumn);
             case "filter" -> analyzeFilterPlan(nodes, scanNodes);
-            case "limit" -> analyzeLimitPlan(nodeNames);
+            case "limit" -> analyzeLimitPlan(nodeNames, scanNodes);
+            case "topn" -> analyzeTopNPlan(nodeNames, scanNodes);
             case "aggregation" -> {
                 boolean hasAggregation = nodeNames.stream().anyMatch(name -> name.contains("Aggregate") || name.contains("Aggregation"));
                 if (hasAggregation) {
@@ -461,16 +501,51 @@ public final class VerificationRunner
         return new PlanAnalysis(SupportState.UNSUPPORTED, "Filter evaluated in Trino (not pushed down)");
     }
 
-    private static PlanAnalysis analyzeLimitPlan(List<String> nodeNames)
+    private static PlanAnalysis analyzeLimitPlan(List<String> nodeNames, List<JsonNode> scanNodes)
     {
         boolean hasLimit = nodeNames.stream().anyMatch(name -> name.contains("Limit") || name.contains("TopN"));
         if (!hasLimit) {
             return new PlanAnalysis(SupportState.FULL, "LIMIT absorbed into TableScan");
         }
-        if (nodeNames.stream().anyMatch(name -> name.contains("LimitPartial"))) {
-            return new PlanAnalysis(SupportState.PARTIAL, "Partial limit pushdown");
+        if (scanNodesContainHint(scanNodes, "limit")) {
+            return new PlanAnalysis(SupportState.PARTIAL, "Limit pushed to connector with residual Trino Limit");
         }
         return new PlanAnalysis(SupportState.UNSUPPORTED, "LIMIT evaluated in Trino");
+    }
+
+    private static PlanAnalysis analyzeTopNPlan(List<String> nodeNames, List<JsonNode> scanNodes)
+    {
+        boolean hasTopNOrSort = nodeNames.stream().anyMatch(name -> name.contains("TopN") || name.contains("Sort"));
+        if (!hasTopNOrSort) {
+            return new PlanAnalysis(SupportState.FULL, "ORDER BY ... LIMIT absorbed into TableScan");
+        }
+        if (scanNodesContainHint(scanNodes, "topn") || scanNodesContainHint(scanNodes, "sort") || scanNodesContainHint(scanNodes, "limit")) {
+            return new PlanAnalysis(SupportState.PARTIAL, "TopN partially pushed to connector with residual Trino TopN");
+        }
+        return new PlanAnalysis(SupportState.UNSUPPORTED, "TopN evaluated in Trino");
+    }
+
+    private static boolean scanNodesContainHint(List<JsonNode> scanNodes, String keyword)
+    {
+        for (JsonNode scanNode : scanNodes) {
+            JsonNode descriptor = scanNode.path("descriptor");
+            if (descriptor.isObject()) {
+                for (Map.Entry<String, JsonNode> entry : descriptor.properties()) {
+                    String key = entry.getKey().toLowerCase(Locale.ROOT);
+                    String val = entry.getValue().asText("").toLowerCase(Locale.ROOT);
+                    if (key.contains(keyword) || val.contains(keyword + "=") || val.contains(keyword + ":")) {
+                        return true;
+                    }
+                }
+            }
+            for (JsonNode detail : scanNode.path("details")) {
+                String text = detail.asText("").toLowerCase(Locale.ROOT);
+                if (text.contains(keyword + "=") || text.contains(keyword + ":")) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private Map<String, CapabilityResult> executeProfiles(
@@ -480,12 +555,13 @@ public final class VerificationRunner
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks,
             List<TypeMappingResult> typeMappings,
+            ManagedEnvironment environment,
             boolean liveExternal,
             String scratchSchemaArgument,
             boolean allowCustomSql)
     {
         if (!descriptor.isConnector()) {
-            return executeNonConnectorChecks(connection, descriptor, quirks, checks);
+            return executeNonConnectorChecks(connection, descriptor, quirks, checks, environment);
         }
 
         List<String> profiles = descriptor.effectiveProfiles();
@@ -495,7 +571,7 @@ public final class VerificationRunner
         String effectiveScratch = resolveScratchSchema(liveExternal, scratchSchemaArgument, verifyConfig);
 
         Map<String, CapabilityResult> capabilities = new LinkedHashMap<>();
-        LifecycleInfo lifecycle = runLifecycleProfile(connection, catalog, sampleSchema, sampleTable, quirks, checks);
+        LifecycleInfo lifecycle = runLifecycleProfile(connection, catalog, sampleSchema, sampleTable, effectiveScratch, liveExternal, quirks, checks);
         if (!lifecycle.catalogFound()) {
             for (String key : ObjectMappers.CANONICAL_CAPABILITY_KEYS) {
                 capabilities.put(key, CapabilityResult.of(
@@ -511,6 +587,7 @@ public final class VerificationRunner
         String effectiveTable = !sampleTable.isBlank() ? sampleTable : lifecycle.table();
         String createdProbeTable = null;
         boolean controlledInsertedData = false;
+        boolean supportsCreateTable = false;
 
         if (profiles.contains("dml-ddl")) {
             String targetSchema = !effectiveScratch.isBlank() ? effectiveScratch : (liveExternal ? "" : effectiveSchema);
@@ -536,6 +613,7 @@ public final class VerificationRunner
                         allowCustomSql);
                 createdProbeTable = dmlResult.probeTable();
                 controlledInsertedData = dmlResult.insertedRowsSurvive();
+                supportsCreateTable = dmlResult.createTableSucceeded();
             }
         }
 
@@ -562,6 +640,7 @@ public final class VerificationRunner
                         capabilities,
                         controlledInsertedData,
                         allowCustomSql);
+                runLimitAndTopNProbes(connection, catalog, probeSchema, probeTable, probeColumns, quirks, checks, capabilities);
                 if (typeMappings.isEmpty() && !probeColumns.isEmpty()) {
                     runExistingTableTypeProbes(
                             connection,
@@ -589,6 +668,11 @@ public final class VerificationRunner
 
             if (profiles.contains("relational") && !probeSchema.isBlank() && !probeTable.isBlank()) {
                 runRelationalProfile(connection, catalog, probeSchema, probeTable, probeColumns, quirks, checks, capabilities);
+                capabilities.putIfAbsent("complex_types", CapabilityResult.of(
+                        SupportState.UNKNOWN,
+                        "relational",
+                        ImmutableList.of("No CREATE TABLE or complex-type sample columns available to probe"),
+                        null));
             }
             else if (!profiles.contains("relational")) {
                 for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types")) {
@@ -600,6 +684,24 @@ public final class VerificationRunner
                 for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types")) {
                     capabilities.putIfAbsent(key, CapabilityResult.of(SupportState.UNKNOWN, "relational", noTable, null));
                 }
+            }
+
+            if (verifyConfig != null && verifyConfig.authProbe() != null) {
+                runAuthProbe(verifyConfig.authProbe(), environment, capabilities, quirks, checks);
+            }
+
+            if (!probeSchema.isBlank() && !probeTable.isBlank() && profiles.contains("readonly")) {
+                String fteScratch = !effectiveScratch.isBlank() ? effectiveScratch : (liveExternal ? "" : probeSchema);
+                runFteProfile(
+                        connection,
+                        catalog,
+                        probeSchema,
+                        probeTable,
+                        fteScratch,
+                        supportsCreateTable && !liveExternal,
+                        quirks,
+                        checks,
+                        capabilities);
             }
         }
         finally {
@@ -641,6 +743,8 @@ public final class VerificationRunner
             String catalog,
             String sampleSchema,
             String sampleTable,
+            String effectiveScratch,
+            boolean liveExternal,
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks)
     {
@@ -662,6 +766,15 @@ public final class VerificationRunner
 
         if (!catalogFound[0]) {
             return new LifecycleInfo(false, "", "", ImmutableList.of());
+        }
+
+        if (!liveExternal && !effectiveScratch.isBlank()) {
+            try {
+                executeUpdate(connection, "CREATE SCHEMA IF NOT EXISTS %s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier(effectiveScratch)));
+            }
+            catch (SQLException ignored) {
+                // Schema may already exist or connector may not support CREATE SCHEMA
+            }
         }
 
         List<String> schemas = new ArrayList<>();
@@ -783,6 +896,64 @@ public final class VerificationRunner
         }
     }
 
+    private void runLimitAndTopNProbes(
+            Connection connection,
+            String catalog,
+            String schema,
+            String table,
+            List<ColumnDefinition> columns,
+            Map<String, QuirkOverride> quirks,
+            List<CheckResult> checks,
+            Map<String, CapabilityResult> capabilities)
+    {
+        String qualifiedTable = qualifiedTableName(catalog, schema, table);
+        CheckResult limitCheck = runObservedCheck("relational.limit_pushdown", "relational", quirks, () -> {
+            String sql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
+            PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "limit", "", "");
+            return new Observed(analysis.state(), analysis.detail());
+        });
+        checks.add(limitCheck);
+
+        CheckResult topNCheck = null;
+        OptionalOrderColumn orderColumn = findOrderableColumn(columns);
+        if (orderColumn.name() != null) {
+            String orderColName = orderColumn.name();
+            topNCheck = runObservedCheck("relational.topn_pushdown", "relational", quirks, () -> {
+                String sql = "SELECT * FROM %s ORDER BY %s LIMIT %d"
+                        .formatted(qualifiedTable, quoteIdentifier(orderColName), SAMPLE_QUERY_MAX_ROWS);
+                PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "topn", "", "");
+                return new Observed(analysis.state(), analysis.detail());
+            });
+            checks.add(topNCheck);
+        }
+
+        if (limitCheck.state() == SupportState.FULL && (topNCheck == null || topNCheck.state() == SupportState.FULL)) {
+            String evidence = topNCheck != null
+                    ? "LIMIT and TopN (ORDER BY ... LIMIT) pushed down into TableScan"
+                    : limitCheck.detail();
+            capabilities.put("limit_pushdown", CapabilityResult.of(SupportState.FULL, "relational", limitCheck.caveats(), evidence));
+        }
+        else if (limitCheck.state() == SupportState.FULL || (topNCheck != null && topNCheck.state() == SupportState.FULL)) {
+            List<String> caveats = new ArrayList<>();
+            if (limitCheck.caveats() != null) {
+                caveats.addAll(limitCheck.caveats());
+            }
+            if (limitCheck.state() == SupportState.FULL && topNCheck != null && topNCheck.state() != SupportState.FULL) {
+                caveats.add("LIMIT pushed down; TopN (ORDER BY ... LIMIT) evaluated in Trino");
+            }
+            else if (topNCheck != null && topNCheck.state() == SupportState.FULL) {
+                caveats.add("TopN pushed down; plain LIMIT evaluated in Trino");
+            }
+            capabilities.put("limit_pushdown", CapabilityResult.of(SupportState.PARTIAL, "relational", caveats, limitCheck.detail()));
+        }
+        else if (limitCheck.state() == SupportState.PARTIAL || (topNCheck != null && topNCheck.state() == SupportState.PARTIAL)) {
+            capabilities.put("limit_pushdown", CapabilityResult.of(SupportState.PARTIAL, "relational", limitCheck.caveats(), limitCheck.detail()));
+        }
+        else {
+            capabilities.put("limit_pushdown", CapabilityResult.of(limitCheck.state(), "relational", limitCheck.caveats(), limitCheck.detail()));
+        }
+    }
+
     private void runRelationalProfile(
             Connection connection,
             String catalog,
@@ -794,15 +965,9 @@ public final class VerificationRunner
             Map<String, CapabilityResult> capabilities)
     {
         String qualifiedTable = qualifiedTableName(catalog, schema, table);
-
-        CheckResult limitCheck = runObservedCheck("relational.limit_pushdown", "relational", quirks, () -> {
-            String sql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
-            PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "limit", "", "");
-            return new Observed(analysis.state(), analysis.detail());
-        });
-        checks.add(limitCheck);
-        capabilities.put("limit_pushdown", CapabilityResult.of(
-                limitCheck.state(), "relational", limitCheck.caveats(), limitCheck.detail()));
+        if (!capabilities.containsKey("limit_pushdown")) {
+            runLimitAndTopNProbes(connection, catalog, schema, table, columns, quirks, checks, capabilities);
+        }
 
         CheckResult aggregationCheck = runObservedCheck("relational.aggregation_pushdown", "relational", quirks, () -> {
             String sql = "SELECT count(*) FROM %s".formatted(qualifiedTable);
@@ -852,6 +1017,19 @@ public final class VerificationRunner
         boolean[] rawInsertSucceeded = {false};
         boolean[] rawDeleteSucceeded = {false};
         boolean[] rawUpdateSucceeded = {false};
+        boolean[] rawMergeSucceeded = {false};
+        boolean[] rawAlterSucceeded = {false};
+        boolean[] rawTruncateSucceeded = {false};
+        boolean[] rawCreateSchemaSucceeded = {false};
+
+        if (!liveExternal && !schema.isBlank()) {
+            try {
+                executeUpdate(connection, "CREATE SCHEMA IF NOT EXISTS %s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier(schema)));
+            }
+            catch (SQLException ignored) {
+                // Schema may already exist or connector may not support CREATE SCHEMA
+            }
+        }
 
         CheckResult createCheck = runObservedCheck("dml_ddl.create_table", "dml-ddl", quirks, () -> {
             executeUpdate(connection, "CREATE TABLE %s (id INTEGER, name VARCHAR)".formatted(qualifiedTable));
@@ -903,6 +1081,77 @@ public final class VerificationRunner
                 });
                 checks.add(updateCheck);
 
+                CheckResult mergeCheck = runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> {
+                    if (!rawInsertSucceeded[0]) {
+                        return new Observed(SupportState.INCONCLUSIVE, "Skipped MERGE because prerequisite INSERT unavailable");
+                    }
+                    String mergeSql = "MERGE INTO %s t USING (VALUES (2, 'merged'), (3, 'added')) s(id, name) ON t.id = s.id "
+                            + "WHEN MATCHED THEN UPDATE SET name = s.name "
+                            + "WHEN NOT MATCHED THEN INSERT (id, name) VALUES (s.id, s.name)";
+                    executeUpdate(connection, mergeSql.formatted(qualifiedTable));
+                    QueryResult mergedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 2".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+                    QueryResult insertedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 3".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+                    if (mergedRow.rows().isEmpty() || !"merged".equals(String.valueOf(mergedRow.rows().getFirst().getFirst()))
+                            || insertedRow.rows().isEmpty() || !"added".equals(String.valueOf(insertedRow.rows().getFirst().getFirst()))) {
+                        return new Observed(SupportState.FAILED, "MERGE did not persist expected matched and unmatched rows");
+                    }
+                    rawMergeSucceeded[0] = true;
+                    return new Observed(SupportState.FULL, "Merged matched update and unmatched insert rows");
+                });
+                checks.add(mergeCheck);
+
+                CheckResult alterCheck = runObservedCheck("dml_ddl.alter_table", "dml-ddl", quirks, () -> {
+                    executeUpdate(connection, "ALTER TABLE %s ADD COLUMN extra_col VARCHAR".formatted(qualifiedTable));
+                    executeUpdate(connection, "ALTER TABLE %s RENAME COLUMN extra_col TO renamed_col".formatted(qualifiedTable));
+                    executeUpdate(connection, "ALTER TABLE %s DROP COLUMN renamed_col".formatted(qualifiedTable));
+                    rawAlterSucceeded[0] = true;
+                    return new Observed(SupportState.FULL, "Verified ALTER TABLE ADD/RENAME/DROP COLUMN");
+                });
+                checks.add(alterCheck);
+
+                String truncateTable = qualifiedTableName(catalog, schema, "trino_verify_trunc_%s".formatted(suffix));
+                boolean[] truncateCreated = {false};
+                CheckResult truncateCheck = runObservedCheck("dml_ddl.truncate", "dml-ddl", quirks, () -> {
+                    try {
+                        executeUpdate(connection, "CREATE TABLE %s (id INTEGER)".formatted(truncateTable));
+                        truncateCreated[0] = true;
+                        if (rawInsertSucceeded[0]) {
+                            executeUpdate(connection, "INSERT INTO %s VALUES (1)".formatted(truncateTable));
+                        }
+                        executeUpdate(connection, "TRUNCATE TABLE %s".formatted(truncateTable));
+                        QueryResult countResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(truncateTable), 1);
+                        long remaining = countResult.rows().isEmpty() ? -1 : ((Number) countResult.rows().getFirst().getFirst()).longValue();
+                        if (remaining != 0) {
+                            return new Observed(SupportState.FAILED, "Expected 0 rows after TRUNCATE, got %d".formatted(remaining));
+                        }
+                        rawTruncateSucceeded[0] = true;
+                        return new Observed(SupportState.FULL, "Verified TRUNCATE TABLE");
+                    }
+                    finally {
+                        if (truncateCreated[0]) {
+                            safeDrop(connection, "TABLE", truncateTable, checks, "dml_ddl.cleanup_truncate_table");
+                        }
+                    }
+                });
+                checks.add(truncateCheck);
+
+                String tempSchema = "%s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier("trino_verify_sch_" + suffix));
+                boolean[] schemaCreated = {false};
+                CheckResult schemaCheck = runObservedCheck("dml_ddl.create_schema", "dml-ddl", quirks, () -> {
+                    try {
+                        executeUpdate(connection, "CREATE SCHEMA %s".formatted(tempSchema));
+                        schemaCreated[0] = true;
+                        rawCreateSchemaSucceeded[0] = true;
+                        return new Observed(SupportState.FULL, "Verified CREATE/DROP SCHEMA");
+                    }
+                    finally {
+                        if (schemaCreated[0]) {
+                            safeDrop(connection, "SCHEMA", tempSchema, checks, "dml_ddl.cleanup_schema");
+                        }
+                    }
+                });
+                checks.add(schemaCheck);
+
                 runTypeRoundTripProbes(connection, catalog, schema, rawInsertSucceeded[0], quirks, checks, typeMappings, capabilities);
             }
             finally {
@@ -921,6 +1170,7 @@ public final class VerificationRunner
                     rawInsertSucceeded,
                     rawUpdateSucceeded,
                     rawDeleteSucceeded,
+                    rawMergeSucceeded,
                     liveExternal,
                     allowCustomSql);
         }
@@ -946,9 +1196,21 @@ public final class VerificationRunner
             else {
                 dmlCaveats.add("UPDATE unsupported or unverified");
             }
-            dmlCaveats.add("MERGE not probed");
+            if (rawMergeSucceeded[0]) {
+                succeededOps.add("MERGE");
+            }
+            else {
+                dmlCaveats.add("MERGE unsupported or unverified");
+            }
 
-            if (!succeededOps.isEmpty()) {
+            if (dmlCaveats.isEmpty()) {
+                capabilities.put("dml_write", CapabilityResult.of(
+                        SupportState.FULL,
+                        "dml-ddl",
+                        null,
+                        "Verified INSERT, DELETE, UPDATE, MERGE row mutations"));
+            }
+            else if (!succeededOps.isEmpty()) {
                 capabilities.put("dml_write", CapabilityResult.of(
                         SupportState.PARTIAL,
                         "dml-ddl",
@@ -956,16 +1218,35 @@ public final class VerificationRunner
                         "Verified %s row mutation(s)".formatted(String.join(", ", succeededOps))));
             }
             else {
-                capabilities.put("dml_write", CapabilityResult.of(SupportState.UNSUPPORTED, "dml-ddl", dmlCaveats, "INSERT/UPDATE/DELETE probes"));
+                capabilities.put("dml_write", CapabilityResult.of(SupportState.UNSUPPORTED, "dml-ddl", dmlCaveats, "INSERT/UPDATE/DELETE/MERGE probes"));
             }
         }
 
         if (rawCreateSucceeded[0]) {
-            capabilities.put("ddl", CapabilityResult.of(
-                    SupportState.PARTIAL,
-                    "dml-ddl",
-                    ImmutableList.of("CREATE/DROP TABLE verified; ALTER TABLE and CREATE SCHEMA not probed"),
-                    "CREATE/DROP TABLE probe"));
+            List<String> ddlCaveats = new ArrayList<>();
+            if (!rawAlterSucceeded[0]) {
+                ddlCaveats.add("ALTER TABLE ADD/RENAME/DROP COLUMN unsupported or failed");
+            }
+            if (!rawTruncateSucceeded[0]) {
+                ddlCaveats.add("TRUNCATE TABLE unsupported or failed");
+            }
+            if (!rawCreateSchemaSucceeded[0]) {
+                ddlCaveats.add("CREATE/DROP SCHEMA unsupported or failed");
+            }
+            if (ddlCaveats.isEmpty()) {
+                capabilities.put("ddl", CapabilityResult.of(
+                        SupportState.FULL,
+                        "dml-ddl",
+                        null,
+                        "Verified CREATE/DROP TABLE, ALTER TABLE, TRUNCATE, CREATE/DROP SCHEMA"));
+            }
+            else {
+                capabilities.put("ddl", CapabilityResult.of(
+                        SupportState.PARTIAL,
+                        "dml-ddl",
+                        ddlCaveats,
+                        "CREATE/DROP TABLE verified with partial DDL support"));
+            }
         }
         else {
             capabilities.put("ddl", CapabilityResult.of(createCheck.state(), "dml-ddl", createCheck.caveats(), createCheck.detail()));
@@ -982,11 +1263,46 @@ public final class VerificationRunner
         checks.add(viewCheck);
         if (rawViewCreated[0]) {
             safeDrop(connection, "VIEW", qualifiedView, checks, "dml_ddl.drop_view");
+        }
+
+        String temporaryMv = "trino_verify_mv_%s".formatted(suffix);
+        String qualifiedMv = qualifiedTableName(catalog, schema, temporaryMv);
+        boolean[] rawMvCreated = {false};
+        CheckResult mvCheck = runObservedCheck("dml_ddl.create_materialized_view", "dml-ddl", quirks, () -> {
+            executeUpdate(connection, "CREATE MATERIALIZED VIEW %s AS SELECT 1 AS v".formatted(qualifiedMv));
+            rawMvCreated[0] = true;
+            executeUpdate(connection, "REFRESH MATERIALIZED VIEW %s".formatted(qualifiedMv));
+            QueryResult mvResult = executeQuery(connection, "SELECT v FROM %s".formatted(qualifiedMv), 1);
+            if (mvResult.rows().isEmpty() || !exactIntegralEquals(mvResult.rows().getFirst().getFirst(), 1)) {
+                return new Observed(SupportState.FAILED, "Materialized view refresh did not return expected row");
+            }
+            return new Observed(SupportState.FULL, "Created and refreshed temporary materialized view");
+        });
+        checks.add(mvCheck);
+        if (rawMvCreated[0]) {
+            safeDrop(connection, "MATERIALIZED VIEW", qualifiedMv, checks, "dml_ddl.drop_materialized_view");
+        }
+
+        if (rawViewCreated[0] && rawMvCreated[0]) {
+            capabilities.put("views_mv", CapabilityResult.of(
+                    SupportState.FULL,
+                    "dml-ddl",
+                    null,
+                    "Verified CREATE/DROP VIEW and CREATE/REFRESH/DROP MATERIALIZED VIEW"));
+        }
+        else if (rawViewCreated[0]) {
             capabilities.put("views_mv", CapabilityResult.of(
                     SupportState.PARTIAL,
                     "dml-ddl",
-                    ImmutableList.of("CREATE VIEW verified; Materialized Views not probed"),
+                    ImmutableList.of("CREATE VIEW verified; Materialized Views unsupported or failed"),
                     "CREATE VIEW probe"));
+        }
+        else if (rawMvCreated[0]) {
+            capabilities.put("views_mv", CapabilityResult.of(
+                    SupportState.PARTIAL,
+                    "dml-ddl",
+                    ImmutableList.of("Materialized Views verified; CREATE VIEW unsupported or failed"),
+                    "CREATE MATERIALIZED VIEW probe"));
         }
         else {
             capabilities.put("views_mv", CapabilityResult.of(viewCheck.state(), "dml-ddl", viewCheck.caveats(), viewCheck.detail()));
@@ -994,7 +1310,8 @@ public final class VerificationRunner
 
         return new DmlProfileResult(
                 (rawCreateSucceeded[0] && keepSampleForReadonly) ? temporaryTable : null,
-                rawInsertSucceeded[0]);
+                rawInsertSucceeded[0],
+                rawCreateSucceeded[0]);
     }
 
     private void runTypeRoundTripProbes(
@@ -1024,7 +1341,20 @@ public final class VerificationRunner
                     executeUpdate(connection, "CREATE TABLE %s (v %s)".formatted(qualifiedTable, probe.sqlType()));
                     created[0] = true;
                     if (canInsert) {
-                        executeUpdate(connection, "INSERT INTO %s SELECT %s".formatted(qualifiedTable, probe.literal()));
+                        try {
+                            executeUpdate(connection, "INSERT INTO %s SELECT %s".formatted(qualifiedTable, probe.literal()));
+                        }
+                        catch (SQLException insertException) {
+                            String msg = insertException.getMessage() == null ? "" : insertException.getMessage().toLowerCase(Locale.ROOT);
+                            if (msg.contains("mismatched column types")) {
+                                QueryResult schemaResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
+                                String coercedType = schemaResult.columns().isEmpty() ? "unknown" : schemaResult.columns().getFirst().type();
+                                returnedType[0] = coercedType;
+                                extraCaveats.add("Coerced from %s to %s on DDL; direct literal INSERT rejected".formatted(probe.sqlType(), coercedType));
+                                return new Observed(SupportState.PARTIAL, "coerced to %s on DDL".formatted(coercedType));
+                            }
+                            throw insertException;
+                        }
                     }
                     QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
                     String actualType = queryResult.columns().isEmpty() ? "" : queryResult.columns().getFirst().type();
@@ -1084,6 +1414,33 @@ public final class VerificationRunner
             }
         }
 
+        if (canInsert) {
+            String nullTable = qualifiedTableName(catalog, schema, "trino_verify_t_null_%s".formatted(
+                    UUID.randomUUID().toString().replace("-", "").substring(0, TYPE_TEMP_SUFFIX_LENGTH)));
+            boolean[] nullCreated = {false};
+            CheckResult nullCheck = runObservedCheck("types.null_roundtrip", "relational", quirks, () -> {
+                try {
+                    executeUpdate(connection, "CREATE TABLE %s (v VARCHAR)".formatted(nullTable));
+                    nullCreated[0] = true;
+                    executeUpdate(connection, "INSERT INTO %s VALUES (CAST(NULL AS VARCHAR))".formatted(nullTable));
+                    QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(nullTable), 1);
+                    if (queryResult.rows().isEmpty()) {
+                        return new Observed(SupportState.FAILED, "NULL round-trip returned 0 rows");
+                    }
+                    if (queryResult.rows().getFirst().getFirst() != null) {
+                        return new Observed(SupportState.FAILED, "Expected NULL, got %s".formatted(queryResult.rows().getFirst().getFirst()));
+                    }
+                    return new Observed(SupportState.FULL, "Verified NULL value round-trip");
+                }
+                finally {
+                    if (nullCreated[0]) {
+                        safeDrop(connection, "TABLE", nullTable, checks, "types.null_roundtrip.cleanup");
+                    }
+                }
+            });
+            checks.add(nullCheck);
+        }
+
         if (complexStates.stream().allMatch(state -> state == SupportState.FULL)) {
             capabilities.put("complex_types", CapabilityResult.of(SupportState.FULL, "relational", null, "Data type round-trip probes"));
         }
@@ -1104,6 +1461,7 @@ public final class VerificationRunner
             boolean[] rawInsertSucceeded,
             boolean[] rawUpdateSucceeded,
             boolean[] rawDeleteSucceeded,
+            boolean[] rawMergeSucceeded,
             boolean liveExternal,
             boolean allowCustomSql)
     {
@@ -1161,6 +1519,21 @@ public final class VerificationRunner
                 return new Observed(SupportState.FULL, "Updated and verified row on existing table");
             });
             checks.add(updateCheck);
+        }
+
+        if (probe.mergeSql() != null && !probe.mergeSql().isBlank()) {
+            CheckResult mergeCheck = runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> {
+                executeUpdate(connection, substituteCapturedKey(probe.mergeSql(), capturedKey[0]));
+                if (probe.verifyMergeSql() != null && !probe.verifyMergeSql().isBlank()) {
+                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyMergeSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
+                    if (!matchesPositiveResult(verifyResult)) {
+                        return new Observed(SupportState.FAILED, "MERGE verification query returned no matching rows");
+                    }
+                }
+                rawMergeSucceeded[0] = true;
+                return new Observed(SupportState.FULL, "Merged and verified row on existing table");
+            });
+            checks.add(mergeCheck);
         }
 
         if (probe.deleteSql() != null && !probe.deleteSql().isBlank()) {
@@ -1357,11 +1730,132 @@ public final class VerificationRunner
         capabilities.put("table_functions", CapabilityResult.of(check.state(), "functions", check.caveats(), tableFunctionSql));
     }
 
+    private void runFteProfile(
+            Connection connection,
+            String catalog,
+            String schema,
+            String table,
+            String scratchSchema,
+            boolean canWrite,
+            Map<String, QuirkOverride> quirks,
+            List<CheckResult> checks,
+            Map<String, CapabilityResult> capabilities)
+    {
+        String qualifiedTable = qualifiedTableName(catalog, schema, table);
+        boolean sessionSwitched = false;
+        try {
+            executeUpdate(connection, "SET SESSION retry_policy = 'TASK'");
+            sessionSwitched = true;
+        }
+        catch (SQLException exception) {
+            String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+            if (message.contains("exchange manager") || message.contains("retry_policy")) {
+                return;
+            }
+            checks.add(new CheckResult("fte.session", "fte", SupportState.INCONCLUSIVE, 0, exception.getMessage(), null));
+            return;
+        }
+
+        try {
+            CheckResult fteRead = runObservedCheck("fte.read", "fte", quirks, () -> {
+                QueryResult result = executeQuery(connection, "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS), SAMPLE_QUERY_MAX_ROWS);
+                return new Observed(SupportState.FULL, "Task-level FTE SELECT returned %d row(s)".formatted(result.rows().size()));
+            });
+            checks.add(fteRead);
+
+            CheckResult fteWrite = null;
+            if (canWrite && !scratchSchema.isBlank()) {
+                String fteTable = qualifiedTableName(catalog, scratchSchema, "trino_verify_fte_%s".formatted(
+                        UUID.randomUUID().toString().replace("-", "").substring(0, TYPE_TEMP_SUFFIX_LENGTH)));
+                boolean[] created = {false};
+                fteWrite = runObservedCheck("fte.write", "fte", quirks, () -> {
+                    try {
+                        executeUpdate(connection, "CREATE TABLE %s AS SELECT 1 AS id".formatted(fteTable));
+                        created[0] = true;
+                        QueryResult count = executeQuery(connection, "SELECT count(*) FROM %s".formatted(fteTable), 1);
+                        long rows = count.rows().isEmpty() ? 0 : ((Number) count.rows().getFirst().getFirst()).longValue();
+                        if (rows != 1) {
+                            return new Observed(SupportState.FAILED, "Expected 1 row from FTE CTAS, got %d".formatted(rows));
+                        }
+                        return new Observed(SupportState.FULL, "Task-level FTE CTAS verified");
+                    }
+                    finally {
+                        if (created[0]) {
+                            safeDrop(connection, "TABLE", fteTable, checks, "fte.cleanup_table");
+                        }
+                    }
+                });
+                checks.add(fteWrite);
+            }
+
+            if (fteRead.state() == SupportState.FULL && (fteWrite == null || fteWrite.state() == SupportState.FULL)) {
+                String evidence = fteWrite != null
+                        ? "Task-level FTE read and write verified (retry_policy=TASK)"
+                        : "Task-level FTE read verified (retry_policy=TASK)";
+                capabilities.put("fte", CapabilityResult.of(SupportState.FULL, "fte", fteRead.caveats(), evidence));
+            }
+            else if (fteRead.state() == SupportState.FULL) {
+                capabilities.put("fte", CapabilityResult.of(
+                        SupportState.PARTIAL,
+                        "fte",
+                        ImmutableList.of("Task-level FTE read verified; FTE write unsupported or failed"),
+                        fteRead.detail()));
+            }
+            else {
+                capabilities.put("fte", CapabilityResult.of(fteRead.state(), "fte", fteRead.caveats(), fteRead.detail()));
+            }
+        }
+        finally {
+            if (sessionSwitched) {
+                try {
+                    executeUpdate(connection, "SET SESSION retry_policy = 'NONE'");
+                }
+                catch (SQLException ignored) {
+                    // Best-effort session reset
+                }
+            }
+        }
+    }
+
+    private void runAuthProbe(
+            AuthProbeConfig authProbe,
+            ManagedEnvironment environment,
+            Map<String, CapabilityResult> capabilities,
+            Map<String, QuirkOverride> quirks,
+            List<CheckResult> checks)
+    {
+        if (environment == null || environment.backend() == null || environment.backendPort() == null) {
+            return;
+        }
+        String checkId = "auth." + authProbe.method().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
+        int expectedStatus = authProbe.expectedStatus() != null ? authProbe.expectedStatus() : 401;
+        String path = authProbe.unauthenticatedPath().startsWith("/")
+                ? authProbe.unauthenticatedPath()
+                : "/" + authProbe.unauthenticatedPath();
+        String uri = "http://%s:%d%s".formatted(
+                environment.backend().getHost(),
+                environment.backend().getMappedPort(environment.backendPort()),
+                path);
+        CheckResult check = runObservedCheck(checkId, "auth", quirks, () -> {
+            int status = sendHttpProbe(uri, "GET", null);
+            if (status != expectedStatus) {
+                return new Observed(SupportState.FAILED, "Expected HTTP %d without credentials at %s, got %d".formatted(expectedStatus, path, status));
+            }
+            CapabilityResult readCap = capabilities.get("read");
+            if (readCap == null || (readCap.state() != SupportState.FULL && readCap.state() != SupportState.PARTIAL)) {
+                return new Observed(SupportState.FAILED, "Unauthenticated request rejected (%d), but authenticated Trino read did not succeed".formatted(status));
+            }
+            return new Observed(SupportState.FULL, "Backend rejected unauthenticated request (HTTP %d); Trino authenticated via %s".formatted(status, authProbe.method()));
+        });
+        checks.add(check);
+    }
+
     private Map<String, CapabilityResult> executeNonConnectorChecks(
             Connection connection,
             PluginDescriptor descriptor,
             Map<String, QuirkOverride> quirks,
-            List<CheckResult> checks)
+            List<CheckResult> checks,
+            ManagedEnvironment environment)
     {
         checks.add(runObservedCheck("lifecycle.server_ready", "lifecycle", quirks, () -> {
             QueryResult queryResult = executeQuery(connection, "SELECT 1", SAMPLE_QUERY_MAX_ROWS);
@@ -1377,7 +1871,7 @@ public final class VerificationRunner
                 continue;
             }
             probedExtension = true;
-            checks.add(probe.run(connection, verifyConfig, quirks));
+            checks.add(probe.run(connection, verifyConfig, quirks, environment));
         }
 
         if (!probedExtension) {
@@ -1397,7 +1891,11 @@ public final class VerificationRunner
         return capabilities.buildOrThrow();
     }
 
-    private CheckResult probeFunctions(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    private CheckResult probeFunctions(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
     {
         List<String> expectedFunctions = (verifyConfig != null && verifyConfig.expectedFunctionNames() != null)
                 ? verifyConfig.expectedFunctionNames()
@@ -1422,12 +1920,60 @@ public final class VerificationRunner
             if (!missing.isEmpty()) {
                 return new Observed(SupportState.FAILED, "Missing expected functions: %s".formatted(String.join(", ", missing)));
             }
+            String sampleQuery = verifyConfig == null ? null : verifyConfig.sampleFunctionQuery();
+            if (sampleQuery != null && !sampleQuery.isBlank()) {
+                QueryResult executionResult = executeQuery(connection, sampleQuery, 1);
+                if (executionResult.rows().isEmpty() || executionResult.rows().getFirst().isEmpty()) {
+                    return new Observed(SupportState.FAILED, "Sample function query returned 0 rows");
+                }
+                String expected = verifyConfig.expectedFunctionResult();
+                Object actual = executionResult.rows().getFirst().getFirst();
+                if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+                    return new Observed(SupportState.FAILED, "Expected '%s' from sample function query, got '%s'".formatted(expected, actual));
+                }
+                return new Observed(SupportState.FULL, "Verified %d registered function(s) and executed sample query (-> %s)"
+                        .formatted(expectedFunctions.size(), actual));
+            }
             return new Observed(SupportState.FULL, "Verified %d registered function(s): %s".formatted(
                     expectedFunctions.size(), String.join(", ", expectedFunctions)));
         });
     }
 
-    private CheckResult probeGroupProvider(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    private CheckResult probeTypes(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        Map<String, String> typeQueries = verifyConfig == null ? null : verifyConfig.typeProbeQueries();
+        return runObservedCheck("lifecycle.types", "lifecycle", quirks, () -> {
+            if (typeQueries == null || typeQueries.isEmpty()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.type_probe_queries to verify registered SQL types");
+            }
+            List<String> verified = new ArrayList<>();
+            for (Map.Entry<String, String> entry : typeQueries.entrySet()) {
+                String expectedType = entry.getKey();
+                QueryResult result = executeQuery(connection, entry.getValue(), 1);
+                if (result.rows().isEmpty() || result.rows().getFirst().isEmpty() || result.rows().getFirst().getFirst() == null) {
+                    return new Observed(SupportState.FAILED, "Type probe for %s returned no value".formatted(expectedType));
+                }
+                String actualType = String.valueOf(result.rows().getFirst().getFirst());
+                if (!actualType.toLowerCase(Locale.ROOT).contains(expectedType.toLowerCase(Locale.ROOT))) {
+                    return new Observed(SupportState.FAILED, "Expected type containing '%s', got '%s'".formatted(expectedType, actualType));
+                }
+                verified.add(actualType);
+            }
+            return new Observed(SupportState.FULL, "Verified registered type(s): %s".formatted(String.join(", ", verified)));
+        });
+    }
+
+    private CheckResult probeGroupProvider(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
     {
         List<String> expectedGroups = (verifyConfig != null && verifyConfig.expectedGroups() != null)
                 ? verifyConfig.expectedGroups()
@@ -1455,7 +2001,11 @@ public final class VerificationRunner
         });
     }
 
-    private CheckResult probeAccessControl(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks)
+    private CheckResult probeAccessControl(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
     {
         String deniedQuery = verifyConfig == null ? null : verifyConfig.accessControlDeniedQuery();
         return runObservedCheck("lifecycle.access_control_enforcement", "lifecycle", quirks, () -> {
@@ -1475,6 +2025,229 @@ public final class VerificationRunner
                 }
                 throw exception;
             }
+        });
+    }
+
+    private CheckResult probeEventListener(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        List<String> verifyCommand = verifyConfig == null ? null : verifyConfig.eventListenerVerifyCommand();
+        String expectedOutput = verifyConfig == null ? null : verifyConfig.eventListenerExpectedOutput();
+        return runObservedCheck("lifecycle.event_listener", "lifecycle", quirks, () -> {
+            if (verifyCommand == null || verifyCommand.isEmpty() || environment == null) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.event_listener_verify_command to verify event delivery");
+            }
+            executeQuery(connection, "SELECT 'trino_verify_event_probe'", 1);
+            GenericContainer<?> target = environment.backend() != null ? environment.backend() : environment.trino();
+            String lastOutput = "";
+            for (int attempt = 1; attempt <= 10; attempt++) {
+                try {
+                    ExecResult execResult = target.execInContainer(verifyCommand.toArray(String[]::new));
+                    lastOutput = (execResult.getStdout() + execResult.getStderr()).trim();
+                    if (execResult.getExitCode() == 0
+                            && (expectedOutput == null || expectedOutput.isBlank() || lastOutput.contains(expectedOutput))) {
+                        return new Observed(SupportState.FULL, "Verified query event delivery: %s".formatted(
+                                lastOutput.length() > 120 ? lastOutput.substring(0, 120) : lastOutput));
+                    }
+                    Thread.sleep(500);
+                }
+                catch (IOException | InterruptedException exception) {
+                    if (exception instanceof InterruptedException) {
+                        Thread.currentThread().interrupt();
+                    }
+                    return new Observed(SupportState.FAILED, "Event listener verification command failed: %s".formatted(exception.getMessage()));
+                }
+            }
+            return new Observed(SupportState.FAILED, "Expected event output '%s' not observed; last output: %s".formatted(expectedOutput, lastOutput));
+        });
+    }
+
+    private CheckResult probeBlobCache(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        String verifyQuery = verifyConfig != null && verifyConfig.blobCacheVerifyQuery() != null && !verifyConfig.blobCacheVerifyQuery().isBlank()
+                ? verifyConfig.blobCacheVerifyQuery()
+                : "SHOW TABLES FROM jmx.current LIKE '%cache%'";
+        return runObservedCheck("lifecycle.blob_cache", "lifecycle", quirks, () -> {
+            QueryResult result = executeQuery(connection, verifyQuery, DEFAULT_MAX_ROWS);
+            if (result.rows().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Blob cache verification query returned 0 rows: %s".formatted(verifyQuery));
+            }
+            return new Observed(SupportState.FULL, "Verified blob cache active (%d MBean/result row(s))".formatted(result.rows().size()));
+        });
+    }
+
+    private CheckResult probeExchangeManager(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        return runObservedCheck("lifecycle.exchange_manager", "lifecycle", quirks, () -> {
+            executeUpdate(connection, "SET SESSION retry_policy = 'TASK'");
+            try {
+                QueryResult result = executeQuery(connection, "SELECT count(*) FROM tpch.tiny.nation", 1);
+                long count = result.rows().isEmpty() ? -1 : ((Number) result.rows().getFirst().getFirst()).longValue();
+                if (count != 25) {
+                    return new Observed(SupportState.FAILED, "Expected 25 rows under retry_policy=TASK, got %d".formatted(count));
+                }
+                return new Observed(SupportState.FULL, "Verified task-level exchange spooling (SELECT count(*) FROM tpch.tiny.nation = 25)");
+            }
+            finally {
+                try {
+                    executeUpdate(connection, "SET SESSION retry_policy = 'NONE'");
+                }
+                catch (SQLException ignored) {
+                    // Best-effort session reset
+                }
+            }
+        });
+    }
+
+    private CheckResult probeAuthenticator(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        AuthenticatorProbeConfig authConfig = verifyConfig == null ? null : verifyConfig.authenticatorProbe();
+        return runObservedCheck("lifecycle.authenticator", "lifecycle", quirks, () -> {
+            if (authConfig == null || environment == null) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.authenticator_probe to verify authentication enforcement");
+            }
+            int expectedStatus = authConfig.expectedUnauthenticatedStatus() != null ? authConfig.expectedUnauthenticatedStatus() : 401;
+            String statementUri = "http://%s:%d/v1/statement".formatted(
+                    environment.trino().getHost(),
+                    environment.trino().getMappedPort(8080));
+            int unauthStatus = sendHttpProbe(statementUri, "POST", "SELECT 1");
+            if (unauthStatus != expectedStatus) {
+                return new Observed(SupportState.FAILED, "Expected HTTP %d for unauthenticated /v1/statement, got %d".formatted(expectedStatus, unauthStatus));
+            }
+            QueryResult currentUser = executeQuery(connection, "SELECT current_user", 1);
+            String actualUser = currentUser.rows().isEmpty() ? "" : String.valueOf(currentUser.rows().getFirst().getFirst());
+            if (!authConfig.username().equals(actualUser)) {
+                return new Observed(SupportState.FAILED, "Expected authenticated user '%s', got '%s'".formatted(authConfig.username(), actualUser));
+            }
+            return new Observed(SupportState.FULL, "Rejected unauthenticated request (HTTP %d) and authenticated user '%s'".formatted(unauthStatus, actualUser));
+        });
+    }
+
+    private CheckResult probeResourceGroupManager(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        String expectedGroup = verifyConfig == null ? null : verifyConfig.expectedResourceGroup();
+        return runObservedCheck("lifecycle.resource_group_manager", "lifecycle", quirks, () -> {
+            if (expectedGroup == null || expectedGroup.isBlank()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.expected_resource_group to verify routing");
+            }
+            executeQuery(connection, "SELECT 'trino_verify_rg_probe'", 1);
+            QueryResult result = executeQuery(
+                    connection,
+                    "SELECT resource_group_id FROM system.runtime.queries WHERE query LIKE '%trino_verify_rg_probe%' AND query NOT LIKE '%system.runtime.queries%' LIMIT 5",
+                    5);
+            for (List<Object> row : result.rows()) {
+                if (!row.isEmpty() && row.getFirst() != null) {
+                    String group = formatResourceGroupId(row.getFirst());
+                    if (group.contains(expectedGroup)) {
+                        return new Observed(SupportState.FULL, "Verified query routed to resource group %s".formatted(group));
+                    }
+                }
+            }
+            return new Observed(SupportState.FAILED, "Expected resource group '%s' not matched in system.runtime.queries: %s".formatted(expectedGroup, result.rows()));
+        });
+    }
+
+    private CheckResult probeSessionPropertyManager(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        Map<String, String> expectedProps = verifyConfig == null ? null : verifyConfig.expectedSessionProperties();
+        return runObservedCheck("lifecycle.session_property_manager", "lifecycle", quirks, () -> {
+            if (expectedProps == null || expectedProps.isEmpty()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.expected_session_properties to verify overrides");
+            }
+            QueryResult result = executeQuery(connection, "SHOW SESSION", SHOW_FUNCTIONS_MAX_ROWS);
+            Map<String, String> actual = new LinkedHashMap<>();
+            for (List<Object> row : result.rows()) {
+                if (row.size() >= 2 && row.get(0) != null && row.get(1) != null) {
+                    actual.put(row.get(0).toString(), row.get(1).toString());
+                }
+            }
+            List<String> mismatches = new ArrayList<>();
+            for (Map.Entry<String, String> entry : expectedProps.entrySet()) {
+                String value = actual.get(entry.getKey());
+                if (!entry.getValue().equals(value)) {
+                    mismatches.add("%s expected=%s actual=%s".formatted(entry.getKey(), entry.getValue(), value));
+                }
+            }
+            if (!mismatches.isEmpty()) {
+                return new Observed(SupportState.FAILED, "Session property mismatches: %s".formatted(String.join("; ", mismatches)));
+            }
+            return new Observed(SupportState.FULL, "Verified %d session property override(s): %s".formatted(
+                    expectedProps.size(), String.join(", ", expectedProps.keySet())));
+        });
+    }
+
+    private CheckResult probeSpoolingManager(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        String query = verifyConfig != null && verifyConfig.spoolingProbeQuery() != null && !verifyConfig.spoolingProbeQuery().isBlank()
+                ? verifyConfig.spoolingProbeQuery()
+                : "SELECT nationkey, name FROM tpch.tiny.nation ORDER BY nationkey";
+        return runObservedCheck("lifecycle.spooling_manager", "lifecycle", quirks, () -> {
+            QueryResult result = executeQuery(connection, query, DEFAULT_MAX_ROWS);
+            if (result.rows().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Spooling probe query returned 0 rows");
+            }
+            return new Observed(SupportState.FULL, "Verified spooling-enabled query execution (%d row(s))".formatted(result.rows().size()));
+        });
+    }
+
+    private CheckResult probeLanguageFunctionEngine(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            Map<String, QuirkOverride> quirks,
+            ManagedEnvironment environment)
+    {
+        String sql = verifyConfig == null ? null : verifyConfig.languageFunctionProbeSql();
+        String expected = verifyConfig == null ? null : verifyConfig.expectedLanguageFunctionResult();
+        return runObservedCheck("lifecycle.language_function_engine", "lifecycle", quirks, () -> {
+            if (sql == null || sql.isBlank()) {
+                return new Observed(
+                        SupportState.INCONCLUSIVE,
+                        "Server started cleanly; configure verify_config.language_function_probe_sql to verify execution");
+            }
+            QueryResult result = executeQuery(connection, sql, 1);
+            if (result.rows().isEmpty() || result.rows().getFirst().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Language function query returned 0 rows");
+            }
+            Object actual = result.rows().getFirst().getFirst();
+            if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+                return new Observed(SupportState.FAILED, "Expected '%s', got '%s'".formatted(expected, actual));
+            }
+            return new Observed(SupportState.FULL, "Executed language function and verified result: %s".formatted(actual));
         });
     }
 
@@ -1520,6 +2293,9 @@ public final class VerificationRunner
             executeUpdate(connection, "DROP %s IF EXISTS %s".formatted(kind, qualifiedName));
         }
         catch (SQLException exception) {
+            if (isUnsupportedFeature(exception)) {
+                return;
+            }
             String message = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
             String truncated = message.substring(0, Math.min(MAX_CLEANUP_MESSAGE_LENGTH, message.length()));
             checks.add(new CheckResult(
@@ -1543,9 +2319,10 @@ public final class VerificationRunner
     {
         Network network = Network.newNetwork();
         GenericContainer<?> backend = null;
-        TrinoContainer trino = null;
+        GenericContainer<?> trino = null;
         Path stagedPluginDirectory = null;
         String backendVersion = null;
+        Integer backendPort = null;
         Map<String, String> resolvedProperties = new LinkedHashMap<>(catalogProperties);
 
         try {
@@ -1590,6 +2367,7 @@ public final class VerificationRunner
                         }
                     }
                     if (backendConfig.waitPort() != null) {
+                        backendPort = backendConfig.waitPort();
                         generic.withExposedPorts(backendConfig.waitPort());
                         if (backendConfig.waitHttp() != null && !backendConfig.waitHttp().isBlank()) {
                             HttpWaitStrategy httpWait = Wait.forHttp(backendConfig.waitHttp())
@@ -1622,9 +2400,31 @@ public final class VerificationRunner
                 }
             }
 
-            trino = new TrinoContainer(
-                    DockerImageName.parse(trinoImage).asCompatibleSubstituteFor("trinodb/trino"))
-                    .withNetwork(network);
+            if (verifyConfig != null && verifyConfig.authenticatorProbe() != null) {
+                trino = new GenericContainer<>(DockerImageName.parse(trinoImage))
+                        .withNetwork(network)
+                        .withExposedPorts(8080, 8443)
+                        .waitingFor(Wait.forHttp("/v1/info")
+                                .forPort(8080)
+                                .forStatusCode(200)
+                                .forResponsePredicate(body -> body != null && body.contains("\"starting\":false"))
+                                .withStartupTimeout(BACKEND_STARTUP_TIMEOUT));
+            }
+            else {
+                trino = new TrinoContainer(
+                        DockerImageName.parse(trinoImage).asCompatibleSubstituteFor("trinodb/trino"))
+                        .withNetwork(network);
+            }
+
+            boolean hasCustomExchangeManager = verifyConfig != null
+                    && verifyConfig.trinoConfigFiles() != null
+                    && verifyConfig.trinoConfigFiles().containsKey("exchange-manager.properties");
+            if (!hasCustomExchangeManager) {
+                String defaultExchangeManager = "exchange-manager.name=filesystem\nexchange.base-directories=/tmp/trino-exchange\n";
+                trino.withCopyToContainer(
+                        Transferable.of(defaultExchangeManager.getBytes(UTF_8), FILE_MODE_READABLE),
+                        "/etc/trino/exchange-manager.properties");
+            }
 
             if (verifyConfig != null && verifyConfig.trinoConfigFiles() != null) {
                 for (Map.Entry<String, String> configEntry : verifyConfig.trinoConfigFiles().entrySet()) {
@@ -1654,7 +2454,7 @@ public final class VerificationRunner
             }
 
             trino.start();
-            return new ManagedEnvironment(network, backend, trino, stagedPluginDirectory, backendVersion);
+            return new ManagedEnvironment(network, backend, trino, stagedPluginDirectory, backendVersion, backendPort);
         }
         catch (IOException | InterruptedException | RuntimeException failure) {
             closeResourcesQuietly(failure, trino, backend, network, stagedPluginDirectory);
@@ -1729,7 +2529,7 @@ public final class VerificationRunner
         }
     }
 
-    private Connection openJdbcConnection(String urlOrJdbc, String user)
+    private Connection openJdbcConnection(String urlOrJdbc, String user, String password)
             throws SQLException
     {
         String jdbcUrl = urlOrJdbc.startsWith("jdbc:trino:")
@@ -1737,10 +2537,38 @@ public final class VerificationRunner
                 : "jdbc:trino://%s".formatted(urlOrJdbc.replaceFirst("^https?://", ""));
         Properties properties = new Properties();
         properties.setProperty("user", defaultIfBlank(user, "trino-verify"));
+        if (password != null) {
+            properties.setProperty("password", password);
+            properties.setProperty("SSL", "true");
+            properties.setProperty("SSLVerification", "NONE");
+        }
         if (urlOrJdbc.startsWith("https://")) {
             properties.setProperty("SSL", "true");
         }
         return DriverManager.getConnection(jdbcUrl, properties);
+    }
+
+    private static int sendHttpProbe(String uri, String method, String body)
+            throws SQLException
+    {
+        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()) {
+            HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(uri))
+                    .timeout(Duration.ofSeconds(10));
+            if ("POST".equalsIgnoreCase(method)) {
+                builder.POST(HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
+            }
+            else {
+                builder.GET();
+            }
+            HttpResponse<Void> response = client.send(builder.build(), HttpResponse.BodyHandlers.discarding());
+            return response.statusCode();
+        }
+        catch (IOException | InterruptedException exception) {
+            if (exception instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            throw new SQLException("HTTP probe failed for %s: %s".formatted(uri, exception.getMessage()), exception);
+        }
     }
 
     private String queryServerVersion(Connection connection)
@@ -1840,6 +2668,24 @@ public final class VerificationRunner
         }
     }
 
+    private static String formatResourceGroupId(Object rawValue)
+            throws SQLException
+    {
+        if (rawValue instanceof Array sqlArray) {
+            Object elements = sqlArray.getArray();
+            if (elements instanceof Object[] array) {
+                List<String> parts = new ArrayList<>();
+                for (Object element : array) {
+                    if (element != null) {
+                        parts.add(element.toString());
+                    }
+                }
+                return String.join(".", parts);
+            }
+        }
+        return String.valueOf(rawValue);
+    }
+
     private static Set<String> extractStringArray(QueryResult queryResult)
             throws SQLException
     {
@@ -1885,6 +2731,8 @@ public final class VerificationRunner
         String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
         return message.contains("this connector does not support")
                 || message.contains("not supported by this connector")
+                || message.contains("is not supported by")
+                || message.contains("not_implemented")
                 || message.contains("unsupported column type")
                 || message.contains("unsupported type");
     }
@@ -2029,6 +2877,8 @@ public final class VerificationRunner
                     || id.startsWith("dml_ddl.")
                     || id.startsWith("types.")
                     || id.startsWith("functions.")
+                    || id.startsWith("fte.")
+                    || id.startsWith("auth.")
                     || SUBSTANTIVE_LIFECYCLE_CHECKS.contains(id);
             return substantive && (check.state() == SupportState.FULL || check.state() == SupportState.PARTIAL);
         });
@@ -2098,7 +2948,9 @@ public final class VerificationRunner
                 .replace("\"", "")
                 .replace(" ", "")
                 .replace("time(3)", "time")
-                .replace("timestamp(3)", "timestamp");
+                .replace("timestamp(3)", "timestamp")
+                .replace("intervalyear(2)tomonth", "intervalyeartomonth")
+                .replace("intervalday(2)tosecond(6)", "intervaldaytosecond");
     }
 
     private static boolean exactIntegralEquals(Object value, long expected)
@@ -2209,6 +3061,33 @@ public final class VerificationRunner
         return false;
     }
 
+    private static boolean matchesExpectedNestedComplex(Object value)
+    {
+        if (value instanceof Array sqlArray) {
+            try {
+                Object inner = sqlArray.getArray();
+                if (inner instanceof Object[] elements && elements.length == 1) {
+                    return matchesExpectedRow(elements[0]);
+                }
+            }
+            catch (SQLException ignored) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private static OptionalOrderColumn findOrderableColumn(List<ColumnDefinition> columns)
+    {
+        for (ColumnDefinition column : columns) {
+            if (classifyComplexTypeKind(column.type()) == null
+                    && !column.type().toLowerCase(Locale.ROOT).equals("json")) {
+                return new OptionalOrderColumn(column.name());
+            }
+        }
+        return new OptionalOrderColumn(null);
+    }
+
     private static boolean matchesExpectedArray(Object value)
     {
         if (value instanceof Array sqlArray) {
@@ -2279,7 +3158,7 @@ public final class VerificationRunner
 
     private static void closeResourcesQuietly(
             Throwable primary,
-            TrinoContainer trino,
+            GenericContainer<?> trino,
             GenericContainer<?> backend,
             Network network,
             Path stagedPluginDirectory)
@@ -2347,7 +3226,7 @@ public final class VerificationRunner
     @FunctionalInterface
     private interface NonConnectorProbe
     {
-        CheckResult run(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks);
+        CheckResult run(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks, ManagedEnvironment environment);
     }
 
     @FunctionalInterface
@@ -2359,13 +3238,15 @@ public final class VerificationRunner
 
     private record Observed(SupportState state, String detail) {}
 
+    private record OptionalOrderColumn(String name) {}
+
     private record ColumnDefinition(String name, String type) {}
 
     private record QueryResult(List<ColumnDefinition> columns, List<List<Object>> rows) {}
 
     private record LifecycleInfo(boolean catalogFound, String schema, String table, List<ColumnDefinition> columns) {}
 
-    private record DmlProfileResult(String probeTable, boolean insertedRowsSurvive) {}
+    private record DmlProfileResult(String probeTable, boolean insertedRowsSurvive, boolean createTableSucceeded) {}
 
     private record VersionAndDate(String version, String releasedAt) {}
 
@@ -2381,14 +3262,18 @@ public final class VerificationRunner
     private record ManagedEnvironment(
             Network network,
             GenericContainer<?> backend,
-            TrinoContainer trino,
+            GenericContainer<?> trino,
             Path stagedPluginDirectory,
-            String backendVersion)
+            String backendVersion,
+            Integer backendPort)
             implements AutoCloseable
     {
         public String jdbcUrl()
         {
-            return trino.getJdbcUrl();
+            if (trino instanceof TrinoContainer trinoContainer) {
+                return trinoContainer.getJdbcUrl();
+            }
+            return "jdbc:trino://%s:%d".formatted(trino.getHost(), trino.getMappedPort(8443));
         }
 
         @Override

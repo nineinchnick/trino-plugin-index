@@ -100,6 +100,20 @@ final class TestVerificationAndMatrix
                 """);
         assertThat(VerificationRunner.analyzeExplainPlan(absorbedFilter, "filter", "", "").state())
                 .isEqualTo(SupportState.FULL);
+        assertThat(VerificationRunner.analyzeExplainPlan(absorbedFilter, "topn", "", "").state())
+                .isEqualTo(SupportState.FULL);
+
+        JsonNode topNInTrino = jsonMapper.readTree(
+                """
+                {
+                  "0": {
+                    "name": "TopN",
+                    "children": [{"name": "TableScan", "outputs": [{"name": "id"}]}]
+                  }
+                }
+                """);
+        assertThat(VerificationRunner.analyzeExplainPlan(topNInTrino, "topn", "", "").state())
+                .isEqualTo(SupportState.UNSUPPORTED);
     }
 
     @Test
@@ -120,21 +134,7 @@ final class TestVerificationAndMatrix
     @Test
     void testLiveScratchSchemaAndRunOutcomeGuards()
     {
-        VerifyConfig descriptorConfig = new VerifyConfig(
-                null,
-                "public",
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null);
+        VerifyConfig descriptorConfig = VerifyConfig.withScratchSchema("public");
         assertThat(VerificationRunner.resolveScratchSchema(true, null, descriptorConfig)).isEmpty();
         assertThat(VerificationRunner.resolveScratchSchema(true, "verify_scratch", descriptorConfig)).isEqualTo("verify_scratch");
         assertThat(VerificationRunner.resolveScratchSchema(false, null, descriptorConfig)).isEqualTo("public");

@@ -131,9 +131,22 @@ public record PluginDescriptor(
             @JsonProperty("sample_filter_literal") String sampleFilterLiteral,
             @JsonProperty("sample_ptf_query") String samplePtfQuery,
             @JsonProperty("dml_probe") DmlProbeConfig dmlProbe,
+            @JsonProperty("auth_probe") AuthProbeConfig authProbe,
             @JsonProperty("expected_function_names") List<String> expectedFunctionNames,
+            @JsonProperty("sample_function_query") String sampleFunctionQuery,
+            @JsonProperty("expected_function_result") String expectedFunctionResult,
+            @JsonProperty("type_probe_queries") Map<String, String> typeProbeQueries,
             @JsonProperty("expected_groups") List<String> expectedGroups,
             @JsonProperty("access_control_denied_query") String accessControlDeniedQuery,
+            @JsonProperty("event_listener_verify_command") List<String> eventListenerVerifyCommand,
+            @JsonProperty("event_listener_expected_output") String eventListenerExpectedOutput,
+            @JsonProperty("blob_cache_verify_query") String blobCacheVerifyQuery,
+            @JsonProperty("expected_resource_group") String expectedResourceGroup,
+            @JsonProperty("expected_session_properties") Map<String, String> expectedSessionProperties,
+            @JsonProperty("authenticator_probe") AuthenticatorProbeConfig authenticatorProbe,
+            @JsonProperty("language_function_probe_sql") String languageFunctionProbeSql,
+            @JsonProperty("expected_language_function_result") String expectedLanguageFunctionResult,
+            @JsonProperty("spooling_probe_query") String spoolingProbeQuery,
             @JsonProperty("trino_config_files") Map<String, String> trinoConfigFiles,
             @JsonProperty("trino_jvm_options") List<String> trinoJvmOptions,
             @JsonProperty("backend_container") BackendContainerConfig backendContainer)
@@ -142,9 +155,108 @@ public record PluginDescriptor(
         {
             catalogProperties = catalogProperties == null || catalogProperties.isEmpty() ? null : ImmutableMap.copyOf(catalogProperties);
             expectedFunctionNames = expectedFunctionNames == null || expectedFunctionNames.isEmpty() ? null : ImmutableList.copyOf(expectedFunctionNames);
+            typeProbeQueries = typeProbeQueries == null || typeProbeQueries.isEmpty() ? null : ImmutableMap.copyOf(typeProbeQueries);
             expectedGroups = expectedGroups == null || expectedGroups.isEmpty() ? null : ImmutableList.copyOf(expectedGroups);
+            eventListenerVerifyCommand = eventListenerVerifyCommand == null || eventListenerVerifyCommand.isEmpty() ? null : ImmutableList.copyOf(eventListenerVerifyCommand);
+            expectedSessionProperties = expectedSessionProperties == null || expectedSessionProperties.isEmpty() ? null : ImmutableMap.copyOf(expectedSessionProperties);
             trinoConfigFiles = trinoConfigFiles == null || trinoConfigFiles.isEmpty() ? null : ImmutableMap.copyOf(trinoConfigFiles);
             trinoJvmOptions = trinoJvmOptions == null || trinoJvmOptions.isEmpty() ? null : ImmutableList.copyOf(trinoJvmOptions);
+        }
+
+        public static VerifyConfig withScratchSchema(String scratchSchema)
+        {
+            return new VerifyConfig(
+                    null,
+                    scratchSchema,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null);
+        }
+
+        public static VerifyConfig withExpectedFunctions(List<String> expectedFunctions)
+        {
+            return new VerifyConfig(
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    expectedFunctions,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null);
+        }
+
+        public VerifyConfig withExpectedFunctionNames(List<String> expectedFunctions)
+        {
+            return new VerifyConfig(
+                    catalogProperties,
+                    scratchSchema,
+                    sampleSchema,
+                    sampleTable,
+                    sampleFilterColumn,
+                    sampleFilterLiteral,
+                    samplePtfQuery,
+                    dmlProbe,
+                    authProbe,
+                    expectedFunctions,
+                    sampleFunctionQuery,
+                    expectedFunctionResult,
+                    typeProbeQueries,
+                    expectedGroups,
+                    accessControlDeniedQuery,
+                    eventListenerVerifyCommand,
+                    eventListenerExpectedOutput,
+                    blobCacheVerifyQuery,
+                    expectedResourceGroup,
+                    expectedSessionProperties,
+                    authenticatorProbe,
+                    languageFunctionProbeSql,
+                    expectedLanguageFunctionResult,
+                    spoolingProbeQuery,
+                    trinoConfigFiles,
+                    trinoJvmOptions,
+                    backendContainer);
         }
 
         @JsonIgnore
@@ -158,9 +270,22 @@ public record PluginDescriptor(
                     && sampleFilterLiteral == null
                     && samplePtfQuery == null
                     && dmlProbe == null
+                    && authProbe == null
                     && expectedFunctionNames == null
+                    && sampleFunctionQuery == null
+                    && expectedFunctionResult == null
+                    && typeProbeQueries == null
                     && expectedGroups == null
                     && accessControlDeniedQuery == null
+                    && eventListenerVerifyCommand == null
+                    && eventListenerExpectedOutput == null
+                    && blobCacheVerifyQuery == null
+                    && expectedResourceGroup == null
+                    && expectedSessionProperties == null
+                    && authenticatorProbe == null
+                    && languageFunctionProbeSql == null
+                    && expectedLanguageFunctionResult == null
+                    && spoolingProbeQuery == null
                     && trinoConfigFiles == null
                     && trinoJvmOptions == null
                     && backendContainer == null;
@@ -176,7 +301,21 @@ public record PluginDescriptor(
             @JsonProperty("verify_update_sql") String verifyUpdateSql,
             @JsonProperty("expected_update_value") String expectedUpdateValue,
             @JsonProperty("delete_sql") String deleteSql,
-            @JsonProperty("verify_delete_sql") String verifyDeleteSql) {}
+            @JsonProperty("verify_delete_sql") String verifyDeleteSql,
+            @JsonProperty("merge_sql") String mergeSql,
+            @JsonProperty("verify_merge_sql") String verifyMergeSql) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record AuthProbeConfig(
+            @JsonProperty("method") String method,
+            @JsonProperty("unauthenticated_path") String unauthenticatedPath,
+            @JsonProperty("expected_status") Integer expectedStatus) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record AuthenticatorProbeConfig(
+            @JsonProperty("username") String username,
+            @JsonProperty("password") String password,
+            @JsonProperty("expected_unauthenticated_status") Integer expectedUnauthenticatedStatus) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record BackendContainerConfig(

@@ -462,23 +462,9 @@ public final class BuiltinIndexer
             if (expectedFunctions == null || expectedFunctions.isEmpty()) {
                 return null;
             }
-            return new VerifyConfig(null, null, null, null, null, null, null, null, expectedFunctions, null, null, null, null, null);
+            return VerifyConfig.withExpectedFunctions(expectedFunctions);
         }
-        VerifyConfig merged = new VerifyConfig(
-                existing.catalogProperties(),
-                existing.scratchSchema(),
-                existing.sampleSchema(),
-                existing.sampleTable(),
-                existing.sampleFilterColumn(),
-                existing.sampleFilterLiteral(),
-                existing.samplePtfQuery(),
-                existing.dmlProbe(),
-                expectedFunctions,
-                existing.expectedGroups(),
-                existing.accessControlDeniedQuery(),
-                existing.trinoConfigFiles(),
-                existing.trinoJvmOptions(),
-                existing.backendContainer());
+        VerifyConfig merged = existing.withExpectedFunctionNames(expectedFunctions);
         return merged.isEmpty() ? null : merged;
     }
 
