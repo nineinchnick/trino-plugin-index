@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trino-plugin-index.github.io/schemas/plugin.schema.json",
+  "title": "Trino Plugin Descriptor",
+  "type": "object",
+  "required": ["id", "name", "plugin_types", "source_type", "category", "repository"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "plugin_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "connector_name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["builtin", "third-party"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "lakehouse",
+        "rdbms",
+        "warehouse",
+        "nosql",
+        "search",
+        "streaming",
+        "observability",
+        "olap",
+        "api-saas",
+        "devops-infra",
+        "utility",
+        "functions",
+        "security",
+        "governance",
+        "runtime"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["stable", "beta", "experimental", "deprecated"],
+      "default": "stable"
+    },
+    "repository": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "docs_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "license": { "type": "string" },
+    "maintainers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "lifecycle",
+          "readonly",
+          "relational",
+          "dml-ddl",
+          "functions"
+        ]
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["builtin", "github-release-zip"]
+        },
+        "repo": { "type": "string" },
+        "tag": { "type": "string" },
+        "asset": { "type": "string" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "target_trino_version": { "type": "string" },
+        "released_at": { "type": "string", "format": "date" }
+      }
+    },
+    "auth_methods": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "external_test_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["none", "embedded", "container", "emulator", "cloud-saas"]
+        },
+        "backend": { "type": "string" },
+        "emulator": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "declared_capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|fte)$": {
+          "type": "object",
+          "required": ["state"],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": ["full", "partial", "unsupported", "na", "broken_upstream", "inconclusive", "failed", "unknown"]
+            },
+            "caveats": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "verify_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog_properties": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "scratch_schema": { "type": "string" },
+        "sample_schema": { "type": "string" },
+        "sample_table": { "type": "string" },
+        "sample_filter_column": { "type": "string" },
+        "sample_filter_literal": { "type": "string" },
+        "sample_ptf_query": { "type": "string" },
+        "expected_function_names": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "backend_container": {
+          "type": "object",
+          "required": ["type", "image"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["postgresql", "generic"]
+            },
+            "image": { "type": "string", "minLength": 1 },
+            "network_alias": { "type": "string" },
+            "database": { "type": "string" },
+            "username": { "type": "string" },
+            "password": { "type": "string" },
+            "env": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

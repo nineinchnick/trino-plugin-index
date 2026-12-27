@@ -1,0 +1,103 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "tpch",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:28.686750054Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 944
+    } ],
+    "config_properties" : [ {
+      "name" : "tpch.column-naming"
+    }, {
+      "name" : "tpch.double-type-mapping"
+    }, {
+      "name" : "tpch.max-rows-per-page"
+    }, {
+      "name" : "tpch.partitioning-enabled"
+    }, {
+      "name" : "tpch.predicate-pushdown-enabled"
+    }, {
+      "name" : "tpch.splits-per-node"
+    }, {
+      "name" : "tpch.table-scan-redirection-catalog"
+    }, {
+      "name" : "tpch.table-scan-redirection-schema"
+    } ],
+    "implemented_hooks" : [ "applyFilter" ]
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  }
+}

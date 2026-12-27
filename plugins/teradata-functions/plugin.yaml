@@ -1,0 +1,27 @@
+id: teradata-functions
+name: Teradata Functions
+plugin_types:
+- functions
+description: Teradata-compatible SQL string and date formatting functions.
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-teradata-functions
+docs_url: https://trino.io/docs/current/functions/teradata.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process
+verify_config:
+  expected_function_names:
+  - to_char
+  - to_date

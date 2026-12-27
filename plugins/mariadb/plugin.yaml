@@ -1,0 +1,31 @@
+id: mariadb
+name: MariaDB
+plugin_types:
+- connector
+connector_name: mariadb
+description: The MariaDB connector allows querying and creating tables in an external
+  MariaDB database.
+source_type: builtin
+category: rdbms
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-mariadb
+docs_url: https://trino.io/docs/current/connector/mariadb.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

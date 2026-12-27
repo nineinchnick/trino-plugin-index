@@ -1,0 +1,28 @@
+id: druid
+name: Apache Druid
+plugin_types:
+- connector
+connector_name: druid
+description: The Druid connector allows querying an Apache Druid database from Trino.
+source_type: builtin
+category: olap
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-druid
+docs_url: https://trino.io/docs/current/connector/druid.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

@@ -1,0 +1,29 @@
+id: pinot
+name: Apache Pinot
+plugin_types:
+- connector
+connector_name: pinot
+description: The Pinot connector allows Trino to query data stored in Apache Pinot™.
+source_type: builtin
+category: olap
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-pinot
+docs_url: https://trino.io/docs/current/connector/pinot.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

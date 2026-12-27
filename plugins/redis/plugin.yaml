@@ -1,0 +1,28 @@
+id: redis
+name: Redis
+plugin_types:
+- connector
+connector_name: redis
+description: The Redis connector allows querying of live data stored in Redis. This
+  can be used to join data between different systems like Redis and Hive.
+source_type: builtin
+category: nosql
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-redis
+docs_url: https://trino.io/docs/current/connector/redis.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

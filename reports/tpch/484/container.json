@@ -1,0 +1,114 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "tpch",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:44:33.586470004Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "Filter evaluated in Trino (not pushed down)"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "TableScan projected only custkey"
+    },
+    "read" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "SELECT * FROM \"tpch\".\"sf1\".\"customer\" LIMIT 5"
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 264,
+    "detail" : "Found catalog tpch"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 115,
+    "detail" : "9 schema(s)"
+  }, {
+    "id" : "lifecycle.show_tables",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 167,
+    "detail" : "8 table(s) in sf1"
+  }, {
+    "id" : "lifecycle.describe_table",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 176,
+    "detail" : "8 column(s)"
+  }, {
+    "id" : "readonly.select_limit",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 1370,
+    "detail" : "5 row(s)"
+  }, {
+    "id" : "readonly.column_pruning",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 150,
+    "detail" : "TableScan projected only custkey"
+  }, {
+    "id" : "readonly.filter_pushdown",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 383,
+    "detail" : "Filter evaluated in Trino (not pushed down)"
+  } ]
+}

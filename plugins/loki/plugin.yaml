@@ -1,0 +1,28 @@
+id: loki
+name: Grafana Loki
+plugin_types:
+- connector
+connector_name: loki
+description: The Loki connector allows querying log data stored in Grafana Loki. This
+  document describes how to configure a catalog with the Loki connector to run SQL
+  queries against Loki.
+source_type: builtin
+category: observability
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-loki
+docs_url: https://trino.io/docs/current/connector/loki.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

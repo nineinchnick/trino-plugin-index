@@ -1,0 +1,25 @@
+id: ml
+name: Ml
+plugin_types:
+- functions
+- types
+description: Built-in Trino functions/types plugin (ml).
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-ml
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+verify_config:
+  expected_function_names:
+  - classify
+  - evaluate_classifier_predictions
+  - features

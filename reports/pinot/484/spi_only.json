@@ -1,0 +1,163 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "pinot",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:12.109387151Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 1025
+    } ],
+    "config_properties" : [ {
+      "name" : "pinot.aggregation-pushdown.enabled"
+    }, {
+      "name" : "pinot.broker-url",
+      "description" : "Provide global broker host and port. Setting this property will disable broker discovery mechanism."
+    }, {
+      "name" : "pinot.broker.authentication.password",
+      "sensitive" : true
+    }, {
+      "name" : "pinot.broker.authentication.type"
+    }, {
+      "name" : "pinot.broker.authentication.user"
+    }, {
+      "name" : "pinot.connection-timeout"
+    }, {
+      "name" : "pinot.controller-urls"
+    }, {
+      "name" : "pinot.controller.authentication.password",
+      "sensitive" : true
+    }, {
+      "name" : "pinot.controller.authentication.type"
+    }, {
+      "name" : "pinot.controller.authentication.user"
+    }, {
+      "name" : "pinot.count-distinct-pushdown.enabled",
+      "description" : "Controls whether distinct count is pushed down to Pinot. Distinct count pushdown can cause Pinot to do a full scan. Aggregation pushdown must also be enabled in addition to this parameter otherwise no pushdowns will be enabled."
+    }, {
+      "name" : "pinot.fetch-retry-count"
+    }, {
+      "name" : "pinot.forbid-segment-queries"
+    }, {
+      "name" : "pinot.grpc.max-inbound-message-size"
+    }, {
+      "name" : "pinot.grpc.port"
+    }, {
+      "name" : "pinot.grpc.proxy-uri"
+    }, {
+      "name" : "pinot.grpc.tls.keystore-password",
+      "sensitive" : true
+    }, {
+      "name" : "pinot.grpc.tls.keystore-path"
+    }, {
+      "name" : "pinot.grpc.tls.keystore-type"
+    }, {
+      "name" : "pinot.grpc.tls.ssl-provider"
+    }, {
+      "name" : "pinot.grpc.tls.truststore-password",
+      "sensitive" : true
+    }, {
+      "name" : "pinot.grpc.tls.truststore-path"
+    }, {
+      "name" : "pinot.grpc.tls.truststore-type"
+    }, {
+      "name" : "pinot.grpc.use-plain-text"
+    }, {
+      "name" : "pinot.max-rows-for-broker-queries"
+    }, {
+      "name" : "pinot.max-rows-per-split-for-segment-queries"
+    }, {
+      "name" : "pinot.metadata-expiry"
+    }, {
+      "name" : "pinot.non-aggregate-limit-for-broker-queries"
+    }, {
+      "name" : "pinot.prefer-broker-queries"
+    }, {
+      "name" : "pinot.proxy.enabled"
+    }, {
+      "name" : "pinot.segments-per-split"
+    }, {
+      "name" : "pinot.target-segment-page-size"
+    } ],
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit" ]
+  },
+  "auth_methods" : [ "Username / Password", "mTLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyAggregation); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "limit_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "projection_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "unsupported",
+      "profile" : "functions",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  }
+}

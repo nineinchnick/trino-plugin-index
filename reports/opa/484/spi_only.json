@@ -1,0 +1,113 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "opa",
+  "plugin_types" : [ "access-control" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:42:05.342501219Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "access-control" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 119
+    } ],
+    "config_properties" : [ {
+      "name" : "opa.allow-permission-management-operations",
+      "description" : "Whether to allow permission management (GRANT, DENY, ...) and role management operations - OPA will not be queried for any such operations, they will be bulk allowed or denied depending on this setting"
+    }, {
+      "name" : "opa.context-file",
+      "description" : "Optional properties file, containing user defined properties (e.g. tenant namespace, tier or cluster) to be included in the OPA query context"
+    }, {
+      "name" : "opa.identity.extra-credentials-keys",
+      "description" : "Comma-separated list of extra credential keys from client connections to forward to OPA in the identity context"
+    }, {
+      "name" : "opa.log-requests",
+      "description" : "Whether to log requests (URI, entire body and headers) prior to sending them to OPA"
+    }, {
+      "name" : "opa.log-responses",
+      "description" : "Whether to log responses (URI, entire body, status code and headers) received from OPA"
+    }, {
+      "name" : "opa.policy.batch-column-masking-uri",
+      "description" : "URI for fetching batch column masks - if not set column-masking-uri will be used"
+    }, {
+      "name" : "opa.policy.batched-uri",
+      "description" : "URI for Batch OPA policies - if not set, a single request will be sent for each entry on filtering methods"
+    }, {
+      "name" : "opa.policy.column-masking-uri",
+      "description" : "URI for fetching column masks - if not set no masking will be applied"
+    }, {
+      "name" : "opa.policy.row-filters-uri",
+      "description" : "URI for fetching row filters - if not set no row filtering will be applied"
+    }, {
+      "name" : "opa.policy.uri",
+      "description" : "URI for OPA policies"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ "Cloud IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

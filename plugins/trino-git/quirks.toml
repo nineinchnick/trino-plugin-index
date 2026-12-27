@@ -1,0 +1,8 @@
+plugin = "trino-git"
+
+[overrides."readonly.column_pruning"]
+caveats = ["Connector populates fixed JGit commit/tree record schemas; column pruning is evaluated in Trino"]
+
+[overrides."readonly.filter_pushdown"]
+partial_support = true
+caveats = ["Pushes down selected equality predicates such as commit_id / object_id; other filters evaluate in Trino"]

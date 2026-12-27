@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trino-plugin-index.github.io/schemas/builtin-inventory.schema.json",
+  "title": "Trino Built-in Plugin Release Inventory",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "versions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "versions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["plugin_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "released_at": { "type": "string" },
+          "plugin_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

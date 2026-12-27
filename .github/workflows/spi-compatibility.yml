@@ -1,0 +1,68 @@
+name: Scheduled SPI Compatibility Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      trino_versions:
+        description: "Comma-separated numeric Trino versions to check against"
+        default: "480,482,483,484"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  spi-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build trino-verify executable JAR
+        run: mvn -B -DskipTests -Dair.check.skip-all=true package
+
+      - name: Check third-party SPI compatibility
+        id: check-spi
+        continue-on-error: true
+        env:
+          TRINO_VERSIONS: ${{ inputs.trino_versions || '480,482,483,484' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./target/trino-verify-*-executable.jar check-third-party \
+            --registry-dir . \
+            --trino-versions "$TRINO_VERSIONS" \
+            --submitted-by "github-actions[bot]"
+
+      - name: Scan release history and rebuild matrix
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./target/trino-verify-*-executable.jar scan-releases --registry-dir . --limit 12 --verify-spi-latest 3
+          ./target/trino-verify-*-executable.jar validate --registry-dir .
+          ./target/trino-verify-*-executable.jar build-matrix --registry-dir . --deterministic
+
+      - name: Upload updated reports and matrix artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spi-scan-outputs
+          path: |
+            reports/
+            docs/
+            MATRIX.md
+
+      - name: Enforce SPI compatibility gate
+        if: steps.check-spi.outcome != 'success'
+        run: |
+          echo "Third-party SPI compatibility check failed; inspect uploaded spi-scan-outputs artifact." >&2
+          exit 1

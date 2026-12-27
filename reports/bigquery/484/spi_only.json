@@ -1,0 +1,231 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "bigquery",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T14:41:05.697843255Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.1.0",
+    "runner" : "index-builtin",
+    "submitted_by" : "trinodb-release-artifacts"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : true,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 1028
+    } ],
+    "config_properties" : [ {
+      "name" : "bigquery.arrow-serialization.enabled",
+      "description" : "Enables Arrow serialization while reading data"
+    }, {
+      "name" : "bigquery.arrow-serialization.max-allocation",
+      "description" : "Maximum memory allocation allowed for Arrow library"
+    }, {
+      "name" : "bigquery.case-insensitive-name-matching",
+      "description" : "Match dataset and table names case-insensitively"
+    }, {
+      "name" : "bigquery.case-insensitive-name-matching.cache-ttl",
+      "description" : "Duration for which case insensitive schema and table names are cached. Set to 0ms to disable the cache."
+    }, {
+      "name" : "bigquery.channel-pool.initial-size"
+    }, {
+      "name" : "bigquery.channel-pool.max-rpc-per-channel"
+    }, {
+      "name" : "bigquery.channel-pool.max-size"
+    }, {
+      "name" : "bigquery.channel-pool.min-rpc-per-channel"
+    }, {
+      "name" : "bigquery.channel-pool.min-size"
+    }, {
+      "name" : "bigquery.credentials-file",
+      "description" : "The path to the JSON credentials file"
+    }, {
+      "name" : "bigquery.credentials-key",
+      "description" : "The base64 encoded credentials key",
+      "sensitive" : true
+    }, {
+      "name" : "bigquery.job.label-format",
+      "description" : "Adds `bigquery.job.label-name` label to the BigQuery job with provided value format"
+    }, {
+      "name" : "bigquery.job.label-name",
+      "description" : "Adds label with the given name to the BigQuery job"
+    }, {
+      "name" : "bigquery.legacy-metadata-listing",
+      "description" : "Call BigQuery REST API per table when listing metadata"
+    }, {
+      "name" : "bigquery.max-parallelism",
+      "description" : "The max number of partitions to split the data into"
+    }, {
+      "name" : "bigquery.max-read-rows-retries",
+      "description" : "The number of retries in case of retryable server issues"
+    }, {
+      "name" : "bigquery.metadata-page-size",
+      "description" : "The number of metadata entries retrieved per API request"
+    }, {
+      "name" : "bigquery.metadata.cache-ttl",
+      "description" : "Duration for which BigQuery client metadata is cached after listing"
+    }, {
+      "name" : "bigquery.metadata.parallelism",
+      "description" : "Limits metadata enumeration calls parallelism"
+    }, {
+      "name" : "bigquery.parent-project-id",
+      "description" : "The Google Cloud Project ID to bill for the export"
+    }, {
+      "name" : "bigquery.project-id",
+      "description" : "The Google Cloud Project ID where the data reside"
+    }, {
+      "name" : "bigquery.projection-pushdown-enabled",
+      "description" : "Dereference push down for ROW type"
+    }, {
+      "name" : "bigquery.query-results-cache.enabled"
+    }, {
+      "name" : "bigquery.rpc-proxy.enabled",
+      "description" : "Enables proxying of RPC and gRPC requests to BigQuery APIs"
+    }, {
+      "name" : "bigquery.rpc-proxy.keystore-password",
+      "description" : "Password to a Java keystore file",
+      "sensitive" : true
+    }, {
+      "name" : "bigquery.rpc-proxy.keystore-path",
+      "description" : "Path to a Java keystore file"
+    }, {
+      "name" : "bigquery.rpc-proxy.password",
+      "description" : "Password used to authenticate against proxy",
+      "sensitive" : true
+    }, {
+      "name" : "bigquery.rpc-proxy.truststore-password",
+      "description" : "Password to a Java truststore file",
+      "sensitive" : true
+    }, {
+      "name" : "bigquery.rpc-proxy.truststore-path",
+      "description" : "Path to a Java truststore file"
+    }, {
+      "name" : "bigquery.rpc-proxy.uri",
+      "description" : "Proxy URI (host and port only)"
+    }, {
+      "name" : "bigquery.rpc-proxy.username",
+      "description" : "Username used to authenticate against proxy"
+    }, {
+      "name" : "bigquery.rpc-retries"
+    }, {
+      "name" : "bigquery.rpc-retry-delay"
+    }, {
+      "name" : "bigquery.rpc-retry-delay-multiplier"
+    }, {
+      "name" : "bigquery.rpc-timeout"
+    }, {
+      "name" : "bigquery.service-cache-ttl",
+      "description" : "Duration for which BigQuery client service instances are cached"
+    }, {
+      "name" : "bigquery.skip-view-materialization",
+      "description" : "Skip materializing views"
+    }, {
+      "name" : "bigquery.view-expire-duration"
+    }, {
+      "name" : "bigquery.view-materialization-dataset",
+      "description" : "The dataset where the materialized view is going to be created"
+    }, {
+      "name" : "bigquery.view-materialization-project",
+      "description" : "The project where the materialized view is going to be created"
+    }, {
+      "name" : "bigquery.view-materialization-with-filter",
+      "description" : "Use filter when materializing views"
+    }, {
+      "name" : "bigquery.views-cache-ttl",
+      "description" : "Duration for which the materialization of a view will be cached and reused"
+    }, {
+      "name" : "bigquery.views-enabled",
+      "description" : "Enables the connector to read from views and not only tables"
+    }, {
+      "name" : "bigquery.write-retry-initial-delay",
+      "description" : "The initial backoff delay before retrying a failed Storage Write API append request"
+    }, {
+      "name" : "bigquery.write-retry-max-attempts",
+      "description" : "The maximum number of attempts for a Storage Write API append request, including the initial attempt"
+    }, {
+      "name" : "bigquery.write-retry-max-delay",
+      "description" : "The maximum backoff delay between retries of a failed Storage Write API append request"
+    } ],
+    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "beginCreateTable", "beginInsert", "beginMerge", "createMaterializedView", "createSchema", "createTable", "executeDelete" ]
+  },
+  "auth_methods" : [ "Cloud IAM", "Username / Password", "mTLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dml_write" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "filter_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "limit_pushdown" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "projection_pushdown" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "read" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+    },
+    "table_functions" : {
+      "state" : "partial",
+      "profile" : "functions",
+      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "views_mv" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "Static bytecode check only (implements createMaterializedView); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    }
+  }
+}

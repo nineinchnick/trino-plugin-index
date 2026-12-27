@@ -1,0 +1,32 @@
+id: opensearch
+name: OpenSearch
+plugin_types:
+- connector
+connector_name: opensearch
+description: The OpenSearch connector allows access to OpenSearch data from Trino.
+  This document describes how to configure a catalog with the OpenSearch connector
+  to run SQL queries against OpenSearch.
+source_type: builtin
+category: search
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-opensearch
+docs_url: https://trino.io/docs/current/connector/opensearch.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- AWS Credentials / IAM
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

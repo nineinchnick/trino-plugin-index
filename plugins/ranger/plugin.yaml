@@ -1,0 +1,24 @@
+id: ranger
+name: Apache Ranger
+plugin_types:
+- access-control
+description: System access control plugin integrating Trino authorization with Apache
+  Ranger.
+source_type: builtin
+category: security
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-ranger
+docs_url: https://trino.io/docs/current/security/ranger-access-control.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: External service / Testcontainers

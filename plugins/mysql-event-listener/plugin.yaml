@@ -1,0 +1,23 @@
+id: mysql-event-listener
+name: MySQL Event Listener
+plugin_types:
+- event-listener
+description: Persists Trino query lifecycle events into a MySQL database.
+source_type: builtin
+category: observability
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-mysql-event-listener
+docs_url: https://trino.io/docs/current/admin/event-listeners-mysql.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: External service / Testcontainers

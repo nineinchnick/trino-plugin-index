@@ -1,0 +1,28 @@
+id: spooling-filesystem
+name: Filesystem Spooling Manager
+plugin_types:
+- spooling-manager
+description: Spools client query result segments to object storage for the Trino spooling
+  protocol.
+source_type: builtin
+category: runtime
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-spooling-filesystem
+docs_url: https://trino.io/docs/current/client/client-protocol.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Azure AD / Entra ID
+- OAuth2
+- Username / Password
+- AWS Credentials / IAM
+external_test_dependency:
+  kind: embedded
+  backend: In-process

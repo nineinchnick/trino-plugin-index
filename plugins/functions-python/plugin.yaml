@@ -1,0 +1,23 @@
+id: functions-python
+name: Python Functions
+plugin_types:
+- language-function-engine
+description: Sandboxed WebAssembly Python UDF language function engine for Trino.
+source_type: builtin
+category: functions
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-functions-python
+docs_url: https://trino.io/docs/current/udf/python.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process

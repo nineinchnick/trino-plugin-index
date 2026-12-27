@@ -1,0 +1,30 @@
+id: hudi
+name: Apache Hudi
+plugin_types:
+- connector
+connector_name: hudi
+description: The Hudi connector enables querying Hudi tables.
+source_type: builtin
+category: lakehouse
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-hudi
+docs_url: https://trino.io/docs/current/connector/hudi.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Azure AD / Entra ID
+- OAuth2
+- Username / Password
+- AWS Credentials / IAM
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / local service

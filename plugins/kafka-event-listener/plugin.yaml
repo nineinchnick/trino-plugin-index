@@ -1,0 +1,23 @@
+id: kafka-event-listener
+name: Kafka Event Listener
+plugin_types:
+- event-listener
+description: Publishes Trino query lifecycle events to Apache Kafka topics.
+source_type: builtin
+category: observability
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-kafka-event-listener
+docs_url: https://trino.io/docs/current/admin/event-listeners-kafka.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: External service / Testcontainers

@@ -1,0 +1,59 @@
+id: trino-openapi
+name: Trino OpenAPI
+plugin_types:
+  - connector
+connector_name: openapi
+description: Query and modify HTTP REST APIs with SQL directly from any OpenAPI specification.
+source_type: third-party
+category: api-saas
+status: beta
+repository: https://github.com/nineinchnick/trino-openapi
+docs_url: https://github.com/nineinchnick/trino-openapi#readme
+license: Apache-2.0
+maintainers:
+  - nineinchnick
+profiles:
+  - lifecycle
+  - readonly
+  - dml-ddl
+artifact:
+  type: github-release-zip
+  repo: nineinchnick/trino-openapi
+  tag: v2.2
+  asset: trino-openapi-2.2.zip
+  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.2/trino-openapi-2.2.zip
+  target_trino_version: "484"
+  released_at: "2026-10-24"
+auth_methods:
+  - Username / Password
+  - Bearer Token
+  - Token / API Key
+  - OAuth2
+external_test_dependency:
+  kind: emulator
+  backend: Any OpenAPI-described HTTP service
+  emulator: Local mock OpenAPI HTTP server / WireMock
+  notes: Can be verified deterministically against a local OpenAPI spec and mock HTTP server without live SaaS credentials.
+declared_capabilities:
+  filter_pushdown:
+    state: partial
+    caveats:
+      - Pushes down predicates matching OpenAPI path/query parameters; remaining filters run in Trino
+  limit_pushdown:
+    state: partial
+    caveats:
+      - Supports LIMIT/TopN pushdown when endpoint pagination/sorting parameters are defined in OpenAPI spec
+  dml_write:
+    state: partial
+    caveats:
+      - Maps INSERT, UPDATE, and DELETE to POST, PUT/PATCH, and DELETE operations when present in the OpenAPI spec
+  ddl:
+    state: na
+    caveats:
+      - Table schemas are generated dynamically from the OpenAPI specification
+  views_mv:
+    state: na
+  fte:
+    state: partial
+    caveats:
+      - Safe for idempotent GET reads; non-idempotent write retries depend on target API semantics

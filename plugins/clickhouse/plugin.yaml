@@ -1,0 +1,31 @@
+id: clickhouse
+name: ClickHouse
+plugin_types:
+- connector
+connector_name: clickhouse
+description: Query tables in an external ClickHouse server and combine them with other
+  Trino catalogs.
+source_type: builtin
+category: olap
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-clickhouse
+docs_url: https://trino.io/docs/current/connector/clickhouse.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+- relational
+- dml-ddl
+- functions
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- Username / Password
+- mTLS
+external_test_dependency:
+  kind: container
+  backend: Testcontainers / Docker

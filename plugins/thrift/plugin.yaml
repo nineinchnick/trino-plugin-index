@@ -1,0 +1,26 @@
+id: thrift
+name: Thrift
+plugin_types:
+- connector
+connector_name: thrift
+description: Integrate external storage systems with Trino over Apache Thrift without
+  writing a custom Java connector.
+source_type: builtin
+category: utility
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-thrift
+docs_url: https://trino.io/docs/current/connector/thrift.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded

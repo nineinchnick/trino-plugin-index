@@ -1,0 +1,52 @@
+name: Validate PR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Audit workflows with zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          online-audits: false
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build, run checks (airstyle, checkstyle, license, modernizer), and unit tests
+        run: mvn -B verify
+
+      - name: Validate plugin descriptors, quirks, release histories, and reports
+        run: ./target/trino-verify-*-executable.jar validate --registry-dir .
+
+      - name: Verify generated matrix outputs are up to date
+        run: |
+          ./target/trino-verify-*-executable.jar build-matrix --registry-dir . --deterministic
+          git diff --exit-code docs/ MATRIX.md
+          if [ -n "$(git status --porcelain --untracked-files=all docs/ MATRIX.md)" ]; then
+            echo "Untracked generated files found in docs/ or MATRIX.md" >&2
+            git status --short docs/ MATRIX.md >&2
+            exit 1
+          fi

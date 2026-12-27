@@ -1,0 +1,27 @@
+id: tpcds
+name: TPC-DS
+plugin_types:
+- connector
+connector_name: tpcds
+description: The TPC-DS connector provides a set of schemas to support the TPC Benchmark™
+  DS (TPC-DS). TPC-DS is a database benchmark used to measure the performance of complex
+  decision support databases.
+source_type: builtin
+category: utility
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-tpcds
+docs_url: https://trino.io/docs/current/connector/tpcds.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+- readonly
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: In-process / embedded

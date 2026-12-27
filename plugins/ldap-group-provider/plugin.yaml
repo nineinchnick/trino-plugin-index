@@ -1,0 +1,24 @@
+id: ldap-group-provider
+name: LDAP Group Provider
+plugin_types:
+- group-provider
+description: Resolves user group memberships from an LDAP / Active Directory server.
+source_type: builtin
+category: security
+status: stable
+repository: https://github.com/trinodb/trino/tree/master/plugin/trino-ldap-group-provider
+docs_url: https://trino.io/docs/current/security/group-mapping.html
+license: Apache-2.0
+maintainers:
+- trinodb
+profiles:
+- lifecycle
+artifact:
+  type: builtin
+  target_trino_version: "484"
+  released_at: 2026-10-16
+auth_methods:
+- LDAP
+external_test_dependency:
+  kind: container
+  backend: External service / Testcontainers

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trino Plugin Compatibility Index</title>
+<style>
+  :root {
+    --bg: #0e131b;
+    --surface: #161d29;
+    --surface-2: #1e2736;
+    --border: #2c384d;
+    --text: #e8eef7;
+    --muted: #93a3ba;
+    --accent: #dd00a1;
+    --accent-soft: rgba(221, 0, 161, 0.16);
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --blue: #38bdf8;
+    --blue-bg: rgba(56, 189, 248, 0.15);
+    --purple: #c084fc;
+    --purple-bg: rgba(192, 132, 252, 0.15);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #121826 0%, #1d1428 100%);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 6px 0 0; max-width: 880px; }
+  .meta-pill { font-size: 0.78rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 16px 28px 0; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; cursor: help; }
+  .kpi-val { font-size: 1.5rem; font-weight: 700; }
+  .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+  .info-dot { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border); font-size: 0.65rem; color: var(--muted); flex-shrink: 0; }
+  .has-tip { cursor: help; text-decoration: underline dotted rgba(147, 163, 186, 0.45); text-underline-offset: 3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 28px; align-items: center; }
+  .controls input, .controls select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; }
+  .controls input { min-width: 220px; flex: 1; max-width: 340px; }
+  .controls select.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(221, 0, 161, 0.25); }
+  .toggle-lbl { font-size: 0.82rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .version-banner { margin: 0 28px 12px; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); border: 1px solid rgba(221, 0, 161, 0.45); font-size: 0.85rem; display: none; }
+  .version-banner.open { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 28px 12px; font-size: 0.8rem; color: var(--muted); align-items: center; }
+  .table-wrap { margin: 0 28px 36px; border: 1px solid var(--border); border-radius: 12px; overflow: auto; max-height: 74vh; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--surface-2); border-bottom: 1px solid var(--border); padding: 10px 9px; text-align: left; white-space: nowrap; font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  thead th:first-child { position: sticky; left: 0; z-index: 4; }
+  tbody td { border-bottom: 1px solid var(--border); padding: 9px; vertical-align: middle; white-space: nowrap; }
+  tbody td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); border-right: 1px solid var(--border); min-width: 230px; }
+  tbody tr { cursor: pointer; transition: background 0.12s ease; }
+  tbody tr:hover td, tbody tr:focus-visible td { background: #1d2636; outline: none; }
+  .conn-title { font-weight: 600; color: var(--text); }
+  .conn-sub { display: flex; gap: 5px; margin-top: 3px; align-items: center; flex-wrap: wrap; }
+  .ver-main { font-weight: 600; font-size: 0.82rem; }
+  .ver-date { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+  .dl-link { color: var(--blue); text-decoration: none; font-size: 0.74rem; margin-left: 4px; }
+  .dl-link:hover { text-decoration: underline; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; border: 1px solid transparent; }
+  .b-3p { background: var(--accent-soft); color: #ff70d7; border-color: rgba(221,0,161,0.4); }
+  .b-builtin { background: var(--blue-bg); color: var(--blue); border-color: rgba(56,189,248,0.3); }
+  .b-type { background: var(--purple-bg); color: var(--purple); }
+  .b-cat { background: #222c3c; color: var(--muted); }
+  .tier-live, .tier-container { background: var(--green-bg); color: var(--green); }
+  .tier-emulator, .tier-record_replay { background: var(--purple-bg); color: var(--purple); }
+  .tier-source_extracted { background: var(--blue-bg); color: var(--blue); }
+  .tier-spi_only { background: var(--amber-bg); color: var(--amber); }
+  .tier-declared { background: #263042; color: var(--muted); }
+  .cell { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 58px; padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 0.76rem; }
+  .s-full { background: var(--green-bg); color: var(--green); }
+  .s-partial { background: var(--amber-bg); color: var(--amber); }
+  .s-unsupported, .s-failed { background: var(--red-bg); color: var(--red); }
+  .s-broken_upstream { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+  .s-inconclusive { background: var(--purple-bg); color: var(--purple); }
+  .s-na { background: transparent; color: #5f6f86; font-weight: 400; }
+  .s-unknown { background: #202938; color: var(--muted); }
+  .cav-dot { font-size: 0.68rem; opacity: 0.85; }
+  .spi-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .spi-ok { background: var(--green-bg); color: var(--green); padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+  .spi-bad { background: var(--red-bg); color: var(--red); padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+  .spi-warn { background: var(--amber-bg); color: var(--amber); padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+  .ext-note { font-size: 0.72rem; color: var(--amber); margin-top: 2px; }
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); display: none; z-index: 20; }
+  .backdrop.open { display: block; }
+  .drawer { position: fixed; top: 0; right: 0; width: min(760px, 95vw); height: 100vh; background: var(--surface); border-left: 1px solid var(--border); overflow-y: auto; padding: 24px; z-index: 21; display: none; }
+  .drawer.open { display: block; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+  .section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .section h3 { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .links a { color: var(--blue); text-decoration: none; margin-right: 14px; font-size: 0.86rem; }
+  .links a:hover { text-decoration: underline; }
+  .cap-list { display: grid; gap: 8px; }
+  .cap-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .cap-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .caveats { margin: 6px 0 0; padding-left: 18px; font-size: 0.82rem; color: #fcd34d; }
+  .evidence { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+  .warn-box { background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; color: #fde68a; margin-bottom: 10px; }
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; white-space: normal; }
+  .mini-table th { background: var(--surface-2); color: var(--muted); }
+  code { background: #0b1017; padding: 1px 5px; border-radius: 4px; font-size: 0.78rem; }
+  .prop-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  details summary { cursor: pointer; color: var(--blue); font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div>
+      <h1><span>Trino</span> Plugin Compatibility Index</h1>
+      <p class="subtitle">Unified compatibility matrix for built-in and third-party Trino plugins (connectors, functions/UDFs, event listeners, access control, group providers, authenticators, and runtime managers) with SPI symbol checks, historical release matching, and graded caveats.</p>
+    </div>
+    <div class="meta-pill" id="gen-pill"></div>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="controls">
+  <input id="search" type="search" aria-label="Search plugins" placeholder="Search plugin, type, auth, config property, type mapping, caveat...">
+  <select id="filter-trino-version" class="highlight" aria-label="Match Trino version" title="Find which release of each plugin is compatible with a specific Trino version">
+    <option value="latest">Match Trino Version: Latest tested</option>
+  </select>
+  <label class="toggle-lbl" id="unmatched-wrap" style="display:none" title="Show plugins that do not have a confirmed release for the selected Trino version">
+    <input type="checkbox" id="show-unmatched"> Show unmatched
+  </label>
+  <select id="filter-ptype" aria-label="Filter by plugin type" title="Filter by Trino SPI extension type">
+    <option value="all">Plugin Type: All</option>
+  </select>
+  <select id="filter-source" aria-label="Filter by origin" title="Filter between built-in trinodb/trino plugins and external third-party SPI plugins">
+    <option value="all">Origin: All</option>
+    <option value="third-party">Third-party only</option>
+    <option value="builtin">Built-in only</option>
+  </select>
+  <select id="filter-category" aria-label="Filter by category" title="Filter plugins by domain category">
+    <option value="all">Category: All</option>
+  </select>
+  <select id="filter-tier" aria-label="Filter by evidence tier" title="Filter by how the plugin's compatibility and capabilities were verified">
+    <option value="all">Evidence Tier: All</option>
+    <option value="live">Live backend</option>
+    <option value="container">Container / E2E</option>
+    <option value="emulator">Emulator</option>
+    <option value="record_replay">Record / Replay</option>
+    <option value="source_extracted">Source extracted</option>
+    <option value="spi_only">SPI bytecode only</option>
+    <option value="declared">Declared</option>
+  </select>
+  <select id="filter-cap" aria-label="Filter by required capability" title="Show only plugins with Full or Partial support for the chosen connector capability">
+    <option value="all">Require capability: Any</option>
+  </select>
+</section>
+
+<div class="version-banner" id="version-banner"></div>
+
+<div class="legend">
+  <strong>Legend:</strong>
+  <span class="cell s-full" title="Capability verified or documented without known limitations">✓ Full</span>
+  <span class="cell s-partial" title="Supported with limitations or caveats; hover the cell or click the row to read exact notes">◐ Partial (caveats)</span>
+  <span class="cell s-unsupported" title="Applicable to this plugin class, but not supported">✗ No</span>
+  <span class="cell s-broken_upstream" title="Fails due to a known upstream backend bug or limitation rather than the Trino plugin">! Upstream</span>
+  <span class="cell s-inconclusive" title="Check could not reach a definitive pass/fail conclusion">~ Inconclusive</span>
+  <span class="cell s-failed" title="Check failed due to an operational or assertion error">✕ Failed</span>
+  <span class="cell s-na" title="Not applicable to this plugin type or profile">— N/A</span>
+  <span class="cell s-unknown" title="Not yet tested or documented for this plugin">? Unknown</span>
+  <span>Hover any label or KPI for an explanation. Click or press Enter on any row for details.</span>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr id="thead-row"></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Plugin details"></aside>
+
+<script src="./matrix-data.js"></script>
+<script>
+const DATA = window.MATRIX_DATA;
+
+const STATE_UI = {
+  full: ["✓ Full", "s-full", "Fully supported without known limitations"],
+  partial: ["◐ Partial", "s-partial", "Partially supported with caveats — open details for notes"],
+  unsupported: ["✗ No", "s-unsupported", "Not supported"],
+  broken_upstream: ["! Upstream", "s-broken_upstream", "Known upstream backend limitation or bug"],
+  inconclusive: ["~ Inconclusive", "s-inconclusive", "Inconclusive — check ran without definitive plugin verification"],
+  failed: ["✕ Failed", "s-failed", "Check failed due to an operational or assertion error"],
+  na: ["—", "s-na", "Not applicable to this plugin type or profile"],
+  unknown: ["?", "s-unknown", "Not yet verified or documented"]
+};
+
+const TIER_TIPS = {
+  live: "Live: Executed black-box conformance checks against a real production/sandbox backend instance.",
+  container: "Container: Executed black-box conformance checks inside a Trino container with the real plugin loaded against an embedded or containerized backend.",
+  emulator: "Emulator: Executed black-box conformance checks against a protocol emulator (such as fakesnow, LocalStack, or a mock OpenAPI server).",
+  record_replay: "Record/Replay: Executed black-box conformance checks against sanitized recorded wire responses.",
+  source_extracted: "Source extracted: Derived statically from trinodb/trino TestingConnectorBehavior test overrides, @Config annotations, and plugin docs.",
+  spi_only: "SPI bytecode only: Verified plugin JAR symbol presence against Trino SPI and extracted @Config / SPI extension hooks without running live queries.",
+  declared: "Declared: Self-reported in plugin.yaml without automated verification yet."
+};
+
+const CAP_TIPS = {
+  read: "Basic SELECT queries against connector tables.",
+  filter_pushdown: "Pushing WHERE predicates into the underlying data source (verified via EXPLAIN FORMAT JSON or TestingConnectorBehavior).",
+  projection_pushdown: "Reading only columns referenced by the query (column pruning).",
+  limit_pushdown: "Pushing LIMIT and/or ORDER BY ... LIMIT (TopN) down to the data source.",
+  aggregation_pushdown: "Pushing GROUP BY and aggregate functions such as COUNT/SUM/AVG to the data source.",
+  join_pushdown: "Pushing joins between tables in the same catalog down to the remote database.",
+  dml_write: "Data modification statements: INSERT, UPDATE, DELETE, and/or MERGE.",
+  ddl: "Schema and table management statements: CREATE/DROP SCHEMA, CREATE/DROP/ALTER TABLE.",
+  views_mv: "Creating and refreshing SQL Views and/or Materialized Views inside the catalog.",
+  complex_types: "Support for nested/structured data types: ARRAY, MAP, and ROW/STRUCT.",
+  table_functions: "Polymorphic Table Functions (PTFs) and native query passthrough such as system.query(...).",
+  fte: "Fault-Tolerant Execution (query/task retries) compatibility."
+};
+
+let lastFocusedRow = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function safeHref(url) {
+  const s = String(url ?? "").trim();
+  return /^https?:\/\//i.test(s) ? esc(s) : "";
+}
+
+function matchReleaseForView(plugin, targetTrino) {
+  if (plugin.source_type === "builtin") {
+    const inv = DATA.builtin_inventory?.[targetTrino];
+    if (!inv) return null;
+    if (!(inv.plugin_ids || []).includes(plugin.id)) return null;
+    return { version: targetTrino, released_at: inv.released_at || "", bundled: true, status: "bundled" };
+  }
+  let declaredFallback = null;
+  for (const rel of (plugin.releases || [])) {
+    if (rel.prerelease) continue;
+    const cmap = rel.trino_compatibility || {};
+    if (Object.prototype.hasOwnProperty.call(cmap, targetTrino)) {
+      if (cmap[targetTrino] === "verified") {
+        return { ...rel, status: "verified" };
+      }
+      if (cmap[targetTrino] === "declared" && !declaredFallback) {
+        declaredFallback = { ...rel, status: "declared" };
+      }
+      continue;
+    }
+    if ((rel.incompatible_trino_versions || []).includes(targetTrino)) continue;
+    if ((rel.compatible_trino_versions || []).includes(targetTrino)) {
+      if (rel.spi_verified) {
+        return { ...rel, status: "verified" };
+      }
+      if (!declaredFallback) {
+        declaredFallback = { ...rel, status: "declared" };
+      }
+    }
+  }
+  if (declaredFallback) return declaredFallback;
+  const passingReport = (plugin.reports || []).find(r =>
+    r.trino_version === targetTrino && r.run_outcome === "passed"
+  );
+  if (passingReport) {
+    return {
+      version: passingReport.plugin_version || targetTrino,
+      released_at: passingReport.plugin_released_at || "",
+      status: "verified"
+    };
+  }
+  return null;
+}
+
+function resolveViewEntry(plugin, targetTrino) {
+  if (targetTrino === "latest") {
+    return { plugin, matched: true, release: null, scopedReport: null };
+  }
+  const rel = matchReleaseForView(plugin, targetTrino);
+  if (!rel) {
+    return { plugin, matched: false, release: null, scopedReport: null };
+  }
+  let exactReport = (plugin.reports || []).find(r =>
+    r.trino_version === targetTrino && (!rel.version || r.plugin_version === rel.version)
+  ) || null;
+  if (!exactReport && plugin.trino_version === targetTrino && (!rel.version || plugin.plugin_version === rel.version)) {
+    exactReport = plugin;
+  }
+  return { plugin, matched: true, release: rel, scopedReport: exactReport };
+}
+
+function buildHistoricalRemovedPlugins(targetTrino) {
+  const inv = DATA.builtin_inventory?.[targetTrino];
+  if (!inv) return [];
+  const existingIds = new Set(DATA.plugins.map(p => p.id));
+  return (inv.plugin_ids || [])
+    .filter(id => !existingIds.has(id))
+    .map(id => ({
+      id,
+      name: `${id} (removed in newer Trino)`,
+      plugin_types: ["other"],
+      description: `Built-in Trino plugin present in Trino ${targetTrino} release artifacts and removed in later releases.`,
+      source_type: "builtin",
+      category: "utility",
+      repository: "https://github.com/trinodb/trino",
+      verification_tier: "declared",
+      plugin_version: targetTrino,
+      plugin_released_at: inv.released_at || "",
+      trino_version: targetTrino,
+      capabilities: {},
+      auth_methods: [],
+      reports: [],
+      historical_only: true
+    }));
+}
+
+function init() {
+  document.getElementById("gen-pill").textContent = "Generated: " + DATA.generated_at;
+
+  const total = DATA.plugins.length;
+  const connectors = DATA.plugins.filter(p => (p.plugin_types || []).includes("connector")).length;
+  const nonConnectors = total - connectors;
+  const thirdParty = DATA.plugins.filter(p => p.source_type === "third-party").length;
+  const runtimeE2E = DATA.plugins.filter(p =>
+    ["live", "container", "emulator", "record_replay"].includes(p.verification_tier) && p.run_outcome === "passed"
+  ).length;
+  const cloudDeps = DATA.plugins.filter(p => p.external_test_dependency && p.external_test_dependency.kind === "cloud-saas").length;
+
+  const kpiDefs = [
+    [total, "Total Plugins", "All registered built-in and third-party Trino SPI plugins across connectors, functions, security, observability, and runtime extensions."],
+    [connectors, "Connectors", "Plugins implementing ConnectorFactory to expose external data sources as Trino catalogs."],
+    [nonConnectors, "Other SPI Plugins", "Non-connector Trino plugins: UDF/function libraries, event listeners, access control, group providers, authenticators, exchange/spooling/blob-cache/resource-group managers."],
+    [thirdParty, "Third-party (3P)", "Externally maintained plugins built against io.trino:trino-spi outside the core trinodb/trino repository."],
+    [runtimeE2E, "Runtime E2E Verified", "Plugins with passing runtime verification executed against a real Trino engine (live cluster, container, emulator, or record/replay). Excludes failed, inconclusive, or static-only reports."],
+    [cloudDeps, "Cloud / SaaS Test Deps", "Plugins whose live backend requires paid cloud or SaaS accounts (such as Snowflake, BigQuery, Redshift, or AWS); emulators or self-submitted reports track freshness when live credentials are unavailable."]
+  ];
+
+  document.getElementById("kpis").innerHTML = kpiDefs.map(([v, l, tip]) => `
+    <div class="kpi" title="${esc(tip)}" aria-label="${esc(l + ': ' + tip)}">
+      <div class="kpi-val">${v}</div>
+      <div class="kpi-lbl"><span>${esc(l)}</span><span class="info-dot">i</span></div>
+    </div>`).join("");
+
+  const tvSel = document.getElementById("filter-trino-version");
+  (DATA.trino_versions || []).forEach(v => {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = "Match Trino " + v;
+    tvSel.appendChild(opt);
+  });
+
+  const ptypes = [...new Set(DATA.plugins.flatMap(p => p.plugin_types || []))].sort();
+  const ptSel = document.getElementById("filter-ptype");
+  ptypes.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = "Type: " + t;
+    ptSel.appendChild(opt);
+  });
+
+  const cats = [...new Set(DATA.plugins.map(p => p.category))].sort();
+  const catSel = document.getElementById("filter-category");
+  cats.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = "Category: " + c;
+    catSel.appendChild(opt);
+  });
+
+  const capSel = document.getElementById("filter-cap");
+  DATA.capabilities.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.key;
+    opt.textContent = "Requires: " + c.label;
+    capSel.appendChild(opt);
+  });
+
+  const fixedCols = [
+    ["Plugin", "Plugin name, SPI extension type(s), origin (Built-in vs 3P), and category"],
+    ["Plugin Version", "Tested plugin version and release date (or matching release when a Trino version is selected)"],
+    ["Trino / SPI", "Target Trino version or bytecode SPI symbol checks across Trino releases"],
+    ["Evidence Tier", "How compatibility and features were verified: live > emulator > container > record_replay > source_extracted > spi_only > declared"],
+    ["Auth Methods", "Supported authentication mechanisms detected from security docs or @Config properties"]
+  ];
+  const capCols = DATA.capabilities.map(c => [c.label, CAP_TIPS[c.key] || c.label]);
+  document.getElementById("thead-row").innerHTML = [...fixedCols, ...capCols]
+    .map(([label, tip]) => `<th title="${esc(tip)}"><span class="has-tip">${esc(label)}</span></th>`)
+    .join("");
+
+  ["search", "filter-trino-version", "show-unmatched", "filter-ptype", "filter-source", "filter-category", "filter-tier", "filter-cap"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  document.getElementById("backdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") closeDrawer();
+  });
+  render();
+}
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const targetTrino = document.getElementById("filter-trino-version").value;
+  const showUnmatched = document.getElementById("show-unmatched").checked;
+  const ptype = document.getElementById("filter-ptype").value;
+  const src = document.getElementById("filter-source").value;
+  const cat = document.getElementById("filter-category").value;
+  const tier = document.getElementById("filter-tier").value;
+  const reqCap = document.getElementById("filter-cap").value;
+
+  const banner = document.getElementById("version-banner");
+  const unmatchedWrap = document.getElementById("unmatched-wrap");
+  if (targetTrino !== "latest") {
+    const inv = DATA.builtin_inventory?.[targetTrino];
+    const invNote = inv
+      ? `Built-in inventory derived from Trino <code>${esc(targetTrino)}</code> published release artifacts (${(inv.plugin_ids || []).length} bundled plugins, released ${esc(inv.released_at || "n/a")}).`
+      : `No historical built-in release inventory recorded for Trino <code>${esc(targetTrino)}</code>.`;
+    banner.innerHTML = `<strong>Trino ${esc(targetTrino)} compatibility mode:</strong> showing version-scoped matches only. ${invNote}`;
+    banner.classList.add("open");
+    unmatchedWrap.style.display = "inline-flex";
+  } else {
+    banner.classList.remove("open");
+    unmatchedWrap.style.display = "none";
+  }
+
+  const candidatePlugins = targetTrino === "latest"
+    ? DATA.plugins
+    : [...DATA.plugins, ...buildHistoricalRemovedPlugins(targetTrino)];
+  const views = candidatePlugins.map(p => resolveViewEntry(p, targetTrino)).filter(v => {
+    const p = v.plugin;
+    if (targetTrino !== "latest" && !v.matched && !showUnmatched) return false;
+    if (ptype !== "all" && !(p.plugin_types || []).includes(ptype)) return false;
+    if (src !== "all" && p.source_type !== src) return false;
+    if (cat !== "all" && p.category !== cat) return false;
+    const effectiveTier = targetTrino === "latest" ? p.verification_tier : (v.scopedReport?.verification_tier || (v.release?.bundled ? "declared" : (v.release?.status === "verified" ? "spi_only" : "declared")));
+    if (tier !== "all" && effectiveTier !== tier) return false;
+    const effectiveCapabilities = targetTrino === "latest" ? p.capabilities : (v.scopedReport?.capabilities || {});
+    if (reqCap !== "all") {
+      const st = effectiveCapabilities?.[reqCap]?.state;
+      if (st !== "full" && st !== "partial") return false;
+    }
+    if (q) {
+      const hay = JSON.stringify([
+        p.name, p.id, p.plugin_types, p.description, p.category, p.auth_methods,
+        p.capabilities, p.type_mappings, p.checks, p.config_properties,
+        p.spi_compatibility?.config_properties, p.releases
+      ]).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = views.map(v => {
+    const p = v.plugin;
+    const isHist = targetTrino !== "latest";
+    const originBadge = p.source_type === "third-party"
+      ? `<span class="badge b-3p" title="Externally maintained third-party Trino SPI plugin">3P</span>`
+      : `<span class="badge b-builtin" title="Bundled in core trinodb/trino">Built-in</span>`;
+    const typeBadges = (p.plugin_types || []).map(t => `<span class="badge b-type" title="Implements Trino SPI extension type: ${esc(t)}">${esc(t)}</span>`).join(" ");
+
+    let versionCell = "";
+    let spiHtml = "";
+    let effectiveTier = p.verification_tier;
+    let effectiveCapabilities = p.capabilities || {};
+
+    if (isHist) {
+      if (!v.matched) {
+        versionCell = `<span class="spi-bad" title="No confirmed release for Trino ${esc(targetTrino)}">No match</span>`;
+        spiHtml = `<span class="spi-bad">${esc(targetTrino)} ✗</span>`;
+        effectiveTier = "declared";
+        effectiveCapabilities = {};
+      } else if (v.release.bundled) {
+        versionCell = `<div class="ver-main"><code>${esc(targetTrino)}</code></div><div class="ver-date">Bundled (${esc(v.release.released_at || "n/a")})</div>`;
+        spiHtml = `<span class="spi-ok" title="Present in Trino ${esc(targetTrino)} published release artifacts">${esc(targetTrino)} bundled</span>`;
+        effectiveTier = v.scopedReport?.verification_tier || "declared";
+        effectiveCapabilities = v.scopedReport?.capabilities || {};
+      } else {
+        const dlHref = safeHref(v.release.download_url);
+        const dl = dlHref ? `<a class="dl-link" href="${dlHref}" onclick="event.stopPropagation()" target="_blank" rel="noopener" title="Download plugin ZIP for Trino ${esc(targetTrino)}">ZIP ⬇</a>` : "";
+        const badge = v.release.status === "verified"
+          ? `<span class="spi-ok" title="Bytecode SPI symbols verified against trino-spi-${esc(targetTrino)}.jar">SPI ✓</span>`
+          : `<span class="badge b-cat" title="Declared in release pom.xml dep.trino.version">pom.xml</span>`;
+        versionCell = `<div class="ver-main"><code>${esc(v.release.version)}</code> ${badge}${dl}</div><div class="ver-date">${esc(v.release.released_at || "date n/a")}</div>`;
+        spiHtml = v.release.status === "verified"
+          ? `<span class="spi-ok" title="Matched release ${esc(v.release.version)} verified on Trino ${esc(targetTrino)}">${esc(targetTrino)} ✓</span>`
+          : `<span class="badge b-cat" title="Matched release ${esc(v.release.version)} declared for Trino ${esc(targetTrino)}">${esc(targetTrino)} declared</span>`;
+        effectiveTier = v.scopedReport?.verification_tier || (v.release.status === "verified" ? "spi_only" : "declared");
+        effectiveCapabilities = v.scopedReport?.capabilities || {};
+      }
+    } else {
+      const relDate = p.plugin_released_at ? p.plugin_released_at : "unreleased";
+      const relCount = (p.releases || []).length;
+      const histHint = relCount > 1 ? ` · ${relCount} releases` : "";
+      versionCell = `<div class="ver-main"><code>${esc(p.plugin_version || "—")}</code></div><div class="ver-date" title="Plugin release date">${esc(relDate + histHint)}</div>`;
+
+      spiHtml = `<code>${esc(p.trino_version)}</code>`;
+      if (p.trino_released_at) {
+        spiHtml += `<div class="ver-date" title="Trino release date">${esc(p.trino_released_at)}</div>`;
+      }
+      const checked = p.spi_compatibility?.checked_versions || [];
+      if (p.source_type === "third-party" && checked.length > 0) {
+        spiHtml = `<div class="spi-pills">` + checked.slice(-4).map(chk => {
+          const cls = chk.compatible ? "spi-ok" : (chk.status === "strict_version_mismatch" ? "spi-warn" : "spi-bad");
+          const tipText = chk.compatible
+            ? `0 missing SPI symbols on Trino ${chk.trino_version}`
+            : `${chk.status || "incompatible"} on Trino ${chk.trino_version} (${(chk.missing_symbols || []).length} detail(s))`;
+          const mark = chk.compatible ? "✓" : (chk.status === "strict_version_mismatch" ? "!" : "✗");
+          return `<span class="${cls}" title="${esc(tipText)}">${esc(chk.trino_version)} ${mark}</span>`;
+        }).join("") + `</div>`;
+      }
+    }
+
+    const tierTip = TIER_TIPS[effectiveTier] || effectiveTier;
+    const ext = p.external_test_dependency || {};
+    const extNote = ext.kind === "cloud-saas"
+      ? `<div class="ext-note" title="${esc(ext.notes || '')}">Cloud: ${esc(ext.emulator ? "emulator=" + ext.emulator : ext.backend)}</div>`
+      : "";
+
+    const authHtml = (p.auth_methods || []).slice(0, 2).map(a => `<span class="badge b-cat">${esc(a)}</span>`).join(" ")
+      + ((p.auth_methods || []).length > 2 ? ` <span class="badge b-cat" title="${esc(p.auth_methods.join(', '))}">+${p.auth_methods.length - 2}</span>` : "");
+
+    const capCells = DATA.capabilities.map(cap => {
+      const entry = effectiveCapabilities?.[cap.key] || { state: "unknown" };
+      const [lbl, cls, defaultTip] = STATE_UI[entry.state] || STATE_UI.unknown;
+      const cavCount = (entry.caveats || []).length;
+      const dot = (cavCount > 0 && entry.state !== "na") ? `<span class="cav-dot">(${cavCount})</span>` : "";
+      const title = cavCount > 0 ? entry.caveats.join("; ") : (isHist && !v.scopedReport ? `No detailed report captured for Trino ${targetTrino}` : defaultTip);
+      return `<td><span class="cell ${cls}" title="${esc(title)}">${lbl}${dot}</span></td>`;
+    }).join("");
+
+    return `<tr tabindex="0" data-id="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}">
+      <td>
+        <div class="conn-title">${esc(p.name)}</div>
+        <div class="conn-sub">${originBadge} ${typeBadges} <span class="badge b-cat">${esc(p.category)}</span></div>
+      </td>
+      <td>${versionCell}</td>
+      <td>${spiHtml}</td>
+      <td><span class="badge tier-${esc(effectiveTier)} has-tip" title="${esc(tierTip)}">${esc(effectiveTier)}</span>${extNote}</td>
+      <td>${authHtml || '<span style="color:var(--muted)">—</span>'}</td>
+      ${capCells}
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => { lastFocusedRow = tr; openDrawer(tr.dataset.id, targetTrino); });
+    tr.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        lastFocusedRow = tr;
+        openDrawer(tr.dataset.id, targetTrino);
+      }
+    });
+  });
+}
+
+function openDrawer(id, targetTrino) {
+  const allPlugins = targetTrino === "latest"
+    ? DATA.plugins
+    : [...DATA.plugins, ...buildHistoricalRemovedPlugins(targetTrino)];
+  const p = allPlugins.find(x => x.id === id);
+  if (!p) return;
+  const view = resolveViewEntry(p, targetTrino);
+  const drawer = document.getElementById("drawer");
+  const isConnector = (p.plugin_types || []).includes("connector");
+  const isHist = targetTrino !== "latest";
+  const activeReport = isHist ? view.scopedReport : null;
+
+  const shownVersion = isHist ? (view.release?.version || "No matching release") : (p.plugin_version || "n/a");
+  const shownRelDate = isHist ? (view.release?.released_at || "") : (p.plugin_released_at || "");
+  const shownTrino = isHist ? targetTrino : p.trino_version;
+  const shownTier = isHist ? (activeReport?.verification_tier || (view.release?.status === "verified" ? "spi_only" : "declared")) : p.verification_tier;
+  const shownCaps = isHist ? (activeReport?.capabilities || {}) : (p.capabilities || {});
+  const shownTypeMappings = isHist ? (activeReport?.type_mappings || []) : (p.type_mappings || []);
+  const shownChecks = isHist ? (activeReport?.checks || []) : (p.checks || []);
+  const shownSpi = isHist ? (activeReport?.spi_compatibility || null) : p.spi_compatibility;
+  const shownProv = isHist ? (activeReport?.provenance || {}) : (p.provenance || {});
+  const shownBackend = isHist ? (activeReport?.backend_version || "") : (p.backend_version || "");
+  const shownOutcome = isHist ? (activeReport?.run_outcome || "") : (p.run_outcome || "");
+  const shownGenAt = isHist ? (activeReport?.generated_at || "") : (p.generated_at || "");
+
+  const histNotice = (isHist && !activeReport)
+    ? `<div class="warn-box">Viewing historical match for Trino <code>${esc(targetTrino)}</code> (<code>${esc(shownVersion)}</code>). Detailed conformance reports are not recorded for this specific version; switch to "Latest tested" to inspect the newest verified release (<code>${esc(p.plugin_version)}</code>).</div>`
+    : "";
+
+  const strictWarn = shownSpi?.strict_spi_version_match
+    ? `<div class="warn-box">This plugin calls <code>Versions.checkStrictSpiVersionMatch</code> and rejects mismatched Trino SPI versions at startup even when bytecode symbols exist.</div>`
+    : "";
+
+  const releases = p.releases || [];
+  const releasesSection = releases.length ? `
+    <div class="section">
+      <h3>Release &amp; Trino Version History (${releases.length})</h3>
+      <table class="mini-table">
+        <thead><tr><th>Plugin Release</th><th>Released</th><th>Trino Compatibility</th><th>Download</th></tr></thead>
+        <tbody>
+          ${releases.map(r => {
+            const cmap = r.trino_compatibility || {};
+            const pills = Object.entries(cmap).map(([tv, st]) => {
+              const cls = st === "verified" ? "spi-ok" : (st === "declared" ? "badge b-cat" : (st === "strict_version_mismatch" ? "spi-warn" : "spi-bad"));
+              return `<span class="${cls}" title="${esc(st)}">${esc(tv)} (${esc(st)})</span>`;
+            }).join(" ");
+            const dlHref = safeHref(r.download_url);
+            return `<tr>
+              <td><code>${esc(r.version)}</code>${r.prerelease ? ' <span class="badge b-cat">pre</span>' : ''}</td>
+              <td>${esc(r.released_at || "—")}</td>
+              <td>${pills || esc(r.target_trino_version || "—")}</td>
+              <td>${dlHref ? `<a href="${dlHref}" target="_blank" rel="noopener">ZIP ⬇</a>` : '—'}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>` : "";
+
+  const checked = shownSpi?.checked_versions || [];
+  const spiSection = checked.length ? `
+    <div class="section">
+      <h3>SPI Symbol-Presence Breakdown (<code>${esc(shownVersion)}</code>)</h3>
+      ${strictWarn}
+      <table class="mini-table">
+        <thead><tr><th>Trino Version</th><th>Status</th><th>Checked SPI Refs</th><th>Missing / Mismatched Symbols</th></tr></thead>
+        <tbody>
+          ${checked.map(chk => {
+            const syms = chk.missing_symbols || [];
+            const cls = chk.compatible ? "spi-ok" : (chk.status === "strict_version_mismatch" ? "spi-warn" : "spi-bad");
+            const symHtml = syms.length === 0 ? "—" : (
+              syms.slice(0, 3).map(s => `<div><code>${esc(s)}</code></div>`).join("")
+              + (syms.length > 3 ? `<details><summary>Show all ${syms.length} symbols</summary>${syms.slice(3).map(s => `<div><code>${esc(s)}</code></div>`).join("")}</details>` : "")
+            );
+            return `<tr>
+              <td><code>${esc(chk.trino_version)}</code></td>
+              <td><span class="${cls}">${esc(chk.status || (chk.compatible ? "compatible" : "incompatible"))}</span></td>
+              <td>${chk.checked_references ?? '—'}</td>
+              <td>${symHtml}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>` : "";
+
+  const capsHtml = isConnector ? DATA.capabilities.map(cap => {
+    const entry = shownCaps?.[cap.key] || { state: "unknown" };
+    const [lbl, cls, defaultTip] = STATE_UI[entry.state] || STATE_UI.unknown;
+    const cavs = (entry.caveats || []).length
+      ? `<ul class="caveats">${entry.caveats.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+      : "";
+    const evParts = [entry.evidence, entry.source_version].filter(Boolean);
+    const ev = evParts.length ? `<div class="evidence">Evidence: ${esc(evParts.join(" · "))}</div>` : "";
+    return `<div class="cap-row">
+      <div class="cap-row-top"><strong title="${esc(CAP_TIPS[cap.key] || '')}">${esc(cap.label)}</strong><span class="cell ${cls}" title="${esc(defaultTip)}">${lbl}</span></div>
+      ${cavs}${ev}
+    </div>`;
+  }).join("") : "";
+  const capsSection = isConnector ? `<div class="section"><h3>Connector Capabilities &amp; Caveats</h3><div class="cap-list">${capsHtml}</div></div>` : "";
+
+  const tmSection = shownTypeMappings.length ? `
+    <div class="section">
+      <h3>Type Mappings (${shownTypeMappings.length})</h3>
+      <table class="mini-table">
+        <thead><tr><th>Dir</th><th>Source / Native Type</th><th>Trino Type</th><th>Status</th><th>Caveats / Notes</th></tr></thead>
+        <tbody>
+          ${shownTypeMappings.map(t => {
+            const [lbl, cls, defaultTip] = STATE_UI[t.state] || STATE_UI.unknown;
+            const dirLabel = t.direction === "write" ? "Write" : (t.direction === "read" ? "Read" : "Round-trip");
+            const noteText = [...(t.caveats || []), ...(t.notes || [])].join("; ");
+            return `<tr>
+              <td><span class="badge b-cat">${dirLabel}</span></td>
+              <td><code>${esc(t.native_type || "—")}</code></td>
+              <td><code>${esc(t.trino_type)}</code></td>
+              <td><span class="cell ${cls}" title="${esc(noteText || defaultTip)}">${lbl}</span></td>
+              <td>${esc(noteText || "—")}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>` : "";
+
+  const props = p.config_properties || shownSpi?.config_properties || [];
+  const propsSection = props.length ? `
+    <div class="section">
+      <h3>Discovered @Config Properties (${props.length})</h3>
+      <div class="prop-grid">${props.map(pr => `<code title="${esc(pr.description || '')}">${esc(pr.name)}</code>`).join("")}</div>
+    </div>` : "";
+
+  const checksSection = shownChecks.length ? `
+    <div class="section">
+      <h3>Executed Conformance Checks (${shownChecks.length})</h3>
+      <table class="mini-table">
+        <thead><tr><th>Check ID</th><th>Profile</th><th>Result</th><th>Time</th><th>Detail</th></tr></thead>
+        <tbody>
+          ${shownChecks.map(ch => {
+            const [lbl, cls, defaultTip] = STATE_UI[ch.state] || STATE_UI.unknown;
+            return `<tr>
+              <td><code>${esc(ch.id)}</code></td>
+              <td>${esc(ch.profile)}</td>
+              <td><span class="cell ${cls}" title="${esc(defaultTip)}">${lbl}</span></td>
+              <td>${ch.duration_ms ?? 0} ms</td>
+              <td>${esc(ch.detail || (ch.caveats || []).join("; ") || "—")}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>` : "";
+
+  const tierTip = TIER_TIPS[shownTier] || "";
+  const ext = p.external_test_dependency || {};
+  const ciHref = safeHref(shownProv.ci_run_url);
+  const provBits = [
+    shownProv.submitted_by ? `Submitted by <code>${esc(shownProv.submitted_by)}</code>` : "",
+    shownProv.git_sha ? `Git SHA <code>${esc(shownProv.git_sha)}</code>` : "",
+    shownBackend ? `Backend <code>${esc(shownBackend)}</code>` : "",
+    shownOutcome ? `Outcome <code>${esc(shownOutcome)}</code>` : "",
+    ciHref ? `<a href="${ciHref}" target="_blank" rel="noopener">CI Run ↗</a>` : ""
+  ].filter(Boolean).join(" · ");
+
+  const extSection = `
+    <div class="section">
+      <h3>Tested Version, Provenance &amp; Freshness</h3>
+      ${histNotice}
+      <div>
+        <strong>Plugin Version:</strong> <code>${esc(shownVersion)}</code>
+        ${shownRelDate ? `(released ${esc(shownRelDate)})` : ""}
+        · <strong>Trino:</strong> <code>${esc(shownTrino)}</code>
+      </div>
+      <div style="margin-top:6px">
+        <strong>Evidence Tier:</strong> <span class="badge tier-${esc(shownTier)}" title="${esc(tierTip)}">${esc(shownTier)}</span>
+        <span style="color:var(--muted);font-size:0.82rem;margin-left:6px">${esc(tierTip)}</span>
+      </div>
+      ${provBits ? `<div style="margin-top:6px;font-size:0.82rem">${provBits}</div>` : ""}
+      <div style="margin-top:6px;color:var(--muted);font-size:0.84rem">
+        <strong>Verified at:</strong> ${esc(shownGenAt || "n/a")}
+        ${ext.kind ? ` · <strong>External dependency:</strong> ${esc(ext.kind)} (${esc(ext.backend || "none")})` : ""}
+        ${ext.emulator ? ` · <strong>Emulator:</strong> ${esc(ext.emulator)}` : ""}
+        ${ext.notes ? `<div style="margin-top:4px">${esc(ext.notes)}</div>` : ""}
+      </div>
+    </div>`;
+
+  const repoHref = safeHref(p.repository);
+  const docsHref = safeHref(p.docs_url);
+  const connBadge = p.connector_name ? `<span class="badge b-cat">connector.name=${esc(p.connector_name)}</span>` : "";
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <div>
+        <h2 style="margin:0">${esc(p.name)}</h2>
+        <div style="color:var(--muted);font-size:0.86rem;margin-top:4px">${esc(p.description)}</div>
+        <div class="links" style="margin-top:8px">
+          ${repoHref ? `<a href="${repoHref}" target="_blank" rel="noopener">Repository ↗</a>` : ""}
+          ${docsHref ? `<a href="${docsHref}" target="_blank" rel="noopener">Docs ↗</a>` : ""}
+          ${(p.plugin_types || []).map(t => `<span class="badge b-type">${esc(t)}</span>`).join(" ")}
+          ${connBadge}
+        </div>
+      </div>
+      <button class="close-btn" id="close-drawer" aria-label="Close details">✕</button>
+    </div>
+    ${extSection}
+    ${releasesSection}
+    ${spiSection}
+    ${capsSection}
+    ${tmSection}
+    ${propsSection}
+    ${checksSection}
+  `;
+
+  const closeBtn = document.getElementById("close-drawer");
+  closeBtn.addEventListener("click", closeDrawer);
+  drawer.classList.add("open");
+  document.getElementById("backdrop").classList.add("open");
+  closeBtn.focus();
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("open");
+  if (lastFocusedRow) {
+    lastFocusedRow.focus();
+    lastFocusedRow = null;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

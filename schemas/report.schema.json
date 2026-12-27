@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trino-plugin-index.github.io/schemas/report.schema.json",
+  "title": "Trino Plugin Verification Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plugin_id",
+    "trino_version",
+    "verification_tier",
+    "generated_at",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": { "verification_tier": { "const": "spi_only" } }
+      },
+      "then": {
+        "required": ["spi_compatibility"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "verification_tier": { "enum": ["live", "container", "emulator", "record_replay"] } }
+      },
+      "then": {
+        "required": ["checks", "provenance", "run_outcome"]
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "plugin_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "plugin_types": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "plugin_version": { "type": "string" },
+    "plugin_released_at": { "type": "string", "format": "date" },
+    "trino_version": { "type": "string", "minLength": 1 },
+    "trino_released_at": { "type": "string", "format": "date" },
+    "backend_version": { "type": "string" },
+    "verification_tier": {
+      "type": "string",
+      "enum": ["live", "emulator", "container", "record_replay", "spi_only", "source_extracted", "declared"]
+    },
+    "run_outcome": {
+      "type": "string",
+      "enum": ["passed", "failed", "inconclusive"]
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "type": "string" },
+        "runner": { "type": "string" },
+        "ci_run_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "git_sha": { "type": "string" },
+        "submitted_by": { "type": "string" }
+      }
+    },
+    "config_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "sensitive": { "type": "boolean" }
+        }
+      }
+    },
+    "implemented_hooks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "spi_compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "compatible": { "type": "boolean" },
+        "detected_plugin_types": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "strict_spi_version_match": { "type": "boolean" },
+        "max_classfile_major": { "type": "integer", "minimum": 0 },
+        "parse_errors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "checked_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trino_version", "compatible", "status"],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": { "properties": { "compatible": { "const": true } } },
+                "then": { "properties": { "status": { "const": "compatible" } } }
+              },
+              {
+                "if": { "properties": { "compatible": { "const": false } } },
+                "then": { "properties": { "status": { "enum": ["incompatible", "strict_version_mismatch", "inconclusive"] } } }
+              }
+            ],
+            "properties": {
+              "trino_version": { "type": "string" },
+              "compatible": { "type": "boolean" },
+              "status": {
+                "type": "string",
+                "enum": ["compatible", "incompatible", "strict_version_mismatch", "inconclusive"]
+              },
+              "missing_symbols": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "checked_references": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "config_properties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "sensitive": { "type": "boolean" }
+            }
+          }
+        },
+        "implemented_hooks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "auth_methods": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|fte)$": {
+          "type": "object",
+          "required": ["state"],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": ["full", "partial", "unsupported", "na", "broken_upstream", "inconclusive", "failed", "unknown"]
+            },
+            "profile": { "type": "string" },
+            "caveats": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "evidence": { "type": "string" },
+            "source_version": { "type": "string" }
+          }
+        }
+      }
+    },
+    "type_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trino_type", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "trino_type": { "type": "string" },
+          "native_type": { "type": "string" },
+          "direction": {
+            "type": "string",
+            "enum": ["read", "write", "roundtrip"]
+          },
+          "state": {
+            "type": "string",
+            "enum": ["full", "partial", "unsupported", "na", "broken_upstream", "inconclusive", "failed", "unknown"]
+          },
+          "caveats": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "profile", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "profile": { "type": "string" },
+          "state": {
+            "type": "string",
+            "enum": ["full", "partial", "unsupported", "na", "broken_upstream", "inconclusive", "failed", "unknown"]
+          },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "detail": { "type": "string" },
+          "caveats": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
