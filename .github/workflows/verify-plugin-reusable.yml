@@ -1,0 +1,113 @@
+name: Verify Third-Party Trino Plugin (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      plugin_yaml:
+        description: "Path to plugin.yaml inside the caller repository"
+        required: true
+        type: string
+      quirks_toml:
+        description: "Optional path to quirks.toml inside the caller repository"
+        required: false
+        default: ""
+        type: string
+      bundle_path:
+        description: "Optional path to built plugin .zip/.jar inside the caller workspace"
+        required: false
+        default: ""
+        type: string
+      trino_version:
+        description: "Trino container image version tag"
+        required: false
+        default: "484"
+        type: string
+      spi_versions:
+        description: "Comma-separated Trino SPI versions to check"
+        required: false
+        default: "474,476,480,482,483,484"
+        type: string
+      tier:
+        description: "Verification tier (container, emulator, spi_only)"
+        required: false
+        default: "container"
+        type: string
+      verifier_version:
+        description: "trino-plugin-index release tag to download trino-verify.jar from"
+        required: false
+        default: "v0.2.0"
+        type: string
+      output_path:
+        description: "Destination path for the generated JSON verification report"
+        required: false
+        default: "trino-verify-report.json"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Download trino-verify CLI
+        env:
+          VERIFIER_VERSION: ${{ inputs.verifier_version }}
+        run: |
+          if ! echo "$VERIFIER_VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$'; then
+            echo "Invalid verifier_version: $VERIFIER_VERSION" >&2
+            exit 1
+          fi
+          curl -fsSL \
+            "https://github.com/nineinchnick/trino-plugin-index/releases/download/${VERIFIER_VERSION}/trino-verify.jar" \
+            -o trino-verify.jar
+          chmod +x trino-verify.jar
+
+      - name: Run trino-verify
+        env:
+          PLUGIN_YAML: ${{ inputs.plugin_yaml }}
+          QUIRKS_TOML: ${{ inputs.quirks_toml }}
+          BUNDLE_PATH: ${{ inputs.bundle_path }}
+          TRINO_VERSION: ${{ inputs.trino_version }}
+          SPI_VERSIONS: ${{ inputs.spi_versions }}
+          TIER: ${{ inputs.tier }}
+          OUTPUT_PATH: ${{ inputs.output_path }}
+          SUBMITTED_BY: ${{ github.repository_owner }}
+          CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ARGS=(
+            verify
+            --plugin "$PLUGIN_YAML"
+            --tier "$TIER"
+            --spi-versions "$SPI_VERSIONS"
+            --submitted-by "$SUBMITTED_BY"
+            --ci-run-url "$CI_RUN_URL"
+            --output "$OUTPUT_PATH"
+          )
+          if [ "$TIER" != "spi_only" ]; then
+            ARGS+=(--trino-image "trinodb/trino:${TRINO_VERSION}")
+          fi
+          if [ -n "$QUIRKS_TOML" ] && [ -f "$QUIRKS_TOML" ]; then
+            ARGS+=(--quirks "$QUIRKS_TOML")
+          fi
+          if [ -n "$BUNDLE_PATH" ]; then
+            ARGS+=(--bundle "$BUNDLE_PATH")
+          fi
+          java -jar trino-verify.jar "${ARGS[@]}"
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trino-verify-report
+          path: ${{ inputs.output_path }}
+          if-no-files-found: warn

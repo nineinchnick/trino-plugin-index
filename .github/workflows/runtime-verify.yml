@@ -1,0 +1,118 @@
+name: Runtime Container Verification
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      trino_version:
+        description: "Trino container version tag (e.g. 484)"
+        required: false
+        default: "484"
+      plugin_ids:
+        description: "Comma-separated plugin IDs to verify (leave empty for all plugins with verify_config)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.find-plugins.outputs.matrix }}
+      has_plugins: ${{ steps.find-plugins.outputs.has_plugins }}
+      trino_version: ${{ steps.find-plugins.outputs.trino_version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Discover plugins with verify_config
+        id: find-plugins
+        env:
+          INPUT_PLUGINS: ${{ inputs.plugin_ids }}
+          INPUT_TRINO_VERSION: ${{ inputs.trino_version }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re
+
+          trino_version = os.environ.get("INPUT_TRINO_VERSION", "").strip() or "484"
+          if not re.match(r"^[0-9]+(\.[0-9]+)*$", trino_version):
+              raise SystemExit(f"Invalid trino_version: {trino_version}")
+
+          requested = {p.strip() for p in os.environ.get("INPUT_PLUGINS", "").split(",") if p.strip()}
+          entries = []
+          for path in sorted(glob.glob("plugins/*/plugin.yaml")):
+              text = open(path, encoding="utf-8").read()
+              if "verify_config:" not in text:
+                  continue
+              pid = os.path.basename(os.path.dirname(path))
+              if requested and pid not in requested:
+                  continue
+              is_emulator = "kind: emulator" in text or "kind: cloud-saas" in text
+              tier = "emulator" if is_emulator else "container"
+              source = "third-party" if "source_type: third-party" in text else "builtin"
+              entries.append({"id": pid, "tier": tier, "source": source})
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"trino_version={trino_version}\n")
+              out.write(f"has_plugins={'true' if entries else 'false'}\n")
+              out.write(f"matrix={json.dumps({'include': entries})}\n")
+          PY
+
+  verify:
+    needs: discover
+    if: needs.discover.outputs.has_plugins == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build trino-verify executable JAR
+        run: mvn -B -DskipTests package
+
+      - name: Run runtime verification for ${{ matrix.id }}
+        env:
+          PLUGIN_ID: ${{ matrix.id }}
+          TIER: ${{ matrix.tier }}
+          SOURCE_TYPE: ${{ matrix.source }}
+          TRINO_VERSION: ${{ needs.discover.outputs.trino_version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ARGS=(
+            verify
+            --plugin "plugins/${PLUGIN_ID}/plugin.yaml"
+            --trino-image "trinodb/trino:${TRINO_VERSION}"
+            --tier "${TIER}"
+            --ci-run-url "${CI_RUN_URL}"
+            --submitted-by "github-actions"
+            --output "reports/${PLUGIN_ID}/${TRINO_VERSION}/${TIER}.json"
+          )
+          if [ -f "plugins/${PLUGIN_ID}/quirks.toml" ]; then
+            ARGS+=(--quirks "plugins/${PLUGIN_ID}/quirks.toml")
+          fi
+          if [ "${SOURCE_TYPE}" = "third-party" ]; then
+            ARGS+=(--spi-versions "474,476,480,482,483,${TRINO_VERSION}")
+          fi
+          ./target/trino-verify-*-executable.jar "${ARGS[@]}"
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.id }}-${{ needs.discover.outputs.trino_version }}
+          path: reports/${{ matrix.id }}/${{ needs.discover.outputs.trino_version }}/${{ matrix.tier }}.json
+          if-no-files-found: warn
