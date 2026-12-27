@@ -183,7 +183,7 @@
           "native_type": { "type": "string" },
           "direction": {
             "type": "string",
-            "enum": ["read", "write", "roundtrip"]
+            "enum": ["read", "write", "roundtrip", "ddl_only"]
           },
           "state": {
             "type": "string",

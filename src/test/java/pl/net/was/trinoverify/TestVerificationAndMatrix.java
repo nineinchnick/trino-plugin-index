@@ -114,6 +114,18 @@ final class TestVerificationAndMatrix
                 """);
         assertThat(VerificationRunner.analyzeExplainPlan(topNInTrino, "topn", "", "").state())
                 .isEqualTo(SupportState.UNSUPPORTED);
+
+        JsonNode filterProjectInTrino = jsonMapper.readTree(
+                """
+                {
+                  "0": {
+                    "name": "FilterProject",
+                    "children": [{"name": "TableScan", "outputs": [{"name": "id"}]}]
+                  }
+                }
+                """);
+        assertThat(VerificationRunner.analyzeExplainPlan(filterProjectInTrino, "filter", "", "").state())
+                .isEqualTo(SupportState.UNSUPPORTED);
     }
 
     @Test
@@ -134,7 +146,7 @@ final class TestVerificationAndMatrix
     @Test
     void testLiveScratchSchemaAndRunOutcomeGuards()
     {
-        VerifyConfig descriptorConfig = VerifyConfig.withScratchSchema("public");
+        VerifyConfig descriptorConfig = VerifyConfig.builder().scratchSchema("public").build();
         assertThat(VerificationRunner.resolveScratchSchema(true, null, descriptorConfig)).isEmpty();
         assertThat(VerificationRunner.resolveScratchSchema(true, "verify_scratch", descriptorConfig)).isEqualTo("verify_scratch");
         assertThat(VerificationRunner.resolveScratchSchema(false, null, descriptorConfig)).isEqualTo("public");
@@ -353,5 +365,45 @@ final class TestVerificationAndMatrix
         RegistryValidator validator = new RegistryValidator();
         RegistryValidator.ValidationResult result = validator.validate(tempDir);
         assertThat(result.errors()).anyMatch(error -> error.contains("does not match directory"));
+    }
+
+    @Test
+    void testPluginSchemaValidatesDmlProbeConstraints(@TempDir Path tempDir)
+            throws Exception
+    {
+        Path emptyDmlProbe = tempDir.resolve("empty-dml.yaml");
+        Files.writeString(
+                emptyDmlProbe,
+                """
+                id: demo
+                name: Demo
+                plugin_types: [connector]
+                source_type: third-party
+                category: api-saas
+                repository: https://github.com/example/demo
+                verify_config:
+                  dml_probe: {}
+                """,
+                UTF_8);
+
+        Path unverifiedInsert = tempDir.resolve("unverified-insert.yaml");
+        Files.writeString(
+                unverifiedInsert,
+                """
+                id: demo
+                name: Demo
+                plugin_types: [connector]
+                source_type: third-party
+                category: api-saas
+                repository: https://github.com/example/demo
+                verify_config:
+                  dml_probe:
+                    insert_sql: "INSERT INTO demo.default.t VALUES (1)"
+                """,
+                UTF_8);
+
+        RegistryValidator validator = new RegistryValidator();
+        assertThat(validator.validatePluginDescriptor(emptyDmlProbe)).isNotEmpty();
+        assertThat(validator.validatePluginDescriptor(unverifiedInsert)).isNotEmpty();
     }
 }

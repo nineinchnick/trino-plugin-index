@@ -462,9 +462,9 @@ public final class BuiltinIndexer
             if (expectedFunctions == null || expectedFunctions.isEmpty()) {
                 return null;
             }
-            return VerifyConfig.withExpectedFunctions(expectedFunctions);
+            return VerifyConfig.builder().expectedFunctionNames(expectedFunctions).build();
         }
-        VerifyConfig merged = existing.withExpectedFunctionNames(expectedFunctions);
+        VerifyConfig merged = VerifyConfig.builder(existing).expectedFunctionNames(expectedFunctions).build();
         return merged.isEmpty() ? null : merged;
     }
 

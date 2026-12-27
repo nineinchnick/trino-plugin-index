@@ -25,6 +25,7 @@ import com.networknt.schema.SpecificationVersion;
 import pl.net.was.trinoverify.model.ObjectMappers;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -44,6 +45,16 @@ public final class RegistryValidator
     private final ObjectMapper jsonMapper = ObjectMappers.jsonMapper();
     private final ObjectMapper yamlMapper = ObjectMappers.yamlMapper();
     private final ObjectMapper tomlMapper = ObjectMappers.tomlMapper();
+
+    public List<String> validatePluginDescriptor(Path descriptorPath)
+            throws IOException
+    {
+        Schema pluginSchema = loadBundledSchema("schemas/plugin.schema.json");
+        JsonNode descriptorNode = yamlMapper.readTree(descriptorPath.toFile());
+        List<String> errors = new ArrayList<>();
+        validateNode(pluginSchema, descriptorNode, descriptorPath.toString(), errors);
+        return ImmutableList.copyOf(errors);
+    }
 
     public ValidationResult validate(Path registryDirectory)
             throws IOException
@@ -183,8 +194,28 @@ public final class RegistryValidator
         }
     }
 
+    private Schema loadBundledSchema(String resourcePath)
+            throws IOException
+    {
+        try (InputStream stream = RegistryValidator.class.getClassLoader().getResourceAsStream(resourcePath)) {
+            if (stream != null) {
+                return parseSchema(new String(stream.readAllBytes(), UTF_8));
+            }
+        }
+        Path localPath = Path.of(resourcePath);
+        if (Files.isRegularFile(localPath)) {
+            return loadSchema(localPath);
+        }
+        throw new IOException("Schema resource not found on classpath or filesystem: %s".formatted(resourcePath));
+    }
+
     private Schema loadSchema(Path schemaPath)
             throws IOException
+    {
+        return parseSchema(Files.readString(schemaPath, UTF_8));
+    }
+
+    private Schema parseSchema(String schemaJson)
     {
         SchemaRegistryConfig config = SchemaRegistryConfig.builder()
                 .formatAssertionsEnabled(true)
@@ -192,7 +223,7 @@ public final class RegistryValidator
         SchemaRegistry registry = SchemaRegistry.withDefaultDialect(
                 SpecificationVersion.DRAFT_2020_12,
                 builder -> builder.schemaRegistryConfig(config));
-        return registry.getSchema(Files.readString(schemaPath, UTF_8));
+        return registry.getSchema(schemaJson);
     }
 
     private void validateNode(Schema schema, JsonNode node, String label, List<String> errors)
