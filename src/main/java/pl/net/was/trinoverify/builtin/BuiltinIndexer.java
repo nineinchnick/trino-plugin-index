@@ -264,7 +264,8 @@ public final class BuiltinIndexer
                         ImmutableList.of("Static bytecode check only (implements %s); not E2E verified".formatted(String.join(", ", matchedHooks))),
                         "SPI bytecode introspection"));
             }
-            else if (!profileSet.contains(rule.profile())) {
+            else if (!profileSet.contains(rule.profile())
+                    && !(rule.profile().equals("relational") && profileSet.contains("readonly"))) {
                 capabilities.put(rule.capability(), CapabilityResult.of(SupportState.NA, rule.profile(), null, null));
             }
             else {
@@ -533,7 +534,8 @@ public final class BuiltinIndexer
         profiles.add("readonly");
         Set<String> hookSet = ImmutableSet.copyOf(hooks);
         if (hookSet.contains("applyLimit") || hookSet.contains("applyTopN")
-                || hookSet.contains("applyAggregation") || hookSet.contains("applyJoin")) {
+                || hookSet.contains("applyAggregation") || hookSet.contains("applyJoin")
+                || hookSet.contains("dynamicFilter")) {
             profiles.add("relational");
         }
         if (hookSet.contains("beginInsert") || hookSet.contains("createTable")

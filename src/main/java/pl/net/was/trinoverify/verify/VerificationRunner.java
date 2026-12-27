@@ -54,6 +54,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static java.util.Objects.requireNonNull;
@@ -61,6 +63,9 @@ import static pl.net.was.trinoverify.verify.SqlProbeExecutor.defaultIfBlank;
 
 public final class VerificationRunner
 {
+    private static final Pattern EXPLAIN_INPUT_ROWS = Pattern.compile("\\bInput:\\s+([0-9_]+)\\s+row");
+    private static final Pattern EXPLAIN_SPLITS = Pattern.compile("\\bSplits:\\s+([0-9_]+)\\b");
+
     private static final Set<String> SUBSTANTIVE_LIFECYCLE_CHECKS = ImmutableSet.of(
             "lifecycle.show_functions",
             "lifecycle.types",
@@ -267,6 +272,67 @@ public final class VerificationRunner
             case "dynamic_filter" -> analyzeDynamicFilterPlan(nodes, scanNodes);
             default -> new PlanAnalysis(SupportState.UNKNOWN, "Unknown EXPLAIN check kind %s".formatted(checkKind));
         };
+    }
+
+    public static PlanAnalysis analyzeDynamicFilterExecution(String planText, String catalog)
+    {
+        if (planText == null || planText.isBlank() || catalog == null || catalog.isBlank()) {
+            return new PlanAnalysis(SupportState.INCONCLUSIVE, "Empty EXPLAIN ANALYZE output");
+        }
+        String tablePrefix = "table = " + catalog.toLowerCase(Locale.ROOT) + ":";
+        List<String> lines = planText.lines().toList();
+        boolean foundScan = false;
+        boolean hasDynamicFilter = false;
+        Long inputRows = null;
+        Long splits = null;
+
+        for (int index = 0; index < lines.size(); index++) {
+            String lower = lines.get(index).toLowerCase(Locale.ROOT);
+            if (!lower.contains(tablePrefix)
+                    || (!lower.contains("tablescan[") && !lower.contains("scanfilter"))) {
+                continue;
+            }
+            foundScan = true;
+            hasDynamicFilter = lower.contains("dynamicfilters") || lower.contains("dynamicfilter");
+            for (int detailIndex = index + 1; detailIndex < lines.size(); detailIndex++) {
+                String detailLine = lines.get(detailIndex);
+                String detailLower = detailLine.toLowerCase(Locale.ROOT);
+                if (detailLine.isBlank()
+                        || detailLower.startsWith("fragment ")
+                        || detailLine.contains("├─ ")
+                        || detailLine.contains("└─ ")) {
+                    break;
+                }
+                if (detailLower.contains("dynamicfilters") || detailLower.contains("dynamicfilter")) {
+                    hasDynamicFilter = true;
+                }
+                Matcher inputMatcher = EXPLAIN_INPUT_ROWS.matcher(detailLine);
+                if (inputMatcher.find()) {
+                    inputRows = Long.parseLong(inputMatcher.group(1).replace("_", ""));
+                }
+                Matcher splitsMatcher = EXPLAIN_SPLITS.matcher(detailLine);
+                if (splitsMatcher.find()) {
+                    splits = Long.parseLong(splitsMatcher.group(1).replace("_", ""));
+                }
+            }
+            break;
+        }
+
+        if (!foundScan) {
+            return new PlanAnalysis(SupportState.INCONCLUSIVE, "Could not locate %s TableScan in EXPLAIN ANALYZE output".formatted(catalog));
+        }
+        if (!hasDynamicFilter) {
+            return new PlanAnalysis(SupportState.UNSUPPORTED, "No dynamic filter applied to scan");
+        }
+        if ((inputRows != null && inputRows == 0L) || (splits != null && splits == 0L)) {
+            return new PlanAnalysis(SupportState.FULL, "Connector pruned scan to 0 rows via dynamic filter");
+        }
+        if (inputRows != null) {
+            return new PlanAnalysis(
+                    SupportState.UNSUPPORTED,
+                    "Dynamic filter generated on scan, but connector still read %d row(s)".formatted(inputRows));
+        }
+        return new PlanAnalysis(SupportState.INCONCLUSIVE, "Dynamic filter generated on scan, but TableScan input row count was unavailable");
     }
 
     public static CheckResult applyQuirksToCheck(

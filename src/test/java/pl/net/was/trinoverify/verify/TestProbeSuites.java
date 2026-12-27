@@ -216,6 +216,30 @@ final class TestProbeSuites
                 });
     }
 
+    @Test
+    void testAnalyzeDynamicFilterExecutionDistinguishesPrunedFromUnpruned()
+    {
+        String prunedPlan =
+                """
+                Fragment 1 [SOURCE]
+                    ├─ ScanFilterProject[table = memory:default.df_t, dynamicFilters = {id = #df_1}]
+                    │      Input: 0 rows (0B), Filtered: ?%, Splits: 32, Splits generation wait time: 45.13ms
+                """;
+        VerificationRunner.PlanAnalysis pruned = VerificationRunner.analyzeDynamicFilterExecution(prunedPlan, "memory");
+        assertThat(pruned.state()).isEqualTo(SupportState.FULL);
+        assertThat(pruned.detail()).contains("pruned scan to 0 rows");
+
+        String unprunedPlan =
+                """
+                Fragment 1 [SOURCE]
+                    ├─ ScanFilter[table = tpcds:reason:sf0.01, dynamicFilters = {r_reason_sk = #df_2}]
+                    │      Input: 1 row (5B), Filtered: 0.00%, Splits: 4, Splits generation wait time: 0.01ms
+                """;
+        VerificationRunner.PlanAnalysis unpruned = VerificationRunner.analyzeDynamicFilterExecution(unprunedPlan, "tpcds");
+        assertThat(unpruned.state()).isEqualTo(SupportState.UNSUPPORTED);
+        assertThat(unpruned.detail()).contains("still read 1 row(s)");
+    }
+
     private static Connection createStubConnection(List<String> executedSql)
     {
         ResultSetMetaData metaData = (ResultSetMetaData) Proxy.newProxyInstance(

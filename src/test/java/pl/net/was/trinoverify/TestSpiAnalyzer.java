@@ -375,6 +375,36 @@ final class TestSpiAnalyzer
     }
 
     @Test
+    void testDynamicFilterSnapshotHookDetection(@TempDir Path tempDir)
+            throws Exception
+    {
+        byte[] splitSourceClass = ClassFile.of().build(ClassDesc.of("example.DemoSplitSource"), classBuilder -> {
+            classBuilder.withFlags(ACC_PUBLIC);
+            classBuilder.withSuperclass(CD_Object);
+            classBuilder.withMethodBody(
+                    "inspectSnapshot",
+                    MethodTypeDesc.of(ClassDesc.of("io.trino.spi.predicate.TupleDomain"), ClassDesc.of("io.trino.spi.connector.DynamicFilterSnapshot")),
+                    ACC_PUBLIC,
+                    code -> code.aload(1)
+                            .invokevirtual(
+                                    ClassDesc.of("io.trino.spi.connector.DynamicFilterSnapshot"),
+                                    "currentPredicate",
+                                    MethodTypeDesc.of(ClassDesc.of("io.trino.spi.predicate.TupleDomain")))
+                            .areturn());
+        });
+        Path jarPath = tempDir.resolve("dynamic-filter-snapshot.jar");
+        try (ZipOutputStream zipStream = new ZipOutputStream(Files.newOutputStream(jarPath))) {
+            writeEntry(zipStream, "example/DemoSplitSource.class", splitSourceClass);
+        }
+        try (ArtifactClient client = new ArtifactClient(tempDir.resolve("cache"))) {
+            SpiAnalyzer analyzer = new SpiAnalyzer(client);
+            LoadedBundle loadedBundle = analyzer.loadBundle(jarPath);
+            assertThat(loadedBundle.classes().get("example/DemoSplitSource").metadataHooks())
+                    .contains("dynamicFilter");
+        }
+    }
+
+    @Test
     void testInferAuthMethodsDistinguishesTlsAndMtls()
     {
         assertThat(SpiAnalyzer.inferAuthMethods(ImmutableList.of(
