@@ -9,9 +9,9 @@
   "backend_version" : "docker.io/motoserver/moto:latest",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T19:54:10.732106189Z",
+  "generated_at" : "2026-12-27T20:43:43.009156031Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "nineinchnick"
   },
@@ -110,25 +110,26 @@
       "profile" : "relational"
     },
     "complex_types" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "full",
+      "profile" : "relational",
+      "evidence" : "Verified ARRAY, MAP, ROW columns on ec2.instances"
     },
     "ddl" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
+      "evidence" : "Query failed (#20261227_204340_00045_bzm3h): This connector does not support creating tables"
     },
     "dml_write" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
-      "evidence" : "INSERT/UPDATE/DELETE probes"
+      "caveats" : [ "MERGE not probed" ],
+      "evidence" : "Verified INSERT, DELETE, UPDATE row mutation(s)"
     },
     "filter_pushdown" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "readonly",
       "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ],
-      "evidence" : "Filter evaluated in Trino (not pushed down)"
+      "evidence" : "Filter absorbed into TableScan"
     },
     "fte" : {
       "state" : "unknown",
@@ -145,12 +146,12 @@
     "projection_pushdown" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "TableScan projected only name"
+      "evidence" : "TableScan projected only region"
     },
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"trino_cloud_aws\".\"s3\".\"buckets\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"trino_cloud_aws\".\"ec2\".\"instances\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "na",
@@ -159,63 +160,128 @@
     "views_mv" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
+      "evidence" : "Query failed (#20261227_204341_00053_bzm3h): This connector does not support creating views"
     }
   },
+  "type_mappings" : [ {
+    "trino_type" : "VARCHAR",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "BOOLEAN",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "INTEGER",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "ARRAY(ROW(...))",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "MAP(VARCHAR,VARCHAR)",
+    "direction" : "read",
+    "state" : "full"
+  }, {
+    "trino_type" : "ROW(CODE VARCHAR,MESSAGE VARCHAR)",
+    "direction" : "read",
+    "state" : "full"
+  } ],
   "checks" : [ {
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 400,
+    "duration_ms" : 212,
     "detail" : "Found catalog trino_cloud_aws"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 132,
+    "duration_ms" : 82,
     "detail" : "2 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 301,
-    "detail" : "4 table(s) in s3"
+    "duration_ms" : 97,
+    "detail" : "23 table(s) in ec2"
   }, {
     "id" : "lifecycle.describe_table",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 382,
-    "detail" : "4 column(s)"
+    "duration_ms" : 156,
+    "detail" : "63 column(s)"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 26,
-    "detail" : "Query failed (#20261227_195407_00060_pudv8): This connector does not support creating tables"
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_204340_00045_bzm3h): This connector does not support creating tables"
+  }, {
+    "id" : "dml_ddl.insert",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 650,
+    "detail" : "Inserted and verified row on existing table"
+  }, {
+    "id" : "dml_ddl.update",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 325,
+    "detail" : "Updated and verified row on existing table"
+  }, {
+    "id" : "dml_ddl.delete",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 301,
+    "detail" : "Deleted and verified row on existing table"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 193,
-    "detail" : "Query failed (#20261227_195407_00061_pudv8): This connector does not support creating views"
+    "duration_ms" : 120,
+    "detail" : "Query failed (#20261227_204341_00053_bzm3h): This connector does not support creating views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 421,
-    "detail" : "1 row(s)"
+    "duration_ms" : 113,
+    "detail" : "2 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 109,
-    "detail" : "TableScan projected only name"
+    "duration_ms" : 64,
+    "detail" : "TableScan projected only region"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
-    "state" : "unsupported",
-    "duration_ms" : 227,
-    "detail" : "Filter evaluated in Trino (not pushed down)",
+    "state" : "partial",
+    "duration_ms" : 173,
+    "detail" : "Filter absorbed into TableScan",
     "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ]
+  }, {
+    "id" : "types.array",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 65,
+    "detail" : "Read array(row(device_name varchar,ebs row(attach_time timestamp(3) with time zone,delete_on_termination boolean,status varchar,volume_id varchar,associated_resource varchar,volume_owner_id varchar,operator row(managed boolean,principal varchar,hidden_by_default boolean),ebs_card_index integer))) from instances.block_device_mappings"
+  }, {
+    "id" : "types.map",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 55,
+    "detail" : "Read map(varchar,varchar) from instances.tags"
+  }, {
+    "id" : "types.row",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 55,
+    "detail" : "Read row(code varchar,message varchar) from instances.state_reason"
   } ]
 }

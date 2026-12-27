@@ -53,6 +53,8 @@ declared_capabilities:
       - Table schemas are generated dynamically from the OpenAPI specification
   views_mv:
     state: na
+  complex_types:
+    state: full
   fte:
     state: partial
     caveats:
@@ -66,6 +68,21 @@ verify_config:
   sample_table: items
   sample_filter_column: id
   sample_filter_literal: "1"
+  dml_probe:
+    insert_sql: >-
+      INSERT INTO "trino_openapi"."default"."items" (id, name, tags, labels, meta)
+      VALUES (3, 'gamma', ARRAY['new'], MAP(ARRAY['env'], ARRAY['ci']), CAST(ROW(30, 'inserted') AS ROW(score INTEGER, note VARCHAR)))
+    verify_insert_sql: >-
+      SELECT count(*) FROM "trino_openapi"."default"."items" WHERE id = 3
+    update_sql: >-
+      UPDATE "trino_openapi"."default"."items" SET name = 'updated' WHERE id = 3
+    verify_update_sql: >-
+      SELECT name FROM "trino_openapi"."default"."items" WHERE id = 3
+    expected_update_value: updated
+    delete_sql: >-
+      DELETE FROM "trino_openapi"."default"."items" WHERE id = 3
+    verify_delete_sql: >-
+      SELECT count(*) FROM "trino_openapi"."default"."items" WHERE id = 3
   backend_container:
     type: generic
     image: docker.io/library/python:3.13-alpine
@@ -79,6 +96,22 @@ verify_config:
         from http.server import BaseHTTPRequestHandler, HTTPServer
         from urllib.parse import parse_qs, urlparse
 
+        ITEM_SCHEMA = {
+            "type": "object",
+            "properties": {
+                "id": {"type": "integer", "format": "int32"},
+                "name": {"type": "string"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+                "meta": {
+                    "type": "object",
+                    "properties": {
+                        "score": {"type": "integer", "format": "int32"},
+                        "note": {"type": "string"},
+                    },
+                },
+            },
+        }
         SPEC = {
             "openapi": "3.0.3",
             "info": {"title": "Mock API", "version": "1.0.0"},
@@ -87,54 +120,144 @@ verify_config:
                     "get": {
                         "operationId": "listItems",
                         "parameters": [
-                            {"name": "id", "in": "query", "required": False, "schema": {"type": "integer"}}
+                            {"name": "id", "in": "query", "required": False, "schema": {"type": "integer", "format": "int32"}}
                         ],
                         "responses": {
                             "200": {
                                 "description": "OK",
                                 "content": {
                                     "application/json": {
-                                        "schema": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "id": {"type": "integer"},
-                                                    "name": {"type": "string"}
-                                                }
-                                            }
-                                        }
+                                        "schema": {"type": "array", "items": ITEM_SCHEMA}
                                     }
-                                }
+                                },
                             }
-                        }
-                    }
-                }
-            }
+                        },
+                    },
+                    "post": {
+                        "operationId": "createItem",
+                        "requestBody": {
+                            "required": True,
+                            "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                        },
+                        "responses": {
+                            "201": {
+                                "description": "Created",
+                                "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                            }
+                        },
+                    },
+                },
+                "/items/{id}": {
+                    "parameters": [
+                        {"name": "id", "in": "path", "required": True, "schema": {"type": "integer", "format": "int32"}}
+                    ],
+                    "get": {
+                        "operationId": "getItem",
+                        "responses": {
+                            "200": {
+                                "description": "OK",
+                                "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                            }
+                        },
+                    },
+                    "patch": {
+                        "operationId": "updateItem",
+                        "requestBody": {
+                            "required": True,
+                            "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                        },
+                        "responses": {
+                            "200": {
+                                "description": "OK",
+                                "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                            }
+                        },
+                    },
+                    "delete": {
+                        "operationId": "deleteItem",
+                        "responses": {"204": {"description": "No Content"}},
+                    },
+                },
+            },
         }
-        ITEMS = [{"id": 1, "name": "alpha"}, {"id": 2, "name": "beta"}]
+        ITEMS = [
+            {"id": 1, "name": "alpha", "tags": ["core", "v1"], "labels": {"env": "test"}, "meta": {"score": 10, "note": "first"}},
+            {"id": 2, "name": "beta", "tags": ["extra"], "labels": {"env": "dev"}, "meta": {"score": 20, "note": "second"}},
+        ]
 
         class Handler(BaseHTTPRequestHandler):
-            def do_GET(self):
-                parsed = urlparse(self.path)
-                if parsed.path == "/openapi.json":
-                    body = json.dumps(SPEC).encode()
-                elif parsed.path == "/items":
-                    qs = parse_qs(parsed.query)
-                    if "id" in qs:
-                        want = int(qs["id"][0])
-                        body = json.dumps([item for item in ITEMS if item["id"] == want]).encode()
-                    else:
-                        body = json.dumps(ITEMS).encode()
-                else:
-                    self.send_response(404)
-                    self.end_headers()
-                    return
-                self.send_response(200)
+            def _send_json(self, status, payload):
+                body = json.dumps(payload).encode()
+                self.send_response(status)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
+
+            def _read_json(self):
+                length = int(self.headers.get("Content-Length", "0"))
+                return json.loads(self.rfile.read(length).decode()) if length else {}
+
+            def do_GET(self):
+                parsed = urlparse(self.path)
+                if parsed.path == "/openapi.json":
+                    self._send_json(200, SPEC)
+                elif parsed.path == "/items":
+                    qs = parse_qs(parsed.query)
+                    if "id" in qs:
+                        want = int(qs["id"][0])
+                        self._send_json(200, [item for item in ITEMS if item["id"] == want])
+                    else:
+                        self._send_json(200, ITEMS)
+                elif parsed.path.startswith("/items/"):
+                    want = int(parsed.path.rsplit("/", 1)[1])
+                    found = next((item for item in ITEMS if item["id"] == want), None)
+                    if found is None:
+                        self.send_response(404)
+                        self.end_headers()
+                    else:
+                        self._send_json(200, found)
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+
+            def do_POST(self):
+                if urlparse(self.path).path != "/items":
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                item = self._read_json()
+                ITEMS.append(item)
+                self._send_json(201, item)
+
+            def do_PATCH(self):
+                parsed = urlparse(self.path)
+                if not parsed.path.startswith("/items/"):
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                want = int(parsed.path.rsplit("/", 1)[1])
+                patch = self._read_json()
+                for item in ITEMS:
+                    if item["id"] == want:
+                        item.update(patch)
+                        self._send_json(200, item)
+                        return
+                self.send_response(404)
+                self.end_headers()
+
+            def do_DELETE(self):
+                parsed = urlparse(self.path)
+                if not parsed.path.startswith("/items/"):
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                want = int(parsed.path.rsplit("/", 1)[1])
+                before = len(ITEMS)
+                ITEMS[:] = [item for item in ITEMS if item["id"] != want]
+                self.send_response(204 if len(ITEMS) < before else 404)
+                self.end_headers()
+
             def log_message(self, format, *args):
                 pass
 
