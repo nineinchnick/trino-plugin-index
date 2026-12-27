@@ -719,7 +719,7 @@ public final class MatrixBuilder
             List<TypeMappingResult> typeMappings,
             List<CheckResult> checks)
     {
-        public VersionedReportSummary toSummary()
+        VersionedReportSummary toSummary()
         {
             return new VersionedReportSummary(
                     pluginVersion,

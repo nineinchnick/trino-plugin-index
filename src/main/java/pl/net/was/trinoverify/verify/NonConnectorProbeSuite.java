@@ -424,7 +424,7 @@ final class NonConnectorProbeSuite
         }
 
         String wrongCredentials = Base64.getEncoder().encodeToString(
-                ("%s:wrong-%s".formatted(authConfig.username(), UUID.randomUUID())).getBytes(UTF_8));
+                "%s:wrong-%s".formatted(authConfig.username(), UUID.randomUUID()).getBytes(UTF_8));
         int wrongPasswordStatus = SqlProbeExecutor.sendHttpProbe(
                 httpsStatementUri,
                 "POST",

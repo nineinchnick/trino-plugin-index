@@ -189,7 +189,7 @@ public final class ObjectMappers
     private record VersionKey(List<Integer> numbers, boolean stable, String raw)
             implements Comparable<VersionKey>
     {
-        public static VersionKey parse(String version)
+        static VersionKey parse(String version)
         {
             if (version == null || version.isBlank()) {
                 return new VersionKey(ImmutableList.of(), false, "");

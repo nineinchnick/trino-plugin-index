@@ -62,7 +62,7 @@ public final class ArtifactClient
 
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(30);
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(45);
-    private static final Duration DOWNLOAD_TIMEOUT = Duration.ofSeconds(120);
+    private static final Duration DOWNLOAD_TIMEOUT = Duration.ofMinutes(2);
 
     private static final int HTTP_OK_MIN = 200;
     private static final int HTTP_OK_MAX = 299;

@@ -23,7 +23,6 @@ import com.google.common.collect.ImmutableMap;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import static java.util.Objects.requireNonNull;
 
@@ -126,71 +125,49 @@ public record PluginDescriptor(
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonDeserialize(builder = VerifyConfig.Builder.class)
-    public static final class VerifyConfig
+    public record VerifyConfig(
+            @JsonProperty("catalog_properties") Map<String, String> catalogProperties,
+            @JsonProperty("scratch_schema") String scratchSchema,
+            @JsonProperty("sample_schema") String sampleSchema,
+            @JsonProperty("sample_table") String sampleTable,
+            @JsonProperty("sample_filter_column") String sampleFilterColumn,
+            @JsonProperty("sample_filter_literal") String sampleFilterLiteral,
+            @JsonProperty("sample_ptf_query") String samplePtfQuery,
+            @JsonProperty("dml_probe") DmlProbeConfig dmlProbe,
+            @JsonProperty("auth_probe") AuthProbeConfig authProbe,
+            @JsonProperty("expected_function_names") List<String> expectedFunctionNames,
+            @JsonProperty("sample_function_query") String sampleFunctionQuery,
+            @JsonProperty("expected_function_result") String expectedFunctionResult,
+            @JsonProperty("type_probe_queries") Map<String, String> typeProbeQueries,
+            @JsonProperty("expected_groups") List<String> expectedGroups,
+            @JsonProperty("access_control_denied_query") String accessControlDeniedQuery,
+            @JsonProperty("event_listener_verify_command") List<String> eventListenerVerifyCommand,
+            @JsonProperty("event_listener_expected_output") String eventListenerExpectedOutput,
+            @JsonProperty("blob_cache_warmup_query") String blobCacheWarmupQuery,
+            @JsonProperty("blob_cache_verify_query") String blobCacheVerifyQuery,
+            @JsonProperty("expected_resource_group") String expectedResourceGroup,
+            @JsonProperty("expected_session_properties") Map<String, String> expectedSessionProperties,
+            @JsonProperty("authenticator_probe") AuthenticatorProbeConfig authenticatorProbe,
+            @JsonProperty("language_function_probe_sql") String languageFunctionProbeSql,
+            @JsonProperty("expected_language_function_result") String expectedLanguageFunctionResult,
+            @JsonProperty("spooling_probe_query") String spoolingProbeQuery,
+            @JsonProperty("spooling_verify_command") List<String> spoolingVerifyCommand,
+            @JsonProperty("spooling_expected_output") String spoolingExpectedOutput,
+            @JsonProperty("trino_config_files") Map<String, String> trinoConfigFiles,
+            @JsonProperty("trino_jvm_options") List<String> trinoJvmOptions,
+            @JsonProperty("backend_container") BackendContainerConfig backendContainer)
     {
-        private final Map<String, String> catalogProperties;
-        private final String scratchSchema;
-        private final String sampleSchema;
-        private final String sampleTable;
-        private final String sampleFilterColumn;
-        private final String sampleFilterLiteral;
-        private final String samplePtfQuery;
-        private final DmlProbeConfig dmlProbe;
-        private final AuthProbeConfig authProbe;
-        private final List<String> expectedFunctionNames;
-        private final String sampleFunctionQuery;
-        private final String expectedFunctionResult;
-        private final Map<String, String> typeProbeQueries;
-        private final List<String> expectedGroups;
-        private final String accessControlDeniedQuery;
-        private final List<String> eventListenerVerifyCommand;
-        private final String eventListenerExpectedOutput;
-        private final String blobCacheWarmupQuery;
-        private final String blobCacheVerifyQuery;
-        private final String expectedResourceGroup;
-        private final Map<String, String> expectedSessionProperties;
-        private final AuthenticatorProbeConfig authenticatorProbe;
-        private final String languageFunctionProbeSql;
-        private final String expectedLanguageFunctionResult;
-        private final String spoolingProbeQuery;
-        private final List<String> spoolingVerifyCommand;
-        private final String spoolingExpectedOutput;
-        private final Map<String, String> trinoConfigFiles;
-        private final List<String> trinoJvmOptions;
-        private final BackendContainerConfig backendContainer;
-
-        private VerifyConfig(Builder builder)
+        public VerifyConfig
         {
-            this.catalogProperties = copyMapOrNull(builder.catalogProperties);
-            this.scratchSchema = builder.scratchSchema;
-            this.sampleSchema = builder.sampleSchema;
-            this.sampleTable = builder.sampleTable;
-            this.sampleFilterColumn = builder.sampleFilterColumn;
-            this.sampleFilterLiteral = builder.sampleFilterLiteral;
-            this.samplePtfQuery = builder.samplePtfQuery;
-            this.dmlProbe = builder.dmlProbe;
-            this.authProbe = builder.authProbe;
-            this.expectedFunctionNames = copyListOrNull(builder.expectedFunctionNames);
-            this.sampleFunctionQuery = builder.sampleFunctionQuery;
-            this.expectedFunctionResult = builder.expectedFunctionResult;
-            this.typeProbeQueries = copyMapOrNull(builder.typeProbeQueries);
-            this.expectedGroups = copyListOrNull(builder.expectedGroups);
-            this.accessControlDeniedQuery = builder.accessControlDeniedQuery;
-            this.eventListenerVerifyCommand = copyListOrNull(builder.eventListenerVerifyCommand);
-            this.eventListenerExpectedOutput = builder.eventListenerExpectedOutput;
-            this.blobCacheWarmupQuery = builder.blobCacheWarmupQuery;
-            this.blobCacheVerifyQuery = builder.blobCacheVerifyQuery;
-            this.expectedResourceGroup = builder.expectedResourceGroup;
-            this.expectedSessionProperties = copyMapOrNull(builder.expectedSessionProperties);
-            this.authenticatorProbe = builder.authenticatorProbe;
-            this.languageFunctionProbeSql = builder.languageFunctionProbeSql;
-            this.expectedLanguageFunctionResult = builder.expectedLanguageFunctionResult;
-            this.spoolingProbeQuery = builder.spoolingProbeQuery;
-            this.spoolingVerifyCommand = copyListOrNull(builder.spoolingVerifyCommand);
-            this.spoolingExpectedOutput = builder.spoolingExpectedOutput;
-            this.trinoConfigFiles = copyMapOrNull(builder.trinoConfigFiles);
-            this.trinoJvmOptions = copyListOrNull(builder.trinoJvmOptions);
-            this.backendContainer = builder.backendContainer;
+            catalogProperties = copyMapOrNull(catalogProperties);
+            expectedFunctionNames = copyListOrNull(expectedFunctionNames);
+            typeProbeQueries = copyMapOrNull(typeProbeQueries);
+            expectedGroups = copyListOrNull(expectedGroups);
+            eventListenerVerifyCommand = copyListOrNull(eventListenerVerifyCommand);
+            expectedSessionProperties = copyMapOrNull(expectedSessionProperties);
+            spoolingVerifyCommand = copyListOrNull(spoolingVerifyCommand);
+            trinoConfigFiles = copyMapOrNull(trinoConfigFiles);
+            trinoJvmOptions = copyListOrNull(trinoJvmOptions);
         }
 
         public static Builder builder()
@@ -234,186 +211,6 @@ public record PluginDescriptor(
                     .backendContainer(existing.backendContainer);
         }
 
-        @JsonProperty("catalog_properties")
-        public Map<String, String> catalogProperties()
-        {
-            return catalogProperties;
-        }
-
-        @JsonProperty("scratch_schema")
-        public String scratchSchema()
-        {
-            return scratchSchema;
-        }
-
-        @JsonProperty("sample_schema")
-        public String sampleSchema()
-        {
-            return sampleSchema;
-        }
-
-        @JsonProperty("sample_table")
-        public String sampleTable()
-        {
-            return sampleTable;
-        }
-
-        @JsonProperty("sample_filter_column")
-        public String sampleFilterColumn()
-        {
-            return sampleFilterColumn;
-        }
-
-        @JsonProperty("sample_filter_literal")
-        public String sampleFilterLiteral()
-        {
-            return sampleFilterLiteral;
-        }
-
-        @JsonProperty("sample_ptf_query")
-        public String samplePtfQuery()
-        {
-            return samplePtfQuery;
-        }
-
-        @JsonProperty("dml_probe")
-        public DmlProbeConfig dmlProbe()
-        {
-            return dmlProbe;
-        }
-
-        @JsonProperty("auth_probe")
-        public AuthProbeConfig authProbe()
-        {
-            return authProbe;
-        }
-
-        @JsonProperty("expected_function_names")
-        public List<String> expectedFunctionNames()
-        {
-            return expectedFunctionNames;
-        }
-
-        @JsonProperty("sample_function_query")
-        public String sampleFunctionQuery()
-        {
-            return sampleFunctionQuery;
-        }
-
-        @JsonProperty("expected_function_result")
-        public String expectedFunctionResult()
-        {
-            return expectedFunctionResult;
-        }
-
-        @JsonProperty("type_probe_queries")
-        public Map<String, String> typeProbeQueries()
-        {
-            return typeProbeQueries;
-        }
-
-        @JsonProperty("expected_groups")
-        public List<String> expectedGroups()
-        {
-            return expectedGroups;
-        }
-
-        @JsonProperty("access_control_denied_query")
-        public String accessControlDeniedQuery()
-        {
-            return accessControlDeniedQuery;
-        }
-
-        @JsonProperty("event_listener_verify_command")
-        public List<String> eventListenerVerifyCommand()
-        {
-            return eventListenerVerifyCommand;
-        }
-
-        @JsonProperty("event_listener_expected_output")
-        public String eventListenerExpectedOutput()
-        {
-            return eventListenerExpectedOutput;
-        }
-
-        @JsonProperty("blob_cache_warmup_query")
-        public String blobCacheWarmupQuery()
-        {
-            return blobCacheWarmupQuery;
-        }
-
-        @JsonProperty("blob_cache_verify_query")
-        public String blobCacheVerifyQuery()
-        {
-            return blobCacheVerifyQuery;
-        }
-
-        @JsonProperty("expected_resource_group")
-        public String expectedResourceGroup()
-        {
-            return expectedResourceGroup;
-        }
-
-        @JsonProperty("expected_session_properties")
-        public Map<String, String> expectedSessionProperties()
-        {
-            return expectedSessionProperties;
-        }
-
-        @JsonProperty("authenticator_probe")
-        public AuthenticatorProbeConfig authenticatorProbe()
-        {
-            return authenticatorProbe;
-        }
-
-        @JsonProperty("language_function_probe_sql")
-        public String languageFunctionProbeSql()
-        {
-            return languageFunctionProbeSql;
-        }
-
-        @JsonProperty("expected_language_function_result")
-        public String expectedLanguageFunctionResult()
-        {
-            return expectedLanguageFunctionResult;
-        }
-
-        @JsonProperty("spooling_probe_query")
-        public String spoolingProbeQuery()
-        {
-            return spoolingProbeQuery;
-        }
-
-        @JsonProperty("spooling_verify_command")
-        public List<String> spoolingVerifyCommand()
-        {
-            return spoolingVerifyCommand;
-        }
-
-        @JsonProperty("spooling_expected_output")
-        public String spoolingExpectedOutput()
-        {
-            return spoolingExpectedOutput;
-        }
-
-        @JsonProperty("trino_config_files")
-        public Map<String, String> trinoConfigFiles()
-        {
-            return trinoConfigFiles;
-        }
-
-        @JsonProperty("trino_jvm_options")
-        public List<String> trinoJvmOptions()
-        {
-            return trinoJvmOptions;
-        }
-
-        @JsonProperty("backend_container")
-        public BackendContainerConfig backendContainer()
-        {
-            return backendContainer;
-        }
-
         @JsonIgnore
         public boolean isEmpty()
         {
@@ -447,83 +244,6 @@ public record PluginDescriptor(
                     && trinoConfigFiles == null
                     && trinoJvmOptions == null
                     && backendContainer == null;
-        }
-
-        @Override
-        public boolean equals(Object other)
-        {
-            if (this == other) {
-                return true;
-            }
-            if (!(other instanceof VerifyConfig that)) {
-                return false;
-            }
-            return Objects.equals(catalogProperties, that.catalogProperties)
-                    && Objects.equals(scratchSchema, that.scratchSchema)
-                    && Objects.equals(sampleSchema, that.sampleSchema)
-                    && Objects.equals(sampleTable, that.sampleTable)
-                    && Objects.equals(sampleFilterColumn, that.sampleFilterColumn)
-                    && Objects.equals(sampleFilterLiteral, that.sampleFilterLiteral)
-                    && Objects.equals(samplePtfQuery, that.samplePtfQuery)
-                    && Objects.equals(dmlProbe, that.dmlProbe)
-                    && Objects.equals(authProbe, that.authProbe)
-                    && Objects.equals(expectedFunctionNames, that.expectedFunctionNames)
-                    && Objects.equals(sampleFunctionQuery, that.sampleFunctionQuery)
-                    && Objects.equals(expectedFunctionResult, that.expectedFunctionResult)
-                    && Objects.equals(typeProbeQueries, that.typeProbeQueries)
-                    && Objects.equals(expectedGroups, that.expectedGroups)
-                    && Objects.equals(accessControlDeniedQuery, that.accessControlDeniedQuery)
-                    && Objects.equals(eventListenerVerifyCommand, that.eventListenerVerifyCommand)
-                    && Objects.equals(eventListenerExpectedOutput, that.eventListenerExpectedOutput)
-                    && Objects.equals(blobCacheWarmupQuery, that.blobCacheWarmupQuery)
-                    && Objects.equals(blobCacheVerifyQuery, that.blobCacheVerifyQuery)
-                    && Objects.equals(expectedResourceGroup, that.expectedResourceGroup)
-                    && Objects.equals(expectedSessionProperties, that.expectedSessionProperties)
-                    && Objects.equals(authenticatorProbe, that.authenticatorProbe)
-                    && Objects.equals(languageFunctionProbeSql, that.languageFunctionProbeSql)
-                    && Objects.equals(expectedLanguageFunctionResult, that.expectedLanguageFunctionResult)
-                    && Objects.equals(spoolingProbeQuery, that.spoolingProbeQuery)
-                    && Objects.equals(spoolingVerifyCommand, that.spoolingVerifyCommand)
-                    && Objects.equals(spoolingExpectedOutput, that.spoolingExpectedOutput)
-                    && Objects.equals(trinoConfigFiles, that.trinoConfigFiles)
-                    && Objects.equals(trinoJvmOptions, that.trinoJvmOptions)
-                    && Objects.equals(backendContainer, that.backendContainer);
-        }
-
-        @Override
-        public int hashCode()
-        {
-            return Objects.hash(
-                    catalogProperties,
-                    scratchSchema,
-                    sampleSchema,
-                    sampleTable,
-                    sampleFilterColumn,
-                    sampleFilterLiteral,
-                    samplePtfQuery,
-                    dmlProbe,
-                    authProbe,
-                    expectedFunctionNames,
-                    sampleFunctionQuery,
-                    expectedFunctionResult,
-                    typeProbeQueries,
-                    expectedGroups,
-                    accessControlDeniedQuery,
-                    eventListenerVerifyCommand,
-                    eventListenerExpectedOutput,
-                    blobCacheWarmupQuery,
-                    blobCacheVerifyQuery,
-                    expectedResourceGroup,
-                    expectedSessionProperties,
-                    authenticatorProbe,
-                    languageFunctionProbeSql,
-                    expectedLanguageFunctionResult,
-                    spoolingProbeQuery,
-                    spoolingVerifyCommand,
-                    spoolingExpectedOutput,
-                    trinoConfigFiles,
-                    trinoJvmOptions,
-                    backendContainer);
         }
 
         private static <T> List<T> copyListOrNull(List<T> values)
@@ -782,7 +502,37 @@ public record PluginDescriptor(
 
             public VerifyConfig build()
             {
-                return new VerifyConfig(this);
+                return new VerifyConfig(
+                        catalogProperties,
+                        scratchSchema,
+                        sampleSchema,
+                        sampleTable,
+                        sampleFilterColumn,
+                        sampleFilterLiteral,
+                        samplePtfQuery,
+                        dmlProbe,
+                        authProbe,
+                        expectedFunctionNames,
+                        sampleFunctionQuery,
+                        expectedFunctionResult,
+                        typeProbeQueries,
+                        expectedGroups,
+                        accessControlDeniedQuery,
+                        eventListenerVerifyCommand,
+                        eventListenerExpectedOutput,
+                        blobCacheWarmupQuery,
+                        blobCacheVerifyQuery,
+                        expectedResourceGroup,
+                        expectedSessionProperties,
+                        authenticatorProbe,
+                        languageFunctionProbeSql,
+                        expectedLanguageFunctionResult,
+                        spoolingProbeQuery,
+                        spoolingVerifyCommand,
+                        spoolingExpectedOutput,
+                        trinoConfigFiles,
+                        trinoJvmOptions,
+                        backendContainer);
             }
         }
     }
