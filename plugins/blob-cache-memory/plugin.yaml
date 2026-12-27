@@ -21,3 +21,5 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  blob_cache_verify_query: "SHOW TABLES FROM jmx.current LIKE '%memoryblobcache%'"

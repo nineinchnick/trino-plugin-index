@@ -21,3 +21,15 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  trino_config_files:
+    config.properties: |
+      coordinator=true
+      node-scheduler.include-coordinator=true
+      discovery.uri=http://localhost:8080
+      cache-manager.config-files=etc/cache-manager-alluxio.properties
+    cache-manager-alluxio.properties: |
+      cache-manager.name=alluxio
+      fs.cache.directories=/tmp/trino-alluxio-cache
+      fs.cache.max-sizes=64MB
+  blob_cache_verify_query: "SHOW TABLES FROM jmx.current LIKE '%alluxio%'"

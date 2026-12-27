@@ -23,3 +23,7 @@ verify_config:
   - classify
   - evaluate_classifier_predictions
   - features
+  sample_function_query: "SELECT typeof(features(1.0, 2.0))"
+  expected_function_result: "map(bigint, double)"
+  type_probe_queries:
+    Classifier: "SELECT typeof(learn_classifier(1, features(1.0)))"

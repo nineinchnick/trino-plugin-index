@@ -23,3 +23,32 @@ auth_methods:
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  trino_config_files:
+    config.properties: |
+      coordinator=true
+      node-scheduler.include-coordinator=true
+      discovery.uri=https://localhost:8443
+      http-server.http.port=8080
+      http-server.https.enabled=true
+      http-server.https.port=8443
+      internal-communication.https.required=true
+      internal-communication.shared-secret=trino-verify-internal-shared-secret-value-32chars
+      http-server.authentication.type=PASSWORD
+      http-server.authentication.allow-insecure-over-http=true
+    password-authenticator.properties: |
+      password-authenticator.name=file
+      file.password-file=/etc/trino/password.db
+    password.db: |
+      userbcrypt:$2y$10$BqTb8hScP5DfcpmHo5PeyugxHz5Ky/qf3wrpD7SNm8sWuA3VlGqsa
+    group-provider.properties: |
+      group-provider.name=file
+      file.group-file=/etc/trino/group.txt
+    group.txt: |
+      analysts:userbcrypt
+  authenticator_probe:
+    username: userbcrypt
+    password: user123
+    expected_unauthenticated_status: 401
+  expected_groups:
+  - analysts

@@ -24,3 +24,8 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process / embedded
+verify_config:
+  catalog_properties:
+    connector.name: blackhole
+  scratch_schema: default
+  sample_schema: default

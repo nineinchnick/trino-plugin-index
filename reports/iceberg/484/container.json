@@ -1,0 +1,539 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "iceberg",
+  "plugin_types" : [ "connector", "functions" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T21:24:21.510891283Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "Cloud IAM", "AWS Credentials / IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "Aggregation evaluated in Trino"
+    },
+    "complex_types" : {
+      "state" : "full",
+      "profile" : "relational",
+      "evidence" : "Data type round-trip probes"
+    },
+    "ddl" : {
+      "state" : "full",
+      "profile" : "dml-ddl",
+      "evidence" : "Verified CREATE/DROP TABLE, ALTER TABLE, TRUNCATE, CREATE/DROP SCHEMA"
+    },
+    "dml_write" : {
+      "state" : "full",
+      "profile" : "dml-ddl",
+      "evidence" : "Verified INSERT, DELETE, UPDATE, MERGE row mutations"
+    },
+    "filter_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "Filter evaluated in Trino (not pushed down)"
+    },
+    "fte" : {
+      "state" : "full",
+      "profile" : "fte",
+      "evidence" : "Task-level FTE read and write verified (retry_policy=TASK)"
+    },
+    "join_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "Join evaluated in Trino"
+    },
+    "limit_pushdown" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "LIMIT evaluated in Trino"
+    },
+    "projection_pushdown" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "TableScan projected only id"
+    },
+    "read" : {
+      "state" : "full",
+      "profile" : "readonly",
+      "evidence" : "SELECT * FROM \"iceberg\".\"verify_db\".\"trino_verify_tmp_019d76cf67be\" LIMIT 5"
+    },
+    "table_functions" : {
+      "state" : "unknown",
+      "profile" : "functions",
+      "caveats" : [ "Configure verify_config.sample_ptf_query to probe polymorphic table functions" ]
+    },
+    "views_mv" : {
+      "state" : "full",
+      "profile" : "dml-ddl",
+      "evidence" : "Verified CREATE/DROP VIEW and CREATE/REFRESH/DROP MATERIALIZED VIEW"
+    }
+  },
+  "type_mappings" : [ {
+    "trino_type" : "BOOLEAN",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "TINYINT",
+    "native_type" : "integer",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from TINYINT to integer" ]
+  }, {
+    "trino_type" : "SMALLINT",
+    "native_type" : "integer",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from SMALLINT to integer" ]
+  }, {
+    "trino_type" : "INTEGER",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "BIGINT",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "REAL",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "DOUBLE",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "DECIMAL(10, 2)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "DECIMAL(38, 10)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "VARCHAR",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "CHAR(5)",
+    "native_type" : "varchar",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from CHAR(5) to varchar" ]
+  }, {
+    "trino_type" : "VARBINARY",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "DATE",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "TIME(3)",
+    "native_type" : "time(6)",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from TIME(3) to time(6)" ]
+  }, {
+    "trino_type" : "TIME(3) WITH TIME ZONE",
+    "direction" : "roundtrip",
+    "state" : "unsupported",
+    "caveats" : [ "Query failed (#20261227_212417_00121_zbeg8): Type not supported for Iceberg: time(3) with time zone" ]
+  }, {
+    "trino_type" : "TIMESTAMP(0)",
+    "native_type" : "timestamp(6)",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from TIMESTAMP(0) to timestamp(6)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(3)",
+    "native_type" : "timestamp(6)",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from TIMESTAMP(3) to timestamp(6)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(6)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "TIMESTAMP(9)",
+    "native_type" : "timestamp(6)",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Value changed across round-trip: returned 2026-01-15 12:34:56.123457", "Coerced from TIMESTAMP(9) to timestamp(6)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+    "native_type" : "timestamp(6) with time zone",
+    "direction" : "roundtrip",
+    "state" : "partial",
+    "caveats" : [ "Coerced from TIMESTAMP(3) WITH TIME ZONE to timestamp(6) with time zone" ]
+  }, {
+    "trino_type" : "INTERVAL YEAR TO MONTH",
+    "direction" : "roundtrip",
+    "state" : "unsupported",
+    "caveats" : [ "Query failed (#20261227_212418_00142_zbeg8): Type not supported for Iceberg: interval year(2) to month" ]
+  }, {
+    "trino_type" : "INTERVAL DAY TO SECOND",
+    "direction" : "roundtrip",
+    "state" : "unsupported",
+    "caveats" : [ "Query failed (#20261227_212418_00143_zbeg8): Type not supported for Iceberg: interval day(2) to second(6)" ]
+  }, {
+    "trino_type" : "JSON",
+    "direction" : "roundtrip",
+    "state" : "unsupported",
+    "caveats" : [ "Query failed (#20261227_212418_00144_zbeg8): Type not supported for Iceberg: json" ]
+  }, {
+    "trino_type" : "IPADDRESS",
+    "direction" : "roundtrip",
+    "state" : "unsupported",
+    "caveats" : [ "Query failed (#20261227_212418_00145_zbeg8): Type not supported for Iceberg: ipaddress" ]
+  }, {
+    "trino_type" : "ARRAY(INTEGER)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "MAP(VARCHAR, INTEGER)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "ROW(a INTEGER, b VARCHAR)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "UUID",
+    "direction" : "roundtrip",
+    "state" : "full"
+  } ],
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 222,
+    "detail" : "Found catalog iceberg"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 90,
+    "detail" : "2 schema(s)"
+  }, {
+    "id" : "lifecycle.show_tables",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 110,
+    "detail" : "0 table(s) in verify_db"
+  }, {
+    "id" : "dml_ddl.create_table",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 375,
+    "detail" : "Created temporary table"
+  }, {
+    "id" : "dml_ddl.insert",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 720,
+    "detail" : "Inserted and verified 2 rows"
+  }, {
+    "id" : "dml_ddl.delete",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 421,
+    "detail" : "Deleted row and verified remaining count"
+  }, {
+    "id" : "dml_ddl.update",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 329,
+    "detail" : "Updated row and verified value"
+  }, {
+    "id" : "dml_ddl.merge",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 580,
+    "detail" : "Merged matched update and unmatched insert rows"
+  }, {
+    "id" : "dml_ddl.alter_table",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 59,
+    "detail" : "Verified ALTER TABLE ADD/RENAME/DROP COLUMN"
+  }, {
+    "id" : "dml_ddl.truncate",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 273,
+    "detail" : "Verified TRUNCATE TABLE"
+  }, {
+    "id" : "dml_ddl.create_schema",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 28,
+    "detail" : "Verified CREATE/DROP SCHEMA"
+  }, {
+    "id" : "types.boolean",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 214,
+    "detail" : "returned boolean"
+  }, {
+    "id" : "types.tinyint",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 200,
+    "detail" : "returned integer (7)",
+    "caveats" : [ "Coerced from TINYINT to integer" ]
+  }, {
+    "id" : "types.smallint",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 176,
+    "detail" : "returned integer (123)",
+    "caveats" : [ "Coerced from SMALLINT to integer" ]
+  }, {
+    "id" : "types.integer",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 216,
+    "detail" : "returned integer"
+  }, {
+    "id" : "types.bigint",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 186,
+    "detail" : "returned bigint"
+  }, {
+    "id" : "types.real",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 177,
+    "detail" : "returned real"
+  }, {
+    "id" : "types.double",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 167,
+    "detail" : "returned double"
+  }, {
+    "id" : "types.decimal",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 187,
+    "detail" : "returned decimal(10,2)"
+  }, {
+    "id" : "types.decimal_38",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 175,
+    "detail" : "returned decimal(38,10)"
+  }, {
+    "id" : "types.varchar",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 160,
+    "detail" : "returned varchar"
+  }, {
+    "id" : "types.char",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 165,
+    "detail" : "returned varchar (abc)",
+    "caveats" : [ "Coerced from CHAR(5) to varchar" ]
+  }, {
+    "id" : "types.varbinary",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 174,
+    "detail" : "returned varbinary"
+  }, {
+    "id" : "types.date",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 170,
+    "detail" : "returned date"
+  }, {
+    "id" : "types.time",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 155,
+    "detail" : "returned time(6) (12:34:56)",
+    "caveats" : [ "Coerced from TIME(3) to time(6)" ]
+  }, {
+    "id" : "types.timetz_3",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 8,
+    "detail" : "Query failed (#20261227_212417_00121_zbeg8): Type not supported for Iceberg: time(3) with time zone"
+  }, {
+    "id" : "types.timestamp_0",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 161,
+    "detail" : "returned timestamp(6) (2026-01-15 12:34:56.0)",
+    "caveats" : [ "Coerced from TIMESTAMP(0) to timestamp(6)" ]
+  }, {
+    "id" : "types.timestamp_3",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 150,
+    "detail" : "returned timestamp(6) (2026-01-15 12:34:56.789)",
+    "caveats" : [ "Coerced from TIMESTAMP(3) to timestamp(6)" ]
+  }, {
+    "id" : "types.timestamp_6",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 148,
+    "detail" : "returned timestamp(6)"
+  }, {
+    "id" : "types.timestamp_9",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 148,
+    "detail" : "returned timestamp(6) (2026-01-15 12:34:56.123457)",
+    "caveats" : [ "Value changed across round-trip: returned 2026-01-15 12:34:56.123457", "Coerced from TIMESTAMP(9) to timestamp(6)" ]
+  }, {
+    "id" : "types.timestamptz_3",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 145,
+    "detail" : "returned timestamp(6) with time zone (2026-01-15 12:34:56.789)",
+    "caveats" : [ "Coerced from TIMESTAMP(3) WITH TIME ZONE to timestamp(6) with time zone" ]
+  }, {
+    "id" : "types.interval_ym",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 5,
+    "detail" : "Query failed (#20261227_212418_00142_zbeg8): Type not supported for Iceberg: interval year(2) to month"
+  }, {
+    "id" : "types.interval_ds",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 5,
+    "detail" : "Query failed (#20261227_212418_00143_zbeg8): Type not supported for Iceberg: interval day(2) to second(6)"
+  }, {
+    "id" : "types.json",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 5,
+    "detail" : "Query failed (#20261227_212418_00144_zbeg8): Type not supported for Iceberg: json"
+  }, {
+    "id" : "types.ipaddress",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 5,
+    "detail" : "Query failed (#20261227_212418_00145_zbeg8): Type not supported for Iceberg: ipaddress"
+  }, {
+    "id" : "types.array",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 156,
+    "detail" : "returned array(integer)"
+  }, {
+    "id" : "types.map",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 160,
+    "detail" : "returned map(varchar,integer)"
+  }, {
+    "id" : "types.row",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 225,
+    "detail" : "returned row(a integer,b varchar)"
+  }, {
+    "id" : "types.nested_complex",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 151,
+    "detail" : "returned array(row(id integer,name varchar))"
+  }, {
+    "id" : "types.uuid",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 152,
+    "detail" : "returned uuid"
+  }, {
+    "id" : "types.null_roundtrip",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 140,
+    "detail" : "Verified NULL value round-trip"
+  }, {
+    "id" : "dml_ddl.create_view",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 27,
+    "detail" : "Created temporary view"
+  }, {
+    "id" : "dml_ddl.create_materialized_view",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 137,
+    "detail" : "Created and refreshed temporary materialized view"
+  }, {
+    "id" : "readonly.select_limit",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 55,
+    "detail" : "2 row(s)"
+  }, {
+    "id" : "readonly.column_pruning",
+    "profile" : "readonly",
+    "state" : "full",
+    "duration_ms" : 50,
+    "detail" : "TableScan projected only id"
+  }, {
+    "id" : "readonly.filter_pushdown",
+    "profile" : "readonly",
+    "state" : "unsupported",
+    "duration_ms" : 88,
+    "detail" : "Filter evaluated in Trino (not pushed down)"
+  }, {
+    "id" : "relational.limit_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 28,
+    "detail" : "LIMIT evaluated in Trino"
+  }, {
+    "id" : "relational.topn_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 33,
+    "detail" : "TopN evaluated in Trino"
+  }, {
+    "id" : "relational.aggregation_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 27,
+    "detail" : "Aggregation evaluated in Trino"
+  }, {
+    "id" : "relational.join_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 48,
+    "detail" : "Join evaluated in Trino"
+  }, {
+    "id" : "fte.read",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 144,
+    "detail" : "Task-level FTE SELECT returned 2 row(s)"
+  }, {
+    "id" : "fte.write",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 158,
+    "detail" : "Task-level FTE CTAS verified"
+  } ]
+}

@@ -24,3 +24,10 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process / embedded
+verify_config:
+  catalog_properties:
+    connector.name: jmx
+  sample_schema: current
+  sample_table: "java.lang:type=runtime"
+  sample_filter_column: vmname
+  sample_filter_literal: "'OpenJDK 64-Bit Server VM'"

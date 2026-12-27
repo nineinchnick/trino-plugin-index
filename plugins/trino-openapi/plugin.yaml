@@ -64,10 +64,18 @@ verify_config:
     connector.name: openapi
     spec-location: http://mockapi:8000/openapi.json
     base-uri: http://mockapi:8000
+    authentication.type: http
+    authentication.scheme: bearer
+    authentication.bearer-token: verify-secret-token
+    authentication.allow-insecure-http: "true"
   sample_schema: default
   sample_table: items
   sample_filter_column: id
   sample_filter_literal: "1"
+  auth_probe:
+    method: Bearer Token
+    unauthenticated_path: /items
+    expected_status: 401
   dml_probe:
     insert_sql: >-
       INSERT INTO "trino_openapi"."default"."items" (id, name, tags, labels, meta)
@@ -96,6 +104,7 @@ verify_config:
         from http.server import BaseHTTPRequestHandler, HTTPServer
         from urllib.parse import parse_qs, urlparse
 
+        TOKEN = "Bearer verify-secret-token"
         ITEM_SCHEMA = {
             "type": "object",
             "properties": {
@@ -119,8 +128,21 @@ verify_config:
                 "/items": {
                     "get": {
                         "operationId": "listItems",
+                        "x-trino": {
+                            "pageParam": "page",
+                            "limitParam": "per_page",
+                            "sortParam": "sort",
+                            "sortValues": {"id": "id", "name": "name"},
+                            "directionParam": "direction",
+                            "ascendingValue": "asc",
+                            "descendingValue": "desc",
+                        },
                         "parameters": [
-                            {"name": "id", "in": "query", "required": False, "schema": {"type": "integer", "format": "int32"}}
+                            {"name": "id", "in": "query", "required": False, "schema": {"type": "integer", "format": "int32"}},
+                            {"name": "page", "in": "query", "required": False, "schema": {"type": "integer", "format": "int32"}},
+                            {"name": "per_page", "in": "query", "required": False, "schema": {"type": "integer", "format": "int32"}},
+                            {"name": "sort", "in": "query", "required": False, "schema": {"type": "string"}},
+                            {"name": "direction", "in": "query", "required": False, "schema": {"type": "string"}},
                         ],
                         "responses": {
                             "200": {
@@ -198,17 +220,38 @@ verify_config:
                 length = int(self.headers.get("Content-Length", "0"))
                 return json.loads(self.rfile.read(length).decode()) if length else {}
 
+            def _check_auth(self):
+                if self.headers.get("Authorization") != TOKEN:
+                    self.send_response(401)
+                    self.end_headers()
+                    return False
+                return True
+
             def do_GET(self):
                 parsed = urlparse(self.path)
                 if parsed.path == "/openapi.json":
                     self._send_json(200, SPEC)
-                elif parsed.path == "/items":
+                    return
+                if not self._check_auth():
+                    return
+                if parsed.path == "/items":
                     qs = parse_qs(parsed.query)
+                    rows = list(ITEMS)
                     if "id" in qs:
                         want = int(qs["id"][0])
-                        self._send_json(200, [item for item in ITEMS if item["id"] == want])
-                    else:
-                        self._send_json(200, ITEMS)
+                        rows = [item for item in rows if item["id"] == want]
+                    if "sort" in qs:
+                        key = qs["sort"][0]
+                        rev = qs.get("direction", ["asc"])[0] == "desc"
+                        rows.sort(key=lambda r: r.get(key), reverse=rev)
+                    page = int(qs.get("page", ["1"])[0])
+                    if "per_page" in qs:
+                        per_page = int(qs["per_page"][0])
+                        start = (page - 1) * per_page
+                        rows = rows[start : start + per_page]
+                    elif page > 1:
+                        rows = []
+                    self._send_json(200, rows)
                 elif parsed.path.startswith("/items/"):
                     want = int(parsed.path.rsplit("/", 1)[1])
                     found = next((item for item in ITEMS if item["id"] == want), None)
@@ -222,6 +265,8 @@ verify_config:
                     self.end_headers()
 
             def do_POST(self):
+                if not self._check_auth():
+                    return
                 if urlparse(self.path).path != "/items":
                     self.send_response(404)
                     self.end_headers()
@@ -231,6 +276,8 @@ verify_config:
                 self._send_json(201, item)
 
             def do_PATCH(self):
+                if not self._check_auth():
+                    return
                 parsed = urlparse(self.path)
                 if not parsed.path.startswith("/items/"):
                     self.send_response(404)
@@ -247,6 +294,8 @@ verify_config:
                 self.end_headers()
 
             def do_DELETE(self):
+                if not self._check_auth():
+                    return
                 parsed = urlparse(self.path)
                 if not parsed.path.startswith("/items/"):
                     self.send_response(404)

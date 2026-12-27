@@ -1,0 +1,89 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "datasketches",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T21:19:17.738203193Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "read" : {
+      "state" : "na",
+      "profile" : "readonly",
+      "caveats" : [ "Not a read connector" ]
+    },
+    "table_functions" : {
+      "state" : "full",
+      "profile" : "functions",
+      "evidence" : "SELECT datasketches.theta.theta_sketch_cardinality(CAST(NULL AS VARBINARY))"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 190,
+    "detail" : "Found catalog datasketches"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 80,
+    "detail" : "0 schema(s)"
+  }, {
+    "id" : "functions.table_function",
+    "profile" : "functions",
+    "state" : "full",
+    "duration_ms" : 43,
+    "detail" : "1 row(s)"
+  } ]
+}

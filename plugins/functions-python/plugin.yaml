@@ -21,3 +21,15 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  language_function_probe_sql: |
+    WITH FUNCTION twice(x bigint)
+    RETURNS bigint
+    LANGUAGE PYTHON
+    WITH (handler = 'twice')
+    AS $$
+    def twice(x):
+        return x * 2
+    $$
+    SELECT twice(21)
+  expected_language_function_result: "42"

@@ -30,3 +30,12 @@ auth_methods:
 external_test_dependency:
   kind: embedded
   backend: In-process / embedded
+verify_config:
+  catalog_properties:
+    connector.name: duckdb
+    connection-url: "jdbc:duckdb:/tmp/trino-verify.duckdb"
+  scratch_schema: main
+  sample_schema: main
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  sample_ptf_query: "SELECT * FROM TABLE(duckdb.system.query(query => 'SELECT 1 AS n'))"

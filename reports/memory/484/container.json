@@ -8,7 +8,7 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T20:44:37.435479436Z",
+  "generated_at" : "2026-12-27T21:11:19.877484596Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
     "runner" : "cli",
@@ -29,13 +29,13 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "CREATE/DROP TABLE verified; ALTER TABLE and CREATE SCHEMA not probed" ],
-      "evidence" : "CREATE/DROP TABLE probe"
+      "caveats" : [ "ALTER TABLE ADD/RENAME/DROP COLUMN unsupported or failed" ],
+      "evidence" : "CREATE/DROP TABLE verified with partial DDL support"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE not probed" ],
+      "caveats" : [ "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE unsupported or unverified" ],
       "evidence" : "Verified INSERT row mutation(s)"
     },
     "filter_pushdown" : {
@@ -44,8 +44,9 @@
       "evidence" : "Filter evaluated in Trino (not pushed down)"
     },
     "fte" : {
-      "state" : "unknown",
-      "profile" : "lifecycle"
+      "state" : "full",
+      "profile" : "fte",
+      "evidence" : "Task-level FTE read and write verified (retry_policy=TASK)"
     },
     "join_pushdown" : {
       "state" : "unsupported",
@@ -53,8 +54,9 @@
       "evidence" : "Join evaluated in Trino"
     },
     "limit_pushdown" : {
-      "state" : "full",
+      "state" : "partial",
       "profile" : "relational",
+      "caveats" : [ "LIMIT pushed down; TopN (ORDER BY ... LIMIT) evaluated in Trino" ],
       "evidence" : "LIMIT absorbed into TableScan"
     },
     "projection_pushdown" : {
@@ -65,7 +67,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"memory\".\"default\".\"trino_verify_tmp_579d83659ea1\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"memory\".\"default\".\"trino_verify_tmp_9bdd4d8ed579\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "na",
@@ -74,7 +76,7 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "CREATE VIEW verified; Materialized Views not probed" ],
+      "caveats" : [ "CREATE VIEW verified; Materialized Views unsupported or failed" ],
       "evidence" : "CREATE VIEW probe"
     }
   },
@@ -111,6 +113,10 @@
     "direction" : "roundtrip",
     "state" : "full"
   }, {
+    "trino_type" : "DECIMAL(38, 10)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
     "trino_type" : "VARCHAR",
     "direction" : "roundtrip",
     "state" : "full"
@@ -131,6 +137,14 @@
     "direction" : "roundtrip",
     "state" : "full"
   }, {
+    "trino_type" : "TIME(3) WITH TIME ZONE",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "TIMESTAMP(0)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
     "trino_type" : "TIMESTAMP(3)",
     "direction" : "roundtrip",
     "state" : "full"
@@ -139,7 +153,27 @@
     "direction" : "roundtrip",
     "state" : "full"
   }, {
+    "trino_type" : "TIMESTAMP(9)",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
     "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "INTERVAL YEAR TO MONTH",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "INTERVAL DAY TO SECOND",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "JSON",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
+    "trino_type" : "IPADDRESS",
     "direction" : "roundtrip",
     "state" : "full"
   }, {
@@ -155,6 +189,10 @@
     "direction" : "roundtrip",
     "state" : "full"
   }, {
+    "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
+    "direction" : "roundtrip",
+    "state" : "full"
+  }, {
     "trino_type" : "UUID",
     "direction" : "roundtrip",
     "state" : "full"
@@ -163,205 +201,313 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 221,
+    "duration_ms" : 271,
     "detail" : "Found catalog memory"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 90,
+    "duration_ms" : 121,
     "detail" : "1 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 89,
+    "duration_ms" : 121,
     "detail" : "0 table(s) in default"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 24,
+    "duration_ms" : 28,
     "detail" : "Created temporary table"
   }, {
     "id" : "dml_ddl.insert",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 269,
+    "duration_ms" : 402,
     "detail" : "Inserted and verified 2 rows"
   }, {
     "id" : "dml_ddl.delete",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 14,
-    "detail" : "Query failed (#20261227_204433_00039_cvyhg): This connector does not support modifying table rows"
+    "duration_ms" : 17,
+    "detail" : "Query failed (#20261227_211110_00047_3qfpk): This connector does not support modifying table rows"
   }, {
     "id" : "dml_ddl.update",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 15,
-    "detail" : "Query failed (#20261227_204433_00040_cvyhg): This connector does not support modifying table rows"
+    "duration_ms" : 17,
+    "detail" : "Query failed (#20261227_211110_00048_3qfpk): This connector does not support modifying table rows"
+  }, {
+    "id" : "dml_ddl.merge",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 28,
+    "detail" : "Query failed (#20261227_211110_00049_3qfpk): This connector does not support modifying table rows"
+  }, {
+    "id" : "dml_ddl.alter_table",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 61,
+    "detail" : "Query failed (#20261227_211111_00052_3qfpk): This connector does not support dropping columns"
+  }, {
+    "id" : "dml_ddl.truncate",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 248,
+    "detail" : "Verified TRUNCATE TABLE"
+  }, {
+    "id" : "dml_ddl.create_schema",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 40,
+    "detail" : "Verified CREATE/DROP SCHEMA"
   }, {
     "id" : "types.boolean",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 187,
+    "duration_ms" : 185,
     "detail" : "returned boolean"
   }, {
     "id" : "types.tinyint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 142,
+    "duration_ms" : 175,
     "detail" : "returned tinyint"
   }, {
     "id" : "types.smallint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 122,
+    "duration_ms" : 194,
     "detail" : "returned smallint"
   }, {
     "id" : "types.integer",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 141,
+    "duration_ms" : 173,
     "detail" : "returned integer"
   }, {
     "id" : "types.bigint",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 123,
+    "duration_ms" : 162,
     "detail" : "returned bigint"
   }, {
     "id" : "types.real",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 128,
+    "duration_ms" : 159,
     "detail" : "returned real"
   }, {
     "id" : "types.double",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 135,
+    "duration_ms" : 158,
     "detail" : "returned double"
   }, {
     "id" : "types.decimal",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 122,
+    "duration_ms" : 153,
     "detail" : "returned decimal(10,2)"
+  }, {
+    "id" : "types.decimal_38",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 134,
+    "detail" : "returned decimal(38,10)"
   }, {
     "id" : "types.varchar",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 113,
+    "duration_ms" : 123,
     "detail" : "returned varchar"
   }, {
     "id" : "types.char",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 95,
+    "duration_ms" : 121,
     "detail" : "returned char(5)"
   }, {
     "id" : "types.varbinary",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 92,
+    "duration_ms" : 110,
     "detail" : "returned varbinary"
   }, {
     "id" : "types.date",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 131,
+    "duration_ms" : 126,
     "detail" : "returned date"
   }, {
     "id" : "types.time",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 107,
+    "duration_ms" : 137,
     "detail" : "returned time(3)"
+  }, {
+    "id" : "types.timetz_3",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 112,
+    "detail" : "returned time(3) with time zone"
+  }, {
+    "id" : "types.timestamp_0",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 122,
+    "detail" : "returned timestamp(0)"
   }, {
     "id" : "types.timestamp_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 98,
+    "duration_ms" : 110,
     "detail" : "returned timestamp(3)"
   }, {
     "id" : "types.timestamp_6",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 85,
+    "duration_ms" : 105,
     "detail" : "returned timestamp(6)"
+  }, {
+    "id" : "types.timestamp_9",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 115,
+    "detail" : "returned timestamp(9)"
   }, {
     "id" : "types.timestamptz_3",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 95,
+    "duration_ms" : 124,
     "detail" : "returned timestamp(3) with time zone"
+  }, {
+    "id" : "types.interval_ym",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 161,
+    "detail" : "returned interval year(2) to month"
+  }, {
+    "id" : "types.interval_ds",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 157,
+    "detail" : "returned interval day(2) to second(6)"
+  }, {
+    "id" : "types.json",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 117,
+    "detail" : "returned json"
+  }, {
+    "id" : "types.ipaddress",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 107,
+    "detail" : "returned ipaddress"
   }, {
     "id" : "types.array",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 91,
+    "duration_ms" : 117,
     "detail" : "returned array(integer)"
   }, {
     "id" : "types.map",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 127,
+    "duration_ms" : 142,
     "detail" : "returned map(varchar,integer)"
   }, {
     "id" : "types.row",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 163,
+    "duration_ms" : 238,
     "detail" : "returned row(a integer,b varchar)"
+  }, {
+    "id" : "types.nested_complex",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 128,
+    "detail" : "returned array(row(id integer,name varchar))"
   }, {
     "id" : "types.uuid",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 88,
+    "duration_ms" : 119,
     "detail" : "returned uuid"
+  }, {
+    "id" : "types.null_roundtrip",
+    "profile" : "relational",
+    "state" : "full",
+    "duration_ms" : 110,
+    "detail" : "Verified NULL value round-trip"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 17,
+    "duration_ms" : 24,
     "detail" : "Created temporary view"
+  }, {
+    "id" : "dml_ddl.create_materialized_view",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 14,
+    "detail" : "Query failed (#20261227_211115_00182_3qfpk): This connector does not support creating materialized views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 23,
+    "duration_ms" : 39,
     "detail" : "2 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 41,
+    "duration_ms" : 46,
     "detail" : "TableScan projected only id"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "unsupported",
-    "duration_ms" : 94,
+    "duration_ms" : 112,
     "detail" : "Filter evaluated in Trino (not pushed down)"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 36,
+    "duration_ms" : 37,
     "detail" : "LIMIT absorbed into TableScan"
+  }, {
+    "id" : "relational.topn_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 45,
+    "detail" : "TopN evaluated in Trino"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 35,
+    "duration_ms" : 42,
     "detail" : "Aggregation evaluated in Trino"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
     "state" : "unsupported",
-    "duration_ms" : 94,
+    "duration_ms" : 128,
     "detail" : "Join evaluated in Trino"
+  }, {
+    "id" : "fte.read",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 168,
+    "detail" : "Task-level FTE SELECT returned 2 row(s)"
+  }, {
+    "id" : "fte.write",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 206,
+    "detail" : "Task-level FTE CTAS verified"
   } ]
 }

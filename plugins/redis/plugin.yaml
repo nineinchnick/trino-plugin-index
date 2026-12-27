@@ -25,4 +25,42 @@ auth_methods:
 - mTLS
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: Redis 8.10 container
+verify_config:
+  catalog_properties:
+    connector.name: redis
+    redis.nodes: "redis:6379"
+    redis.table-names: "default.items"
+    redis.default-schema: default
+    redis.table-description-dir: /etc/trino/redis
+  sample_schema: default
+  sample_table: items
+  sample_filter_column: id
+  sample_filter_literal: "1"
+  trino_config_files:
+    redis/items.json: |
+      {
+        "tableName": "items",
+        "schemaName": "default",
+        "key": {
+          "dataFormat": "raw",
+          "fields": [
+            {"name": "redis_key", "type": "VARCHAR", "hidden": false}
+          ]
+        },
+        "value": {
+          "dataFormat": "json",
+          "fields": [
+            {"name": "id", "mapping": "id", "type": "BIGINT"},
+            {"name": "name", "mapping": "name", "type": "VARCHAR"}
+          ]
+        }
+      }
+  backend_container:
+    type: generic
+    image: docker.io/library/redis:8.10.3
+    network_alias: redis
+    wait_port: 6379
+    init_commands:
+      - ["redis-cli", "SET", "items:1", "{\"id\": 1, \"name\": \"alpha\"}"]
+      - ["redis-cli", "SET", "items:2", "{\"id\": 2, \"name\": \"beta\"}"]

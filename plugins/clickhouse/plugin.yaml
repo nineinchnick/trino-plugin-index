@@ -28,4 +28,27 @@ auth_methods:
 - mTLS
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: ClickHouse 24.8 container
+verify_config:
+  catalog_properties:
+    connector.name: clickhouse
+    connection-url: "jdbc:clickhouse://clickhouse:8123/"
+    connection-user: trino
+    connection-password: trino
+    clickhouse.map-string-as-varchar: "true"
+  scratch_schema: trino_verify
+  sample_schema: trino_verify
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  sample_ptf_query: "SELECT * FROM TABLE(clickhouse.system.query(query => 'SELECT 1 AS n'))"
+  backend_container:
+    type: generic
+    image: docker.io/clickhouse/clickhouse-server:24.8-alpine
+    network_alias: clickhouse
+    wait_port: 8123
+    wait_http: /ping
+    env:
+      CLICKHOUSE_USER: trino
+      CLICKHOUSE_PASSWORD: trino
+      CLICKHOUSE_DB: trino_verify
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"

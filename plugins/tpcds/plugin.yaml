@@ -25,3 +25,10 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process / embedded
+verify_config:
+  catalog_properties:
+    connector.name: tpcds
+  sample_schema: tiny
+  sample_table: call_center
+  sample_filter_column: cc_call_center_sk
+  sample_filter_literal: "1"
