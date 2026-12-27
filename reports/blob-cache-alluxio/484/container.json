@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:13:36.806336920Z",
+  "generated_at" : "2026-12-27T22:42:57.820612816Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
   },
   "auth_methods" : [ ],
@@ -28,6 +28,10 @@
       "caveats" : [ "Non-connector Trino plugin" ]
     },
     "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dynamic_filtering" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },
@@ -59,6 +63,18 @@
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "transactions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
     "views_mv" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
@@ -68,13 +84,13 @@
     "id" : "lifecycle.server_ready",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 40,
+    "duration_ms" : 54,
     "detail" : "SELECT 1 returned [[1]]"
   }, {
     "id" : "lifecycle.blob_cache",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 272,
-    "detail" : "Verified blob cache MBean registered (112 row(s))"
+    "duration_ms" : 1922,
+    "detail" : "Verified blob cache counter advanced (1 -> 7) across repeated reads"
   } ]
 }

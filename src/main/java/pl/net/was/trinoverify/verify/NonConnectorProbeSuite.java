@@ -71,6 +71,9 @@ final class NonConnectorProbeSuite
                 .put("blob-cache", new NonConnectorProbeSpec("lifecycle.blob_cache", this::probeBlobCache))
                 .put("exchange-manager", new NonConnectorProbeSpec("lifecycle.exchange_manager", this::probeExchangeManager))
                 .put("authenticator", new NonConnectorProbeSpec("lifecycle.authenticator", this::probeAuthenticator))
+                .put("header-authenticator", new NonConnectorProbeSpec("lifecycle.header_authenticator", this::probeHeaderAuthenticator))
+                .put("certificate-authenticator", new NonConnectorProbeSpec("lifecycle.certificate_authenticator", this::probeCertificateAuthenticator))
+                .put("catalog-store", new NonConnectorProbeSpec("lifecycle.catalog_store", this::probeCatalogStore))
                 .put("resource-group-manager", new NonConnectorProbeSpec("lifecycle.resource_group_manager", this::probeResourceGroupManager))
                 .put("session-property-manager", new NonConnectorProbeSpec("lifecycle.session_property_manager", this::probeSessionPropertyManager))
                 .put("spooling-manager", new NonConnectorProbeSpec("lifecycle.spooling_manager", this::probeSpoolingManager))
@@ -343,6 +346,12 @@ final class NonConnectorProbeSuite
         }
         String warmupQuery = verifyConfig.blobCacheWarmupQuery();
         if (warmupQuery != null && !warmupQuery.isBlank()) {
+            List<String> setupSql = verifyConfig.blobCacheSetupSql();
+            if (setupSql != null) {
+                for (String statement : setupSql) {
+                    executor.executeUpdate(connection, statement);
+                }
+            }
             QueryResult before = executor.executeQuery(connection, verifyQuery, 1);
             long beforeValue = extractNumericMetric(before);
             executor.executeQuery(connection, warmupQuery, SAMPLE_QUERY_MAX_ROWS);
@@ -446,6 +455,115 @@ final class NonConnectorProbeSuite
                 SupportState.FULL,
                 "Rejected missing credentials (HTTP %d) and wrong password (HTTP %d) over HTTPS; authenticated '%s'"
                         .formatted(missingAuthStatus, wrongPasswordStatus, actualUser));
+    }
+
+    private Observed probeHeaderAuthenticator(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            ManagedEnvironment environment,
+            boolean liveExternal,
+            boolean allowCustomSql)
+            throws SQLException
+    {
+        AuthenticatorProbeConfig authConfig = verifyConfig == null ? null : verifyConfig.authenticatorProbe();
+        if (authConfig == null || authConfig.headerName() == null || authConfig.headerName().isBlank() || environment == null) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.authenticator_probe with header_name/header_value to verify header authentication");
+        }
+        int expectedStatus = authConfig.expectedUnauthenticatedStatus() != null ? authConfig.expectedUnauthenticatedStatus() : 401;
+        String statementUri = "https://%s:%d/v1/statement".formatted(
+                environment.trino().getHost(),
+                environment.trino().getMappedPort(TRINO_HTTPS_PORT));
+        int missingHeaderStatus = SqlProbeExecutor.sendHttpProbe(statementUri, "POST", "SELECT 1", ImmutableMap.of(), true);
+        if (missingHeaderStatus != expectedStatus) {
+            return new Observed(
+                    SupportState.FAILED,
+                    "Expected HTTP %d without header '%s', got %d".formatted(expectedStatus, authConfig.headerName(), missingHeaderStatus));
+        }
+        String headerValue = authConfig.headerValue() != null ? authConfig.headerValue() : authConfig.username();
+        int authenticatedStatus = SqlProbeExecutor.sendHttpProbe(
+                statementUri,
+                "POST",
+                "SELECT 1",
+                ImmutableMap.of(authConfig.headerName(), headerValue),
+                true);
+        if (authenticatedStatus < 200 || authenticatedStatus >= 300) {
+            return new Observed(
+                    SupportState.FAILED,
+                    "Expected HTTP 2xx with header '%s', got %d".formatted(authConfig.headerName(), authenticatedStatus));
+        }
+        return new Observed(
+                SupportState.FULL,
+                "Rejected missing header (HTTP %d) and accepted header '%s' (HTTP %d)".formatted(
+                        missingHeaderStatus, authConfig.headerName(), authenticatedStatus));
+    }
+
+    private Observed probeCertificateAuthenticator(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            ManagedEnvironment environment,
+            boolean liveExternal,
+            boolean allowCustomSql)
+            throws SQLException
+    {
+        AuthenticatorProbeConfig authConfig = verifyConfig == null ? null : verifyConfig.authenticatorProbe();
+        if (authConfig == null || environment == null) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.authenticator_probe to verify TLS certificate authentication");
+        }
+        int expectedStatus = authConfig.expectedUnauthenticatedStatus() != null ? authConfig.expectedUnauthenticatedStatus() : 401;
+        String statementUri = "https://%s:%d/v1/statement".formatted(
+                environment.trino().getHost(),
+                environment.trino().getMappedPort(TRINO_HTTPS_PORT));
+        int missingCertStatus = SqlProbeExecutor.sendHttpProbe(statementUri, "POST", "SELECT 1", ImmutableMap.of(), true);
+        if (missingCertStatus != expectedStatus) {
+            return new Observed(
+                    SupportState.FAILED,
+                    "Expected HTTP %d without client certificate, got %d".formatted(expectedStatus, missingCertStatus));
+        }
+        return new Observed(
+                SupportState.FULL,
+                "Rejected HTTPS request without client certificate (HTTP %d)".formatted(missingCertStatus));
+    }
+
+    private Observed probeCatalogStore(
+            Connection connection,
+            VerifyConfig verifyConfig,
+            ManagedEnvironment environment,
+            boolean liveExternal,
+            boolean allowCustomSql)
+            throws SQLException
+    {
+        if (liveExternal) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Skipped dynamic CREATE/DROP CATALOG probe on live cluster");
+        }
+        String tempCatalog = "trino_verify_cat_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        boolean created = false;
+        try {
+            executor.executeUpdate(connection, "CREATE CATALOG %s USING memory".formatted(SqlProbeExecutor.quoteIdentifier(tempCatalog)));
+            created = true;
+            QueryResult catalogs = executor.executeQuery(connection, "SHOW CATALOGS LIKE '%s'".formatted(tempCatalog), 5);
+            if (catalogs.rows().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Dynamically created catalog '%s' did not appear in SHOW CATALOGS".formatted(tempCatalog));
+            }
+            executor.executeUpdate(connection, "DROP CATALOG %s".formatted(SqlProbeExecutor.quoteIdentifier(tempCatalog)));
+            created = false;
+            return new Observed(SupportState.FULL, "Verified dynamic CREATE CATALOG and DROP CATALOG");
+        }
+        finally {
+            if (created) {
+                try {
+                    executor.executeUpdate(connection, "DROP CATALOG IF EXISTS %s".formatted(SqlProbeExecutor.quoteIdentifier(tempCatalog)));
+                }
+                catch (SQLException ignored) {
+                    // Best-effort catalog cleanup
+                }
+            }
+        }
     }
 
     private Observed probeResourceGroupManager(

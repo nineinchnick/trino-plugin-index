@@ -70,6 +70,9 @@ public final class VerificationRunner
             "lifecycle.blob_cache",
             "lifecycle.exchange_manager",
             "lifecycle.authenticator",
+            "lifecycle.header_authenticator",
+            "lifecycle.certificate_authenticator",
+            "lifecycle.catalog_store",
             "lifecycle.resource_group_manager",
             "lifecycle.session_property_manager",
             "lifecycle.spooling_manager",
@@ -261,6 +264,7 @@ public final class VerificationRunner
             case "topn" -> analyzeTopNPlan(nodeNames, scanNodes);
             case "aggregation" -> analyzeAggregationPlan(nodeNames);
             case "join" -> analyzeJoinPlan(nodeNames);
+            case "dynamic_filter" -> analyzeDynamicFilterPlan(nodes, scanNodes);
             default -> new PlanAnalysis(SupportState.UNKNOWN, "Unknown EXPLAIN check kind %s".formatted(checkKind));
         };
     }
@@ -512,6 +516,43 @@ public final class VerificationRunner
             return new PlanAnalysis(SupportState.UNSUPPORTED, "Join evaluated in Trino");
         }
         return new PlanAnalysis(SupportState.FULL, "Join pushed down into connector");
+    }
+
+    private static PlanAnalysis analyzeDynamicFilterPlan(List<JsonNode> nodes, List<JsonNode> scanNodes)
+    {
+        for (JsonNode scanNode : scanNodes) {
+            if (nodeMentionsDynamicFilter(scanNode)) {
+                return new PlanAnalysis(SupportState.FULL, "Dynamic filter pushed into TableScan");
+            }
+        }
+        for (JsonNode node : nodes) {
+            String name = node.path("name").asText("");
+            if ((name.contains("Filter") || name.contains("ScanFilter")) && nodeMentionsDynamicFilter(node)) {
+                return new PlanAnalysis(SupportState.PARTIAL, "Dynamic filter generated in plan (evaluated at Filter node)");
+            }
+        }
+        return new PlanAnalysis(SupportState.UNSUPPORTED, "No dynamic filter applied to scan");
+    }
+
+    private static boolean nodeMentionsDynamicFilter(JsonNode node)
+    {
+        JsonNode descriptor = node.path("descriptor");
+        if (descriptor.isObject()) {
+            for (Map.Entry<String, JsonNode> entry : descriptor.properties()) {
+                String key = entry.getKey().toLowerCase(Locale.ROOT);
+                String val = entry.getValue().asText("").toLowerCase(Locale.ROOT);
+                if (key.contains("dynamicfilter") || val.contains("dynamicfilter")) {
+                    return true;
+                }
+            }
+        }
+        for (JsonNode detail : node.path("details")) {
+            String text = detail.asText("").toLowerCase(Locale.ROOT);
+            if (text.contains("dynamicfilter") || text.contains("dynamic filter")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean scanNodesContainHint(List<JsonNode> scanNodes, String keyword)

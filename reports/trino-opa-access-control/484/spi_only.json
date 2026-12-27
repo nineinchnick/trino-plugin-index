@@ -8,11 +8,11 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T16:04:43.940826641Z",
+  "generated_at" : "2026-12-27T22:56:58.282640264Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "submitted_by" : "github-actions[bot]"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -133,6 +133,10 @@
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
     "filter_pushdown" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
@@ -158,6 +162,18 @@
       "caveats" : [ "Non-connector Trino plugin" ]
     },
     "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "transactions" : {
       "state" : "na",
       "caveats" : [ "Non-connector Trino plugin" ]
     },

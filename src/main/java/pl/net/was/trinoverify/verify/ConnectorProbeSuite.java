@@ -173,6 +173,7 @@ final class ConnectorProbeSuite
         String createdProbeTable = null;
         boolean controlledInsertedData = false;
         boolean supportsCreateTable = false;
+        CheckResult analyzeCheck = null;
 
         if (profiles.contains("dml-ddl")) {
             String targetSchema = !effectiveScratch.isBlank() ? effectiveScratch : (liveExternal ? "" : effectiveSchema);
@@ -181,6 +182,7 @@ final class ConnectorProbeSuite
                 capabilities.put("dml_write", CapabilityResult.of(SupportState.UNKNOWN, "dml-ddl", caveats, null));
                 capabilities.put("ddl", CapabilityResult.of(SupportState.UNKNOWN, "dml-ddl", caveats, null));
                 capabilities.put("views_mv", CapabilityResult.of(SupportState.UNKNOWN, "dml-ddl", caveats, null));
+                capabilities.put("transactions", CapabilityResult.of(SupportState.UNKNOWN, "dml-ddl", caveats, null));
             }
             else {
                 boolean keepSample = effectiveTable.isBlank() && (profiles.contains("readonly") || profiles.contains("relational"));
@@ -199,6 +201,7 @@ final class ConnectorProbeSuite
                 createdProbeTable = dmlResult.probeTable();
                 controlledInsertedData = createdProbeTable != null && dmlResult.insertedRowsSurvive();
                 supportsCreateTable = dmlResult.createTableSucceeded();
+                analyzeCheck = dmlResult.analyzeCheck();
             }
         }
 
@@ -224,7 +227,9 @@ final class ConnectorProbeSuite
                         checks,
                         capabilities,
                         controlledInsertedData,
-                        allowCustomSql);
+                        allowCustomSql,
+                        analyzeCheck,
+                        supportsCreateTable);
                 runLimitAndTopNProbes(connection, catalog, probeSchema, probeTable, probeColumns, quirks, checks, capabilities);
                 if (typeMappings.isEmpty() && !probeColumns.isEmpty()) {
                     runExistingTableTypeProbes(
@@ -243,12 +248,16 @@ final class ConnectorProbeSuite
                 capabilities.put("read", CapabilityResult.of(SupportState.NA, "readonly", ImmutableList.of("Not a read connector"), null));
                 capabilities.put("filter_pushdown", CapabilityResult.of(SupportState.NA, "readonly", null, null));
                 capabilities.put("projection_pushdown", CapabilityResult.of(SupportState.NA, "readonly", null, null));
+                capabilities.put("table_statistics", CapabilityResult.of(SupportState.NA, "readonly", null, null));
+                capabilities.put("time_travel", CapabilityResult.of(SupportState.NA, "readonly", null, null));
             }
             else {
                 List<String> noTable = ImmutableList.of("No sample table available");
                 capabilities.putIfAbsent("read", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
                 capabilities.putIfAbsent("filter_pushdown", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
                 capabilities.putIfAbsent("projection_pushdown", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
+                capabilities.putIfAbsent("table_statistics", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
+                capabilities.putIfAbsent("time_travel", CapabilityResult.of(SupportState.UNKNOWN, "readonly", noTable, null));
             }
 
             if (profiles.contains("relational") && !probeSchema.isBlank() && !probeTable.isBlank()) {
@@ -260,13 +269,13 @@ final class ConnectorProbeSuite
                         null));
             }
             else if (!profiles.contains("relational")) {
-                for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types")) {
+                for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types", "dynamic_filtering")) {
                     capabilities.putIfAbsent(key, CapabilityResult.of(SupportState.NA, "relational", null, null));
                 }
             }
             else {
                 List<String> noTable = ImmutableList.of("No sample table available");
-                for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types")) {
+                for (String key : ImmutableList.of("limit_pushdown", "aggregation_pushdown", "join_pushdown", "complex_types", "dynamic_filtering")) {
                     capabilities.putIfAbsent(key, CapabilityResult.of(SupportState.UNKNOWN, "relational", noTable, null));
                 }
             }
@@ -307,6 +316,7 @@ final class ConnectorProbeSuite
             capabilities.putIfAbsent("dml_write", CapabilityResult.of(SupportState.NA, "dml-ddl", null, null));
             capabilities.putIfAbsent("ddl", CapabilityResult.of(SupportState.NA, "dml-ddl", null, null));
             capabilities.putIfAbsent("views_mv", CapabilityResult.of(SupportState.NA, "dml-ddl", null, null));
+            capabilities.putIfAbsent("transactions", CapabilityResult.of(SupportState.NA, "dml-ddl", null, null));
         }
 
         if (verifyConfig != null && verifyConfig.sampleFunctionQuery() != null && !verifyConfig.sampleFunctionQuery().isBlank()) {
@@ -595,6 +605,46 @@ final class ConnectorProbeSuite
                 "Task-level FTE read verified on read-only connector (retry_policy=TASK)");
     }
 
+    static CapabilityResult aggregateTableStatisticsCapability(
+            CheckResult statsCheck,
+            CheckResult analyzeCheck,
+            boolean supportsCreateTable)
+    {
+        List<String> caveats = new ArrayList<>();
+        if (statsCheck.caveats() != null) {
+            caveats.addAll(statsCheck.caveats());
+        }
+        if (analyzeCheck != null && analyzeCheck.caveats() != null) {
+            caveats.addAll(analyzeCheck.caveats());
+        }
+
+        boolean statsOk = statsCheck.state() == SupportState.FULL;
+        boolean analyzeOk = analyzeCheck != null && analyzeCheck.state() == SupportState.FULL;
+
+        if (statsOk && (analyzeOk || !supportsCreateTable)) {
+            String evidence = analyzeOk
+                    ? "Verified SHOW STATS and ANALYZE"
+                    : statsCheck.detail();
+            return CapabilityResult.of(
+                    caveats.isEmpty() ? SupportState.FULL : SupportState.PARTIAL,
+                    "readonly",
+                    caveats.isEmpty() ? null : caveats,
+                    evidence);
+        }
+        if (statsOk) {
+            caveats.add("SHOW STATS returned statistics; ANALYZE unsupported or unverified");
+            return CapabilityResult.of(SupportState.PARTIAL, "readonly", caveats, statsCheck.detail());
+        }
+        if (analyzeOk) {
+            caveats.add("ANALYZE succeeded; SHOW STATS returned no populated statistics");
+            return CapabilityResult.of(SupportState.PARTIAL, "dml-ddl", caveats, analyzeCheck.detail());
+        }
+        if (statsCheck.state() == SupportState.FAILED || (analyzeCheck != null && analyzeCheck.state() == SupportState.FAILED)) {
+            return CapabilityResult.of(SupportState.FAILED, "readonly", caveats.isEmpty() ? null : caveats, statsCheck.detail());
+        }
+        return CapabilityResult.of(statsCheck.state(), "readonly", caveats.isEmpty() ? null : caveats, statsCheck.detail());
+    }
+
     static Optional<String> resolveProbeSql(String sql, String catalog, String capturedKey)
     {
         String resolved = sql.replace("${catalog}", catalog);
@@ -846,13 +896,24 @@ final class ConnectorProbeSuite
             List<CheckResult> checks,
             Map<String, CapabilityResult> capabilities,
             boolean controlledInsertedData,
-            boolean allowCustomSql)
+            boolean allowCustomSql,
+            CheckResult analyzeCheck,
+            boolean supportsCreateTable)
     {
         String qualifiedTable = qualifiedTableName(catalog, schema, table);
         String selectSql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
         CheckResult readCheck = executor.runObservedCheck("readonly.select_limit", "readonly", quirks, () -> probeSelectLimit(connection, selectSql));
         checks.add(readCheck);
         capabilities.put("read", CapabilityResult.of(readCheck.state(), "readonly", readCheck.caveats(), selectSql));
+
+        CheckResult statsCheck = executor.runObservedCheck("readonly.table_statistics", "readonly", quirks, () -> probeTableStatistics(connection, qualifiedTable));
+        checks.add(statsCheck);
+        capabilities.put("table_statistics", aggregateTableStatisticsCapability(statsCheck, analyzeCheck, supportsCreateTable));
+
+        CheckResult timeTravelCheck = executor.runObservedCheck("readonly.time_travel", "readonly", quirks, () -> probeTimeTravel(connection, qualifiedTable));
+        checks.add(timeTravelCheck);
+        capabilities.put("time_travel", CapabilityResult.of(
+                timeTravelCheck.state(), "readonly", timeTravelCheck.caveats(), timeTravelCheck.detail()));
 
         if (columns.size() >= 2) {
             String firstColumn = columns.get(0).name();
@@ -905,6 +966,57 @@ final class ConnectorProbeSuite
     {
         QueryResult result = executor.executeQuery(connection, selectSql, SAMPLE_QUERY_MAX_ROWS);
         return new Observed(SupportState.FULL, "%d row(s)".formatted(result.rows().size()));
+    }
+
+    private Observed probeTableStatistics(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        QueryResult result = executor.executeQuery(connection, "SHOW STATS FOR %s".formatted(qualifiedTable), DEFAULT_MAX_ROWS);
+        if (result.rows().isEmpty()) {
+            return new Observed(SupportState.UNSUPPORTED, "SHOW STATS returned 0 rows");
+        }
+        Object tableRowCount = null;
+        int populatedColumnStats = 0;
+        for (List<Object> row : result.rows()) {
+            if (row.isEmpty()) {
+                continue;
+            }
+            Object columnName = row.getFirst();
+            boolean hasAnyStat = false;
+            for (int index = 1; index < row.size(); index++) {
+                if (row.get(index) != null) {
+                    hasAnyStat = true;
+                    break;
+                }
+            }
+            if (columnName == null && row.size() > 4 && row.get(4) != null) {
+                tableRowCount = row.get(4);
+            }
+            else if (columnName != null && hasAnyStat) {
+                populatedColumnStats++;
+            }
+        }
+        if (tableRowCount != null || populatedColumnStats > 0) {
+            List<String> parts = new ArrayList<>();
+            if (tableRowCount != null) {
+                parts.add("row_count=%s".formatted(tableRowCount));
+            }
+            if (populatedColumnStats > 0) {
+                parts.add("%d column(s) with stats".formatted(populatedColumnStats));
+            }
+            return new Observed(SupportState.FULL, "SHOW STATS returned %s".formatted(String.join(", ", parts)));
+        }
+        return new Observed(SupportState.UNSUPPORTED, "SHOW STATS returned only NULL statistics");
+    }
+
+    private Observed probeTimeTravel(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        QueryResult result = executor.executeQuery(
+                connection,
+                "SELECT * FROM %s FOR TIMESTAMP AS OF (current_timestamp - INTERVAL '0.1' SECOND) LIMIT 1".formatted(qualifiedTable),
+                1);
+        return new Observed(SupportState.FULL, "Verified FOR TIMESTAMP AS OF time-travel query (%d row(s))".formatted(result.rows().size()));
     }
 
     private Observed probeColumnPruning(Connection connection, String qualifiedTable, String firstColumn, String secondColumn)
@@ -1010,11 +1122,32 @@ final class ConnectorProbeSuite
             checks.add(joinCheck);
             capabilities.put("join_pushdown", CapabilityResult.of(
                     joinCheck.state(), "relational", joinCheck.caveats(), joinCheck.detail()));
+
+            CheckResult dynamicFilterCheck = executor.runObservedCheck(
+                    "relational.dynamic_filtering",
+                    "relational",
+                    quirks,
+                    () -> probeDynamicFiltering(connection, qualifiedTable, joinColumn));
+            checks.add(dynamicFilterCheck);
+            capabilities.put("dynamic_filtering", CapabilityResult.of(
+                    dynamicFilterCheck.state(), "relational", dynamicFilterCheck.caveats(), dynamicFilterCheck.detail()));
         }
         else {
             capabilities.put("join_pushdown", CapabilityResult.of(
                     SupportState.UNKNOWN, "relational", ImmutableList.of("No columns available for join probe"), null));
+            capabilities.put("dynamic_filtering", CapabilityResult.of(
+                    SupportState.UNKNOWN, "relational", ImmutableList.of("No columns available for dynamic filter probe"), null));
         }
+    }
+
+    private Observed probeDynamicFiltering(Connection connection, String qualifiedTable, String joinColumn)
+            throws SQLException
+    {
+        String quoted = quoteIdentifier(joinColumn);
+        String sql = "SELECT a.%s FROM %s a JOIN (SELECT %s FROM %s LIMIT 1) b ON a.%s = b.%s"
+                .formatted(quoted, qualifiedTable, quoted, qualifiedTable, quoted, quoted);
+        PlanAnalysis analysis = VerificationRunner.analyzeExplainPlan(executor.explainJson(connection, sql), "dynamic_filter", "", "");
+        return new Observed(analysis.state(), analysis.detail());
     }
 
     private Observed probeAggregationPushdown(Connection connection, String qualifiedTable)
@@ -1091,6 +1224,8 @@ final class ConnectorProbeSuite
         CheckResult alterCheck = null;
         CheckResult truncateCheck = null;
         CheckResult schemaCheck = null;
+        CheckResult analyzeCheck = null;
+        CheckResult txCheck = null;
         DropResult tableDropResult = DropResult.SUCCEEDED;
 
         if (state.createSucceeded) {
@@ -1105,7 +1240,28 @@ final class ConnectorProbeSuite
                 checks.add(updateCheck);
 
                 mergeCheck = executor.runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> probeMerge(connection, catalog, qualifiedTable, state));
+                if (mergeCheck.state() == SupportState.INCONCLUSIVE
+                        && verifyConfig != null
+                        && verifyConfig.dmlProbe() != null
+                        && verifyConfig.dmlProbe().mergeSql() != null
+                        && !verifyConfig.dmlProbe().mergeSql().isBlank()
+                        && (!liveExternal || allowCustomWriteSql)) {
+                    mergeCheck = executor.runObservedCheck(
+                            "dml_ddl.merge",
+                            "dml-ddl",
+                            quirks,
+                            () -> probeConfiguredPkMerge(connection, catalog, verifyConfig.dmlProbe(), state));
+                }
                 checks.add(mergeCheck);
+
+                if (state.insertSucceeded) {
+                    analyzeCheck = executor.runObservedCheck("dml_ddl.analyze", "dml-ddl", quirks, () -> probeAnalyze(connection, qualifiedTable));
+                    checks.add(analyzeCheck);
+
+                    String txTable = qualifiedTableName(catalog, schema, "trino_verify_tx_%s".formatted(suffix));
+                    txCheck = executor.runObservedCheck("dml_ddl.transactions", "dml-ddl", quirks, () -> probeTransactions(connection, txTable, checks));
+                    checks.add(txCheck);
+                }
 
                 String alterTable = qualifiedTableName(catalog, schema, "trino_verify_alter_%s".formatted(suffix));
                 alterCheck = executor.runObservedCheck("dml_ddl.alter_table", "dml-ddl", quirks, () -> probeAlterTable(connection, alterTable, checks));
@@ -1159,6 +1315,16 @@ final class ConnectorProbeSuite
             capabilities.put("dml_write", aggregateDmlWriteCapability(insertCheck, deleteCheck, updateCheck, mergeCheck));
         }
         capabilities.put("ddl", aggregateDdlCapability(createCheck, alterCheck, truncateCheck, schemaCheck, tableDropResult));
+        if (txCheck != null) {
+            capabilities.put("transactions", CapabilityResult.of(txCheck.state(), "dml-ddl", txCheck.caveats(), txCheck.detail()));
+        }
+        else {
+            capabilities.put("transactions", CapabilityResult.of(
+                    SupportState.UNKNOWN,
+                    "dml-ddl",
+                    ImmutableList.of("CREATE TABLE + INSERT required to probe multi-statement transactions"),
+                    null));
+        }
 
         String temporaryView = "trino_verify_view_%s".formatted(suffix);
         String qualifiedView = qualifiedTableName(catalog, schema, temporaryView);
@@ -1179,7 +1345,8 @@ final class ConnectorProbeSuite
         return new DmlProfileResult(
                 (state.createSucceeded && keepSampleForReadonly) ? temporaryTable : null,
                 state.insertSucceeded,
-                state.createSucceeded);
+                state.createSucceeded,
+                analyzeCheck);
     }
 
     private Observed probeCreateTable(Connection connection, String qualifiedTable, DmlDdlState state)
@@ -1291,6 +1458,110 @@ final class ConnectorProbeSuite
                 catch (SQLException ignored) {
                     // Best-effort session reset
                 }
+            }
+        }
+    }
+
+    private Observed probeConfiguredPkMerge(Connection connection, String catalog, DmlProbeConfig probe, DmlDdlState state)
+            throws SQLException
+    {
+        if (probe.verifyMergeSql() == null || probe.verifyMergeSql().isBlank()) {
+            return new Observed(SupportState.INCONCLUSIVE, "dml_probe.verify_merge_sql is required to verify PK MERGE");
+        }
+        Optional<String> mergeSql = resolveProbeSql(probe.mergeSql(), catalog, state.capturedKey);
+        Optional<String> verifySql = resolveProbeSql(probe.verifyMergeSql(), catalog, state.capturedKey);
+        if (mergeSql.isEmpty() || verifySql.isEmpty()) {
+            return new Observed(SupportState.FAILED, "MERGE SQL references ${key} but no key was captured");
+        }
+        try {
+            executor.executeUpdate(connection, mergeSql.orElseThrow());
+            QueryResult verifyResult = executor.executeQuery(connection, verifySql.orElseThrow(), SAMPLE_QUERY_MAX_ROWS);
+            if (!matchesPositiveResult(verifyResult)) {
+                return new Observed(SupportState.FAILED, "PK MERGE verification query returned no matching rows");
+            }
+            return new Observed(SupportState.FULL, "Merged and verified row on primary-key table");
+        }
+        catch (SQLException exception) {
+            String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+            if (message.contains("transactional") || message.contains("non_transactional_merge")) {
+                boolean enabled = false;
+                try {
+                    executor.executeUpdate(connection, "SET SESSION %s.non_transactional_merge = true".formatted(quoteIdentifier(catalog)));
+                    enabled = true;
+                    executor.executeUpdate(connection, mergeSql.orElseThrow());
+                    QueryResult verifyResult = executor.executeQuery(connection, verifySql.orElseThrow(), SAMPLE_QUERY_MAX_ROWS);
+                    if (!matchesPositiveResult(verifyResult)) {
+                        return new Observed(SupportState.FAILED, "PK MERGE verification query returned no matching rows");
+                    }
+                    return new Observed(SupportState.PARTIAL, "PK MERGE succeeded with non_transactional_merge=true");
+                }
+                finally {
+                    if (enabled) {
+                        try {
+                            executor.executeUpdate(connection, "RESET SESSION %s.non_transactional_merge".formatted(quoteIdentifier(catalog)));
+                        }
+                        catch (SQLException ignored) {
+                            // Best-effort session reset
+                        }
+                    }
+                }
+            }
+            throw exception;
+        }
+    }
+
+    private Observed probeAnalyze(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        executor.executeUpdate(connection, "ANALYZE %s".formatted(qualifiedTable));
+        return new Observed(SupportState.FULL, "ANALYZE completed on temporary table");
+    }
+
+    private Observed probeTransactions(Connection connection, String txTable, List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        boolean inTransaction = false;
+        try {
+            executor.executeUpdate(connection, "CREATE TABLE %s (id INTEGER)".formatted(txTable));
+            created = true;
+
+            executor.executeUpdate(connection, "START TRANSACTION");
+            inTransaction = true;
+            executor.executeUpdate(connection, "INSERT INTO %s VALUES (1)".formatted(txTable));
+            executor.executeUpdate(connection, "ROLLBACK");
+            inTransaction = false;
+
+            QueryResult afterRollback = executor.executeQuery(connection, "SELECT count(*) FROM %s".formatted(txTable), 1);
+            long rollbackCount = afterRollback.rows().isEmpty() ? -1 : ((Number) afterRollback.rows().getFirst().getFirst()).longValue();
+            if (rollbackCount != 0) {
+                return new Observed(SupportState.FAILED, "Expected 0 rows after ROLLBACK, got %d".formatted(rollbackCount));
+            }
+
+            executor.executeUpdate(connection, "START TRANSACTION");
+            inTransaction = true;
+            executor.executeUpdate(connection, "INSERT INTO %s VALUES (2)".formatted(txTable));
+            executor.executeUpdate(connection, "COMMIT");
+            inTransaction = false;
+
+            QueryResult afterCommit = executor.executeQuery(connection, "SELECT count(*) FROM %s".formatted(txTable), 1);
+            long commitCount = afterCommit.rows().isEmpty() ? -1 : ((Number) afterCommit.rows().getFirst().getFirst()).longValue();
+            if (commitCount != 1) {
+                return new Observed(SupportState.FAILED, "Expected 1 row after COMMIT, got %d".formatted(commitCount));
+            }
+            return new Observed(SupportState.FULL, "Verified multi-statement START TRANSACTION / ROLLBACK / COMMIT");
+        }
+        finally {
+            if (inTransaction) {
+                try {
+                    executor.executeUpdate(connection, "ROLLBACK");
+                }
+                catch (SQLException ignored) {
+                    // Best-effort transaction rollback
+                }
+            }
+            if (created) {
+                executor.safeDrop(connection, "TABLE", txTable, checks, "dml_ddl.cleanup_tx_table");
             }
         }
     }
@@ -2431,7 +2702,7 @@ final class ConnectorProbeSuite
 
     private record LifecycleInfo(boolean catalogFound, String schema, String table, List<ColumnDefinition> columns) {}
 
-    private record DmlProfileResult(String probeTable, boolean insertedRowsSurvive, boolean createTableSucceeded) {}
+    private record DmlProfileResult(String probeTable, boolean insertedRowsSurvive, boolean createTableSucceeded, CheckResult analyzeCheck) {}
 
     private record FixedSchemaDmlChecks(
             CheckResult insertCheck,

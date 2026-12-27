@@ -76,6 +76,10 @@ public final class MatrixBuilder
             new CapabilityColumn("views_mv", "Views / MVs", "dml-ddl"),
             new CapabilityColumn("complex_types", "Complex Types", "relational"),
             new CapabilityColumn("table_functions", "PTF / Native SQL", "functions"),
+            new CapabilityColumn("table_statistics", "Table Stats", "readonly"),
+            new CapabilityColumn("dynamic_filtering", "Dynamic Filtering", "relational"),
+            new CapabilityColumn("transactions", "Transactions", "dml-ddl"),
+            new CapabilityColumn("time_travel", "Time Travel", "readonly"),
             new CapabilityColumn("fte", "Fault-Tolerant Exec", "lifecycle"));
 
     private final ObjectMapper jsonMapper = ObjectMappers.jsonMapper();

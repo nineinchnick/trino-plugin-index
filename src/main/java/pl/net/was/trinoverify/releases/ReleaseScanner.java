@@ -43,6 +43,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -88,6 +89,12 @@ public final class ReleaseScanner
     public int scanAll(Path registryDirectory, int limit, int verifySpiLatest)
             throws IOException, InterruptedException
     {
+        return scanAll(registryDirectory, limit, verifySpiLatest, false);
+    }
+
+    public int scanAll(Path registryDirectory, int limit, int verifySpiLatest, boolean updateDescriptors)
+            throws IOException, InterruptedException
+    {
         Path pluginsDirectory = registryDirectory.resolve("plugins");
         if (!Files.isDirectory(pluginsDirectory)) {
             return 0;
@@ -114,9 +121,116 @@ public final class ReleaseScanner
             ReleaseHistory history = scanPlugin(pluginId, artifact.repo(), artifact, limit, verifySpiLatest);
             Path outputPath = ObjectMappers.resolveSafeChild(registryDirectory, "reports", pluginId, "releases.json");
             ObjectMappers.writeStringAtomically(outputPath, jsonMapper.writeValueAsString(history));
+            if (updateDescriptors) {
+                maybeUpdateDescriptorArtifact(descriptorPath, artifact, history);
+            }
             scannedCount++;
         }
         return scannedCount;
+    }
+
+    public static Optional<String> updateArtifactYamlBlock(String yamlContent, ArtifactDescriptor current, PluginRelease latest)
+    {
+        if (latest == null || latest.version() == null || latest.version().isBlank()) {
+            return Optional.empty();
+        }
+        if (latest.downloadUrl() == null || latest.downloadUrl().isBlank()
+                || latest.assetName() == null || latest.assetName().isBlank()) {
+            return Optional.empty();
+        }
+        String currentTag = current.tag() == null ? "" : current.tag();
+        if (latest.version().equals(currentTag)) {
+            return Optional.empty();
+        }
+        if (!currentTag.isBlank() && ObjectMappers.versionComparator().compare(latest.version(), currentTag) <= 0) {
+            return Optional.empty();
+        }
+
+        List<String> lines = new ArrayList<>(yamlContent.lines().toList());
+        int artifactStart = -1;
+        for (int index = 0; index < lines.size(); index++) {
+            if (lines.get(index).trim().equals("artifact:")) {
+                artifactStart = index;
+                break;
+            }
+        }
+        if (artifactStart < 0) {
+            return Optional.empty();
+        }
+
+        int artifactEnd = lines.size();
+        for (int index = artifactStart + 1; index < lines.size(); index++) {
+            String line = lines.get(index);
+            if (!line.isBlank() && !Character.isWhitespace(line.charAt(0))) {
+                artifactEnd = index;
+                break;
+            }
+        }
+
+        String fieldIndent = "  ";
+        for (int index = artifactStart + 1; index < artifactEnd; index++) {
+            String line = lines.get(index);
+            if (!line.isBlank()) {
+                int indentLen = 0;
+                while (indentLen < line.length() && line.charAt(indentLen) == ' ') {
+                    indentLen++;
+                }
+                if (indentLen > 0) {
+                    fieldIndent = " ".repeat(indentLen);
+                }
+                break;
+            }
+        }
+
+        Map<String, String> updates = new LinkedHashMap<>();
+        updates.put("tag", latest.version());
+        updates.put("asset", latest.assetName());
+        updates.put("url", latest.downloadUrl());
+        if (latest.targetTrinoVersion() != null && !latest.targetTrinoVersion().isBlank()) {
+            updates.put("target_trino_version", "\"%s\"".formatted(latest.targetTrinoVersion()));
+        }
+        if (latest.releasedAt() != null && !latest.releasedAt().isBlank()) {
+            updates.put("released_at", "\"%s\"".formatted(latest.releasedAt()));
+        }
+
+        Set<String> applied = new TreeSet<>();
+        for (int index = artifactStart + 1; index < artifactEnd; index++) {
+            String trimmed = lines.get(index).trim();
+            int colon = trimmed.indexOf(':');
+            if (colon <= 0) {
+                continue;
+            }
+            String key = trimmed.substring(0, colon).trim();
+            if (updates.containsKey(key)) {
+                lines.set(index, "%s%s: %s".formatted(fieldIndent, key, updates.get(key)));
+                applied.add(key);
+            }
+        }
+        int insertAt = artifactEnd;
+        for (Map.Entry<String, String> entry : updates.entrySet()) {
+            if (!applied.contains(entry.getKey())) {
+                lines.add(insertAt++, "%s%s: %s".formatted(fieldIndent, entry.getKey(), entry.getValue()));
+            }
+        }
+        return Optional.of(String.join("\n", lines) + "\n");
+    }
+
+    private void maybeUpdateDescriptorArtifact(Path descriptorPath, ArtifactDescriptor current, ReleaseHistory history)
+            throws IOException
+    {
+        Optional<PluginRelease> latestStable = history.releases().stream()
+                .filter(release -> !Boolean.TRUE.equals(release.prerelease()))
+                .filter(release -> release.downloadUrl() != null && !release.downloadUrl().isBlank())
+                .filter(release -> release.assetName() != null && !release.assetName().isBlank())
+                .findFirst();
+        if (latestStable.isEmpty()) {
+            return;
+        }
+        String original = Files.readString(descriptorPath, UTF_8);
+        Optional<String> updated = updateArtifactYamlBlock(original, current, latestStable.orElseThrow());
+        if (updated.isPresent()) {
+            ObjectMappers.writeStringAtomically(descriptorPath, updated.orElseThrow());
+        }
     }
 
     public ReleaseHistory scanPlugin(

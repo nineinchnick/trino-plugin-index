@@ -47,7 +47,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./target/trino-verify-*-executable.jar scan-releases --registry-dir . --limit 12 --verify-spi-latest 3
+          ./target/trino-verify-*-executable.jar scan-releases --registry-dir . --limit 12 --verify-spi-latest 3 --update-descriptors
           ./target/trino-verify-*-executable.jar validate --registry-dir .
           ./target/trino-verify-*-executable.jar build-matrix --registry-dir . --deterministic
 
@@ -57,6 +57,7 @@ jobs:
         with:
           name: spi-scan-outputs
           path: |
+            plugins/
             reports/
             docs/
             MATRIX.md
@@ -66,3 +67,37 @@ jobs:
         run: |
           echo "Third-party SPI compatibility check failed; inspect uploaded spi-scan-outputs artifact." >&2
           exit 1
+
+  create-pr:
+    needs: spi-check
+    if: always() && (needs.spi-check.result == 'success' || needs.spi-check.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download updated SPI scan outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: spi-scan-outputs
+          path: .
+
+      - name: Open or update pull request with updated SPI and release data
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/weekly-spi-scan
+          delete-branch: true
+          commit-message: "Refresh third-party SPI compatibility and release history"
+          title: "Refresh third-party SPI compatibility and release history"
+          body: "Automated refresh of third-party release histories, plugin artifact versions, SPI compatibility reports, and matrix outputs."
+          add-paths: |
+            plugins/
+            reports/
+            docs/
+            MATRIX.md

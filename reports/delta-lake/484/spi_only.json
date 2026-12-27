@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:41:16.002005780Z",
+  "generated_at" : "2026-12-27T22:57:17.352961022Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -366,7 +366,7 @@
       "name" : "s3.tcp-keep-alive",
       "description" : "Enable TCP keep alive on created connections"
     } ],
-    "implemented_hooks" : [ "applyFilter", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "createView", "executeDelete" ]
+    "implemented_hooks" : [ "applyFilter", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "executeDelete", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
   },
   "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
   "capabilities" : {
@@ -389,6 +389,11 @@
       "state" : "partial",
       "profile" : "dml-ddl",
       "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "dynamic_filtering" : {
+      "state" : "unsupported",
+      "profile" : "relational",
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
@@ -426,6 +431,21 @@
       "state" : "unsupported",
       "profile" : "functions",
       "evidence" : "SPI bytecode introspection"
+    },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "partial",

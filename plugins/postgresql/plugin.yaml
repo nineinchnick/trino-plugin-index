@@ -35,7 +35,19 @@ verify_config:
   sample_filter_literal: "2"
   sample_ptf_query: SELECT * FROM TABLE(postgresql.system.query(query => 'SELECT 1
     AS n'))
+  dml_probe:
+    merge_sql: >-
+      MERGE INTO "${catalog}"."public"."trino_verify_pk_merge" t
+      USING (VALUES (1, 'updated'), (2, 'inserted')) AS s(id, name)
+      ON t.id = s.id
+      WHEN MATCHED THEN UPDATE SET name = s.name
+      WHEN NOT MATCHED THEN INSERT (id, name) VALUES (s.id, s.name)
+    verify_merge_sql: >-
+      SELECT count(*) FROM "${catalog}"."public"."trino_verify_pk_merge"
+      WHERE (id = 1 AND name = 'updated') OR (id = 2 AND name = 'inserted')
   backend_container:
     type: postgresql
     image: docker.io/library/postgres:17-alpine
     network_alias: postgres
+    init_commands:
+      - ["psql", "-U", "trino", "-d", "trino_verify", "-c", "CREATE TABLE IF NOT EXISTS trino_verify_pk_merge (id INT PRIMARY KEY, name VARCHAR(64)); TRUNCATE TABLE trino_verify_pk_merge; INSERT INTO trino_verify_pk_merge VALUES (1, 'initial');"]

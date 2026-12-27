@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:41:19.492203558Z",
+  "generated_at" : "2026-12-27T22:57:21.083341355Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -125,6 +125,11 @@
       "state" : "na",
       "profile" : "dml-ddl"
     },
+    "dynamic_filtering" : {
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
+    },
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
@@ -162,6 +167,20 @@
       "profile" : "functions",
       "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
+    },
+    "table_statistics" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "unsupported",
+      "profile" : "readonly",
+      "evidence" : "SPI bytecode introspection"
+    },
+    "transactions" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "na",

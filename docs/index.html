@@ -348,6 +348,10 @@ const CAP_TIPS = {
   views_mv: "Creating and refreshing SQL Views and/or Materialized Views inside the catalog.",
   complex_types: "Support for nested/structured data types: ARRAY, MAP, and ROW/STRUCT.",
   table_functions: "Polymorphic Table Functions (PTFs) and native query passthrough such as system.query(...).",
+  table_statistics: "Exposing table/column statistics via SHOW STATS for cost-based optimization, and/or collecting them via ANALYZE.",
+  dynamic_filtering: "Accepting runtime join dynamic filters during split generation or scan execution.",
+  transactions: "Multi-statement ACID transactions (START TRANSACTION, ROLLBACK, COMMIT).",
+  time_travel: "Querying historical table snapshots via FOR TIMESTAMP AS OF / FOR VERSION AS OF.",
   fte: "Fault-Tolerant Execution (query/task retries) compatibility."
 };
 

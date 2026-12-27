@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T14:41:06.068665952Z",
+  "generated_at" : "2026-12-27T22:57:07.307579195Z",
   "provenance" : {
-    "tool" : "trino-verify/0.1.0",
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -27,7 +27,7 @@
       "checked_references" : 930
     } ],
     "config_properties" : [ ],
-    "implemented_hooks" : [ "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "createView" ]
+    "implemented_hooks" : [ "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -50,6 +50,10 @@
       "profile" : "dml-ddl",
       "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
     },
     "filter_pushdown" : {
       "state" : "na",
@@ -78,6 +82,20 @@
     "table_functions" : {
       "state" : "na",
       "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "partial",
+      "profile" : "readonly",
+      "caveats" : [ "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified" ],
+      "evidence" : "SPI bytecode introspection"
+    },
+    "time_travel" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "transactions" : {
+      "state" : "unknown",
+      "profile" : "dml-ddl"
     },
     "views_mv" : {
       "state" : "partial",

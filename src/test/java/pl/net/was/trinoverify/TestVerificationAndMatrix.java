@@ -23,8 +23,10 @@ import pl.net.was.trinoverify.builtin.BuiltinIndexer;
 import pl.net.was.trinoverify.http.ArtifactClient;
 import pl.net.was.trinoverify.model.MatrixDataset;
 import pl.net.was.trinoverify.model.ObjectMappers;
+import pl.net.was.trinoverify.model.PluginDescriptor.ArtifactDescriptor;
 import pl.net.was.trinoverify.model.PluginDescriptor.VerifyConfig;
 import pl.net.was.trinoverify.model.QuirksFile.QuirkOverride;
+import pl.net.was.trinoverify.model.ReleaseHistory.PluginRelease;
 import pl.net.was.trinoverify.model.RunOutcome;
 import pl.net.was.trinoverify.model.SupportState;
 import pl.net.was.trinoverify.model.VerificationReport.CheckResult;
@@ -126,6 +128,19 @@ final class TestVerificationAndMatrix
                 """);
         assertThat(VerificationRunner.analyzeExplainPlan(filterProjectInTrino, "filter", "", "").state())
                 .isEqualTo(SupportState.UNSUPPORTED);
+
+        JsonNode dynamicFilterScan = jsonMapper.readTree(
+                """
+                {
+                  "0": {
+                    "name": "TableScan",
+                    "descriptor": { "table": "iceberg:s.t" },
+                    "details": ["dynamicFilter = {id -> df_0}"]
+                  }
+                }
+                """);
+        assertThat(VerificationRunner.analyzeExplainPlan(dynamicFilterScan, "dynamic_filter", "", "").state())
+                .isEqualTo(SupportState.FULL);
     }
 
     @Test
@@ -405,5 +420,69 @@ final class TestVerificationAndMatrix
         RegistryValidator validator = new RegistryValidator();
         assertThat(validator.validatePluginDescriptor(emptyDmlProbe)).isNotEmpty();
         assertThat(validator.validatePluginDescriptor(unverifiedInsert)).isNotEmpty();
+    }
+
+    @Test
+    void testUpdateArtifactYamlBlockPreservesFormattingAndUpdatesNewerRelease()
+    {
+        String yaml =
+                """
+                id: trino-openapi
+                artifact:
+                  type: github-release-zip
+                  repo: nineinchnick/trino-openapi
+                  tag: v2.2
+                  asset: trino-openapi-2.2.zip
+                  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.2/trino-openapi-2.2.zip
+                  target_trino_version: "484"
+                  released_at: "2026-10-24"
+                verify_config:
+                  sample_schema: default
+                """;
+        ArtifactDescriptor current = new ArtifactDescriptor(
+                "github-release-zip",
+                "nineinchnick/trino-openapi",
+                "v2.2",
+                "trino-openapi-2.2.zip",
+                "https://github.com/nineinchnick/trino-openapi/releases/download/v2.2/trino-openapi-2.2.zip",
+                "484",
+                "2026-10-24");
+        PluginRelease newer = new PluginRelease(
+                "v2.3",
+                "2026-12-27",
+                false,
+                "https://github.com/nineinchnick/trino-openapi/releases/download/v2.3/trino-openapi-2.3.zip",
+                "trino-openapi-2.3.zip",
+                "484",
+                ImmutableList.of("484"),
+                null,
+                null,
+                true,
+                null,
+                null);
+
+        assertThat(ReleaseScanner.updateArtifactYamlBlock(yaml, current, newer))
+                .isPresent()
+                .get()
+                .asString()
+                .contains("  tag: v2.3")
+                .contains("  asset: trino-openapi-2.3.zip")
+                .contains("  released_at: \"2026-12-27\"")
+                .contains("verify_config:\n  sample_schema: default");
+
+        PluginRelease older = new PluginRelease(
+                "v2.1",
+                "2026-10-20",
+                false,
+                "https://github.com/nineinchnick/trino-openapi/releases/download/v2.1/trino-openapi-2.1.zip",
+                "trino-openapi-2.1.zip",
+                "484",
+                ImmutableList.of("484"),
+                null,
+                null,
+                true,
+                null,
+                null);
+        assertThat(ReleaseScanner.updateArtifactYamlBlock(yaml, current, older)).isEmpty();
     }
 }

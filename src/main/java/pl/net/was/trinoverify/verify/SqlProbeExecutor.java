@@ -280,7 +280,14 @@ final class SqlProbeExecutor
                 || message.contains("is not supported by")
                 || message.contains("not_implemented")
                 || message.contains("unsupported column type")
-                || message.contains("unsupported type");
+                || message.contains("unsupported type")
+                || message.contains("does not support versioned")
+                || message.contains("does not support time travel")
+                || message.contains("only supports single-statement")
+                || message.contains("only supports writes using autocommit")
+                || message.contains("cannot execute multiple writes in a transaction")
+                || message.contains("not supported in a transaction")
+                || message.contains("does not support analyze");
     }
 
     static boolean isPermissionDenied(SQLException exception)

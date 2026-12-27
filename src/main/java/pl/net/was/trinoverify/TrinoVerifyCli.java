@@ -319,6 +319,9 @@ public final class TrinoVerifyCli
         @Option(names = "--verify-spi-latest", defaultValue = "3", description = "Number of latest releases to SPI-verify.")
         private int verifySpiLatest;
 
+        @Option(names = "--update-descriptors", description = "Update third-party plugins/<id>/plugin.yaml artifact blocks when a newer stable release is discovered.")
+        private boolean updateDescriptors;
+
         @Override
         public Integer call()
                 throws Exception
@@ -326,7 +329,7 @@ public final class TrinoVerifyCli
             try (ArtifactClient client = new ArtifactClient(ArtifactClient.defaultCacheDirectory())) {
                 SpiAnalyzer analyzer = new SpiAnalyzer(client);
                 ReleaseScanner scanner = new ReleaseScanner(client, analyzer);
-                int count = scanner.scanAll(registryDirectory, limit, verifySpiLatest);
+                int count = scanner.scanAll(registryDirectory, limit, verifySpiLatest, updateDescriptors);
                 System.out.printf("Completed release scan for %d third-party plugin(s).%n", count);
                 return 0;
             }

@@ -21,4 +21,44 @@ auth_methods:
 - LDAP
 external_test_dependency:
   kind: container
-  backend: External service / Testcontainers
+  backend: OpenLDAP container
+verify_config:
+  trino_config_files:
+    group-provider.properties: |
+      group-provider.name=ldap
+      ldap.url=ldap://openldap:389
+      ldap.allow-insecure=true
+      ldap.admin-user=cn=admin,dc=trino,dc=testldap,dc=com
+      ldap.admin-password=admin
+      ldap.user-base-dn=ou=users,dc=trino,dc=testldap,dc=com
+      ldap.user-search-filter=(cn={0})
+      ldap.use-group-filter=true
+      ldap.group-base-dn=ou=groups,dc=trino,dc=testldap,dc=com
+  expected_groups:
+    - analysts
+  backend_container:
+    type: generic
+    image: ghcr.io/trinodb/testing/almalinux9-oj17-openldap:133
+    network_alias: openldap
+    wait_port: 389
+    files:
+      /tmp/seed.ldif: |
+        dn: ou=users,dc=trino,dc=testldap,dc=com
+        objectClass: organizationalUnit
+        ou: users
+
+        dn: ou=groups,dc=trino,dc=testldap,dc=com
+        objectClass: organizationalUnit
+        ou: groups
+
+        dn: cn=trino-verify,ou=users,dc=trino,dc=testldap,dc=com
+        objectClass: inetOrgPerson
+        cn: trino-verify
+        sn: verify
+
+        dn: cn=analysts,ou=groups,dc=trino,dc=testldap,dc=com
+        objectClass: groupOfNames
+        cn: analysts
+        member: cn=trino-verify,ou=users,dc=trino,dc=testldap,dc=com
+    init_commands:
+      - ["sh", "-c", "for i in $(seq 1 30); do ldapsearch -x -H ldap://127.0.0.1:389 -b dc=trino,dc=testldap,dc=com -D cn=admin,dc=trino,dc=testldap,dc=com -w admin >/dev/null 2>&1 && break; sleep 1; done; ldapadd -x -H ldap://127.0.0.1:389 -D cn=admin,dc=trino,dc=testldap,dc=com -w admin -f /tmp/seed.ldif"]

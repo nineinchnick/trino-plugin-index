@@ -1,0 +1,104 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "ai-functions",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "backend_version" : "docker.io/library/python:3.13-alpine",
+  "verification_tier" : "emulator",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T22:49:01.062176320Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "runner" : "cli"
+  },
+  "auth_methods" : [ "Token / API Key" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dynamic_filtering" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "read" : {
+      "state" : "na",
+      "profile" : "readonly",
+      "caveats" : [ "Not a read connector" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "table_statistics" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "time_travel" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "transactions" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 223,
+    "detail" : "Found catalog ai_functions"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 101,
+    "detail" : "0 schema(s)"
+  }, {
+    "id" : "functions.sample_function",
+    "profile" : "functions",
+    "state" : "full",
+    "duration_ms" : 211,
+    "detail" : "Executed sample function query (-> verified-ai-response)"
+  } ]
+}

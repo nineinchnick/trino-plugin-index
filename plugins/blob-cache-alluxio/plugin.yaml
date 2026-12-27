@@ -32,4 +32,15 @@ verify_config:
       cache-manager.name=alluxio
       fs.cache.directories=/tmp/trino-alluxio-cache
       fs.cache.max-sizes=64MB
-  blob_cache_verify_query: "SHOW TABLES FROM jmx.current LIKE '%alluxio%'"
+    catalog/iceberg.properties: |
+      connector.name=iceberg
+      iceberg.catalog.type=testing_file_metastore
+      hive.metastore.catalog.dir=local:///iceberg-alluxio-warehouse
+      fs.local.enabled=true
+      local.location=/tmp
+      fs.cache.enabled=true
+  blob_cache_setup_sql:
+    - CREATE SCHEMA IF NOT EXISTS iceberg.cache_test
+    - CREATE TABLE iceberg.cache_test.cached_items AS SELECT id, 'value-' || CAST(id AS VARCHAR) AS val FROM UNNEST(sequence(1, 200)) AS u(id)
+  blob_cache_warmup_query: "SELECT count(*) FROM iceberg.cache_test.cached_items"
+  blob_cache_verify_query: "SELECT \"cachereads.alltime.count\" FROM jmx.current.\"io.trino.blob.cache.alluxio:name=iceberg,type=alluxiocachestats\""
