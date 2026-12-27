@@ -133,6 +133,7 @@ final class TestVerificationAndMatrix
                 null,
                 null,
                 null,
+                null,
                 null);
         assertThat(VerificationRunner.resolveScratchSchema(true, null, descriptorConfig)).isEmpty();
         assertThat(VerificationRunner.resolveScratchSchema(true, "verify_scratch", descriptorConfig)).isEqualTo("verify_scratch");
@@ -157,6 +158,11 @@ final class TestVerificationAndMatrix
         assertThat(VerificationRunner.computeRunOutcome(ImmutableList.of(
                 new CheckResult("readonly.select_limit", "readonly", SupportState.FAILED, 10, "boom", null))))
                 .isEqualTo(RunOutcome.FAILED);
+
+        assertThat(VerificationRunner.classifyComplexTypeKind("array(varchar)")).isEqualTo("array");
+        assertThat(VerificationRunner.classifyComplexTypeKind("MAP(VARCHAR, VARCHAR)")).isEqualTo("map");
+        assertThat(VerificationRunner.classifyComplexTypeKind("row(name varchar, code integer)")).isEqualTo("row");
+        assertThat(VerificationRunner.classifyComplexTypeKind("varchar")).isNull();
     }
 
     @Test

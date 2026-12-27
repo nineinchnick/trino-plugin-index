@@ -18,6 +18,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+import io.trino.jdbc.Row;
+import io.trino.jdbc.RowField;
 import org.intellij.lang.annotations.Language;
 import org.testcontainers.containers.Container.ExecResult;
 import org.testcontainers.containers.GenericContainer;
@@ -36,6 +38,7 @@ import pl.net.was.trinoverify.model.PluginDescriptor;
 import pl.net.was.trinoverify.model.PluginDescriptor.ArtifactDescriptor;
 import pl.net.was.trinoverify.model.PluginDescriptor.BackendContainerConfig;
 import pl.net.was.trinoverify.model.PluginDescriptor.DeclaredCapability;
+import pl.net.was.trinoverify.model.PluginDescriptor.DmlProbeConfig;
 import pl.net.was.trinoverify.model.PluginDescriptor.VerifyConfig;
 import pl.net.was.trinoverify.model.QuirksFile;
 import pl.net.was.trinoverify.model.QuirksFile.QuirkOverride;
@@ -366,6 +369,24 @@ public final class VerificationRunner
         return "";
     }
 
+    public static String classifyComplexTypeKind(String trinoType)
+    {
+        if (trinoType == null) {
+            return null;
+        }
+        String normalized = trinoType.trim().toLowerCase(Locale.ROOT);
+        if (normalized.startsWith("array(")) {
+            return "array";
+        }
+        if (normalized.startsWith("map(")) {
+            return "map";
+        }
+        if (normalized.startsWith("row(")) {
+            return "row";
+        }
+        return null;
+    }
+
     private static PlanAnalysis analyzeProjectionPlan(List<JsonNode> scanNodes, String projectedColumn, String unselectedColumn)
     {
         Set<String> outputs = new LinkedHashSet<>();
@@ -502,7 +523,17 @@ public final class VerificationRunner
             else {
                 boolean keepSample = effectiveTable.isBlank() && (profiles.contains("readonly") || profiles.contains("relational"));
                 DmlProfileResult dmlResult = runDmlDdlProfile(
-                        connection, catalog, targetSchema, quirks, checks, capabilities, typeMappings, keepSample);
+                        connection,
+                        catalog,
+                        targetSchema,
+                        verifyConfig,
+                        quirks,
+                        checks,
+                        capabilities,
+                        typeMappings,
+                        keepSample,
+                        liveExternal,
+                        allowCustomSql);
                 createdProbeTable = dmlResult.probeTable();
                 controlledInsertedData = dmlResult.insertedRowsSurvive();
             }
@@ -531,6 +562,18 @@ public final class VerificationRunner
                         capabilities,
                         controlledInsertedData,
                         allowCustomSql);
+                if (typeMappings.isEmpty() && !probeColumns.isEmpty()) {
+                    runExistingTableTypeProbes(
+                            connection,
+                            catalog,
+                            probeSchema,
+                            probeTable,
+                            probeColumns,
+                            quirks,
+                            checks,
+                            typeMappings,
+                            capabilities);
+                }
             }
             else if (!profiles.contains("readonly")) {
                 capabilities.put("read", CapabilityResult.of(SupportState.NA, "readonly", ImmutableList.of("Not a read connector"), null));
@@ -793,11 +836,14 @@ public final class VerificationRunner
             Connection connection,
             String catalog,
             String schema,
+            VerifyConfig verifyConfig,
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks,
             Map<String, CapabilityResult> capabilities,
             List<TypeMappingResult> typeMappings,
-            boolean keepSampleForReadonly)
+            boolean keepSampleForReadonly,
+            boolean liveExternal,
+            boolean allowCustomSql)
     {
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, TEMP_SUFFIX_LENGTH);
         String temporaryTable = "trino_verify_tmp_%s".formatted(suffix);
@@ -865,38 +911,53 @@ public final class VerificationRunner
                 }
             }
         }
+        else if (verifyConfig != null && verifyConfig.dmlProbe() != null) {
+            runFixedSchemaDmlProbe(
+                    connection,
+                    verifyConfig.dmlProbe(),
+                    quirks,
+                    checks,
+                    capabilities,
+                    rawInsertSucceeded,
+                    rawUpdateSucceeded,
+                    rawDeleteSucceeded,
+                    liveExternal,
+                    allowCustomSql);
+        }
 
-        List<String> succeededOps = new ArrayList<>();
-        List<String> dmlCaveats = new ArrayList<>();
-        if (rawInsertSucceeded[0]) {
-            succeededOps.add("INSERT");
-        }
-        else {
-            dmlCaveats.add("INSERT unsupported or failed");
-        }
-        if (rawDeleteSucceeded[0]) {
-            succeededOps.add("DELETE");
-        }
-        else {
-            dmlCaveats.add("DELETE unsupported or unverified");
-        }
-        if (rawUpdateSucceeded[0]) {
-            succeededOps.add("UPDATE");
-        }
-        else {
-            dmlCaveats.add("UPDATE unsupported or unverified");
-        }
-        dmlCaveats.add("MERGE not probed");
+        if (!capabilities.containsKey("dml_write")) {
+            List<String> succeededOps = new ArrayList<>();
+            List<String> dmlCaveats = new ArrayList<>();
+            if (rawInsertSucceeded[0]) {
+                succeededOps.add("INSERT");
+            }
+            else {
+                dmlCaveats.add("INSERT unsupported or failed");
+            }
+            if (rawDeleteSucceeded[0]) {
+                succeededOps.add("DELETE");
+            }
+            else {
+                dmlCaveats.add("DELETE unsupported or unverified");
+            }
+            if (rawUpdateSucceeded[0]) {
+                succeededOps.add("UPDATE");
+            }
+            else {
+                dmlCaveats.add("UPDATE unsupported or unverified");
+            }
+            dmlCaveats.add("MERGE not probed");
 
-        if (!succeededOps.isEmpty()) {
-            capabilities.put("dml_write", CapabilityResult.of(
-                    SupportState.PARTIAL,
-                    "dml-ddl",
-                    dmlCaveats,
-                    "Verified %s row mutation(s)".formatted(String.join(", ", succeededOps))));
-        }
-        else {
-            capabilities.put("dml_write", CapabilityResult.of(SupportState.UNSUPPORTED, "dml-ddl", dmlCaveats, "INSERT/UPDATE/DELETE probes"));
+            if (!succeededOps.isEmpty()) {
+                capabilities.put("dml_write", CapabilityResult.of(
+                        SupportState.PARTIAL,
+                        "dml-ddl",
+                        dmlCaveats,
+                        "Verified %s row mutation(s)".formatted(String.join(", ", succeededOps))));
+            }
+            else {
+                capabilities.put("dml_write", CapabilityResult.of(SupportState.UNSUPPORTED, "dml-ddl", dmlCaveats, "INSERT/UPDATE/DELETE probes"));
+            }
         }
 
         if (rawCreateSucceeded[0]) {
@@ -1031,6 +1092,234 @@ public final class VerificationRunner
         }
         else {
             capabilities.put("complex_types", CapabilityResult.of(SupportState.UNSUPPORTED, "relational", complexCaveats, "Data type probes"));
+        }
+    }
+
+    private void runFixedSchemaDmlProbe(
+            Connection connection,
+            DmlProbeConfig probe,
+            Map<String, QuirkOverride> quirks,
+            List<CheckResult> checks,
+            Map<String, CapabilityResult> capabilities,
+            boolean[] rawInsertSucceeded,
+            boolean[] rawUpdateSucceeded,
+            boolean[] rawDeleteSucceeded,
+            boolean liveExternal,
+            boolean allowCustomSql)
+    {
+        if (liveExternal && !allowCustomSql) {
+            capabilities.put("dml_write", CapabilityResult.of(
+                    SupportState.UNKNOWN,
+                    "dml-ddl",
+                    ImmutableList.of("Skipped descriptor dml_probe SQL on live cluster without --allow-custom-sql"),
+                    null));
+            return;
+        }
+
+        boolean hasInsert = probe.insertSql() != null && !probe.insertSql().isBlank();
+        String[] capturedKey = {null};
+        if (hasInsert) {
+            CheckResult insertCheck = runObservedCheck("dml_ddl.insert", "dml-ddl", quirks, () -> {
+                executeUpdate(connection, probe.insertSql());
+                if (probe.verifyInsertSql() != null && !probe.verifyInsertSql().isBlank()) {
+                    QueryResult verifyResult = executeQuery(connection, probe.verifyInsertSql(), SAMPLE_QUERY_MAX_ROWS);
+                    if (!matchesPositiveResult(verifyResult)) {
+                        return new Observed(SupportState.FAILED, "INSERT verification query returned no matching rows");
+                    }
+                }
+                if (probe.captureKeySql() != null && !probe.captureKeySql().isBlank()) {
+                    QueryResult keyResult = executeQuery(connection, probe.captureKeySql(), 1);
+                    if (keyResult.rows().isEmpty() || keyResult.rows().getFirst().isEmpty() || keyResult.rows().getFirst().getFirst() == null) {
+                        return new Observed(SupportState.FAILED, "Key capture query returned no value after INSERT");
+                    }
+                    capturedKey[0] = String.valueOf(keyResult.rows().getFirst().getFirst());
+                }
+                rawInsertSucceeded[0] = true;
+                return new Observed(SupportState.FULL, "Inserted and verified row on existing table");
+            });
+            checks.add(insertCheck);
+        }
+
+        if (probe.updateSql() != null && !probe.updateSql().isBlank()) {
+            CheckResult updateCheck = runObservedCheck("dml_ddl.update", "dml-ddl", quirks, () -> {
+                if (hasInsert && !rawInsertSucceeded[0]) {
+                    return new Observed(SupportState.INCONCLUSIVE, "Skipped UPDATE because prerequisite INSERT did not succeed");
+                }
+                executeUpdate(connection, substituteCapturedKey(probe.updateSql(), capturedKey[0]));
+                if (probe.verifyUpdateSql() != null && !probe.verifyUpdateSql().isBlank()) {
+                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyUpdateSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
+                    if (verifyResult.rows().isEmpty() || verifyResult.rows().getFirst().isEmpty()) {
+                        return new Observed(SupportState.FAILED, "UPDATE verification query returned 0 rows");
+                    }
+                    String expected = probe.expectedUpdateValue();
+                    Object actual = verifyResult.rows().getFirst().getFirst();
+                    if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+                        return new Observed(SupportState.FAILED, "Expected '%s' after UPDATE, got '%s'".formatted(expected, actual));
+                    }
+                }
+                rawUpdateSucceeded[0] = true;
+                return new Observed(SupportState.FULL, "Updated and verified row on existing table");
+            });
+            checks.add(updateCheck);
+        }
+
+        if (probe.deleteSql() != null && !probe.deleteSql().isBlank()) {
+            CheckResult deleteCheck = runObservedCheck("dml_ddl.delete", "dml-ddl", quirks, () -> {
+                if (hasInsert && !rawInsertSucceeded[0]) {
+                    return new Observed(SupportState.INCONCLUSIVE, "Skipped DELETE because prerequisite INSERT did not succeed");
+                }
+                executeUpdate(connection, substituteCapturedKey(probe.deleteSql(), capturedKey[0]));
+                if (probe.verifyDeleteSql() != null && !probe.verifyDeleteSql().isBlank()) {
+                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyDeleteSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
+                    if (!matchesZeroResult(verifyResult)) {
+                        return new Observed(SupportState.FAILED, "DELETE verification query still found matching rows");
+                    }
+                }
+                rawDeleteSucceeded[0] = true;
+                return new Observed(SupportState.FULL, "Deleted and verified row on existing table");
+            });
+            checks.add(deleteCheck);
+        }
+    }
+
+    private void runExistingTableTypeProbes(
+            Connection connection,
+            String catalog,
+            String schema,
+            String table,
+            List<ColumnDefinition> columns,
+            Map<String, QuirkOverride> quirks,
+            List<CheckResult> checks,
+            List<TypeMappingResult> typeMappings,
+            Map<String, CapabilityResult> capabilities)
+    {
+        Map<String, List<ColumnDefinition>> complexColumnsByKind = new LinkedHashMap<>();
+        complexColumnsByKind.put("array", new ArrayList<>());
+        complexColumnsByKind.put("map", new ArrayList<>());
+        complexColumnsByKind.put("row", new ArrayList<>());
+
+        Map<String, List<ColumnDefinition>> scalarColumnsByType = new LinkedHashMap<>();
+        for (ColumnDefinition column : columns) {
+            String kind = classifyComplexTypeKind(column.type());
+            if (kind != null) {
+                complexColumnsByKind.get(kind).add(column);
+            }
+            else {
+                scalarColumnsByType.computeIfAbsent(column.type().toLowerCase(Locale.ROOT), _ -> new ArrayList<>()).add(column);
+            }
+        }
+
+        boolean hasAnyComplexColumn = complexColumnsByKind.values().stream().anyMatch(list -> !list.isEmpty());
+        if (!hasAnyComplexColumn) {
+            return;
+        }
+
+        String qualifiedTable = qualifiedTableName(catalog, schema, table);
+        Map<String, Object> sampleNonNullValues = new LinkedHashMap<>();
+        try {
+            QueryResult sampleRows = executeQuery(connection, "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS), SAMPLE_QUERY_MAX_ROWS);
+            for (List<Object> row : sampleRows.rows()) {
+                for (int index = 0; index < sampleRows.columns().size() && index < row.size(); index++) {
+                    String columnName = sampleRows.columns().get(index).name();
+                    Object value = row.get(index);
+                    if (value != null && !sampleNonNullValues.containsKey(columnName)) {
+                        sampleNonNullValues.put(columnName, value);
+                    }
+                }
+            }
+        }
+        catch (SQLException ignored) {
+            // Individual column probes below still run and report any read errors directly
+        }
+
+        for (List<ColumnDefinition> scalarGroup : scalarColumnsByType.values()) {
+            ColumnDefinition representative = scalarGroup.getFirst();
+            boolean observedNonNull = scalarGroup.stream().anyMatch(column -> sampleNonNullValues.containsKey(column.name()));
+            SupportState state = observedNonNull ? SupportState.FULL : SupportState.PARTIAL;
+            List<String> caveats = observedNonNull
+                    ? null
+                    : ImmutableList.of("Column present in schema on %s.%s; sample rows returned NULL".formatted(schema, table));
+            typeMappings.add(new TypeMappingResult(
+                    representative.type().toUpperCase(Locale.ROOT),
+                    null,
+                    "read",
+                    state,
+                    caveats,
+                    null));
+        }
+
+        Map<String, SupportState> complexStates = new LinkedHashMap<>();
+        List<String> complexCaveats = new ArrayList<>();
+        for (String kind : ImmutableList.of("array", "map", "row")) {
+            List<ColumnDefinition> candidates = complexColumnsByKind.get(kind);
+            if (candidates.isEmpty()) {
+                complexCaveats.add("%s not present on sample table %s.%s".formatted(kind.toUpperCase(Locale.ROOT), schema, table));
+                continue;
+            }
+            ColumnDefinition selected = candidates.stream()
+                    .filter(column -> sampleNonNullValues.containsKey(column.name()))
+                    .findFirst()
+                    .orElse(candidates.getFirst());
+
+            String[] observedType = {selected.type()};
+            List<String> extraCaveats = new ArrayList<>();
+            CheckResult check = runObservedCheck("types.%s".formatted(kind), "relational", quirks, () -> {
+                String nonNullSql = "SELECT %s FROM %s WHERE %s IS NOT NULL LIMIT 1"
+                        .formatted(quoteIdentifier(selected.name()), qualifiedTable, quoteIdentifier(selected.name()));
+                QueryResult queryResult = executeQuery(connection, nonNullSql, 1);
+                if (!queryResult.columns().isEmpty()) {
+                    observedType[0] = queryResult.columns().getFirst().type();
+                }
+                if (!queryResult.rows().isEmpty() && !queryResult.rows().getFirst().isEmpty() && queryResult.rows().getFirst().getFirst() != null) {
+                    Object value = queryResult.rows().getFirst().getFirst();
+                    if (matchesComplexKind(kind, value)) {
+                        return new Observed(SupportState.FULL, "Read %s from %s.%s".formatted(observedType[0], table, selected.name()));
+                    }
+                    extraCaveats.add("Unexpected JDBC value type %s for %s".formatted(value.getClass().getSimpleName(), observedType[0]));
+                    return new Observed(SupportState.PARTIAL, "Read %s from %s.%s".formatted(observedType[0], table, selected.name()));
+                }
+                QueryResult fallback = executeQuery(connection, "SELECT %s FROM %s LIMIT 1".formatted(quoteIdentifier(selected.name()), qualifiedTable), 1);
+                if (!fallback.columns().isEmpty()) {
+                    observedType[0] = fallback.columns().getFirst().type();
+                }
+                extraCaveats.add("Column present in schema; sample rows returned NULL");
+                return new Observed(SupportState.PARTIAL, "Schema exposes %s on %s.%s (NULL in sample rows)".formatted(observedType[0], table, selected.name()));
+            }).withAdditionalCaveats(extraCaveats);
+
+            checks.add(check);
+            complexStates.put(kind, check.state());
+            if (check.state() != SupportState.FULL) {
+                complexCaveats.add("%s: %s".formatted(kind.toUpperCase(Locale.ROOT), check.state().jsonValue()));
+            }
+            typeMappings.add(new TypeMappingResult(
+                    summarizeTypeLabel(observedType[0]),
+                    null,
+                    "read",
+                    check.state(),
+                    check.caveats(),
+                    null));
+        }
+
+        if (complexStates.size() == 3 && complexStates.values().stream().allMatch(state -> state == SupportState.FULL)) {
+            capabilities.put("complex_types", CapabilityResult.of(
+                    SupportState.FULL,
+                    "relational",
+                    null,
+                    "Verified ARRAY, MAP, ROW columns on %s.%s".formatted(schema, table)));
+        }
+        else if (complexStates.values().stream().anyMatch(state -> state == SupportState.FULL || state == SupportState.PARTIAL)) {
+            capabilities.put("complex_types", CapabilityResult.of(
+                    SupportState.PARTIAL,
+                    "relational",
+                    complexCaveats,
+                    "Verified complex type columns on %s.%s".formatted(schema, table)));
+        }
+        else {
+            capabilities.put("complex_types", CapabilityResult.of(
+                    SupportState.UNSUPPORTED,
+                    "relational",
+                    complexCaveats,
+                    "Complex type column probes on %s.%s".formatted(schema, table)));
         }
     }
 
@@ -1857,6 +2146,69 @@ public final class VerificationRunner
         return false;
     }
 
+    private static boolean matchesComplexKind(String kind, Object value)
+    {
+        return switch (kind) {
+            case "array" -> value instanceof Array || value instanceof List<?>;
+            case "map" -> value instanceof Map<?, ?>;
+            case "row" -> value instanceof Row || value instanceof Map<?, ?> || value instanceof Struct;
+            default -> false;
+        };
+    }
+
+    private static String substituteCapturedKey(String sql, String capturedKey)
+    {
+        if (capturedKey == null || !sql.contains("${key}")) {
+            return sql;
+        }
+        return sql.replace("${key}", capturedKey.replace("'", "''"));
+    }
+
+    private static String summarizeTypeLabel(String trinoType)
+    {
+        String upper = trinoType.toUpperCase(Locale.ROOT);
+        if (upper.length() <= 60) {
+            return upper;
+        }
+        if (upper.startsWith("ARRAY(ROW(")) {
+            return "ARRAY(ROW(...))";
+        }
+        if (upper.startsWith("ARRAY(")) {
+            return "ARRAY(...)";
+        }
+        if (upper.startsWith("MAP(")) {
+            return "MAP(...)";
+        }
+        if (upper.startsWith("ROW(")) {
+            return "ROW(...)";
+        }
+        return upper.substring(0, 57) + "...";
+    }
+
+    private static boolean matchesPositiveResult(QueryResult queryResult)
+    {
+        if (queryResult.rows().isEmpty() || queryResult.rows().getFirst().isEmpty()) {
+            return false;
+        }
+        Object first = queryResult.rows().getFirst().getFirst();
+        if (first instanceof Number number) {
+            return number.longValue() > 0;
+        }
+        return first != null;
+    }
+
+    private static boolean matchesZeroResult(QueryResult queryResult)
+    {
+        if (queryResult.rows().isEmpty()) {
+            return true;
+        }
+        Object first = queryResult.rows().getFirst().isEmpty() ? null : queryResult.rows().getFirst().getFirst();
+        if (first instanceof Number number) {
+            return number.longValue() == 0;
+        }
+        return false;
+    }
+
     private static boolean matchesExpectedArray(Object value)
     {
         if (value instanceof Array sqlArray) {
@@ -1886,6 +2238,12 @@ public final class VerificationRunner
 
     private static boolean matchesExpectedRow(Object value)
     {
+        if (value instanceof Row row) {
+            List<RowField> fields = row.getFields();
+            return fields.size() == 2
+                    && exactIntegralEquals(fields.get(0).getValue(), 1)
+                    && "x".equals(fields.get(1).getValue());
+        }
         if (value instanceof Map<?, ?> map) {
             return exactIntegralEquals(map.get("a"), 1) && "x".equals(map.get("b"));
         }
