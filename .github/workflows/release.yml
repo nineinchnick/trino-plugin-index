@@ -155,11 +155,12 @@ jobs:
           RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
         run: |
           chmod +x dist/trino-verify.jar
+          (cd dist && sha256sum trino-verify.jar > trino-verify.jar.sha256)
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release $RELEASE_TAG already exists; refusing to overwrite existing asset." >&2
             exit 1
           fi
-          gh release create "$RELEASE_TAG" dist/trino-verify.jar \
+          gh release create "$RELEASE_TAG" dist/trino-verify.jar dist/trino-verify.jar.sha256 \
             --verify-tag \
             --title "$RELEASE_TAG" \
             --generate-notes

@@ -56,9 +56,12 @@ conformance runner** built natively on Java 25, JDK `java.lang.classfile`,
   `declared`), plugin version, and release date, while the details drawer
   shows run outcome, provenance, and verification timestamp.
 - **Trust boundary**: `plugins/<id>/plugin.yaml` descriptors can declare
-  container settings and sample verification queries (`sample_ptf_query`).
-  Live `--trino-url` mutations require an explicit CLI `--scratch-schema`, and
-  custom descriptor queries on live clusters require `--allow-custom-sql`.
+  container settings and sample verification queries (`sample_ptf_query`,
+  non-connector SQL probes, and `dml_probe`). Live `--trino-url` DDL/DML
+  mutations require an explicit CLI `--scratch-schema` (and skip schema-level
+  `CREATE SCHEMA`), descriptor read queries on live clusters require
+  `--allow-custom-sql`, and descriptor `dml_probe` write SQL on live clusters
+  requires `--allow-custom-write-sql`.
 
 ## Quick start
 
@@ -139,16 +142,18 @@ Actions workflow on every release:
 ```yaml
 jobs:
   trino-verify:
-    uses: nineinchnick/trino-plugin-index/.github/workflows/verify-plugin-reusable.yml@main
+    needs: build
+    uses: nineinchnick/trino-plugin-index/.github/workflows/verify-plugin-reusable.yml@v0.3.0
     with:
       plugin_yaml: .github/trino-plugin.yaml
+      bundle_artifact_name: plugin-zip
       trino_version: "484"
       tier: emulator
 ```
 
 This repository also ships `.github/workflows/runtime-verify.yml` (scheduled
-weekly and manually dispatchable) to re-verify plugins with `verify_config`
-against new Trino container releases.
+weekly against the latest published Trino release and manually dispatchable)
+to re-verify plugins with `verify_config`.
 
 ## Outputs
 

@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       trino_version:
-        description: "Trino container version tag (e.g. 484)"
+        description: "Trino container version tag (leave empty to resolve latest published Trino release)"
         required: false
-        default: "484"
+        default: ""
       plugin_ids:
         description: "Comma-separated plugin IDs to verify (leave empty for all plugins with verify_config)"
         required: false
@@ -20,10 +20,10 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.find-plugins.outputs.matrix }}
       has_plugins: ${{ steps.find-plugins.outputs.has_plugins }}
-      trino_version: ${{ steps.find-plugins.outputs.trino_version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,38 +34,110 @@ jobs:
         env:
           INPUT_PLUGINS: ${{ inputs.plugin_ids }}
           INPUT_TRINO_VERSION: ${{ inputs.trino_version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
-          import glob, json, os, re
+          import glob, json, os, re, urllib.request
+          import yaml
 
-          trino_version = os.environ.get("INPUT_TRINO_VERSION", "").strip() or "484"
-          if not re.match(r"^[0-9]+(\.[0-9]+)*$", trino_version):
-              raise SystemExit(f"Invalid trino_version: {trino_version}")
+          def resolve_latest_trino_version():
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/trinodb/trino/releases/latest",
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "trino-plugin-index",
+                      **({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}),
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  tag = json.load(resp).get("tag_name", "").strip()
+              if not re.match(r"^[0-9]+(\.[0-9]+)*$", tag):
+                  raise SystemExit(f"Resolved unexpected latest Trino tag: {tag!r}")
+              return tag
 
-          requested = {p.strip() for p in os.environ.get("INPUT_PLUGINS", "").split(",") if p.strip()}
+          forced_version = os.environ.get("INPUT_TRINO_VERSION", "").strip()
+          if forced_version:
+              if not re.match(r"^[0-9]+(\.[0-9]+)*$", forced_version):
+                  raise SystemExit(f"Invalid trino_version: {forced_version}")
+              default_trino_version = forced_version
+          else:
+              default_trino_version = resolve_latest_trino_version()
+
+          requested = [p.strip() for p in os.environ.get("INPUT_PLUGINS", "").split(",") if p.strip()]
+          requested_set = set(requested)
           entries = []
+          found = set()
+
           for path in sorted(glob.glob("plugins/*/plugin.yaml")):
-              text = open(path, encoding="utf-8").read()
-              if "verify_config:" not in text:
+              with open(path, encoding="utf-8") as handle:
+                  descriptor = yaml.safe_load(handle) or {}
+              if not descriptor.get("verify_config"):
                   continue
-              pid = os.path.basename(os.path.dirname(path))
-              if requested and pid not in requested:
+              pid = descriptor.get("id") or os.path.basename(os.path.dirname(path))
+              if requested_set and pid not in requested_set:
                   continue
-              is_emulator = "kind: emulator" in text or "kind: cloud-saas" in text
+              found.add(pid)
+              ext = descriptor.get("external_test_dependency") or {}
+              ext_kind = ext.get("kind", "")
+              is_emulator = ext_kind == "emulator" or (ext_kind == "cloud-saas" and bool(ext.get("emulator")))
               tier = "emulator" if is_emulator else "container"
-              source = "third-party" if "source_type: third-party" in text else "builtin"
-              entries.append({"id": pid, "tier": tier, "source": source})
+              source = descriptor.get("source_type", "builtin")
+              target_version = str((descriptor.get("artifact") or {}).get("target_trino_version") or "").strip()
+              if forced_version or source == "builtin" or not target_version:
+                  run_trino_version = default_trino_version
+              else:
+                  run_trino_version = target_version
+              if not re.match(r"^[0-9]+(\.[0-9]+)*$", run_trino_version):
+                  raise SystemExit(f"Invalid target_trino_version for {pid}: {run_trino_version}")
+              entries.append({
+                  "id": pid,
+                  "tier": tier,
+                  "source": source,
+                  "trino_version": run_trino_version,
+              })
+
+          missing = sorted(requested_set - found)
+          if missing:
+              raise SystemExit(f"Requested plugin_ids not found or missing verify_config: {', '.join(missing)}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"trino_version={trino_version}\n")
               out.write(f"has_plugins={'true' if entries else 'false'}\n")
               out.write(f"matrix={json.dumps({'include': entries})}\n")
           PY
 
-  verify:
+  build:
     needs: discover
     if: needs.discover.outputs.has_plugins == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build trino-verify executable JAR once
+        run: |
+          mvn -B -DskipTests package
+          cp target/trino-verify-*-executable.jar target/trino-verify.jar
+          chmod +x target/trino-verify.jar
+
+      - name: Upload trino-verify executable JAR
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trino-verify-cli
+          path: target/trino-verify.jar
+          retention-days: 1
+
+  verify:
+    needs: [discover, build]
+    if: needs.discover.outputs.has_plugins == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -80,18 +152,22 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Build trino-verify executable JAR
-        run: mvn -B -DskipTests package
+      - name: Download pre-built trino-verify executable JAR
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trino-verify-cli
+          path: target
 
       - name: Run runtime verification for ${{ matrix.id }}
         env:
           PLUGIN_ID: ${{ matrix.id }}
           TIER: ${{ matrix.tier }}
           SOURCE_TYPE: ${{ matrix.source }}
-          TRINO_VERSION: ${{ needs.discover.outputs.trino_version }}
+          TRINO_VERSION: ${{ matrix.trino_version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          chmod +x target/trino-verify.jar
           ARGS=(
             verify
             --plugin "plugins/${PLUGIN_ID}/plugin.yaml"
@@ -107,12 +183,12 @@ jobs:
           if [ "${SOURCE_TYPE}" = "third-party" ]; then
             ARGS+=(--spi-versions "474,476,480,482,483,${TRINO_VERSION}")
           fi
-          ./target/trino-verify-*-executable.jar "${ARGS[@]}"
+          java -jar target/trino-verify.jar "${ARGS[@]}"
 
       - name: Upload verification report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: report-${{ matrix.id }}-${{ needs.discover.outputs.trino_version }}
-          path: reports/${{ matrix.id }}/${{ needs.discover.outputs.trino_version }}/${{ matrix.tier }}.json
+          name: report-${{ matrix.id }}-${{ matrix.trino_version }}
+          path: reports/${{ matrix.id }}/${{ matrix.trino_version }}/${{ matrix.tier }}.json
           if-no-files-found: warn
