@@ -41,5 +41,5 @@ verify_config:
     git.url: https://github.com/nineinchnick/trino-plugin-index.git
   sample_schema: default
   sample_table: commits
-  sample_filter_column: author_name
-  sample_filter_literal: "'Jan Waś'"
+  sample_filter_column: object_id
+  sample_filter_literal: "'f929812e1847495ecec4cf57daafe0ab792703fc'"

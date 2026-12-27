@@ -15,6 +15,7 @@ maintainers:
 - trinodb
 profiles:
 - lifecycle
+- functions
 artifact:
   type: builtin
   target_trino_version: "484"
@@ -23,3 +24,7 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  catalog_properties:
+    connector.name: datasketches
+  sample_ptf_query: "SELECT datasketches.theta.theta_sketch_cardinality(CAST(NULL AS VARBINARY))"

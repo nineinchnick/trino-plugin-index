@@ -25,4 +25,18 @@ auth_methods:
 - Token / API Key
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: Prometheus 3.2 container
+verify_config:
+  catalog_properties:
+    connector.name: prometheus
+    prometheus.uri: "http://prometheus:9090"
+  sample_schema: default
+  sample_table: up
+  sample_filter_column: value
+  sample_filter_literal: "1.0"
+  backend_container:
+    type: generic
+    image: docker.io/prom/prometheus:v3.2.1
+    network_alias: prometheus
+    wait_port: 9090
+    wait_http: /-/ready

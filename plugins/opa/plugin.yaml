@@ -22,4 +22,25 @@ auth_methods:
 - Cloud IAM
 external_test_dependency:
   kind: container
-  backend: External service / Testcontainers
+  backend: Open Policy Agent (OPA)
+verify_config:
+  trino_config_files:
+    access-control.properties: |
+      access-control.name=opa
+      opa.policy.uri=http://opa:8181/v1/data/trino/allow
+  access_control_denied_query: "SELECT * FROM tpch.tiny.region LIMIT 1"
+  backend_container:
+    type: generic
+    image: docker.io/openpolicyagent/opa:latest
+    network_alias: opa
+    wait_port: 8181
+    wait_http: /health
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "/policy/trino.rego"]
+    files:
+      /policy/trino.rego: |
+        package trino
+        default allow := true
+        allow := false if {
+            input.action.operation == "SelectFromColumns"
+            input.action.resource.table.tableName == "region"
+        }

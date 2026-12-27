@@ -9,9 +9,9 @@
   "backend_version" : "docker.io/trinodb/trino:484",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T19:53:02.670140609Z",
+  "generated_at" : "2026-12-27T21:18:41.736847177Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
     "runner" : "cli",
     "submitted_by" : "nineinchnick"
   },
@@ -191,6 +191,11 @@
       "profile" : "relational",
       "evidence" : "Aggregation pushed down into TableScan"
     },
+    "complex_types" : {
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [ "No CREATE TABLE or complex-type sample columns available to probe" ]
+    },
     "ddl" : {
       "state" : "na",
       "profile" : "dml-ddl"
@@ -205,8 +210,9 @@
       "evidence" : "Filter absorbed into TableScan"
     },
     "fte" : {
-      "state" : "unknown",
-      "profile" : "lifecycle"
+      "state" : "full",
+      "profile" : "fte",
+      "evidence" : "Task-level FTE read verified (retry_policy=TASK)"
     },
     "join_pushdown" : {
       "state" : "full",
@@ -214,8 +220,9 @@
       "evidence" : "Join pushed down into connector"
     },
     "limit_pushdown" : {
-      "state" : "full",
+      "state" : "partial",
       "profile" : "relational",
+      "caveats" : [ "LIMIT pushed down; TopN (ORDER BY ... LIMIT) evaluated in Trino" ],
       "evidence" : "LIMIT absorbed into TableScan"
     },
     "projection_pushdown" : {
@@ -241,61 +248,73 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 320,
+    "duration_ms" : 246,
     "detail" : "Found catalog trino2trino"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 1308,
+    "duration_ms" : 1349,
     "detail" : "9 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 623,
+    "duration_ms" : 574,
     "detail" : "8 table(s) in tiny"
   }, {
     "id" : "lifecycle.describe_table",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 566,
+    "duration_ms" : 578,
     "detail" : "4 column(s)"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 1738,
+    "duration_ms" : 1786,
     "detail" : "5 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 324,
+    "duration_ms" : 311,
     "detail" : "TableScan projected only nationkey"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 788,
+    "duration_ms" : 782,
     "detail" : "Filter absorbed into TableScan"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 296,
+    "duration_ms" : 304,
     "detail" : "LIMIT absorbed into TableScan"
+  }, {
+    "id" : "relational.topn_pushdown",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 1743,
+    "detail" : "TopN partially pushed to connector with residual Trino TopN"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 1926,
+    "duration_ms" : 194,
     "detail" : "Aggregation pushed down into TableScan"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 293,
+    "duration_ms" : 230,
     "detail" : "Join pushed down into connector"
+  }, {
+    "id" : "fte.read",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 366,
+    "detail" : "Task-level FTE SELECT returned 5 row(s)"
   } ]
 }

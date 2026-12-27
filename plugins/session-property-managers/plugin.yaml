@@ -22,3 +22,19 @@ auth_methods:
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  trino_config_files:
+    session-property-config.properties: |
+      session-property-config.configuration-manager=file
+      session-property-manager.config-file=/etc/trino/session-property-config.json
+    session-property-config.json: |
+      [
+        {
+          "user": ".*",
+          "sessionProperties": {
+            "query_max_execution_time": "2h"
+          }
+        }
+      ]
+  expected_session_properties:
+    query_max_execution_time: "2h"

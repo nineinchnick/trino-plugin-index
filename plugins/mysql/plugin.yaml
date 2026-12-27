@@ -29,4 +29,23 @@ auth_methods:
 - mTLS
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: MySQL 8.4 container
+verify_config:
+  catalog_properties:
+    connector.name: mysql
+    connection-url: "jdbc:mysql://mysql:3306"
+    connection-user: root
+    connection-password: trino
+  scratch_schema: trino_verify
+  sample_schema: trino_verify
+  sample_filter_column: id
+  sample_filter_literal: "2"
+  sample_ptf_query: "SELECT * FROM TABLE(mysql.system.query(query => 'SELECT 1 AS n'))"
+  backend_container:
+    type: generic
+    image: docker.io/library/mysql:8.4
+    network_alias: mysql
+    wait_port: 3306
+    env:
+      MYSQL_ROOT_PASSWORD: trino
+      MYSQL_DATABASE: trino_verify

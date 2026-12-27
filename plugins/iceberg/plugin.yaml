@@ -31,5 +31,16 @@ auth_methods:
 - Cloud IAM
 - AWS Credentials / IAM
 external_test_dependency:
-  kind: container
-  backend: Testcontainers / Docker
+  kind: embedded
+  backend: Local filesystem + testing_file_metastore
+verify_config:
+  catalog_properties:
+    connector.name: iceberg
+    iceberg.catalog.type: testing_file_metastore
+    hive.metastore.catalog.dir: "local:///iceberg-warehouse"
+    fs.local.enabled: "true"
+    local.location: /tmp
+  scratch_schema: verify_db
+  sample_schema: verify_db
+  sample_filter_column: id
+  sample_filter_literal: "2"

@@ -1,0 +1,82 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "http-event-listener",
+  "plugin_types" : [ "event-listener" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "backend_version" : "docker.io/library/python:3.13-alpine",
+  "verification_tier" : "emulator",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T21:09:00.822392444Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.server_ready",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 60,
+    "detail" : "SELECT 1 returned [[1]]"
+  }, {
+    "id" : "lifecycle.event_listener",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 271,
+    "detail" : "Verified query event delivery: {\"createTime\":\"2026-12-27T21:08:53.580775485Z\",\"context\":{\"user\":\"trino-verify\",\"originalUser\":\"trino-verify\",\"originalR"
+  } ]
+}

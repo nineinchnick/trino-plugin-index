@@ -21,3 +21,33 @@ auth_methods: []
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  trino_config_files:
+    resource-groups.properties: |
+      resource-groups.configuration-manager=file
+      resource-groups.config-file=/etc/trino/resource-groups.json
+    resource-groups.json: |
+      {
+        "rootGroups": [
+          {
+            "name": "global",
+            "softMemoryLimit": "80%",
+            "hardConcurrencyLimit": 100,
+            "maxQueued": 1000,
+            "subGroups": [
+              {
+                "name": "verify",
+                "softMemoryLimit": "80%",
+                "hardConcurrencyLimit": 50,
+                "maxQueued": 100
+              }
+            ]
+          }
+        ],
+        "selectors": [
+          {
+            "group": "global.verify"
+          }
+        ]
+      }
+  expected_resource_group: "global.verify"

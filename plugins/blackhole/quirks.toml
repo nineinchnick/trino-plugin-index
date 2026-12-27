@@ -1,0 +1,4 @@
+plugin = "blackhole"
+
+[overrides."dml_ddl.insert"]
+skip = "Black Hole connector intentionally discards all inserted rows (/dev/null semantics)"

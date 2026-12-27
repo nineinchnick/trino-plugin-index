@@ -29,4 +29,21 @@ auth_methods:
 - mTLS
 external_test_dependency:
   kind: container
-  backend: Testcontainers / Docker
+  backend: MongoDB 7.0 container
+verify_config:
+  catalog_properties:
+    connector.name: mongodb
+    mongodb.connection-url: "mongodb://mongo:27017/"
+  scratch_schema: trino_verify
+  sample_schema: trino_verify
+  sample_table: seed_items
+  sample_filter_column: id
+  sample_filter_literal: "1"
+  sample_ptf_query: "SELECT * FROM TABLE(mongodb.system.query(database => 'trino_verify', collection => 'seed_items', filter => '{}'))"
+  backend_container:
+    type: generic
+    image: docker.io/library/mongo:7.0
+    network_alias: mongo
+    wait_port: 27017
+    init_commands:
+      - ["mongosh", "--quiet", "--eval", "db.getSiblingDB('trino_verify').seed_items.insertOne({id: 1, name: 'alpha'})"]

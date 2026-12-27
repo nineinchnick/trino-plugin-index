@@ -24,5 +24,31 @@ auth_methods:
 - Username / Password
 - AWS Credentials / IAM
 external_test_dependency:
-  kind: embedded
-  backend: In-process
+  kind: emulator
+  backend: S3 / GCS / Azure object storage
+  emulator: Moto S3 emulator
+verify_config:
+  trino_config_files:
+    config.properties: |
+      coordinator=true
+      node-scheduler.include-coordinator=true
+      discovery.uri=http://localhost:8080
+      protocol.spooling.enabled=true
+      protocol.spooling.shared-secret-key=AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=
+    spooling-manager.properties: |
+      spooling-manager.name=filesystem
+      fs.s3.enabled=true
+      fs.location=s3://spooling-bucket/segments
+      s3.endpoint=http://moto:5000
+      s3.region=us-east-1
+      s3.aws-access-key=test
+      s3.aws-secret-key=test
+      s3.path-style-access=true
+  spooling_probe_query: "SELECT nationkey, name FROM tpch.tiny.nation ORDER BY nationkey"
+  backend_container:
+    type: generic
+    image: docker.io/motoserver/moto:latest
+    network_alias: moto
+    wait_port: 5000
+    init_commands:
+      - ["python3", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:5000/spooling-bucket', method='PUT')).read()"]

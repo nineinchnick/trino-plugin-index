@@ -32,5 +32,16 @@ auth_methods:
 - Username / Password
 - TLS
 external_test_dependency:
-  kind: container
-  backend: Testcontainers / Docker
+  kind: embedded
+  backend: Local filesystem + file Hive metastore
+verify_config:
+  catalog_properties:
+    connector.name: hive
+    hive.metastore: file
+    hive.metastore.catalog.dir: "local:///hive-warehouse"
+    fs.local.enabled: "true"
+    local.location: /tmp
+  scratch_schema: verify_db
+  sample_schema: verify_db
+  sample_filter_column: id
+  sample_filter_literal: "2"

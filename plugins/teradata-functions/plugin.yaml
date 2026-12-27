@@ -25,3 +25,5 @@ verify_config:
   expected_function_names:
   - to_char
   - to_date
+  sample_function_query: "SELECT to_char(DATE '2026-01-15', 'yyyy-mm-dd')"
+  expected_function_result: "2026-01-15"

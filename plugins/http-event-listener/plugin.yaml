@@ -19,5 +19,44 @@ artifact:
   released_at: 2026-10-16
 auth_methods: []
 external_test_dependency:
-  kind: embedded
-  backend: In-process
+  kind: emulator
+  backend: HTTP webhook receiver
+  emulator: Local Python HTTP event receiver container
+verify_config:
+  trino_config_files:
+    event-listener.properties: |
+      event-listener.name=http
+      http-event-listener.log-created=true
+      http-event-listener.log-completed=true
+      http-event-listener.connect-ingest-uri=http://eventsink:8000/events
+  event_listener_verify_command: ["cat", "/tmp/events.log"]
+  event_listener_expected_output: "trino_verify_event_probe"
+  backend_container:
+    type: generic
+    image: docker.io/library/python:3.13-alpine
+    network_alias: eventsink
+    wait_port: 8000
+    wait_http: /health
+    command: ["python3", "/app/sink.py"]
+    files:
+      /app/sink.py: |
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+            def do_POST(self):
+                length = int(self.headers.get("Content-Length", "0"))
+                body = self.rfile.read(length)
+                with open("/tmp/events.log", "ab") as f:
+                    f.write(body + b"\n")
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, format, *args):
+                pass
+
+        HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()

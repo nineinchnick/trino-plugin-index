@@ -24,3 +24,8 @@ auth_methods:
 external_test_dependency:
   kind: embedded
   backend: In-process
+verify_config:
+  trino_config_files:
+    exchange-manager.properties: |
+      exchange-manager.name=filesystem
+      exchange.base-directories=/tmp/trino-exchange

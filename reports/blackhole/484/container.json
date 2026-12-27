@@ -1,0 +1,505 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "blackhole",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "484",
+  "plugin_released_at" : "2026-10-16",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T21:19:01.070597369Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "auth_methods" : [ ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "partial",
+      "profile" : "relational",
+      "caveats" : [ "ARRAY(INTEGER): partial", "MAP(VARCHAR, INTEGER): partial", "ROW(a INTEGER, b VARCHAR): partial", "ARRAY(ROW(id INTEGER, name VARCHAR)): partial" ],
+      "evidence" : "Data type probes"
+    },
+    "ddl" : {
+      "state" : "full",
+      "profile" : "dml-ddl",
+      "evidence" : "Verified CREATE/DROP TABLE, ALTER TABLE, TRUNCATE, CREATE/DROP SCHEMA"
+    },
+    "dml_write" : {
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "caveats" : [ "INSERT unsupported or failed", "DELETE unsupported or unverified", "UPDATE unsupported or unverified", "MERGE unsupported or unverified" ],
+      "evidence" : "INSERT/UPDATE/DELETE/MERGE probes"
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "profile" : "readonly"
+    },
+    "read" : {
+      "state" : "na",
+      "profile" : "readonly",
+      "caveats" : [ "Not a read connector" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "profile" : "functions"
+    },
+    "views_mv" : {
+      "state" : "partial",
+      "profile" : "dml-ddl",
+      "caveats" : [ "CREATE VIEW verified; Materialized Views unsupported or failed" ],
+      "evidence" : "CREATE VIEW probe"
+    }
+  },
+  "type_mappings" : [ {
+    "trino_type" : "BOOLEAN",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TINYINT",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "SMALLINT",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "INTEGER",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "BIGINT",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "REAL",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "DOUBLE",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "DECIMAL(10, 2)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "DECIMAL(38, 10)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "VARCHAR",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "CHAR(5)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "VARBINARY",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "DATE",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIME(3)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIME(3) WITH TIME ZONE",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(0)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(3)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(6)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(9)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "INTERVAL YEAR TO MONTH",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "INTERVAL DAY TO SECOND",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "JSON",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "IPADDRESS",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "ARRAY(INTEGER)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "MAP(VARCHAR, INTEGER)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "ROW(a INTEGER, b VARCHAR)",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "trino_type" : "UUID",
+    "direction" : "read",
+    "state" : "partial",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  } ],
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 242,
+    "detail" : "Found catalog blackhole"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 111,
+    "detail" : "1 schema(s)"
+  }, {
+    "id" : "lifecycle.show_tables",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 119,
+    "detail" : "0 table(s) in default"
+  }, {
+    "id" : "dml_ddl.create_table",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 19,
+    "detail" : "Created temporary table"
+  }, {
+    "id" : "dml_ddl.insert",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 0,
+    "detail" : "Black Hole connector intentionally discards all inserted rows (/dev/null semantics)",
+    "caveats" : [ "Black Hole connector intentionally discards all inserted rows (/dev/null semantics)" ]
+  }, {
+    "id" : "dml_ddl.delete",
+    "profile" : "dml-ddl",
+    "state" : "inconclusive",
+    "duration_ms" : 186,
+    "detail" : "DELETE executed without setup rows (INSERT unavailable)"
+  }, {
+    "id" : "dml_ddl.update",
+    "profile" : "dml-ddl",
+    "state" : "inconclusive",
+    "duration_ms" : 134,
+    "detail" : "UPDATE executed without setup rows (INSERT unavailable)"
+  }, {
+    "id" : "dml_ddl.merge",
+    "profile" : "dml-ddl",
+    "state" : "inconclusive",
+    "duration_ms" : 0,
+    "detail" : "Skipped MERGE because prerequisite INSERT unavailable"
+  }, {
+    "id" : "dml_ddl.alter_table",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 59,
+    "detail" : "Verified ALTER TABLE ADD/RENAME/DROP COLUMN"
+  }, {
+    "id" : "dml_ddl.truncate",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 117,
+    "detail" : "Verified TRUNCATE TABLE"
+  }, {
+    "id" : "dml_ddl.create_schema",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 28,
+    "detail" : "Verified CREATE/DROP SCHEMA"
+  }, {
+    "id" : "types.boolean",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 96,
+    "detail" : "returned boolean",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.tinyint",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 82,
+    "detail" : "returned tinyint",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.smallint",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 77,
+    "detail" : "returned smallint",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.integer",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 79,
+    "detail" : "returned integer",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.bigint",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 81,
+    "detail" : "returned bigint",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.real",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 82,
+    "detail" : "returned real",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.double",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 102,
+    "detail" : "returned double",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.decimal",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 76,
+    "detail" : "returned decimal(10,2)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.decimal_38",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 66,
+    "detail" : "returned decimal(38,10)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.varchar",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 70,
+    "detail" : "returned varchar",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.char",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 74,
+    "detail" : "returned char(5)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.varbinary",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 73,
+    "detail" : "returned varbinary",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.date",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 75,
+    "detail" : "returned date",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.time",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 63,
+    "detail" : "returned time(3)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timetz_3",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 74,
+    "detail" : "returned time(3) with time zone",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timestamp_0",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 74,
+    "detail" : "returned timestamp(0)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timestamp_3",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 56,
+    "detail" : "returned timestamp(3)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timestamp_6",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 48,
+    "detail" : "returned timestamp(6)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timestamp_9",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 63,
+    "detail" : "returned timestamp(9)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.timestamptz_3",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 64,
+    "detail" : "returned timestamp(3) with time zone",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.interval_ym",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 59,
+    "detail" : "returned interval year(2) to month",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.interval_ds",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 60,
+    "detail" : "returned interval day(2) to second(6)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.json",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 64,
+    "detail" : "returned json",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.ipaddress",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 61,
+    "detail" : "returned ipaddress",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.array",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 68,
+    "detail" : "returned array(integer)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.map",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 48,
+    "detail" : "returned map(varchar,integer)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.row",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 129,
+    "detail" : "returned row(a integer,b varchar)",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.nested_complex",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 63,
+    "detail" : "returned array(row(id integer,name varchar))",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "types.uuid",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 59,
+    "detail" : "returned uuid",
+    "caveats" : [ "Schema/read-only probe (connector does not support INSERT)" ]
+  }, {
+    "id" : "dml_ddl.create_view",
+    "profile" : "dml-ddl",
+    "state" : "full",
+    "duration_ms" : 17,
+    "detail" : "Created temporary view"
+  }, {
+    "id" : "dml_ddl.create_materialized_view",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 13,
+    "detail" : "Query failed (#20261227_211900_00143_w4yai): This connector does not support creating materialized views"
+  } ]
+}

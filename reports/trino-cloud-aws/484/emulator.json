@@ -9,7 +9,7 @@
   "backend_version" : "docker.io/motoserver/moto:latest",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T20:43:43.009156031Z",
+  "generated_at" : "2026-12-27T21:09:25.449180674Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
     "runner" : "cli",
@@ -117,12 +117,12 @@
     "ddl" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_204340_00045_bzm3h): This connector does not support creating tables"
+      "evidence" : "Query failed (#20261227_210920_00065_y66sw): This connector does not support creating tables"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "MERGE not probed" ],
+      "caveats" : [ "MERGE unsupported or unverified" ],
       "evidence" : "Verified INSERT, DELETE, UPDATE row mutation(s)"
     },
     "filter_pushdown" : {
@@ -132,16 +132,18 @@
       "evidence" : "Filter absorbed into TableScan"
     },
     "fte" : {
-      "state" : "unknown",
-      "evidence" : "Declared in plugin.yaml"
+      "state" : "full",
+      "profile" : "fte",
+      "evidence" : "Task-level FTE read verified (retry_policy=TASK)"
     },
     "join_pushdown" : {
       "state" : "na",
       "profile" : "relational"
     },
     "limit_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "partial",
+      "profile" : "relational",
+      "evidence" : "Limit pushed to connector with residual Trino Limit"
     },
     "projection_pushdown" : {
       "state" : "full",
@@ -160,7 +162,7 @@
     "views_mv" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_204341_00053_bzm3h): This connector does not support creating views"
+      "evidence" : "Query failed (#20261227_210922_00073_y66sw): This connector does not support creating views"
     }
   },
   "type_mappings" : [ {
@@ -196,92 +198,116 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 212,
+    "duration_ms" : 365,
     "detail" : "Found catalog trino_cloud_aws"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 82,
+    "duration_ms" : 142,
     "detail" : "2 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 97,
+    "duration_ms" : 169,
     "detail" : "23 table(s) in ec2"
   }, {
     "id" : "lifecycle.describe_table",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 156,
+    "duration_ms" : 249,
     "detail" : "63 column(s)"
   }, {
     "id" : "dml_ddl.create_table",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 14,
-    "detail" : "Query failed (#20261227_204340_00045_bzm3h): This connector does not support creating tables"
+    "duration_ms" : 16,
+    "detail" : "Query failed (#20261227_210920_00065_y66sw): This connector does not support creating tables"
   }, {
     "id" : "dml_ddl.insert",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 650,
+    "duration_ms" : 1140,
     "detail" : "Inserted and verified row on existing table"
   }, {
     "id" : "dml_ddl.update",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 325,
+    "duration_ms" : 480,
     "detail" : "Updated and verified row on existing table"
   }, {
     "id" : "dml_ddl.delete",
     "profile" : "dml-ddl",
     "state" : "full",
-    "duration_ms" : 301,
+    "duration_ms" : 504,
     "detail" : "Deleted and verified row on existing table"
   }, {
     "id" : "dml_ddl.create_view",
     "profile" : "dml-ddl",
     "state" : "unsupported",
-    "duration_ms" : 120,
-    "detail" : "Query failed (#20261227_204341_00053_bzm3h): This connector does not support creating views"
+    "duration_ms" : 213,
+    "detail" : "Query failed (#20261227_210922_00073_y66sw): This connector does not support creating views"
+  }, {
+    "id" : "dml_ddl.create_materialized_view",
+    "profile" : "dml-ddl",
+    "state" : "unsupported",
+    "duration_ms" : 20,
+    "detail" : "Query failed (#20261227_210922_00074_y66sw): This connector does not support creating materialized views"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 113,
+    "duration_ms" : 164,
     "detail" : "2 row(s)"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 64,
+    "duration_ms" : 69,
     "detail" : "TableScan projected only region"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "partial",
-    "duration_ms" : 173,
+    "duration_ms" : 270,
     "detail" : "Filter absorbed into TableScan",
     "caveats" : [ "Pushes down API-supported filters such as region and resource IDs; other predicates evaluate in Trino" ]
+  }, {
+    "id" : "relational.limit_pushdown",
+    "profile" : "relational",
+    "state" : "partial",
+    "duration_ms" : 122,
+    "detail" : "Limit pushed to connector with residual Trino Limit"
+  }, {
+    "id" : "relational.topn_pushdown",
+    "profile" : "relational",
+    "state" : "unsupported",
+    "duration_ms" : 119,
+    "detail" : "TopN evaluated in Trino"
   }, {
     "id" : "types.array",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 65,
+    "duration_ms" : 87,
     "detail" : "Read array(row(device_name varchar,ebs row(attach_time timestamp(3) with time zone,delete_on_termination boolean,status varchar,volume_id varchar,associated_resource varchar,volume_owner_id varchar,operator row(managed boolean,principal varchar,hidden_by_default boolean),ebs_card_index integer))) from instances.block_device_mappings"
   }, {
     "id" : "types.map",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 55,
+    "duration_ms" : 83,
     "detail" : "Read map(varchar,varchar) from instances.tags"
   }, {
     "id" : "types.row",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 55,
+    "duration_ms" : 92,
     "detail" : "Read row(code varchar,message varchar) from instances.state_reason"
+  }, {
+    "id" : "fte.read",
+    "profile" : "fte",
+    "state" : "full",
+    "duration_ms" : 342,
+    "detail" : "Task-level FTE SELECT returned 2 row(s)"
   } ]
 }
