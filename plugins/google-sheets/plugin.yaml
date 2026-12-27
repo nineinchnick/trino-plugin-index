@@ -16,6 +16,8 @@ maintainers:
 profiles:
 - lifecycle
 - readonly
+- dml-ddl
+- functions
 artifact:
   type: builtin
   target_trino_version: "484"

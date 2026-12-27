@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:57:29.600697575Z",
+  "generated_at" : "2026-12-27T23:33:54.201387985Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -60,16 +60,18 @@
   "auth_methods" : [ "Cloud IAM" ],
   "capabilities" : {
     "aggregation_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "complex_types" : {
       "state" : "unknown",
       "profile" : "relational"
     },
     "ddl" : {
-      "state" : "na",
-      "profile" : "dml-ddl"
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
       "state" : "partial",
@@ -78,8 +80,9 @@
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "unsupported",
@@ -91,12 +94,14 @@
       "profile" : "lifecycle"
     },
     "join_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "limit_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unsupported",
+      "profile" : "relational",
+      "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
       "state" : "unsupported",
@@ -125,12 +130,13 @@
       "evidence" : "SPI bytecode introspection"
     },
     "transactions" : {
-      "state" : "na",
+      "state" : "unknown",
       "profile" : "dml-ddl"
     },
     "views_mv" : {
-      "state" : "na",
-      "profile" : "dml-ddl"
+      "state" : "unsupported",
+      "profile" : "dml-ddl",
+      "evidence" : "SPI bytecode introspection"
     }
   }
 }

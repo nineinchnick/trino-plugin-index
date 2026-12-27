@@ -15,6 +15,7 @@ maintainers:
 profiles:
   - lifecycle
   - readonly
+  - relational
   - dml-ddl
 artifact:
   type: github-release-zip

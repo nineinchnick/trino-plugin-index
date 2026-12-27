@@ -16,6 +16,7 @@ profiles:
   - readonly
   - relational
   - dml-ddl
+  - functions
 artifact:
   type: github-release-zip
   repo: wAVeckx/trino-jtopen

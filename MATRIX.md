@@ -1,6 +1,6 @@
 # Trino Plugin Compatibility Matrix
 
-Generated at `2026-12-27T22:58:25.619084506Z` for 68 plugins.
+Generated at `2026-12-27T23:35:43.139487665Z` for 68 plugins.
 For interactive filtering, Trino version lookup, and per-type caveats,
 open `docs/index.html`.
 
@@ -30,12 +30,12 @@ open `docs/index.html`.
 | Filesystem Spooling Manager      | spooling-manager              | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | Azure AD / Entra ID, OAuth2                |
 | Geospatial Functions             | functions, types              | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Google BigQuery                  | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Cloud IAM, Username / Password             |
-| Google Sheets                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | partial | n/a     | ?             | Cloud IAM                                  |
+| Google Sheets                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | partial | no      | ?             | Cloud IAM                                  |
 | Grafana Loki                     | connector                     | builtin     | 484          | 484   | container | partial | no      | n/a     | n/a     | n/a           | -                                          |
 | HDFS Exchange Manager            | exchange-manager              | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | HTTP Event Listener              | event-listener                | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | IBM i Db2 (JTOpen)               | connector                     | third-party | 483          | 483   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
-| JMX                              | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | -                                          |
+| JMX                              | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | ?             | -                                          |
 | Kafka Event Listener             | event-listener                | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Lakehouse                        | connector                     | builtin     | 484          | 484   | emulator  | full    | no      | full    | full    | full          | Azure AD / Entra ID, OAuth2                |
 | Lance                            | connector                     | third-party | v0.4.1       | 476   | container | full    | full    | full    | partial | partial       | -                                          |
@@ -56,7 +56,7 @@ open `docs/index.html`.
 | PostgreSQL                       | connector                     | builtin     | 484          | 484   | container | full    | full    | full    | full    | no            | Username / Password, mTLS                  |
 | Prometheus                       | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | partial       | Username / Password, Token / API Key       |
 | Python Functions                 | language-function-engine      | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
-| Redis                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | Username / Password, mTLS                  |
+| Redis                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | ?             | Username / Password, mTLS                  |
 | Redis SQL (RediSearch)           | connector                     | third-party | v0.4.3       | 484   | container | full    | full    | full    | partial | full          | Username / Password, TLS                   |
 | Resource Group Managers          | resource-group-manager        | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | SCIM 2.0 Group Provider          | group-provider                | third-party | v0.1.0       | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key, OAuth2                    |
@@ -66,8 +66,8 @@ open `docs/index.html`.
 | SQL Server                       | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
 | Teradata Functions               | functions                     | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Thrift                           | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | -                                          |
-| TPC-DS                           | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | -                                          |
-| TPC-H                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | -                                          |
+| TPC-DS                           | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | ?             | -                                          |
+| TPC-H                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | ?             | -                                          |
 | Trino Cloud (AWS)                | connector                     | third-party | v1.0         | 484   | emulator  | full    | partial | partial | no      | full          | AWS Credentials / IAM, Cloud IAM           |
 | Trino Git                        | connector                     | third-party | v1.1         | 484   | container | full    | partial | n/a     | n/a     | partial       | Username / Password, Token / API Key       |
 | Trino OpenAPI                    | connector                     | third-party | v2.3         | 484   | emulator  | full    | partial | partial | no      | full          | Username / Password, Bearer Token          |

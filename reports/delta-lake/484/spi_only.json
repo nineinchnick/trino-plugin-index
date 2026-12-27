@@ -8,9 +8,9 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:57:17.352961022Z",
+  "generated_at" : "2026-12-27T23:33:42.629442216Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
     "submitted_by" : "trinodb-release-artifacts"
   },
@@ -366,7 +366,7 @@
       "name" : "s3.tcp-keep-alive",
       "description" : "Enable TCP keep alive on created connections"
     } ],
-    "implemented_hooks" : [ "applyFilter", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "executeDelete", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
+    "implemented_hooks" : [ "applyFilter", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "dynamicFilter", "executeDelete", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
   },
   "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
   "capabilities" : {
@@ -392,8 +392,9 @@
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "relational",
+      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {

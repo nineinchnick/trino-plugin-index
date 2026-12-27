@@ -9,9 +9,9 @@
   "backend_version" : "docker.io/trinodb/trino:484",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:50:00.413940192Z",
+  "generated_at" : "2026-12-27T23:31:10.038329947Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli"
   },
   "spi_compatibility" : {
@@ -181,7 +181,7 @@
       "name" : "write.parallelism",
       "description" : "Maximum number of parallel write tasks"
     } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "executeDelete", "getTableStatistics" ]
+    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "dynamicFilter", "executeDelete", "getTableStatistics" ]
   },
   "auth_methods" : [ "Username / Password", "TLS", "mTLS" ],
   "capabilities" : {
@@ -204,9 +204,9 @@
       "profile" : "dml-ddl"
     },
     "dynamic_filtering" : {
-      "state" : "unsupported",
+      "state" : "full",
       "profile" : "relational",
-      "evidence" : "No dynamic filter applied to scan"
+      "evidence" : "Connector pruned scan to 0 rows via dynamic filter"
     },
     "filter_pushdown" : {
       "state" : "full",
@@ -240,8 +240,9 @@
       "evidence" : "SELECT * FROM \"trino2trino\".\"tiny\".\"nation\" LIMIT 5"
     },
     "table_functions" : {
-      "state" : "na",
-      "profile" : "functions"
+      "state" : "full",
+      "profile" : "functions",
+      "evidence" : "SELECT * FROM TABLE(trino2trino.system.query(query => 'SELECT 1 AS n'))"
     },
     "table_statistics" : {
       "state" : "full",
@@ -251,7 +252,7 @@
     "time_travel" : {
       "state" : "unsupported",
       "profile" : "readonly",
-      "evidence" : "Query failed (#20261227_224954_00047_3gspq): This connector does not support versioned tables"
+      "evidence" : "Query failed (#20261227_233101_00052_5qh78): This connector does not support versioned tables"
     },
     "transactions" : {
       "state" : "na",
@@ -266,91 +267,97 @@
     "id" : "lifecycle.show_catalogs",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 271,
+    "duration_ms" : 256,
     "detail" : "Found catalog trino2trino"
   }, {
     "id" : "lifecycle.show_schemas",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 1503,
+    "duration_ms" : 1291,
     "detail" : "9 schema(s)"
   }, {
     "id" : "lifecycle.show_tables",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 593,
+    "duration_ms" : 518,
     "detail" : "8 table(s) in tiny"
   }, {
     "id" : "lifecycle.describe_table",
     "profile" : "lifecycle",
     "state" : "full",
-    "duration_ms" : 563,
+    "duration_ms" : 519,
     "detail" : "4 column(s)"
   }, {
     "id" : "readonly.select_limit",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 1911,
+    "duration_ms" : 1692,
     "detail" : "5 row(s)"
   }, {
     "id" : "readonly.table_statistics",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 458,
+    "duration_ms" : 389,
     "detail" : "SHOW STATS returned row_count=25.0, 4 column(s) with stats"
   }, {
     "id" : "readonly.time_travel",
     "profile" : "readonly",
     "state" : "unsupported",
-    "duration_ms" : 71,
-    "detail" : "Query failed (#20261227_224954_00047_3gspq): This connector does not support versioned tables"
+    "duration_ms" : 53,
+    "detail" : "Query failed (#20261227_233101_00052_5qh78): This connector does not support versioned tables"
   }, {
     "id" : "readonly.column_pruning",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 282,
+    "duration_ms" : 243,
     "detail" : "TableScan projected only nationkey"
   }, {
     "id" : "readonly.filter_pushdown",
     "profile" : "readonly",
     "state" : "full",
-    "duration_ms" : 871,
+    "duration_ms" : 753,
     "detail" : "Filter absorbed into TableScan"
   }, {
     "id" : "relational.limit_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 343,
+    "duration_ms" : 319,
     "detail" : "LIMIT absorbed into TableScan"
   }, {
     "id" : "relational.topn_pushdown",
     "profile" : "relational",
     "state" : "partial",
-    "duration_ms" : 2286,
+    "duration_ms" : 1944,
     "detail" : "TopN partially pushed to connector with residual Trino TopN"
   }, {
     "id" : "relational.aggregation_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 201,
+    "duration_ms" : 195,
     "detail" : "Aggregation pushed down into TableScan"
   }, {
     "id" : "relational.join_pushdown",
     "profile" : "relational",
     "state" : "full",
-    "duration_ms" : 226,
+    "duration_ms" : 238,
     "detail" : "Join pushed down into connector"
   }, {
     "id" : "relational.dynamic_filtering",
     "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 205,
-    "detail" : "No dynamic filter applied to scan"
+    "state" : "full",
+    "duration_ms" : 1990,
+    "detail" : "Connector pruned scan to 0 rows via dynamic filter"
   }, {
     "id" : "fte.read",
     "profile" : "fte",
     "state" : "full",
-    "duration_ms" : 398,
+    "duration_ms" : 364,
     "detail" : "Task-level FTE SELECT returned 5 row(s)"
+  }, {
+    "id" : "functions.table_function",
+    "profile" : "functions",
+    "state" : "full",
+    "duration_ms" : 322,
+    "detail" : "1 row(s)"
   } ]
 }
