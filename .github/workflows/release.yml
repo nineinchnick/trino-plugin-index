@@ -6,15 +6,80 @@ on:
       - "v*"
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Existing release tag to build and publish (e.g. v0.1.0)"
-        required: true
+      release_version:
+        description: "Release version (optional; defaults to pom.xml without -SNAPSHOT, e.g. 0.2.0)"
+        required: false
+        default: ""
+      development_version:
+        description: "Next snapshot version (optional; defaults to next Maven increment, e.g. 0.3.0-SNAPSHOT)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      release_tag: ${{ steps.prepare-release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Prepare Maven release and bump to next SNAPSHOT
+        id: prepare-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
+          DEVELOPMENT_VERSION: ${{ inputs.development_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          ARGS=(-B release:prepare -DpushChanges=false -DpreparationGoals="verify")
+          if [ -n "$RELEASE_VERSION" ]; then
+            if ! echo "$RELEASE_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*$'; then
+              echo "Invalid release_version: $RELEASE_VERSION" >&2
+              exit 1
+            fi
+            ARGS+=("-DreleaseVersion=$RELEASE_VERSION")
+          fi
+          if [ -n "$DEVELOPMENT_VERSION" ]; then
+            if ! echo "$DEVELOPMENT_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)*-SNAPSHOT$'; then
+              echo "Invalid development_version: $DEVELOPMENT_VERSION" >&2
+              exit 1
+            fi
+            ARGS+=("-DdevelopmentVersion=$DEVELOPMENT_VERSION")
+          fi
+
+          mvn "${ARGS[@]}"
+
+          VERSION=$(grep '^project\.rel\.pl\.net\.was\\:trino-verify=' release.properties | cut -d'=' -f2)
+          if [ -z "$VERSION" ]; then
+            echo "Failed to read released version from release.properties" >&2
+            exit 1
+          fi
+          TAG="v${VERSION}"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin "HEAD:refs/heads/main" "refs/tags/${TAG}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: prepare
+    if: always() && (needs.prepare.result == 'success' || needs.prepare.result == 'skipped')
     runs-on: ubuntu-latest
     outputs:
       release_tag: ${{ steps.resolve-tag.outputs.tag }}
@@ -22,12 +87,12 @@ jobs:
       - name: Validate release tag
         id: resolve-tag
         env:
-          INPUT_TAG: ${{ inputs.tag }}
+          PREPARED_TAG: ${{ needs.prepare.outputs.release_tag }}
           REF_NAME: ${{ github.ref_name }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            TAG="$INPUT_TAG"
+            TAG="$PREPARED_TAG"
           else
             TAG="$REF_NAME"
           fi
@@ -47,14 +112,22 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Build and verify shaded executable JAR
+      - name: Verify pom.xml matches release tag and build executable JAR
+        env:
+          RELEASE_TAG: ${{ steps.resolve-tag.outputs.tag }}
         run: |
+          EXPECTED_VERSION="${RELEASE_TAG#v}"
+          POM_VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          if [ "$POM_VERSION" != "$EXPECTED_VERSION" ]; then
+            echo "pom.xml version ($POM_VERSION) does not match tag $RELEASE_TAG" >&2
+            exit 1
+          fi
           mvn -B verify
           cp target/trino-verify-*-executable.jar target/trino-verify.jar
           chmod +x target/trino-verify.jar
 
       - name: Upload executable JAR artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf39d22962f4752f3646cd9 # v7.0.2
         with:
           name: trino-verify-executable
           path: target/trino-verify.jar
