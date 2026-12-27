@@ -1,0 +1,29 @@
+id: trino-s3file
+name: Trino S3 File
+plugin_types:
+  - connector
+description: Ad-hoc exploration, validation, and lightweight inspection of S3 object files via Trino SQL.
+source_type: third-party
+category: lakehouse
+status: experimental
+repository: https://github.com/marcbp/trino-s3file
+docs_url: https://github.com/marcbp/trino-s3file#readme
+license: Apache-2.0
+maintainers:
+  - marcbp
+profiles:
+  - lifecycle
+  - readonly
+artifact:
+  type: github-release-zip
+  repo: marcbp/trino-s3file
+  tag: v0.11
+  asset: trino-s3file-0.11.zip
+  url: https://github.com/marcbp/trino-s3file/releases/download/v0.11/trino-s3file-0.11.zip
+  target_trino_version: "484"
+  released_at: "2026-12-27"
+auth_methods:
+  - AWS Credentials / IAM
+external_test_dependency:
+  kind: container
+  backend: S3-compatible object storage (MinIO / LocalStack)

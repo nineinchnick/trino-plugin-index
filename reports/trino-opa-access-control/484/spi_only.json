@@ -1,0 +1,169 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "trino-opa-access-control",
+  "plugin_types" : [ "access-control" ],
+  "plugin_version" : "v0.1.0",
+  "plugin_released_at" : "2026-09-25",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "verification_tier" : "spi_only",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T16:04:43.940826641Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "access-control" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 67,
+    "checked_versions" : [ {
+      "trino_version" : "474",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    }, {
+      "trino_version" : "476",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    }, {
+      "trino_version" : "480",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    }, {
+      "trino_version" : "482",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    }, {
+      "trino_version" : "483",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    }, {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 51
+    } ],
+    "config_properties" : [ {
+      "name" : "opa.cache.enabled"
+    }, {
+      "name" : "opa.cache.max-size"
+    }, {
+      "name" : "opa.cache.negative-ttl-seconds"
+    }, {
+      "name" : "opa.cache.ttl-seconds"
+    }, {
+      "name" : "opa.cache.volatile-fields"
+    }, {
+      "name" : "opa.circuit-breaker.enabled"
+    }, {
+      "name" : "opa.circuit-breaker.failure-threshold"
+    }, {
+      "name" : "opa.circuit-breaker.open-duration-ms"
+    }, {
+      "name" : "opa.client.auth.token"
+    }, {
+      "name" : "opa.client.max-connections"
+    }, {
+      "name" : "opa.client.max-connections-per-route"
+    }, {
+      "name" : "opa.client.retry-backoff-ms"
+    }, {
+      "name" : "opa.client.retry-max"
+    }, {
+      "name" : "opa.client.timeout-ms"
+    }, {
+      "name" : "opa.client.tls.enabled"
+    }, {
+      "name" : "opa.client.tls.truststore.password",
+      "description" : "Password for the TLS truststore; must be a file:// reference (never a literal, to keep secrets out of config files)"
+    }, {
+      "name" : "opa.client.tls.truststore.path"
+    }, {
+      "name" : "opa.endpoint.url",
+      "description" : "Base URL of the OPA server, e.g. http://127.0.0.1:8181"
+    }, {
+      "name" : "opa.policy.allow.path"
+    }, {
+      "name" : "opa.policy.column-masks.path"
+    }, {
+      "name" : "opa.policy.filter.path"
+    }, {
+      "name" : "opa.policy.row-filters.path"
+    }, {
+      "name" : "opa.sql.allowed-functions"
+    }, {
+      "name" : "opa.sql.max-in-clause-size",
+      "description" : "Safe mode: maximum number of values rendered into one IN (...) clause; larger results fail closed"
+    }, {
+      "name" : "opa.sql.mode",
+      "description" : "passthrough (OPA emits raw SQL) or safe (structured descriptors)"
+    }, {
+      "name" : "opa.sql.parser.enabled"
+    } ],
+    "implemented_hooks" : [ ]
+  },
+  "auth_methods" : [ "Username / Password", "TLS" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "complex_types" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "ddl" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "dml_write" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "filter_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "fte" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "projection_pushdown" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "read" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "table_functions" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    },
+    "views_mv" : {
+      "state" : "na",
+      "caveats" : [ "Non-connector Trino plugin" ]
+    }
+  }
+}

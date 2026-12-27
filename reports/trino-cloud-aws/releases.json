@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-cloud-aws",
-  "scanned_at" : "2026-12-27T14:42:39.838325230Z",
+  "scanned_at" : "2026-12-27T16:03:40.086374330Z",
   "releases" : [ {
     "version" : "v1.0",
     "released_at" : "2026-10-24",

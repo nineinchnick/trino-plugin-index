@@ -1,0 +1,27 @@
+id: trino-opa-access-control
+name: OPA System Access Control (Rego)
+plugin_types:
+  - access-control
+description: Fail-closed Trino SystemAccessControl plugin delegating authorization, row-level security, and column masking to Open Policy Agent (OPA) via Rego policies.
+source_type: third-party
+category: security
+status: beta
+repository: https://github.com/wpunit13/trino-opa-access-control
+docs_url: https://github.com/wpunit13/trino-opa-access-control#readme
+license: Apache-2.0
+maintainers:
+  - wpunit13
+profiles:
+  - lifecycle
+artifact:
+  type: github-release-zip
+  repo: wpunit13/trino-opa-access-control
+  tag: v0.1.0
+  asset: trino-opa-access-control-0.1.0.jar
+  url: https://github.com/wpunit13/trino-opa-access-control/releases/download/v0.1.0/trino-opa-access-control-0.1.0.jar
+  target_trino_version: "474"
+  released_at: "2026-09-25"
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: Open Policy Agent (OPA) server container

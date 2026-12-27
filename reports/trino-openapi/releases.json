@@ -1,7 +1,7 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-openapi",
-  "scanned_at" : "2026-12-27T14:42:44.466176587Z",
+  "scanned_at" : "2026-12-27T16:04:01.870540077Z",
   "releases" : [ {
     "version" : "v2.2",
     "released_at" : "2026-10-24",

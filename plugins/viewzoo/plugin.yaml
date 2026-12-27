@@ -1,0 +1,29 @@
+id: viewzoo
+name: ViewZoo
+plugin_types:
+  - connector
+connector_name: viewzoo
+description: Store and serve Trino SQL views in PostgreSQL or Git repositories without requiring a Hive metastore or object storage.
+source_type: third-party
+category: utility
+status: beta
+repository: https://github.com/robfromboulder/viewzoo
+docs_url: https://github.com/robfromboulder/viewzoo#readme
+license: Apache-2.0
+maintainers:
+  - robfromboulder
+profiles:
+  - lifecycle
+  - dml-ddl
+artifact:
+  type: github-release-zip
+  repo: robfromboulder/viewzoo
+  tag: 483a
+  asset: viewzoo-483a.zip
+  url: https://github.com/robfromboulder/viewzoo/releases/download/483a/viewzoo-483a.zip
+  target_trino_version: "483"
+  released_at: "2026-10-21"
+auth_methods: []
+external_test_dependency:
+  kind: container
+  backend: PostgreSQL or Git repository

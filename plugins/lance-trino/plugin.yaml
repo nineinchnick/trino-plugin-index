@@ -1,0 +1,31 @@
+id: lance-trino
+name: Lance
+plugin_types:
+  - connector
+connector_name: lance
+description: Query and manage Lance columnar datasets for AI, vector search, and multimodal lakehouse workloads.
+source_type: third-party
+category: lakehouse
+status: beta
+repository: https://github.com/lance-format/lance-trino
+docs_url: https://github.com/lance-format/lance-trino#readme
+license: Apache-2.0
+maintainers:
+  - lance-format
+profiles:
+  - lifecycle
+  - readonly
+  - relational
+  - dml-ddl
+artifact:
+  type: github-release-zip
+  repo: lance-format/lance-trino
+  tag: v0.4.1
+  asset: lance-trino-0.4.1-trino476.zip
+  url: https://github.com/lance-format/lance-trino/releases/download/v0.4.1/lance-trino-0.4.1-trino476.zip
+  target_trino_version: "476"
+  released_at: "2026-11-18"
+auth_methods: []
+external_test_dependency:
+  kind: embedded
+  backend: Local filesystem or object storage
