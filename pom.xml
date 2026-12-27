@@ -211,7 +211,6 @@
                 <configuration>
                     <scmCommentPrefix>[ci skip]</scmCommentPrefix>
                     <tagNameFormat>v@{project.version}</tagNameFormat>
-                    <pushChanges>true</pushChanges>
                 </configuration>
             </plugin>
 
