@@ -164,6 +164,13 @@ final class TestProbeSuites
 
         CapabilityResult fteReadOnly = ConnectorProbeSuite.aggregateFteCapability(fteReadFull, null, false, null);
         assertThat(fteReadOnly.state()).isEqualTo(SupportState.FULL);
+
+        CheckResult statsFull = new CheckResult("readonly.table_statistics", "readonly", SupportState.FULL, 10, "row_count=25", null);
+        CheckResult analyzeUnsupported = new CheckResult("dml_ddl.analyze", "dml-ddl", SupportState.UNSUPPORTED, 10, "unsupported", null);
+        CheckResult analyzeFull = new CheckResult("dml_ddl.analyze", "dml-ddl", SupportState.FULL, 10, "ok", null);
+        assertThat(ConnectorProbeSuite.aggregateTableStatisticsCapability(statsFull, null, false).state()).isEqualTo(SupportState.FULL);
+        assertThat(ConnectorProbeSuite.aggregateTableStatisticsCapability(statsFull, analyzeUnsupported, true).state()).isEqualTo(SupportState.PARTIAL);
+        assertThat(ConnectorProbeSuite.aggregateTableStatisticsCapability(statsFull, analyzeFull, true).state()).isEqualTo(SupportState.FULL);
     }
 
     @Test

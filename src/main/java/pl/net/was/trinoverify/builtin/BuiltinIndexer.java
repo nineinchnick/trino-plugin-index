@@ -86,7 +86,10 @@ public final class BuiltinIndexer
             new HookRule("dml_write", ImmutableSet.of("beginInsert", "beginMerge", "executeDelete", "beginUpdate"), "dml-ddl"),
             new HookRule("ddl", ImmutableSet.of("createTable", "beginCreateTable", "createSchema"), "dml-ddl"),
             new HookRule("views_mv", ImmutableSet.of("createView", "createMaterializedView"), "dml-ddl"),
-            new HookRule("table_functions", ImmutableSet.of("getTableFunctions", "applyTableFunction"), "functions"));
+            new HookRule("table_functions", ImmutableSet.of("getTableFunctions", "applyTableFunction"), "functions"),
+            new HookRule("table_statistics", ImmutableSet.of("getTableStatistics", "beginStatisticsCollection", "getStatisticsCollectionMetadata"), "readonly"),
+            new HookRule("dynamic_filtering", ImmutableSet.of("dynamicFilter"), "relational"),
+            new HookRule("time_travel", ImmutableSet.of("timeTravel"), "readonly"));
 
     private final ArtifactClient artifactClient;
     private final SpiAnalyzer spiAnalyzer;
@@ -282,6 +285,11 @@ public final class BuiltinIndexer
             }
         }
         capabilities.putIfAbsent("complex_types", CapabilityResult.of(SupportState.UNKNOWN, "relational", null, null));
+        capabilities.putIfAbsent("transactions", CapabilityResult.of(
+                profileSet.contains("dml-ddl") ? SupportState.UNKNOWN : SupportState.NA,
+                "dml-ddl",
+                null,
+                null));
         capabilities.putIfAbsent("fte", CapabilityResult.of(SupportState.UNKNOWN, "lifecycle", null, null));
         return ImmutableMap.copyOf(capabilities);
     }

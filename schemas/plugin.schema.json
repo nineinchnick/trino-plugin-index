@@ -109,7 +109,7 @@
       "type": "object",
       "additionalProperties": false,
       "patternProperties": {
-        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|fte)$": {
+        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|table_statistics|dynamic_filtering|transactions|time_travel|fte)$": {
           "type": "object",
           "required": ["state"],
           "additionalProperties": false,
@@ -195,6 +195,11 @@
           "items": { "type": "string" }
         },
         "event_listener_expected_output": { "type": "string" },
+        "blob_cache_setup_sql": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
         "blob_cache_warmup_query": { "type": "string" },
         "blob_cache_verify_query": { "type": "string" },
         "expected_resource_group": { "type": "string" },
@@ -204,11 +209,13 @@
         },
         "authenticator_probe": {
           "type": "object",
-          "required": ["username", "password"],
+          "required": ["username"],
           "additionalProperties": false,
           "properties": {
             "username": { "type": "string", "minLength": 1 },
             "password": { "type": "string" },
+            "header_name": { "type": "string", "minLength": 1 },
+            "header_value": { "type": "string", "minLength": 1 },
             "expected_unauthenticated_status": { "type": "integer", "minimum": 100, "maximum": 599 }
           }
         },

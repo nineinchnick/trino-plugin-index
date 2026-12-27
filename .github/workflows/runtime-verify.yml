@@ -124,3 +124,54 @@ jobs:
           name: report-${{ matrix.id }}-${{ matrix.trino_version }}
           path: reports/${{ matrix.id }}/${{ matrix.trino_version }}/${{ matrix.tier }}.json
           if-no-files-found: warn
+
+  create-pr:
+    needs: [discover, build, verify]
+    if: always() && needs.discover.outputs.has_plugins == 'true' && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Download pre-built trino-verify executable JAR
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trino-verify-cli
+          path: target
+
+      - name: Download verification report artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          path: .downloaded-reports
+
+      - name: Merge reports, validate, and rebuild matrix
+        run: |
+          python3 .github/scripts/merge-runtime-reports.py .downloaded-reports reports
+          rm -rf .downloaded-reports
+          java -jar target/trino-verify.jar validate --registry-dir .
+          java -jar target/trino-verify.jar build-matrix --registry-dir . --deterministic
+
+      - name: Open or update pull request with refreshed reports
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/weekly-runtime-verify
+          delete-branch: true
+          commit-message: "Refresh weekly runtime verification reports and matrix"
+          title: "Refresh weekly runtime verification reports"
+          body: "Automated refresh of container/emulator verification reports and generated matrix outputs."
+          add-paths: |
+            reports/
+            docs/
+            MATRIX.md

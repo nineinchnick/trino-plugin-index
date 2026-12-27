@@ -152,7 +152,7 @@
       "type": "object",
       "additionalProperties": false,
       "patternProperties": {
-        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|fte)$": {
+        "^(read|filter_pushdown|projection_pushdown|limit_pushdown|aggregation_pushdown|join_pushdown|dml_write|ddl|views_mv|complex_types|table_functions|table_statistics|dynamic_filtering|transactions|time_travel|fte)$": {
           "type": "object",
           "required": ["state"],
           "additionalProperties": false,

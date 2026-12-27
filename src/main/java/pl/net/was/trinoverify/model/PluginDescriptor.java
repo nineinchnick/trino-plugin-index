@@ -143,6 +143,7 @@ public record PluginDescriptor(
             @JsonProperty("access_control_denied_query") String accessControlDeniedQuery,
             @JsonProperty("event_listener_verify_command") List<String> eventListenerVerifyCommand,
             @JsonProperty("event_listener_expected_output") String eventListenerExpectedOutput,
+            @JsonProperty("blob_cache_setup_sql") List<String> blobCacheSetupSql,
             @JsonProperty("blob_cache_warmup_query") String blobCacheWarmupQuery,
             @JsonProperty("blob_cache_verify_query") String blobCacheVerifyQuery,
             @JsonProperty("expected_resource_group") String expectedResourceGroup,
@@ -164,6 +165,7 @@ public record PluginDescriptor(
             typeProbeQueries = copyMapOrNull(typeProbeQueries);
             expectedGroups = copyListOrNull(expectedGroups);
             eventListenerVerifyCommand = copyListOrNull(eventListenerVerifyCommand);
+            blobCacheSetupSql = copyListOrNull(blobCacheSetupSql);
             expectedSessionProperties = copyMapOrNull(expectedSessionProperties);
             spoolingVerifyCommand = copyListOrNull(spoolingVerifyCommand);
             trinoConfigFiles = copyMapOrNull(trinoConfigFiles);
@@ -196,6 +198,7 @@ public record PluginDescriptor(
                     .accessControlDeniedQuery(existing.accessControlDeniedQuery)
                     .eventListenerVerifyCommand(existing.eventListenerVerifyCommand)
                     .eventListenerExpectedOutput(existing.eventListenerExpectedOutput)
+                    .blobCacheSetupSql(existing.blobCacheSetupSql)
                     .blobCacheWarmupQuery(existing.blobCacheWarmupQuery)
                     .blobCacheVerifyQuery(existing.blobCacheVerifyQuery)
                     .expectedResourceGroup(existing.expectedResourceGroup)
@@ -231,6 +234,7 @@ public record PluginDescriptor(
                     && accessControlDeniedQuery == null
                     && eventListenerVerifyCommand == null
                     && eventListenerExpectedOutput == null
+                    && blobCacheSetupSql == null
                     && blobCacheWarmupQuery == null
                     && blobCacheVerifyQuery == null
                     && expectedResourceGroup == null
@@ -276,6 +280,7 @@ public record PluginDescriptor(
             private String accessControlDeniedQuery;
             private List<String> eventListenerVerifyCommand;
             private String eventListenerExpectedOutput;
+            private List<String> blobCacheSetupSql;
             private String blobCacheWarmupQuery;
             private String blobCacheVerifyQuery;
             private String expectedResourceGroup;
@@ -409,6 +414,13 @@ public record PluginDescriptor(
                 return this;
             }
 
+            @JsonProperty("blob_cache_setup_sql")
+            public Builder blobCacheSetupSql(List<String> blobCacheSetupSql)
+            {
+                this.blobCacheSetupSql = blobCacheSetupSql;
+                return this;
+            }
+
             @JsonProperty("blob_cache_warmup_query")
             public Builder blobCacheWarmupQuery(String blobCacheWarmupQuery)
             {
@@ -520,6 +532,7 @@ public record PluginDescriptor(
                         accessControlDeniedQuery,
                         eventListenerVerifyCommand,
                         eventListenerExpectedOutput,
+                        blobCacheSetupSql,
                         blobCacheWarmupQuery,
                         blobCacheVerifyQuery,
                         expectedResourceGroup,
@@ -560,6 +573,8 @@ public record PluginDescriptor(
     public record AuthenticatorProbeConfig(
             @JsonProperty("username") String username,
             @JsonProperty("password") String password,
+            @JsonProperty("header_name") String headerName,
+            @JsonProperty("header_value") String headerValue,
             @JsonProperty("expected_unauthenticated_status") Integer expectedUnauthenticatedStatus) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)

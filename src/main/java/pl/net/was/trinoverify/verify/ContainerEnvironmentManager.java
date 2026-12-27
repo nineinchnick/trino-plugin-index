@@ -143,6 +143,19 @@ final class ContainerEnvironmentManager
                     .withNetwork(network)
                     .withNetworkAliases(alias);
             postgres.start();
+            if (backendConfig.initCommands() != null) {
+                for (List<String> initCommand : backendConfig.initCommands()) {
+                    ExecResult execResult = postgres.execInContainer(initCommand.toArray(String[]::new));
+                    if (execResult.getExitCode() != 0) {
+                        postgres.stop();
+                        throw new IOException("Backend init command %s failed (exit %d): stdout=%s stderr=%s".formatted(
+                                initCommand,
+                                execResult.getExitCode(),
+                                execResult.getStdout(),
+                                execResult.getStderr()));
+                    }
+                }
+            }
             if (resolvedProperties.isEmpty() || "postgresql".equals(resolvedProperties.get("connector.name"))) {
                 resolvedProperties.putIfAbsent("connector.name", "postgresql");
                 resolvedProperties.putIfAbsent("connection-url", "jdbc:postgresql://%s:5432/%s".formatted(alias, postgres.getDatabaseName()));

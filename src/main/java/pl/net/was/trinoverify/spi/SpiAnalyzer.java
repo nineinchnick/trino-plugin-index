@@ -125,6 +125,10 @@ public final class SpiAnalyzer
             "createMaterializedView",
             "getTableFunctions",
             "applyTableFunction",
+            "getTableStatistics",
+            "beginStatisticsCollection",
+            "finishStatisticsCollection",
+            "getStatisticsCollectionMetadata",
             "getSystemTables");
 
     private static final Set<String> FUNCTION_ANNOTATIONS = ImmutableSet.of(
@@ -1113,6 +1117,11 @@ public final class SpiAnalyzer
                 if (!methodModel.flags().has(AccessFlag.ABSTRACT) && TRACKED_METADATA_HOOKS.contains(methodName)) {
                     metadataHooks.add(methodName);
                 }
+                if (!methodModel.flags().has(AccessFlag.ABSTRACT)
+                        && methodName.equals("getTableHandle")
+                        && methodModel.methodType().stringValue().contains("Lio/trino/spi/connector/ConnectorTableVersion;")) {
+                    metadataHooks.add("timeTravel");
+                }
 
                 Optional<RuntimeVisibleAnnotationsAttribute> annotations = methodModel.findAttribute(Attributes.runtimeVisibleAnnotations());
                 extractAnnotatedFunctionNames(annotations, jarFunctions);
@@ -1120,7 +1129,7 @@ public final class SpiAnalyzer
                     extractConfigProperty(sourceJar, annotations.orElseThrow());
                 }
 
-                methodModel.code().ifPresent(this::scanBytecodeInstructions);
+                methodModel.code().ifPresent(codeModel -> scanBytecodeInstructions(codeModel, metadataHooks));
             }
 
             String connectorNameCandidate = null;
@@ -1203,7 +1212,7 @@ public final class SpiAnalyzer
             }
         }
 
-        private void scanBytecodeInstructions(CodeModel codeModel)
+        private void scanBytecodeInstructions(CodeModel codeModel, ImmutableSet.Builder<String> metadataHooks)
         {
             for (CodeElement element : codeModel) {
                 if (element instanceof InvokeInstruction invoke) {
@@ -1215,6 +1224,10 @@ public final class SpiAnalyzer
                     String descriptor = invoke.type().stringValue();
                     boolean isStatic = invoke.opcode() == Opcode.INVOKESTATIC;
                     referencedClasses.add(owner);
+                    if (owner.equals("io/trino/spi/connector/DynamicFilter")
+                            && (name.equals("getCurrentPredicate") || name.equals("isBlocked") || name.equals("isAwaitable"))) {
+                        metadataHooks.add("dynamicFilter");
+                    }
                     if (invoke.isInterface()) {
                         referencedInterfaceMethods.add(new MemberReference(owner, name, descriptor, isStatic));
                     }

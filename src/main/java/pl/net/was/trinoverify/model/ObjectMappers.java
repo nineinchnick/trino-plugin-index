@@ -56,6 +56,10 @@ public final class ObjectMappers
             "views_mv",
             "complex_types",
             "table_functions",
+            "table_statistics",
+            "dynamic_filtering",
+            "transactions",
+            "time_travel",
             "fte");
 
     private static final Pattern VERSION_TOKEN = Pattern.compile("(\\d+)|([^\\d.-]+)");
