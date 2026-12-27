@@ -133,6 +133,23 @@ Then run any subcommand directly:
 3. Run `validate` and `build-matrix --deterministic`, then open a Pull
    Request.
 
+Alternatively, third-party plugin repositories can call the reusable GitHub
+Actions workflow on every release:
+
+```yaml
+jobs:
+  trino-verify:
+    uses: nineinchnick/trino-plugin-index/.github/workflows/verify-plugin-reusable.yml@main
+    with:
+      plugin_yaml: .github/trino-plugin.yaml
+      trino_version: "484"
+      tier: emulator
+```
+
+This repository also ships `.github/workflows/runtime-verify.yml` (scheduled
+weekly and manually dispatchable) to re-verify plugins with `verify_config`
+against new Trino container releases.
+
 ## Outputs
 
 - **Interactive HTML matrix (GitHub Pages)**:
