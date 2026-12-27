@@ -14,6 +14,7 @@ maintainers:
 profiles:
   - lifecycle
   - readonly
+  - functions
 artifact:
   type: github-release-zip
   repo: marcbp/trino-s3file
@@ -26,4 +27,39 @@ auth_methods:
   - AWS Credentials / IAM
 external_test_dependency:
   kind: container
-  backend: S3-compatible object storage (MinIO / LocalStack)
+  backend: S3-compatible object storage (MinIO / LocalStack / Moto)
+verify_config:
+  catalog_properties:
+    connector.name: s3file
+    s3.region: us-east-1
+    s3.endpoint: http://s3mock:5000
+    s3.access-key: test
+    s3.secret-key: test
+    s3.auth-mode: static
+    s3.path-style-access: "true"
+  sample_ptf_query: "SELECT * FROM TABLE(trino_s3file.json.load(path => 's3://testbucket/data.jsonl'))"
+  backend_container:
+    type: generic
+    image: docker.io/motoserver/moto:latest
+    network_alias: s3mock
+    wait_port: 5000
+    files:
+      /tmp/seed.py: |
+        import json
+        import urllib.request
+
+        urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:5000/testbucket", method="PUT")).read()
+        rows = [
+            {"id": 1, "name": "alpha", "active": True},
+            {"id": 2, "name": "beta", "active": False},
+        ]
+        payload = ("\n".join(json.dumps(r) for r in rows) + "\n").encode("utf-8")
+        req = urllib.request.Request(
+            "http://127.0.0.1:5000/testbucket/data.jsonl",
+            data=payload,
+            method="PUT",
+            headers={"Content-Type": "application/x-ndjson"},
+        )
+        urllib.request.urlopen(req).read()
+    init_commands:
+      - ["python3", "/tmp/seed.py"]

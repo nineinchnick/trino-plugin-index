@@ -29,3 +29,21 @@ auth_methods:
 external_test_dependency:
   kind: container
   backend: Redis Stack / RediSearch container
+verify_config:
+  catalog_properties:
+    connector.name: redisearch
+    redisearch.uri: redis://redis:6379
+  scratch_schema: default
+  sample_schema: default
+  sample_table: items
+  sample_filter_column: id
+  sample_filter_literal: "1"
+  backend_container:
+    type: generic
+    image: docker.io/library/redis:8.10.3
+    network_alias: redis
+    wait_port: 6379
+    init_commands:
+      - ["redis-cli", "FT.CREATE", "items", "ON", "HASH", "PREFIX", "1", "item:", "SCHEMA", "id", "NUMERIC", "SORTABLE", "name", "TAG", "SORTABLE"]
+      - ["redis-cli", "HSET", "item:1", "id", "1", "name", "alpha"]
+      - ["redis-cli", "HSET", "item:2", "id", "2", "name", "beta"]

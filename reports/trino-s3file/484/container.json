@@ -1,0 +1,137 @@
+{
+  "schema_version" : "1.0",
+  "plugin_id" : "trino-s3file",
+  "plugin_types" : [ "connector" ],
+  "plugin_version" : "v0.11",
+  "plugin_released_at" : "2026-12-27",
+  "trino_version" : "484",
+  "trino_released_at" : "2026-10-16",
+  "backend_version" : "docker.io/motoserver/moto:latest",
+  "verification_tier" : "container",
+  "run_outcome" : "passed",
+  "generated_at" : "2026-12-27T19:57:13.084775873Z",
+  "provenance" : {
+    "tool" : "trino-verify/0.2.0-SNAPSHOT",
+    "runner" : "cli",
+    "submitted_by" : "nineinchnick"
+  },
+  "spi_compatibility" : {
+    "compatible" : true,
+    "detected_plugin_types" : [ "connector" ],
+    "strict_spi_version_match" : false,
+    "max_classfile_major" : 69,
+    "checked_versions" : [ {
+      "trino_version" : "474",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    }, {
+      "trino_version" : "476",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    }, {
+      "trino_version" : "480",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    }, {
+      "trino_version" : "482",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    }, {
+      "trino_version" : "483",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    }, {
+      "trino_version" : "484",
+      "compatible" : true,
+      "status" : "compatible",
+      "missing_symbols" : [ ],
+      "checked_references" : 149
+    } ],
+    "config_properties" : [ ],
+    "implemented_hooks" : [ "applyTableFunction" ]
+  },
+  "auth_methods" : [ "AWS Credentials / IAM" ],
+  "capabilities" : {
+    "aggregation_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "complex_types" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "ddl" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "dml_write" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    },
+    "filter_pushdown" : {
+      "state" : "unknown",
+      "profile" : "readonly",
+      "caveats" : [ "No sample table available" ]
+    },
+    "fte" : {
+      "state" : "unknown",
+      "profile" : "lifecycle"
+    },
+    "join_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "limit_pushdown" : {
+      "state" : "na",
+      "profile" : "relational"
+    },
+    "projection_pushdown" : {
+      "state" : "unknown",
+      "profile" : "readonly",
+      "caveats" : [ "No sample table available" ]
+    },
+    "read" : {
+      "state" : "unknown",
+      "profile" : "readonly",
+      "caveats" : [ "No sample table available" ]
+    },
+    "table_functions" : {
+      "state" : "full",
+      "profile" : "functions",
+      "evidence" : "SELECT * FROM TABLE(trino_s3file.json.load(path => 's3://testbucket/data.jsonl'))"
+    },
+    "views_mv" : {
+      "state" : "na",
+      "profile" : "dml-ddl"
+    }
+  },
+  "checks" : [ {
+    "id" : "lifecycle.show_catalogs",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 276,
+    "detail" : "Found catalog trino_s3file"
+  }, {
+    "id" : "lifecycle.show_schemas",
+    "profile" : "lifecycle",
+    "state" : "full",
+    "duration_ms" : 101,
+    "detail" : "0 schema(s)"
+  }, {
+    "id" : "functions.table_function",
+    "profile" : "functions",
+    "state" : "full",
+    "duration_ms" : 466,
+    "detail" : "2 row(s)"
+  } ]
+}

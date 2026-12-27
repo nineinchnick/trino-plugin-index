@@ -1,6 +1,6 @@
 # Trino Plugin Compatibility Matrix
 
-Generated at `2026-12-27T16:04:46.881371393Z` for 68 plugins.
+Generated at `2026-12-27T20:06:44.050797677Z` for 68 plugins.
 For interactive filtering, Trino version lookup, and per-type caveats,
 open `docs/index.html`.
 
@@ -38,7 +38,7 @@ open `docs/index.html`.
 | JMX                              | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | -                                          |
 | Kafka Event Listener             | event-listener                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Lakehouse                        | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Azure AD / Entra ID, OAuth2                |
-| Lance                            | connector                     | third-party | v0.4.1       | 476   | spi_only  | partial | partial | partial | partial | ?             | -                                          |
+| Lance                            | connector                     | third-party | v0.4.1       | 476   | container | full    | full    | partial | partial | partial       | -                                          |
 | LDAP Group Provider              | group-provider                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | LDAP                                       |
 | MariaDB                          | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
 | Memory                           | connector                     | builtin     | 484          | 484   | container | full    | no      | partial | partial | partial       | -                                          |
@@ -57,9 +57,9 @@ open `docs/index.html`.
 | Prometheus                       | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Username / Password, Token / API Key       |
 | Python Functions                 | language-function-engine      | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Redis                            | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Username / Password, mTLS                  |
-| Redis SQL (RediSearch)           | connector                     | third-party | v0.4.3       | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, TLS                   |
+| Redis SQL (RediSearch)           | connector                     | third-party | v0.4.3       | 484   | container | full    | full    | n/a     | n/a     | ?             | Username / Password, TLS                   |
 | Resource Group Managers          | resource-group-manager        | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
-| SCIM 2.0 Group Provider          | group-provider                | third-party | v0.1.0       | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key, OAuth2                    |
+| SCIM 2.0 Group Provider          | group-provider                | third-party | v0.1.0       | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | Token / API Key, OAuth2                    |
 | Session Property Managers        | session-property-manager      | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | Username / Password                        |
 | SingleStore                      | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
 | Snowflake                        | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
@@ -68,9 +68,9 @@ open `docs/index.html`.
 | Thrift                           | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | -                                          |
 | TPC-DS                           | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | n/a     | n/a     | ?             | -                                          |
 | TPC-H                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | n/a           | -                                          |
-| Trino Cloud (AWS)                | connector                     | third-party | v1.0         | 484   | spi_only  | partial | partial | partial | n/a     | ?             | AWS Credentials / IAM, Cloud IAM           |
+| Trino Cloud (AWS)                | connector                     | third-party | v1.0         | 484   | emulator  | full    | no      | no      | no      | n/a           | AWS Credentials / IAM, Cloud IAM           |
 | Trino Git                        | connector                     | third-party | v1.1         | 484   | container | full    | no      | n/a     | n/a     | n/a           | Username / Password, Token / API Key       |
-| Trino OpenAPI                    | connector                     | third-party | v2.2         | 484   | spi_only  | partial | partial | partial | n/a     | ?             | Username / Password, Bearer Token          |
-| Trino S3 File                    | connector                     | third-party | v0.11        | 484   | spi_only  | partial | no      | n/a     | n/a     | ?             | AWS Credentials / IAM                      |
-| Trino-to-Trino                   | connector                     | third-party | trino-484-r2 | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, TLS                   |
-| ViewZoo                          | connector                     | third-party | 483a         | 484   | spi_only  | n/a     | n/a     | no      | no      | ?             | -                                          |
+| Trino OpenAPI                    | connector                     | third-party | v2.2         | 484   | emulator  | full    | partial | no      | no      | n/a           | Username / Password, Bearer Token          |
+| Trino S3 File                    | connector                     | third-party | v0.11        | 484   | container | partial | no      | n/a     | n/a     | n/a           | AWS Credentials / IAM                      |
+| Trino-to-Trino                   | connector                     | third-party | trino-484-r2 | 484   | container | full    | full    | n/a     | n/a     | ?             | Username / Password, TLS                   |
+| ViewZoo                          | connector                     | third-party | 483a         | 484   | container | n/a     | n/a     | no      | no      | n/a           | -                                          |
