@@ -14,6 +14,7 @@
 package pl.net.was.trinoverify.builtin;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -556,13 +557,13 @@ public final class BuiltinIndexer
 
     private static String humanizeId(String id)
     {
-        String[] parts = id.split("-");
+        List<String> parts = Splitter.on('-').splitToList(id);
         StringBuilder builder = new StringBuilder();
-        for (int index = 0; index < parts.length; index++) {
+        for (int index = 0; index < parts.size(); index++) {
             if (index > 0) {
                 builder.append(' ');
             }
-            String part = parts[index];
+            String part = parts.get(index);
             if (!part.isEmpty()) {
                 builder.append(Character.toUpperCase(part.charAt(0)))
                         .append(part.substring(1).toLowerCase(Locale.ROOT));

@@ -552,7 +552,7 @@ public final class SpiAnalyzer
                 }
                 if (entryName.equals("META-INF/services/io.trino.spi.Plugin")) {
                     String content = new String(readBoundedBytes(zipStream, MAX_CLASS_BYTES, entryName), UTF_8);
-                    for (String line : content.split("\\R")) {
+                    for (String line : content.lines().toList()) {
                         String cleaned = line.split("#", 2)[0].trim();
                         if (!cleaned.isBlank()) {
                             accumulator.addServicePlugin(jarName, cleaned.replace('.', '/'));
@@ -1041,12 +1041,12 @@ public final class SpiAnalyzer
         private boolean strictSpiVersionMatch;
         private String compiledSpiVersion;
 
-        public BundleAccumulator(String bundleName)
+        BundleAccumulator(String bundleName)
         {
             this.bundleName = bundleName;
         }
 
-        public void recordJarName(String jarFileName)
+        void recordJarName(String jarFileName)
         {
             if (compiledSpiVersion != null) {
                 return;
@@ -1057,13 +1057,13 @@ public final class SpiAnalyzer
             }
         }
 
-        public void addServicePlugin(String jarName, String internalName)
+        void addServicePlugin(String jarName, String internalName)
         {
             servicePlugins.add(internalName);
             servicePluginsByJar.computeIfAbsent(jarName, _ -> new LinkedHashSet<>()).add(internalName);
         }
 
-        public void ingestClassBytes(byte[] bytes, String sourceName, String sourceJar)
+        void ingestClassBytes(byte[] bytes, String sourceName, String sourceJar)
         {
             ClassModel classModel;
             try {
@@ -1147,7 +1147,7 @@ public final class SpiAnalyzer
                     connectorNameCandidate));
         }
 
-        public LoadedBundle build()
+        LoadedBundle build()
         {
             ImmutableMap.Builder<String, Set<String>> immutableServicesByJar = ImmutableMap.builder();
             servicePluginsByJar.forEach((jar, providers) -> immutableServicesByJar.put(jar, ImmutableSet.copyOf(providers)));

@@ -32,6 +32,7 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Time;
 import java.time.OffsetDateTime;
 import java.time.OffsetTime;
 import java.time.ZoneOffset;
@@ -69,10 +70,10 @@ final class TestProbeSuites
     {
         QueryResult falseResult = new QueryResult(
                 ImmutableList.of(new ColumnDefinition("ok", "boolean")),
-                ImmutableList.of(ImmutableList.of(Boolean.FALSE)));
+                ImmutableList.of(ImmutableList.of(false)));
         QueryResult trueResult = new QueryResult(
                 ImmutableList.of(new ColumnDefinition("ok", "boolean")),
-                ImmutableList.of(ImmutableList.of(Boolean.TRUE)));
+                ImmutableList.of(ImmutableList.of(true)));
         QueryResult zeroResult = new QueryResult(
                 ImmutableList.of(new ColumnDefinition("c", "bigint")),
                 ImmutableList.of(ImmutableList.of(0L)));
@@ -87,8 +88,8 @@ final class TestProbeSuites
     {
         assertThat(ConnectorProbeSuite.matchesTimeWithMillis("12:34:56.789")).isTrue();
         assertThat(ConnectorProbeSuite.matchesTimeWithMillis("12:34:56")).isFalse();
-        assertThat(ConnectorProbeSuite.matchesTimeWithMillis(new java.sql.Time(java.sql.Time.valueOf("12:34:56").getTime() + 789L))).isTrue();
-        assertThat(ConnectorProbeSuite.matchesTimeWithMillis(java.sql.Time.valueOf("12:34:56"))).isFalse();
+        assertThat(ConnectorProbeSuite.matchesTimeWithMillis(new Time(Time.valueOf("12:34:56").getTime() + 789L))).isTrue();
+        assertThat(ConnectorProbeSuite.matchesTimeWithMillis(Time.valueOf("12:34:56"))).isFalse();
 
         assertThat(ConnectorProbeSuite.matchesTimeTz("12:34:56.789+00:00")).isTrue();
         assertThat(ConnectorProbeSuite.matchesTimeTz("13:34:56.789+01:00")).isTrue();

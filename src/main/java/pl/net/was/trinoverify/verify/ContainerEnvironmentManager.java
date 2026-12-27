@@ -53,7 +53,7 @@ final class ContainerEnvironmentManager
     private static final int FILE_MODE_READABLE = 0644;
     private static final int DIR_MODE_EXECUTABLE = 0755;
     private static final int MAX_STAGED_ENTRIES = 10_000;
-    private static final Duration BACKEND_STARTUP_TIMEOUT = Duration.ofSeconds(120);
+    private static final Duration BACKEND_STARTUP_TIMEOUT = Duration.ofMinutes(2);
 
     ManagedEnvironment startContainers(
             String trinoImage,
