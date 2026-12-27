@@ -155,19 +155,19 @@ public final class VerificationRunner
             new TypeProbe("nested_complex", "ARRAY(ROW(id INTEGER, name VARCHAR))", "ARRAY[CAST(ROW(1, 'x') AS ROW(id INTEGER, name VARCHAR))]", true, VerificationRunner::matchesExpectedNestedComplex),
             new TypeProbe("uuid", "UUID", "UUID '12151fd2-7586-11e9-8f9e-2a86e4085a59'", false, value -> value != null && "12151fd2-7586-11e9-8f9e-2a86e4085a59".equalsIgnoreCase(value.toString())));
 
-    private final Map<String, NonConnectorProbe> nonConnectorProbes = ImmutableMap.<String, NonConnectorProbe>builder()
-            .put("functions", this::probeFunctions)
-            .put("types", this::probeTypes)
-            .put("group-provider", this::probeGroupProvider)
-            .put("access-control", this::probeAccessControl)
-            .put("event-listener", this::probeEventListener)
-            .put("blob-cache", this::probeBlobCache)
-            .put("exchange-manager", this::probeExchangeManager)
-            .put("authenticator", this::probeAuthenticator)
-            .put("resource-group-manager", this::probeResourceGroupManager)
-            .put("session-property-manager", this::probeSessionPropertyManager)
-            .put("spooling-manager", this::probeSpoolingManager)
-            .put("language-function-engine", this::probeLanguageFunctionEngine)
+    private final Map<String, NonConnectorProbeSpec> nonConnectorProbes = ImmutableMap.<String, NonConnectorProbeSpec>builder()
+            .put("functions", new NonConnectorProbeSpec("lifecycle.show_functions", this::probeFunctions))
+            .put("types", new NonConnectorProbeSpec("lifecycle.types", this::probeTypes))
+            .put("group-provider", new NonConnectorProbeSpec("lifecycle.current_groups", this::probeGroupProvider))
+            .put("access-control", new NonConnectorProbeSpec("lifecycle.access_control_enforcement", this::probeAccessControl))
+            .put("event-listener", new NonConnectorProbeSpec("lifecycle.event_listener", this::probeEventListener))
+            .put("blob-cache", new NonConnectorProbeSpec("lifecycle.blob_cache", this::probeBlobCache))
+            .put("exchange-manager", new NonConnectorProbeSpec("lifecycle.exchange_manager", this::probeExchangeManager))
+            .put("authenticator", new NonConnectorProbeSpec("lifecycle.authenticator", this::probeAuthenticator))
+            .put("resource-group-manager", new NonConnectorProbeSpec("lifecycle.resource_group_manager", this::probeResourceGroupManager))
+            .put("session-property-manager", new NonConnectorProbeSpec("lifecycle.session_property_manager", this::probeSessionPropertyManager))
+            .put("spooling-manager", new NonConnectorProbeSpec("lifecycle.spooling_manager", this::probeSpoolingManager))
+            .put("language-function-engine", new NonConnectorProbeSpec("lifecycle.language_function_engine", this::probeLanguageFunctionEngine))
             .buildOrThrow();
 
     private static final Set<String> SUBSTANTIVE_LIFECYCLE_CHECKS = ImmutableSet.of(
@@ -748,23 +748,10 @@ public final class VerificationRunner
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks)
     {
-        boolean[] catalogFound = {false};
-        checks.add(runObservedCheck("lifecycle.show_catalogs", "lifecycle", quirks, () -> {
-            List<List<Object>> rows = executeQuery(connection, "SHOW CATALOGS", DEFAULT_MAX_ROWS).rows();
-            Set<String> catalogs = new LinkedHashSet<>();
-            for (List<Object> row : rows) {
-                if (!row.isEmpty() && row.getFirst() != null) {
-                    catalogs.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
-                }
-            }
-            if (catalogs.contains(catalog.toLowerCase(Locale.ROOT))) {
-                catalogFound[0] = true;
-                return new Observed(SupportState.FULL, "Found catalog %s".formatted(catalog));
-            }
-            return new Observed(SupportState.FAILED, "Catalog '%s' not found; available: %s".formatted(catalog, String.join(", ", catalogs)));
-        }));
+        LifecycleState state = new LifecycleState(sampleTable);
+        checks.add(runObservedCheck("lifecycle.show_catalogs", "lifecycle", quirks, () -> probeShowCatalogs(connection, catalog, state)));
 
-        if (!catalogFound[0]) {
+        if (!state.catalogFound) {
             return new LifecycleInfo(false, "", "", ImmutableList.of());
         }
 
@@ -777,49 +764,74 @@ public final class VerificationRunner
             }
         }
 
-        List<String> schemas = new ArrayList<>();
-        checks.add(runObservedCheck("lifecycle.show_schemas", "lifecycle", quirks, () -> {
-            List<List<Object>> rows = executeQuery(connection, "SHOW SCHEMAS FROM %s".formatted(quoteIdentifier(catalog)), DEFAULT_MAX_ROWS).rows();
-            for (List<Object> row : rows) {
-                if (!row.isEmpty() && row.getFirst() != null) {
-                    String schemaName = row.getFirst().toString();
-                    if (!schemaName.equalsIgnoreCase("information_schema")) {
-                        schemas.add(schemaName);
-                    }
-                }
-            }
-            return new Observed(SupportState.FULL, "%d schema(s)".formatted(schemas.size()));
-        }));
+        checks.add(runObservedCheck("lifecycle.show_schemas", "lifecycle", quirks, () -> probeShowSchemas(connection, catalog, state)));
 
-        String chosenSchema = !sampleSchema.isBlank() ? sampleSchema : (schemas.isEmpty() ? "" : schemas.getFirst());
-        String[] chosenTable = {sampleTable};
+        String chosenSchema = !sampleSchema.isBlank() ? sampleSchema : (state.schemas.isEmpty() ? "" : state.schemas.getFirst());
 
         if (!chosenSchema.isBlank()) {
-            checks.add(runObservedCheck("lifecycle.show_tables", "lifecycle", quirks, () -> {
-                String sql = "SHOW TABLES FROM %s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier(chosenSchema));
-                List<List<Object>> rows = executeQuery(connection, sql, DEFAULT_MAX_ROWS).rows();
-                if (chosenTable[0].isBlank() && !rows.isEmpty() && !rows.getFirst().isEmpty()) {
-                    chosenTable[0] = String.valueOf(rows.getFirst().getFirst());
-                }
-                return new Observed(SupportState.FULL, "%d table(s) in %s".formatted(rows.size(), chosenSchema));
-            }));
+            checks.add(runObservedCheck("lifecycle.show_tables", "lifecycle", quirks, () -> probeShowTables(connection, catalog, chosenSchema, state)));
         }
 
-        List<ColumnDefinition> columns = new ArrayList<>();
-        if (!chosenSchema.isBlank() && !chosenTable[0].isBlank()) {
-            String targetTable = chosenTable[0];
-            checks.add(runObservedCheck("lifecycle.describe_table", "lifecycle", quirks, () -> {
-                String sql = "DESCRIBE %s".formatted(qualifiedTableName(catalog, chosenSchema, targetTable));
-                List<List<Object>> rows = executeQuery(connection, sql, DEFAULT_MAX_ROWS).rows();
-                for (List<Object> row : rows) {
-                    if (row.size() >= 2 && row.get(0) != null && row.get(1) != null) {
-                        columns.add(new ColumnDefinition(row.get(0).toString(), row.get(1).toString()));
-                    }
-                }
-                return new Observed(SupportState.FULL, "%d column(s)".formatted(columns.size()));
-            }));
+        if (!chosenSchema.isBlank() && !state.chosenTable.isBlank()) {
+            checks.add(runObservedCheck("lifecycle.describe_table", "lifecycle", quirks, () -> probeDescribeTable(connection, catalog, chosenSchema, state)));
         }
-        return new LifecycleInfo(true, chosenSchema, chosenTable[0], ImmutableList.copyOf(columns));
+        return new LifecycleInfo(true, chosenSchema, state.chosenTable, ImmutableList.copyOf(state.columns));
+    }
+
+    private Observed probeShowCatalogs(Connection connection, String catalog, LifecycleState state)
+            throws SQLException
+    {
+        List<List<Object>> rows = executeQuery(connection, "SHOW CATALOGS", DEFAULT_MAX_ROWS).rows();
+        Set<String> catalogs = new LinkedHashSet<>();
+        for (List<Object> row : rows) {
+            if (!row.isEmpty() && row.getFirst() != null) {
+                catalogs.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
+            }
+        }
+        if (catalogs.contains(catalog.toLowerCase(Locale.ROOT))) {
+            state.catalogFound = true;
+            return new Observed(SupportState.FULL, "Found catalog %s".formatted(catalog));
+        }
+        return new Observed(SupportState.FAILED, "Catalog '%s' not found; available: %s".formatted(catalog, String.join(", ", catalogs)));
+    }
+
+    private Observed probeShowSchemas(Connection connection, String catalog, LifecycleState state)
+            throws SQLException
+    {
+        List<List<Object>> rows = executeQuery(connection, "SHOW SCHEMAS FROM %s".formatted(quoteIdentifier(catalog)), DEFAULT_MAX_ROWS).rows();
+        for (List<Object> row : rows) {
+            if (!row.isEmpty() && row.getFirst() != null) {
+                String schemaName = row.getFirst().toString();
+                if (!schemaName.equalsIgnoreCase("information_schema")) {
+                    state.schemas.add(schemaName);
+                }
+            }
+        }
+        return new Observed(SupportState.FULL, "%d schema(s)".formatted(state.schemas.size()));
+    }
+
+    private Observed probeShowTables(Connection connection, String catalog, String chosenSchema, LifecycleState state)
+            throws SQLException
+    {
+        String sql = "SHOW TABLES FROM %s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier(chosenSchema));
+        List<List<Object>> rows = executeQuery(connection, sql, DEFAULT_MAX_ROWS).rows();
+        if (state.chosenTable.isBlank() && !rows.isEmpty() && !rows.getFirst().isEmpty()) {
+            state.chosenTable = String.valueOf(rows.getFirst().getFirst());
+        }
+        return new Observed(SupportState.FULL, "%d table(s) in %s".formatted(rows.size(), chosenSchema));
+    }
+
+    private Observed probeDescribeTable(Connection connection, String catalog, String chosenSchema, LifecycleState state)
+            throws SQLException
+    {
+        String sql = "DESCRIBE %s".formatted(qualifiedTableName(catalog, chosenSchema, state.chosenTable));
+        List<List<Object>> rows = executeQuery(connection, sql, DEFAULT_MAX_ROWS).rows();
+        for (List<Object> row : rows) {
+            if (row.size() >= 2 && row.get(0) != null && row.get(1) != null) {
+                state.columns.add(new ColumnDefinition(row.get(0).toString(), row.get(1).toString()));
+            }
+        }
+        return new Observed(SupportState.FULL, "%d column(s)".formatted(state.columns.size()));
     }
 
     private void runReadonlyProfile(
@@ -837,21 +849,18 @@ public final class VerificationRunner
     {
         String qualifiedTable = qualifiedTableName(catalog, schema, table);
         String selectSql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
-        CheckResult readCheck = runObservedCheck("readonly.select_limit", "readonly", quirks, () -> {
-            QueryResult result = executeQuery(connection, selectSql, SAMPLE_QUERY_MAX_ROWS);
-            return new Observed(SupportState.FULL, "%d row(s)".formatted(result.rows().size()));
-        });
+        CheckResult readCheck = runObservedCheck("readonly.select_limit", "readonly", quirks, () -> probeSelectLimit(connection, selectSql));
         checks.add(readCheck);
         capabilities.put("read", CapabilityResult.of(readCheck.state(), "readonly", readCheck.caveats(), selectSql));
 
         if (columns.size() >= 2) {
             String firstColumn = columns.get(0).name();
             String secondColumn = columns.get(1).name();
-            CheckResult pruningCheck = runObservedCheck("readonly.column_pruning", "readonly", quirks, () -> {
-                String sql = "SELECT %s FROM %s LIMIT %d".formatted(quoteIdentifier(firstColumn), qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
-                PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "projection", firstColumn, secondColumn);
-                return new Observed(analysis.state(), analysis.detail());
-            });
+            CheckResult pruningCheck = runObservedCheck(
+                    "readonly.column_pruning",
+                    "readonly",
+                    quirks,
+                    () -> probeColumnPruning(connection, qualifiedTable, firstColumn, secondColumn));
             checks.add(pruningCheck);
             capabilities.put("projection_pushdown", CapabilityResult.of(
                     pruningCheck.state(), "readonly", pruningCheck.caveats(), pruningCheck.detail()));
@@ -872,17 +881,11 @@ public final class VerificationRunner
                         null));
                 return;
             }
-            CheckResult filterCheck = runObservedCheck("readonly.filter_pushdown", "readonly", quirks, () -> {
-                String sql = "SELECT * FROM %s WHERE %s = %s LIMIT %d"
-                        .formatted(qualifiedTable, quoteIdentifier(filterColumn), filterLiteral, SAMPLE_QUERY_MAX_ROWS);
-                JsonNode plan = explainJson(connection, sql);
-                QueryResult result = executeQuery(connection, sql, SAMPLE_QUERY_MAX_ROWS);
-                if (controlledInsertedData && result.rows().isEmpty()) {
-                    return new Observed(SupportState.FAILED, "Filter query matched 0 rows on controlled probe table");
-                }
-                PlanAnalysis analysis = analyzeExplainPlan(plan, "filter", "", "");
-                return new Observed(analysis.state(), analysis.detail());
-            });
+            CheckResult filterCheck = runObservedCheck(
+                    "readonly.filter_pushdown",
+                    "readonly",
+                    quirks,
+                    () -> probeFilterPushdown(connection, qualifiedTable, filterColumn, filterLiteral, controlledInsertedData));
             checks.add(filterCheck);
             capabilities.put("filter_pushdown", CapabilityResult.of(
                     filterCheck.state(), "readonly", filterCheck.caveats(), filterCheck.detail()));
@@ -896,6 +899,40 @@ public final class VerificationRunner
         }
     }
 
+    private Observed probeSelectLimit(Connection connection, String selectSql)
+            throws SQLException
+    {
+        QueryResult result = executeQuery(connection, selectSql, SAMPLE_QUERY_MAX_ROWS);
+        return new Observed(SupportState.FULL, "%d row(s)".formatted(result.rows().size()));
+    }
+
+    private Observed probeColumnPruning(Connection connection, String qualifiedTable, String firstColumn, String secondColumn)
+            throws SQLException
+    {
+        String sql = "SELECT %s FROM %s LIMIT %d".formatted(quoteIdentifier(firstColumn), qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
+        PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "projection", firstColumn, secondColumn);
+        return new Observed(analysis.state(), analysis.detail());
+    }
+
+    private Observed probeFilterPushdown(
+            Connection connection,
+            String qualifiedTable,
+            String filterColumn,
+            String filterLiteral,
+            boolean controlledInsertedData)
+            throws SQLException
+    {
+        String sql = "SELECT * FROM %s WHERE %s = %s LIMIT %d"
+                .formatted(qualifiedTable, quoteIdentifier(filterColumn), filterLiteral, SAMPLE_QUERY_MAX_ROWS);
+        JsonNode plan = explainJson(connection, sql);
+        QueryResult result = executeQuery(connection, sql, SAMPLE_QUERY_MAX_ROWS);
+        if (controlledInsertedData && result.rows().isEmpty()) {
+            return new Observed(SupportState.FAILED, "Filter query matched 0 rows on controlled probe table");
+        }
+        PlanAnalysis analysis = analyzeExplainPlan(plan, "filter", "", "");
+        return new Observed(analysis.state(), analysis.detail());
+    }
+
     private void runLimitAndTopNProbes(
             Connection connection,
             String catalog,
@@ -907,23 +944,14 @@ public final class VerificationRunner
             Map<String, CapabilityResult> capabilities)
     {
         String qualifiedTable = qualifiedTableName(catalog, schema, table);
-        CheckResult limitCheck = runObservedCheck("relational.limit_pushdown", "relational", quirks, () -> {
-            String sql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
-            PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "limit", "", "");
-            return new Observed(analysis.state(), analysis.detail());
-        });
+        CheckResult limitCheck = runObservedCheck("relational.limit_pushdown", "relational", quirks, () -> probeLimitPushdown(connection, qualifiedTable));
         checks.add(limitCheck);
 
         CheckResult topNCheck = null;
         OptionalOrderColumn orderColumn = findOrderableColumn(columns);
         if (orderColumn.name() != null) {
             String orderColName = orderColumn.name();
-            topNCheck = runObservedCheck("relational.topn_pushdown", "relational", quirks, () -> {
-                String sql = "SELECT * FROM %s ORDER BY %s LIMIT %d"
-                        .formatted(qualifiedTable, quoteIdentifier(orderColName), SAMPLE_QUERY_MAX_ROWS);
-                PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "topn", "", "");
-                return new Observed(analysis.state(), analysis.detail());
-            });
+            topNCheck = runObservedCheck("relational.topn_pushdown", "relational", quirks, () -> probeTopNPushdown(connection, qualifiedTable, orderColName));
             checks.add(topNCheck);
         }
 
@@ -954,6 +982,23 @@ public final class VerificationRunner
         }
     }
 
+    private Observed probeLimitPushdown(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        String sql = "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS);
+        PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "limit", "", "");
+        return new Observed(analysis.state(), analysis.detail());
+    }
+
+    private Observed probeTopNPushdown(Connection connection, String qualifiedTable, String orderColName)
+            throws SQLException
+    {
+        String sql = "SELECT * FROM %s ORDER BY %s LIMIT %d"
+                .formatted(qualifiedTable, quoteIdentifier(orderColName), SAMPLE_QUERY_MAX_ROWS);
+        PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "topn", "", "");
+        return new Observed(analysis.state(), analysis.detail());
+    }
+
     private void runRelationalProfile(
             Connection connection,
             String catalog,
@@ -969,24 +1014,22 @@ public final class VerificationRunner
             runLimitAndTopNProbes(connection, catalog, schema, table, columns, quirks, checks, capabilities);
         }
 
-        CheckResult aggregationCheck = runObservedCheck("relational.aggregation_pushdown", "relational", quirks, () -> {
-            String sql = "SELECT count(*) FROM %s".formatted(qualifiedTable);
-            PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "aggregation", "", "");
-            return new Observed(analysis.state(), analysis.detail());
-        });
+        CheckResult aggregationCheck = runObservedCheck(
+                "relational.aggregation_pushdown",
+                "relational",
+                quirks,
+                () -> probeAggregationPushdown(connection, qualifiedTable));
         checks.add(aggregationCheck);
         capabilities.put("aggregation_pushdown", CapabilityResult.of(
                 aggregationCheck.state(), "relational", aggregationCheck.caveats(), aggregationCheck.detail()));
 
         if (!columns.isEmpty()) {
             String joinColumn = columns.getFirst().name();
-            CheckResult joinCheck = runObservedCheck("relational.join_pushdown", "relational", quirks, () -> {
-                String quoted = quoteIdentifier(joinColumn);
-                String sql = "SELECT a.%s FROM %s a JOIN %s b ON a.%s = b.%s LIMIT %d"
-                        .formatted(quoted, qualifiedTable, qualifiedTable, quoted, quoted, SAMPLE_QUERY_MAX_ROWS);
-                PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "join", "", "");
-                return new Observed(analysis.state(), analysis.detail());
-            });
+            CheckResult joinCheck = runObservedCheck(
+                    "relational.join_pushdown",
+                    "relational",
+                    quirks,
+                    () -> probeJoinPushdown(connection, qualifiedTable, joinColumn));
             checks.add(joinCheck);
             capabilities.put("join_pushdown", CapabilityResult.of(
                     joinCheck.state(), "relational", joinCheck.caveats(), joinCheck.detail()));
@@ -995,6 +1038,24 @@ public final class VerificationRunner
             capabilities.put("join_pushdown", CapabilityResult.of(
                     SupportState.UNKNOWN, "relational", ImmutableList.of("No columns available for join probe"), null));
         }
+    }
+
+    private Observed probeAggregationPushdown(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        String sql = "SELECT count(*) FROM %s".formatted(qualifiedTable);
+        PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "aggregation", "", "");
+        return new Observed(analysis.state(), analysis.detail());
+    }
+
+    private Observed probeJoinPushdown(Connection connection, String qualifiedTable, String joinColumn)
+            throws SQLException
+    {
+        String quoted = quoteIdentifier(joinColumn);
+        String sql = "SELECT a.%s FROM %s a JOIN %s b ON a.%s = b.%s LIMIT %d"
+                .formatted(quoted, qualifiedTable, qualifiedTable, quoted, quoted, SAMPLE_QUERY_MAX_ROWS);
+        PlanAnalysis analysis = analyzeExplainPlan(explainJson(connection, sql), "join", "", "");
+        return new Observed(analysis.state(), analysis.detail());
     }
 
     private DmlProfileResult runDmlDdlProfile(
@@ -1013,14 +1074,7 @@ public final class VerificationRunner
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, TEMP_SUFFIX_LENGTH);
         String temporaryTable = "trino_verify_tmp_%s".formatted(suffix);
         String qualifiedTable = qualifiedTableName(catalog, schema, temporaryTable);
-        boolean[] rawCreateSucceeded = {false};
-        boolean[] rawInsertSucceeded = {false};
-        boolean[] rawDeleteSucceeded = {false};
-        boolean[] rawUpdateSucceeded = {false};
-        boolean[] rawMergeSucceeded = {false};
-        boolean[] rawAlterSucceeded = {false};
-        boolean[] rawTruncateSucceeded = {false};
-        boolean[] rawCreateSchemaSucceeded = {false};
+        DmlDdlState state = new DmlDdlState();
 
         if (!liveExternal && !schema.isBlank()) {
             try {
@@ -1031,128 +1085,24 @@ public final class VerificationRunner
             }
         }
 
-        CheckResult createCheck = runObservedCheck("dml_ddl.create_table", "dml-ddl", quirks, () -> {
-            executeUpdate(connection, "CREATE TABLE %s (id INTEGER, name VARCHAR)".formatted(qualifiedTable));
-            rawCreateSucceeded[0] = true;
-            return new Observed(SupportState.FULL, "Created temporary table");
-        });
+        CheckResult createCheck = runObservedCheck("dml_ddl.create_table", "dml-ddl", quirks, () -> probeCreateTable(connection, qualifiedTable, state));
         checks.add(createCheck);
 
-        if (rawCreateSucceeded[0]) {
+        if (state.createSucceeded) {
             try {
-                CheckResult insertCheck = runObservedCheck("dml_ddl.insert", "dml-ddl", quirks, () -> {
-                    executeUpdate(connection, "INSERT INTO %s VALUES (1, 'a'), (2, 'b')".formatted(qualifiedTable));
-                    QueryResult queryResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
-                    long rowCount = queryResult.rows().isEmpty() ? 0 : ((Number) queryResult.rows().getFirst().getFirst()).longValue();
-                    if (rowCount != 2) {
-                        return new Observed(SupportState.FAILED, "Expected 2 inserted rows, got %d".formatted(rowCount));
-                    }
-                    rawInsertSucceeded[0] = true;
-                    return new Observed(SupportState.FULL, "Inserted and verified 2 rows");
-                });
-                checks.add(insertCheck);
-
-                CheckResult deleteCheck = runObservedCheck("dml_ddl.delete", "dml-ddl", quirks, () -> {
-                    executeUpdate(connection, "DELETE FROM %s WHERE id = 1".formatted(qualifiedTable));
-                    if (!rawInsertSucceeded[0]) {
-                        return new Observed(SupportState.INCONCLUSIVE, "DELETE executed without setup rows (INSERT unavailable)");
-                    }
-                    QueryResult queryResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
-                    long rowCount = queryResult.rows().isEmpty() ? -1 : ((Number) queryResult.rows().getFirst().getFirst()).longValue();
-                    if (rowCount != 1) {
-                        return new Observed(SupportState.FAILED, "Expected 1 remaining row after DELETE, got %d".formatted(rowCount));
-                    }
-                    rawDeleteSucceeded[0] = true;
-                    return new Observed(SupportState.FULL, "Deleted row and verified remaining count");
-                });
-                checks.add(deleteCheck);
-
-                CheckResult updateCheck = runObservedCheck("dml_ddl.update", "dml-ddl", quirks, () -> {
-                    executeUpdate(connection, "UPDATE %s SET name = 'updated' WHERE id = 2".formatted(qualifiedTable));
-                    if (!rawInsertSucceeded[0]) {
-                        return new Observed(SupportState.INCONCLUSIVE, "UPDATE executed without setup rows (INSERT unavailable)");
-                    }
-                    QueryResult queryResult = executeQuery(connection, "SELECT name FROM %s WHERE id = 2".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
-                    if (queryResult.rows().isEmpty() || !"updated".equals(String.valueOf(queryResult.rows().getFirst().getFirst()))) {
-                        return new Observed(SupportState.FAILED, "UPDATE did not persist expected value");
-                    }
-                    rawUpdateSucceeded[0] = true;
-                    return new Observed(SupportState.FULL, "Updated row and verified value");
-                });
-                checks.add(updateCheck);
-
-                CheckResult mergeCheck = runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> {
-                    if (!rawInsertSucceeded[0]) {
-                        return new Observed(SupportState.INCONCLUSIVE, "Skipped MERGE because prerequisite INSERT unavailable");
-                    }
-                    String mergeSql = "MERGE INTO %s t USING (VALUES (2, 'merged'), (3, 'added')) s(id, name) ON t.id = s.id "
-                            + "WHEN MATCHED THEN UPDATE SET name = s.name "
-                            + "WHEN NOT MATCHED THEN INSERT (id, name) VALUES (s.id, s.name)";
-                    executeUpdate(connection, mergeSql.formatted(qualifiedTable));
-                    QueryResult mergedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 2".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
-                    QueryResult insertedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 3".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
-                    if (mergedRow.rows().isEmpty() || !"merged".equals(String.valueOf(mergedRow.rows().getFirst().getFirst()))
-                            || insertedRow.rows().isEmpty() || !"added".equals(String.valueOf(insertedRow.rows().getFirst().getFirst()))) {
-                        return new Observed(SupportState.FAILED, "MERGE did not persist expected matched and unmatched rows");
-                    }
-                    rawMergeSucceeded[0] = true;
-                    return new Observed(SupportState.FULL, "Merged matched update and unmatched insert rows");
-                });
-                checks.add(mergeCheck);
-
-                CheckResult alterCheck = runObservedCheck("dml_ddl.alter_table", "dml-ddl", quirks, () -> {
-                    executeUpdate(connection, "ALTER TABLE %s ADD COLUMN extra_col VARCHAR".formatted(qualifiedTable));
-                    executeUpdate(connection, "ALTER TABLE %s RENAME COLUMN extra_col TO renamed_col".formatted(qualifiedTable));
-                    executeUpdate(connection, "ALTER TABLE %s DROP COLUMN renamed_col".formatted(qualifiedTable));
-                    rawAlterSucceeded[0] = true;
-                    return new Observed(SupportState.FULL, "Verified ALTER TABLE ADD/RENAME/DROP COLUMN");
-                });
-                checks.add(alterCheck);
+                checks.add(runObservedCheck("dml_ddl.insert", "dml-ddl", quirks, () -> probeInsert(connection, qualifiedTable, state)));
+                checks.add(runObservedCheck("dml_ddl.delete", "dml-ddl", quirks, () -> probeDelete(connection, qualifiedTable, state)));
+                checks.add(runObservedCheck("dml_ddl.update", "dml-ddl", quirks, () -> probeUpdate(connection, qualifiedTable, state)));
+                checks.add(runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> probeMerge(connection, qualifiedTable, state)));
+                checks.add(runObservedCheck("dml_ddl.alter_table", "dml-ddl", quirks, () -> probeAlterTable(connection, qualifiedTable, state)));
 
                 String truncateTable = qualifiedTableName(catalog, schema, "trino_verify_trunc_%s".formatted(suffix));
-                boolean[] truncateCreated = {false};
-                CheckResult truncateCheck = runObservedCheck("dml_ddl.truncate", "dml-ddl", quirks, () -> {
-                    try {
-                        executeUpdate(connection, "CREATE TABLE %s (id INTEGER)".formatted(truncateTable));
-                        truncateCreated[0] = true;
-                        if (rawInsertSucceeded[0]) {
-                            executeUpdate(connection, "INSERT INTO %s VALUES (1)".formatted(truncateTable));
-                        }
-                        executeUpdate(connection, "TRUNCATE TABLE %s".formatted(truncateTable));
-                        QueryResult countResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(truncateTable), 1);
-                        long remaining = countResult.rows().isEmpty() ? -1 : ((Number) countResult.rows().getFirst().getFirst()).longValue();
-                        if (remaining != 0) {
-                            return new Observed(SupportState.FAILED, "Expected 0 rows after TRUNCATE, got %d".formatted(remaining));
-                        }
-                        rawTruncateSucceeded[0] = true;
-                        return new Observed(SupportState.FULL, "Verified TRUNCATE TABLE");
-                    }
-                    finally {
-                        if (truncateCreated[0]) {
-                            safeDrop(connection, "TABLE", truncateTable, checks, "dml_ddl.cleanup_truncate_table");
-                        }
-                    }
-                });
-                checks.add(truncateCheck);
+                checks.add(runObservedCheck("dml_ddl.truncate", "dml-ddl", quirks, () -> probeTruncateTable(connection, truncateTable, state, checks)));
 
                 String tempSchema = "%s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier("trino_verify_sch_" + suffix));
-                boolean[] schemaCreated = {false};
-                CheckResult schemaCheck = runObservedCheck("dml_ddl.create_schema", "dml-ddl", quirks, () -> {
-                    try {
-                        executeUpdate(connection, "CREATE SCHEMA %s".formatted(tempSchema));
-                        schemaCreated[0] = true;
-                        rawCreateSchemaSucceeded[0] = true;
-                        return new Observed(SupportState.FULL, "Verified CREATE/DROP SCHEMA");
-                    }
-                    finally {
-                        if (schemaCreated[0]) {
-                            safeDrop(connection, "SCHEMA", tempSchema, checks, "dml_ddl.cleanup_schema");
-                        }
-                    }
-                });
-                checks.add(schemaCheck);
+                checks.add(runObservedCheck("dml_ddl.create_schema", "dml-ddl", quirks, () -> probeCreateSchema(connection, tempSchema, state, checks)));
 
-                runTypeRoundTripProbes(connection, catalog, schema, rawInsertSucceeded[0], quirks, checks, typeMappings, capabilities);
+                runTypeRoundTripProbes(connection, catalog, schema, state.insertSucceeded, quirks, checks, typeMappings, capabilities);
             }
             finally {
                 if (!keepSampleForReadonly) {
@@ -1167,10 +1117,7 @@ public final class VerificationRunner
                     quirks,
                     checks,
                     capabilities,
-                    rawInsertSucceeded,
-                    rawUpdateSucceeded,
-                    rawDeleteSucceeded,
-                    rawMergeSucceeded,
+                    state,
                     liveExternal,
                     allowCustomSql);
         }
@@ -1178,25 +1125,25 @@ public final class VerificationRunner
         if (!capabilities.containsKey("dml_write")) {
             List<String> succeededOps = new ArrayList<>();
             List<String> dmlCaveats = new ArrayList<>();
-            if (rawInsertSucceeded[0]) {
+            if (state.insertSucceeded) {
                 succeededOps.add("INSERT");
             }
             else {
                 dmlCaveats.add("INSERT unsupported or failed");
             }
-            if (rawDeleteSucceeded[0]) {
+            if (state.deleteSucceeded) {
                 succeededOps.add("DELETE");
             }
             else {
                 dmlCaveats.add("DELETE unsupported or unverified");
             }
-            if (rawUpdateSucceeded[0]) {
+            if (state.updateSucceeded) {
                 succeededOps.add("UPDATE");
             }
             else {
                 dmlCaveats.add("UPDATE unsupported or unverified");
             }
-            if (rawMergeSucceeded[0]) {
+            if (state.mergeSucceeded) {
                 succeededOps.add("MERGE");
             }
             else {
@@ -1222,15 +1169,15 @@ public final class VerificationRunner
             }
         }
 
-        if (rawCreateSucceeded[0]) {
+        if (state.createSucceeded) {
             List<String> ddlCaveats = new ArrayList<>();
-            if (!rawAlterSucceeded[0]) {
+            if (!state.alterSucceeded) {
                 ddlCaveats.add("ALTER TABLE ADD/RENAME/DROP COLUMN unsupported or failed");
             }
-            if (!rawTruncateSucceeded[0]) {
+            if (!state.truncateSucceeded) {
                 ddlCaveats.add("TRUNCATE TABLE unsupported or failed");
             }
-            if (!rawCreateSchemaSucceeded[0]) {
+            if (!state.createSchemaSucceeded) {
                 ddlCaveats.add("CREATE/DROP SCHEMA unsupported or failed");
             }
             if (ddlCaveats.isEmpty()) {
@@ -1254,50 +1201,39 @@ public final class VerificationRunner
 
         String temporaryView = "trino_verify_view_%s".formatted(suffix);
         String qualifiedView = qualifiedTableName(catalog, schema, temporaryView);
-        boolean[] rawViewCreated = {false};
-        CheckResult viewCheck = runObservedCheck("dml_ddl.create_view", "dml-ddl", quirks, () -> {
-            executeUpdate(connection, "CREATE VIEW %s AS SELECT 1 AS v".formatted(qualifiedView));
-            rawViewCreated[0] = true;
-            return new Observed(SupportState.FULL, "Created temporary view");
-        });
+        CheckResult viewCheck = runObservedCheck("dml_ddl.create_view", "dml-ddl", quirks, () -> probeCreateView(connection, qualifiedView, state));
         checks.add(viewCheck);
-        if (rawViewCreated[0]) {
+        if (state.viewCreated) {
             safeDrop(connection, "VIEW", qualifiedView, checks, "dml_ddl.drop_view");
         }
 
         String temporaryMv = "trino_verify_mv_%s".formatted(suffix);
         String qualifiedMv = qualifiedTableName(catalog, schema, temporaryMv);
-        boolean[] rawMvCreated = {false};
-        CheckResult mvCheck = runObservedCheck("dml_ddl.create_materialized_view", "dml-ddl", quirks, () -> {
-            executeUpdate(connection, "CREATE MATERIALIZED VIEW %s AS SELECT 1 AS v".formatted(qualifiedMv));
-            rawMvCreated[0] = true;
-            executeUpdate(connection, "REFRESH MATERIALIZED VIEW %s".formatted(qualifiedMv));
-            QueryResult mvResult = executeQuery(connection, "SELECT v FROM %s".formatted(qualifiedMv), 1);
-            if (mvResult.rows().isEmpty() || !exactIntegralEquals(mvResult.rows().getFirst().getFirst(), 1)) {
-                return new Observed(SupportState.FAILED, "Materialized view refresh did not return expected row");
-            }
-            return new Observed(SupportState.FULL, "Created and refreshed temporary materialized view");
-        });
+        CheckResult mvCheck = runObservedCheck(
+                "dml_ddl.create_materialized_view",
+                "dml-ddl",
+                quirks,
+                () -> probeCreateMaterializedView(connection, qualifiedMv, state));
         checks.add(mvCheck);
-        if (rawMvCreated[0]) {
+        if (state.mvCreated) {
             safeDrop(connection, "MATERIALIZED VIEW", qualifiedMv, checks, "dml_ddl.drop_materialized_view");
         }
 
-        if (rawViewCreated[0] && rawMvCreated[0]) {
+        if (state.viewCreated && state.mvCreated) {
             capabilities.put("views_mv", CapabilityResult.of(
                     SupportState.FULL,
                     "dml-ddl",
                     null,
                     "Verified CREATE/DROP VIEW and CREATE/REFRESH/DROP MATERIALIZED VIEW"));
         }
-        else if (rawViewCreated[0]) {
+        else if (state.viewCreated) {
             capabilities.put("views_mv", CapabilityResult.of(
                     SupportState.PARTIAL,
                     "dml-ddl",
                     ImmutableList.of("CREATE VIEW verified; Materialized Views unsupported or failed"),
                     "CREATE VIEW probe"));
         }
-        else if (rawMvCreated[0]) {
+        else if (state.mvCreated) {
             capabilities.put("views_mv", CapabilityResult.of(
                     SupportState.PARTIAL,
                     "dml-ddl",
@@ -1309,9 +1245,155 @@ public final class VerificationRunner
         }
 
         return new DmlProfileResult(
-                (rawCreateSucceeded[0] && keepSampleForReadonly) ? temporaryTable : null,
-                rawInsertSucceeded[0],
-                rawCreateSucceeded[0]);
+                (state.createSucceeded && keepSampleForReadonly) ? temporaryTable : null,
+                state.insertSucceeded,
+                state.createSucceeded);
+    }
+
+    private Observed probeCreateTable(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "CREATE TABLE %s (id INTEGER, name VARCHAR)".formatted(qualifiedTable));
+        state.createSucceeded = true;
+        return new Observed(SupportState.FULL, "Created temporary table");
+    }
+
+    private Observed probeInsert(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "INSERT INTO %s VALUES (1, 'a'), (2, 'b')".formatted(qualifiedTable));
+        QueryResult queryResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+        long rowCount = queryResult.rows().isEmpty() ? 0 : ((Number) queryResult.rows().getFirst().getFirst()).longValue();
+        if (rowCount != 2) {
+            return new Observed(SupportState.FAILED, "Expected 2 inserted rows, got %d".formatted(rowCount));
+        }
+        state.insertSucceeded = true;
+        return new Observed(SupportState.FULL, "Inserted and verified 2 rows");
+    }
+
+    private Observed probeDelete(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "DELETE FROM %s WHERE id = 1".formatted(qualifiedTable));
+        if (!state.insertSucceeded) {
+            return new Observed(SupportState.INCONCLUSIVE, "DELETE executed without setup rows (INSERT unavailable)");
+        }
+        QueryResult queryResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+        long rowCount = queryResult.rows().isEmpty() ? -1 : ((Number) queryResult.rows().getFirst().getFirst()).longValue();
+        if (rowCount != 1) {
+            return new Observed(SupportState.FAILED, "Expected 1 remaining row after DELETE, got %d".formatted(rowCount));
+        }
+        state.deleteSucceeded = true;
+        return new Observed(SupportState.FULL, "Deleted row and verified remaining count");
+    }
+
+    private Observed probeUpdate(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "UPDATE %s SET name = 'updated' WHERE id = 2".formatted(qualifiedTable));
+        if (!state.insertSucceeded) {
+            return new Observed(SupportState.INCONCLUSIVE, "UPDATE executed without setup rows (INSERT unavailable)");
+        }
+        QueryResult queryResult = executeQuery(connection, "SELECT name FROM %s WHERE id = 2".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+        if (queryResult.rows().isEmpty() || !"updated".equals(String.valueOf(queryResult.rows().getFirst().getFirst()))) {
+            return new Observed(SupportState.FAILED, "UPDATE did not persist expected value");
+        }
+        state.updateSucceeded = true;
+        return new Observed(SupportState.FULL, "Updated row and verified value");
+    }
+
+    private Observed probeMerge(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        if (!state.insertSucceeded) {
+            return new Observed(SupportState.INCONCLUSIVE, "Skipped MERGE because prerequisite INSERT unavailable");
+        }
+        String mergeSql = "MERGE INTO %s t USING (VALUES (2, 'merged'), (3, 'added')) s(id, name) ON t.id = s.id "
+                + "WHEN MATCHED THEN UPDATE SET name = s.name "
+                + "WHEN NOT MATCHED THEN INSERT (id, name) VALUES (s.id, s.name)";
+        executeUpdate(connection, mergeSql.formatted(qualifiedTable));
+        QueryResult mergedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 2".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+        QueryResult insertedRow = executeQuery(connection, "SELECT name FROM %s WHERE id = 3".formatted(qualifiedTable), SAMPLE_QUERY_MAX_ROWS);
+        if (mergedRow.rows().isEmpty() || !"merged".equals(String.valueOf(mergedRow.rows().getFirst().getFirst()))
+                || insertedRow.rows().isEmpty() || !"added".equals(String.valueOf(insertedRow.rows().getFirst().getFirst()))) {
+            return new Observed(SupportState.FAILED, "MERGE did not persist expected matched and unmatched rows");
+        }
+        state.mergeSucceeded = true;
+        return new Observed(SupportState.FULL, "Merged matched update and unmatched insert rows");
+    }
+
+    private Observed probeAlterTable(Connection connection, String qualifiedTable, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "ALTER TABLE %s ADD COLUMN extra_col VARCHAR".formatted(qualifiedTable));
+        executeUpdate(connection, "ALTER TABLE %s RENAME COLUMN extra_col TO renamed_col".formatted(qualifiedTable));
+        executeUpdate(connection, "ALTER TABLE %s DROP COLUMN renamed_col".formatted(qualifiedTable));
+        state.alterSucceeded = true;
+        return new Observed(SupportState.FULL, "Verified ALTER TABLE ADD/RENAME/DROP COLUMN");
+    }
+
+    private Observed probeTruncateTable(Connection connection, String truncateTable, DmlDdlState state, List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        try {
+            executeUpdate(connection, "CREATE TABLE %s (id INTEGER)".formatted(truncateTable));
+            created = true;
+            if (state.insertSucceeded) {
+                executeUpdate(connection, "INSERT INTO %s VALUES (1)".formatted(truncateTable));
+            }
+            executeUpdate(connection, "TRUNCATE TABLE %s".formatted(truncateTable));
+            QueryResult countResult = executeQuery(connection, "SELECT count(*) FROM %s".formatted(truncateTable), 1);
+            long remaining = countResult.rows().isEmpty() ? -1 : ((Number) countResult.rows().getFirst().getFirst()).longValue();
+            if (remaining != 0) {
+                return new Observed(SupportState.FAILED, "Expected 0 rows after TRUNCATE, got %d".formatted(remaining));
+            }
+            state.truncateSucceeded = true;
+            return new Observed(SupportState.FULL, "Verified TRUNCATE TABLE");
+        }
+        finally {
+            if (created) {
+                safeDrop(connection, "TABLE", truncateTable, checks, "dml_ddl.cleanup_truncate_table");
+            }
+        }
+    }
+
+    private Observed probeCreateSchema(Connection connection, String tempSchema, DmlDdlState state, List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        try {
+            executeUpdate(connection, "CREATE SCHEMA %s".formatted(tempSchema));
+            created = true;
+            state.createSchemaSucceeded = true;
+            return new Observed(SupportState.FULL, "Verified CREATE/DROP SCHEMA");
+        }
+        finally {
+            if (created) {
+                safeDrop(connection, "SCHEMA", tempSchema, checks, "dml_ddl.cleanup_schema");
+            }
+        }
+    }
+
+    private Observed probeCreateView(Connection connection, String qualifiedView, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "CREATE VIEW %s AS SELECT 1 AS v".formatted(qualifiedView));
+        state.viewCreated = true;
+        return new Observed(SupportState.FULL, "Created temporary view");
+    }
+
+    private Observed probeCreateMaterializedView(Connection connection, String qualifiedMv, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, "CREATE MATERIALIZED VIEW %s AS SELECT 1 AS v".formatted(qualifiedMv));
+        state.mvCreated = true;
+        executeUpdate(connection, "REFRESH MATERIALIZED VIEW %s".formatted(qualifiedMv));
+        QueryResult mvResult = executeQuery(connection, "SELECT v FROM %s".formatted(qualifiedMv), 1);
+        if (mvResult.rows().isEmpty() || !exactIntegralEquals(mvResult.rows().getFirst().getFirst(), 1)) {
+            return new Observed(SupportState.FAILED, "Materialized view refresh did not return expected row");
+        }
+        return new Observed(SupportState.FULL, "Created and refreshed temporary materialized view");
     }
 
     private void runTypeRoundTripProbes(
@@ -1332,65 +1414,19 @@ public final class VerificationRunner
                     probe.id(),
                     UUID.randomUUID().toString().replace("-", "").substring(0, TYPE_TEMP_SUFFIX_LENGTH));
             String qualifiedTable = qualifiedTableName(catalog, schema, tableName);
-            boolean[] created = {false};
-            String[] returnedType = {""};
-            List<String> extraCaveats = new ArrayList<>();
+            TypeProbeState probeState = new TypeProbeState();
 
-            CheckResult check = runObservedCheck("types.%s".formatted(probe.id()), "relational", quirks, () -> {
-                try {
-                    executeUpdate(connection, "CREATE TABLE %s (v %s)".formatted(qualifiedTable, probe.sqlType()));
-                    created[0] = true;
-                    if (canInsert) {
-                        try {
-                            executeUpdate(connection, "INSERT INTO %s SELECT %s".formatted(qualifiedTable, probe.literal()));
-                        }
-                        catch (SQLException insertException) {
-                            String msg = insertException.getMessage() == null ? "" : insertException.getMessage().toLowerCase(Locale.ROOT);
-                            if (msg.contains("mismatched column types")) {
-                                QueryResult schemaResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
-                                String coercedType = schemaResult.columns().isEmpty() ? "unknown" : schemaResult.columns().getFirst().type();
-                                returnedType[0] = coercedType;
-                                extraCaveats.add("Coerced from %s to %s on DDL; direct literal INSERT rejected".formatted(probe.sqlType(), coercedType));
-                                return new Observed(SupportState.PARTIAL, "coerced to %s on DDL".formatted(coercedType));
-                            }
-                            throw insertException;
-                        }
-                    }
-                    QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
-                    String actualType = queryResult.columns().isEmpty() ? "" : queryResult.columns().getFirst().type();
-                    returnedType[0] = actualType;
-                    if (!canInsert) {
-                        extraCaveats.add("Schema/read-only probe (connector does not support INSERT)");
-                        return new Observed(SupportState.PARTIAL, "returned %s".formatted(actualType));
-                    }
-                    if (queryResult.rows().isEmpty()) {
-                        return new Observed(SupportState.FAILED, "Round-trip INSERT returned 0 rows");
-                    }
-                    Object value = queryResult.rows().getFirst().getFirst();
-                    boolean valueOk = probe.validator().test(value);
-                    boolean typeOk = trinoTypesEquivalent(probe.sqlType(), actualType);
-                    if (!valueOk) {
-                        extraCaveats.add("Value changed across round-trip: returned %s".formatted(value));
-                    }
-                    if (!typeOk) {
-                        extraCaveats.add("Coerced from %s to %s".formatted(probe.sqlType(), actualType));
-                    }
-                    if (valueOk && typeOk) {
-                        return new Observed(SupportState.FULL, "returned %s".formatted(actualType));
-                    }
-                    return new Observed(SupportState.PARTIAL, "returned %s (%s)".formatted(actualType, value));
-                }
-                finally {
-                    if (created[0]) {
-                        safeDrop(connection, "TABLE", qualifiedTable, checks, "types.%s.cleanup".formatted(probe.id()));
-                    }
-                }
-            }).withAdditionalCaveats(extraCaveats);
+            CheckResult check = runObservedCheck(
+                    "types.%s".formatted(probe.id()),
+                    "relational",
+                    quirks,
+                    () -> probeTypeRoundTrip(connection, qualifiedTable, probe, canInsert, probeState, checks))
+                    .withAdditionalCaveats(probeState.extraCaveats);
 
             checks.add(check);
 
-            String nativeType = (!returnedType[0].isBlank() && !trinoTypesEquivalent(probe.sqlType(), returnedType[0]))
-                    ? returnedType[0]
+            String nativeType = (!probeState.returnedType.isBlank() && !trinoTypesEquivalent(probe.sqlType(), probeState.returnedType))
+                    ? probeState.returnedType
                     : null;
             List<String> mappingCaveats = check.caveats();
             if ((mappingCaveats == null || mappingCaveats.isEmpty())
@@ -1417,28 +1453,7 @@ public final class VerificationRunner
         if (canInsert) {
             String nullTable = qualifiedTableName(catalog, schema, "trino_verify_t_null_%s".formatted(
                     UUID.randomUUID().toString().replace("-", "").substring(0, TYPE_TEMP_SUFFIX_LENGTH)));
-            boolean[] nullCreated = {false};
-            CheckResult nullCheck = runObservedCheck("types.null_roundtrip", "relational", quirks, () -> {
-                try {
-                    executeUpdate(connection, "CREATE TABLE %s (v VARCHAR)".formatted(nullTable));
-                    nullCreated[0] = true;
-                    executeUpdate(connection, "INSERT INTO %s VALUES (CAST(NULL AS VARCHAR))".formatted(nullTable));
-                    QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(nullTable), 1);
-                    if (queryResult.rows().isEmpty()) {
-                        return new Observed(SupportState.FAILED, "NULL round-trip returned 0 rows");
-                    }
-                    if (queryResult.rows().getFirst().getFirst() != null) {
-                        return new Observed(SupportState.FAILED, "Expected NULL, got %s".formatted(queryResult.rows().getFirst().getFirst()));
-                    }
-                    return new Observed(SupportState.FULL, "Verified NULL value round-trip");
-                }
-                finally {
-                    if (nullCreated[0]) {
-                        safeDrop(connection, "TABLE", nullTable, checks, "types.null_roundtrip.cleanup");
-                    }
-                }
-            });
-            checks.add(nullCheck);
+            checks.add(runObservedCheck("types.null_roundtrip", "relational", quirks, () -> probeNullRoundTrip(connection, nullTable, checks)));
         }
 
         if (complexStates.stream().allMatch(state -> state == SupportState.FULL)) {
@@ -1452,16 +1467,97 @@ public final class VerificationRunner
         }
     }
 
+    private Observed probeTypeRoundTrip(
+            Connection connection,
+            String qualifiedTable,
+            TypeProbe probe,
+            boolean canInsert,
+            TypeProbeState probeState,
+            List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        try {
+            executeUpdate(connection, "CREATE TABLE %s (v %s)".formatted(qualifiedTable, probe.sqlType()));
+            created = true;
+            if (canInsert) {
+                try {
+                    executeUpdate(connection, "INSERT INTO %s SELECT %s".formatted(qualifiedTable, probe.literal()));
+                }
+                catch (SQLException insertException) {
+                    String msg = insertException.getMessage() == null ? "" : insertException.getMessage().toLowerCase(Locale.ROOT);
+                    if (msg.contains("mismatched column types")) {
+                        QueryResult schemaResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
+                        String coercedType = schemaResult.columns().isEmpty() ? "unknown" : schemaResult.columns().getFirst().type();
+                        probeState.returnedType = coercedType;
+                        probeState.extraCaveats.add("Coerced from %s to %s on DDL; direct literal INSERT rejected".formatted(probe.sqlType(), coercedType));
+                        return new Observed(SupportState.PARTIAL, "coerced to %s on DDL".formatted(coercedType));
+                    }
+                    throw insertException;
+                }
+            }
+            QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(qualifiedTable), 1);
+            String actualType = queryResult.columns().isEmpty() ? "" : queryResult.columns().getFirst().type();
+            probeState.returnedType = actualType;
+            if (!canInsert) {
+                probeState.extraCaveats.add("Schema/read-only probe (connector does not support INSERT)");
+                return new Observed(SupportState.PARTIAL, "returned %s".formatted(actualType));
+            }
+            if (queryResult.rows().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Round-trip INSERT returned 0 rows");
+            }
+            Object value = queryResult.rows().getFirst().getFirst();
+            boolean valueOk = probe.validator().test(value);
+            boolean typeOk = trinoTypesEquivalent(probe.sqlType(), actualType);
+            if (!valueOk) {
+                probeState.extraCaveats.add("Value changed across round-trip: returned %s".formatted(value));
+            }
+            if (!typeOk) {
+                probeState.extraCaveats.add("Coerced from %s to %s".formatted(probe.sqlType(), actualType));
+            }
+            if (valueOk && typeOk) {
+                return new Observed(SupportState.FULL, "returned %s".formatted(actualType));
+            }
+            return new Observed(SupportState.PARTIAL, "returned %s (%s)".formatted(actualType, value));
+        }
+        finally {
+            if (created) {
+                safeDrop(connection, "TABLE", qualifiedTable, checks, "types.%s.cleanup".formatted(probe.id()));
+            }
+        }
+    }
+
+    private Observed probeNullRoundTrip(Connection connection, String nullTable, List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        try {
+            executeUpdate(connection, "CREATE TABLE %s (v VARCHAR)".formatted(nullTable));
+            created = true;
+            executeUpdate(connection, "INSERT INTO %s VALUES (CAST(NULL AS VARCHAR))".formatted(nullTable));
+            QueryResult queryResult = executeQuery(connection, "SELECT v FROM %s LIMIT 1".formatted(nullTable), 1);
+            if (queryResult.rows().isEmpty()) {
+                return new Observed(SupportState.FAILED, "NULL round-trip returned 0 rows");
+            }
+            if (queryResult.rows().getFirst().getFirst() != null) {
+                return new Observed(SupportState.FAILED, "Expected NULL, got %s".formatted(queryResult.rows().getFirst().getFirst()));
+            }
+            return new Observed(SupportState.FULL, "Verified NULL value round-trip");
+        }
+        finally {
+            if (created) {
+                safeDrop(connection, "TABLE", nullTable, checks, "types.null_roundtrip.cleanup");
+            }
+        }
+    }
+
     private void runFixedSchemaDmlProbe(
             Connection connection,
             DmlProbeConfig probe,
             Map<String, QuirkOverride> quirks,
             List<CheckResult> checks,
             Map<String, CapabilityResult> capabilities,
-            boolean[] rawInsertSucceeded,
-            boolean[] rawUpdateSucceeded,
-            boolean[] rawDeleteSucceeded,
-            boolean[] rawMergeSucceeded,
+            DmlDdlState state,
             boolean liveExternal,
             boolean allowCustomSql)
     {
@@ -1475,84 +1571,92 @@ public final class VerificationRunner
         }
 
         boolean hasInsert = probe.insertSql() != null && !probe.insertSql().isBlank();
-        String[] capturedKey = {null};
         if (hasInsert) {
-            CheckResult insertCheck = runObservedCheck("dml_ddl.insert", "dml-ddl", quirks, () -> {
-                executeUpdate(connection, probe.insertSql());
-                if (probe.verifyInsertSql() != null && !probe.verifyInsertSql().isBlank()) {
-                    QueryResult verifyResult = executeQuery(connection, probe.verifyInsertSql(), SAMPLE_QUERY_MAX_ROWS);
-                    if (!matchesPositiveResult(verifyResult)) {
-                        return new Observed(SupportState.FAILED, "INSERT verification query returned no matching rows");
-                    }
-                }
-                if (probe.captureKeySql() != null && !probe.captureKeySql().isBlank()) {
-                    QueryResult keyResult = executeQuery(connection, probe.captureKeySql(), 1);
-                    if (keyResult.rows().isEmpty() || keyResult.rows().getFirst().isEmpty() || keyResult.rows().getFirst().getFirst() == null) {
-                        return new Observed(SupportState.FAILED, "Key capture query returned no value after INSERT");
-                    }
-                    capturedKey[0] = String.valueOf(keyResult.rows().getFirst().getFirst());
-                }
-                rawInsertSucceeded[0] = true;
-                return new Observed(SupportState.FULL, "Inserted and verified row on existing table");
-            });
-            checks.add(insertCheck);
+            checks.add(runObservedCheck("dml_ddl.insert", "dml-ddl", quirks, () -> probeFixedSchemaInsert(connection, probe, state)));
         }
-
         if (probe.updateSql() != null && !probe.updateSql().isBlank()) {
-            CheckResult updateCheck = runObservedCheck("dml_ddl.update", "dml-ddl", quirks, () -> {
-                if (hasInsert && !rawInsertSucceeded[0]) {
-                    return new Observed(SupportState.INCONCLUSIVE, "Skipped UPDATE because prerequisite INSERT did not succeed");
-                }
-                executeUpdate(connection, substituteCapturedKey(probe.updateSql(), capturedKey[0]));
-                if (probe.verifyUpdateSql() != null && !probe.verifyUpdateSql().isBlank()) {
-                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyUpdateSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
-                    if (verifyResult.rows().isEmpty() || verifyResult.rows().getFirst().isEmpty()) {
-                        return new Observed(SupportState.FAILED, "UPDATE verification query returned 0 rows");
-                    }
-                    String expected = probe.expectedUpdateValue();
-                    Object actual = verifyResult.rows().getFirst().getFirst();
-                    if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
-                        return new Observed(SupportState.FAILED, "Expected '%s' after UPDATE, got '%s'".formatted(expected, actual));
-                    }
-                }
-                rawUpdateSucceeded[0] = true;
-                return new Observed(SupportState.FULL, "Updated and verified row on existing table");
-            });
-            checks.add(updateCheck);
+            checks.add(runObservedCheck("dml_ddl.update", "dml-ddl", quirks, () -> probeFixedSchemaUpdate(connection, probe, hasInsert, state)));
         }
-
         if (probe.mergeSql() != null && !probe.mergeSql().isBlank()) {
-            CheckResult mergeCheck = runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> {
-                executeUpdate(connection, substituteCapturedKey(probe.mergeSql(), capturedKey[0]));
-                if (probe.verifyMergeSql() != null && !probe.verifyMergeSql().isBlank()) {
-                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyMergeSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
-                    if (!matchesPositiveResult(verifyResult)) {
-                        return new Observed(SupportState.FAILED, "MERGE verification query returned no matching rows");
-                    }
-                }
-                rawMergeSucceeded[0] = true;
-                return new Observed(SupportState.FULL, "Merged and verified row on existing table");
-            });
-            checks.add(mergeCheck);
+            checks.add(runObservedCheck("dml_ddl.merge", "dml-ddl", quirks, () -> probeFixedSchemaMerge(connection, probe, state)));
         }
-
         if (probe.deleteSql() != null && !probe.deleteSql().isBlank()) {
-            CheckResult deleteCheck = runObservedCheck("dml_ddl.delete", "dml-ddl", quirks, () -> {
-                if (hasInsert && !rawInsertSucceeded[0]) {
-                    return new Observed(SupportState.INCONCLUSIVE, "Skipped DELETE because prerequisite INSERT did not succeed");
-                }
-                executeUpdate(connection, substituteCapturedKey(probe.deleteSql(), capturedKey[0]));
-                if (probe.verifyDeleteSql() != null && !probe.verifyDeleteSql().isBlank()) {
-                    QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyDeleteSql(), capturedKey[0]), SAMPLE_QUERY_MAX_ROWS);
-                    if (!matchesZeroResult(verifyResult)) {
-                        return new Observed(SupportState.FAILED, "DELETE verification query still found matching rows");
-                    }
-                }
-                rawDeleteSucceeded[0] = true;
-                return new Observed(SupportState.FULL, "Deleted and verified row on existing table");
-            });
-            checks.add(deleteCheck);
+            checks.add(runObservedCheck("dml_ddl.delete", "dml-ddl", quirks, () -> probeFixedSchemaDelete(connection, probe, hasInsert, state)));
         }
+    }
+
+    private Observed probeFixedSchemaInsert(Connection connection, DmlProbeConfig probe, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, probe.insertSql());
+        if (probe.verifyInsertSql() != null && !probe.verifyInsertSql().isBlank()) {
+            QueryResult verifyResult = executeQuery(connection, probe.verifyInsertSql(), SAMPLE_QUERY_MAX_ROWS);
+            if (!matchesPositiveResult(verifyResult)) {
+                return new Observed(SupportState.FAILED, "INSERT verification query returned no matching rows");
+            }
+        }
+        if (probe.captureKeySql() != null && !probe.captureKeySql().isBlank()) {
+            QueryResult keyResult = executeQuery(connection, probe.captureKeySql(), 1);
+            if (keyResult.rows().isEmpty() || keyResult.rows().getFirst().isEmpty() || keyResult.rows().getFirst().getFirst() == null) {
+                return new Observed(SupportState.FAILED, "Key capture query returned no value after INSERT");
+            }
+            state.capturedKey = String.valueOf(keyResult.rows().getFirst().getFirst());
+        }
+        state.insertSucceeded = true;
+        return new Observed(SupportState.FULL, "Inserted and verified row on existing table");
+    }
+
+    private Observed probeFixedSchemaUpdate(Connection connection, DmlProbeConfig probe, boolean hasInsert, DmlDdlState state)
+            throws SQLException
+    {
+        if (hasInsert && !state.insertSucceeded) {
+            return new Observed(SupportState.INCONCLUSIVE, "Skipped UPDATE because prerequisite INSERT did not succeed");
+        }
+        executeUpdate(connection, substituteCapturedKey(probe.updateSql(), state.capturedKey));
+        if (probe.verifyUpdateSql() != null && !probe.verifyUpdateSql().isBlank()) {
+            QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyUpdateSql(), state.capturedKey), SAMPLE_QUERY_MAX_ROWS);
+            if (verifyResult.rows().isEmpty() || verifyResult.rows().getFirst().isEmpty()) {
+                return new Observed(SupportState.FAILED, "UPDATE verification query returned 0 rows");
+            }
+            String expected = probe.expectedUpdateValue();
+            Object actual = verifyResult.rows().getFirst().getFirst();
+            if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+                return new Observed(SupportState.FAILED, "Expected '%s' after UPDATE, got '%s'".formatted(expected, actual));
+            }
+        }
+        state.updateSucceeded = true;
+        return new Observed(SupportState.FULL, "Updated and verified row on existing table");
+    }
+
+    private Observed probeFixedSchemaMerge(Connection connection, DmlProbeConfig probe, DmlDdlState state)
+            throws SQLException
+    {
+        executeUpdate(connection, substituteCapturedKey(probe.mergeSql(), state.capturedKey));
+        if (probe.verifyMergeSql() != null && !probe.verifyMergeSql().isBlank()) {
+            QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyMergeSql(), state.capturedKey), SAMPLE_QUERY_MAX_ROWS);
+            if (!matchesPositiveResult(verifyResult)) {
+                return new Observed(SupportState.FAILED, "MERGE verification query returned no matching rows");
+            }
+        }
+        state.mergeSucceeded = true;
+        return new Observed(SupportState.FULL, "Merged and verified row on existing table");
+    }
+
+    private Observed probeFixedSchemaDelete(Connection connection, DmlProbeConfig probe, boolean hasInsert, DmlDdlState state)
+            throws SQLException
+    {
+        if (hasInsert && !state.insertSucceeded) {
+            return new Observed(SupportState.INCONCLUSIVE, "Skipped DELETE because prerequisite INSERT did not succeed");
+        }
+        executeUpdate(connection, substituteCapturedKey(probe.deleteSql(), state.capturedKey));
+        if (probe.verifyDeleteSql() != null && !probe.verifyDeleteSql().isBlank()) {
+            QueryResult verifyResult = executeQuery(connection, substituteCapturedKey(probe.verifyDeleteSql(), state.capturedKey), SAMPLE_QUERY_MAX_ROWS);
+            if (!matchesZeroResult(verifyResult)) {
+                return new Observed(SupportState.FAILED, "DELETE verification query still found matching rows");
+            }
+        }
+        state.deleteSucceeded = true;
+        return new Observed(SupportState.FULL, "Deleted and verified row on existing table");
     }
 
     private void runExistingTableTypeProbes(
@@ -1634,30 +1738,13 @@ public final class VerificationRunner
                     .findFirst()
                     .orElse(candidates.getFirst());
 
-            String[] observedType = {selected.type()};
-            List<String> extraCaveats = new ArrayList<>();
-            CheckResult check = runObservedCheck("types.%s".formatted(kind), "relational", quirks, () -> {
-                String nonNullSql = "SELECT %s FROM %s WHERE %s IS NOT NULL LIMIT 1"
-                        .formatted(quoteIdentifier(selected.name()), qualifiedTable, quoteIdentifier(selected.name()));
-                QueryResult queryResult = executeQuery(connection, nonNullSql, 1);
-                if (!queryResult.columns().isEmpty()) {
-                    observedType[0] = queryResult.columns().getFirst().type();
-                }
-                if (!queryResult.rows().isEmpty() && !queryResult.rows().getFirst().isEmpty() && queryResult.rows().getFirst().getFirst() != null) {
-                    Object value = queryResult.rows().getFirst().getFirst();
-                    if (matchesComplexKind(kind, value)) {
-                        return new Observed(SupportState.FULL, "Read %s from %s.%s".formatted(observedType[0], table, selected.name()));
-                    }
-                    extraCaveats.add("Unexpected JDBC value type %s for %s".formatted(value.getClass().getSimpleName(), observedType[0]));
-                    return new Observed(SupportState.PARTIAL, "Read %s from %s.%s".formatted(observedType[0], table, selected.name()));
-                }
-                QueryResult fallback = executeQuery(connection, "SELECT %s FROM %s LIMIT 1".formatted(quoteIdentifier(selected.name()), qualifiedTable), 1);
-                if (!fallback.columns().isEmpty()) {
-                    observedType[0] = fallback.columns().getFirst().type();
-                }
-                extraCaveats.add("Column present in schema; sample rows returned NULL");
-                return new Observed(SupportState.PARTIAL, "Schema exposes %s on %s.%s (NULL in sample rows)".formatted(observedType[0], table, selected.name()));
-            }).withAdditionalCaveats(extraCaveats);
+            TypeProbeState probeState = new TypeProbeState(selected.type());
+            CheckResult check = runObservedCheck(
+                    "types.%s".formatted(kind),
+                    "relational",
+                    quirks,
+                    () -> probeExistingComplexColumn(connection, qualifiedTable, table, kind, selected, probeState))
+                    .withAdditionalCaveats(probeState.extraCaveats);
 
             checks.add(check);
             complexStates.put(kind, check.state());
@@ -1665,7 +1752,7 @@ public final class VerificationRunner
                 complexCaveats.add("%s: %s".formatted(kind.toUpperCase(Locale.ROOT), check.state().jsonValue()));
             }
             typeMappings.add(new TypeMappingResult(
-                    summarizeTypeLabel(observedType[0]),
+                    summarizeTypeLabel(probeState.returnedType),
                     null,
                     "read",
                     check.state(),
@@ -1696,6 +1783,37 @@ public final class VerificationRunner
         }
     }
 
+    private Observed probeExistingComplexColumn(
+            Connection connection,
+            String qualifiedTable,
+            String table,
+            String kind,
+            ColumnDefinition selected,
+            TypeProbeState probeState)
+            throws SQLException
+    {
+        String nonNullSql = "SELECT %s FROM %s WHERE %s IS NOT NULL LIMIT 1"
+                .formatted(quoteIdentifier(selected.name()), qualifiedTable, quoteIdentifier(selected.name()));
+        QueryResult queryResult = executeQuery(connection, nonNullSql, 1);
+        if (!queryResult.columns().isEmpty()) {
+            probeState.returnedType = queryResult.columns().getFirst().type();
+        }
+        if (!queryResult.rows().isEmpty() && !queryResult.rows().getFirst().isEmpty() && queryResult.rows().getFirst().getFirst() != null) {
+            Object value = queryResult.rows().getFirst().getFirst();
+            if (matchesComplexKind(kind, value)) {
+                return new Observed(SupportState.FULL, "Read %s from %s.%s".formatted(probeState.returnedType, table, selected.name()));
+            }
+            probeState.extraCaveats.add("Unexpected JDBC value type %s for %s".formatted(value.getClass().getSimpleName(), probeState.returnedType));
+            return new Observed(SupportState.PARTIAL, "Read %s from %s.%s".formatted(probeState.returnedType, table, selected.name()));
+        }
+        QueryResult fallback = executeQuery(connection, "SELECT %s FROM %s LIMIT 1".formatted(quoteIdentifier(selected.name()), qualifiedTable), 1);
+        if (!fallback.columns().isEmpty()) {
+            probeState.returnedType = fallback.columns().getFirst().type();
+        }
+        probeState.extraCaveats.add("Column present in schema; sample rows returned NULL");
+        return new Observed(SupportState.PARTIAL, "Schema exposes %s on %s.%s (NULL in sample rows)".formatted(probeState.returnedType, table, selected.name()));
+    }
+
     private void runFunctionsProfile(
             Connection connection,
             VerifyConfig verifyConfig,
@@ -1722,12 +1840,16 @@ public final class VerificationRunner
                     null));
             return;
         }
-        CheckResult check = runObservedCheck("functions.table_function", "functions", quirks, () -> {
-            QueryResult queryResult = executeQuery(connection, tableFunctionSql, TABLE_FUNCTION_MAX_ROWS);
-            return new Observed(SupportState.FULL, "%d row(s)".formatted(queryResult.rows().size()));
-        });
+        CheckResult check = runObservedCheck("functions.table_function", "functions", quirks, () -> probeTableFunction(connection, tableFunctionSql));
         checks.add(check);
         capabilities.put("table_functions", CapabilityResult.of(check.state(), "functions", check.caveats(), tableFunctionSql));
+    }
+
+    private Observed probeTableFunction(Connection connection, String tableFunctionSql)
+            throws SQLException
+    {
+        QueryResult queryResult = executeQuery(connection, tableFunctionSql, TABLE_FUNCTION_MAX_ROWS);
+        return new Observed(SupportState.FULL, "%d row(s)".formatted(queryResult.rows().size()));
     }
 
     private void runFteProfile(
@@ -1757,34 +1879,14 @@ public final class VerificationRunner
         }
 
         try {
-            CheckResult fteRead = runObservedCheck("fte.read", "fte", quirks, () -> {
-                QueryResult result = executeQuery(connection, "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS), SAMPLE_QUERY_MAX_ROWS);
-                return new Observed(SupportState.FULL, "Task-level FTE SELECT returned %d row(s)".formatted(result.rows().size()));
-            });
+            CheckResult fteRead = runObservedCheck("fte.read", "fte", quirks, () -> probeFteRead(connection, qualifiedTable));
             checks.add(fteRead);
 
             CheckResult fteWrite = null;
             if (canWrite && !scratchSchema.isBlank()) {
                 String fteTable = qualifiedTableName(catalog, scratchSchema, "trino_verify_fte_%s".formatted(
                         UUID.randomUUID().toString().replace("-", "").substring(0, TYPE_TEMP_SUFFIX_LENGTH)));
-                boolean[] created = {false};
-                fteWrite = runObservedCheck("fte.write", "fte", quirks, () -> {
-                    try {
-                        executeUpdate(connection, "CREATE TABLE %s AS SELECT 1 AS id".formatted(fteTable));
-                        created[0] = true;
-                        QueryResult count = executeQuery(connection, "SELECT count(*) FROM %s".formatted(fteTable), 1);
-                        long rows = count.rows().isEmpty() ? 0 : ((Number) count.rows().getFirst().getFirst()).longValue();
-                        if (rows != 1) {
-                            return new Observed(SupportState.FAILED, "Expected 1 row from FTE CTAS, got %d".formatted(rows));
-                        }
-                        return new Observed(SupportState.FULL, "Task-level FTE CTAS verified");
-                    }
-                    finally {
-                        if (created[0]) {
-                            safeDrop(connection, "TABLE", fteTable, checks, "fte.cleanup_table");
-                        }
-                    }
-                });
+                fteWrite = runObservedCheck("fte.write", "fte", quirks, () -> probeFteWrite(connection, fteTable, checks));
                 checks.add(fteWrite);
             }
 
@@ -1817,6 +1919,34 @@ public final class VerificationRunner
         }
     }
 
+    private Observed probeFteRead(Connection connection, String qualifiedTable)
+            throws SQLException
+    {
+        QueryResult result = executeQuery(connection, "SELECT * FROM %s LIMIT %d".formatted(qualifiedTable, SAMPLE_QUERY_MAX_ROWS), SAMPLE_QUERY_MAX_ROWS);
+        return new Observed(SupportState.FULL, "Task-level FTE SELECT returned %d row(s)".formatted(result.rows().size()));
+    }
+
+    private Observed probeFteWrite(Connection connection, String fteTable, List<CheckResult> checks)
+            throws SQLException
+    {
+        boolean created = false;
+        try {
+            executeUpdate(connection, "CREATE TABLE %s AS SELECT 1 AS id".formatted(fteTable));
+            created = true;
+            QueryResult count = executeQuery(connection, "SELECT count(*) FROM %s".formatted(fteTable), 1);
+            long rows = count.rows().isEmpty() ? 0 : ((Number) count.rows().getFirst().getFirst()).longValue();
+            if (rows != 1) {
+                return new Observed(SupportState.FAILED, "Expected 1 row from FTE CTAS, got %d".formatted(rows));
+            }
+            return new Observed(SupportState.FULL, "Task-level FTE CTAS verified");
+        }
+        finally {
+            if (created) {
+                safeDrop(connection, "TABLE", fteTable, checks, "fte.cleanup_table");
+            }
+        }
+    }
+
     private void runAuthProbe(
             AuthProbeConfig authProbe,
             ManagedEnvironment environment,
@@ -1836,18 +1966,31 @@ public final class VerificationRunner
                 environment.backend().getHost(),
                 environment.backend().getMappedPort(environment.backendPort()),
                 path);
-        CheckResult check = runObservedCheck(checkId, "auth", quirks, () -> {
-            int status = sendHttpProbe(uri, "GET", null);
-            if (status != expectedStatus) {
-                return new Observed(SupportState.FAILED, "Expected HTTP %d without credentials at %s, got %d".formatted(expectedStatus, path, status));
-            }
-            CapabilityResult readCap = capabilities.get("read");
-            if (readCap == null || (readCap.state() != SupportState.FULL && readCap.state() != SupportState.PARTIAL)) {
-                return new Observed(SupportState.FAILED, "Unauthenticated request rejected (%d), but authenticated Trino read did not succeed".formatted(status));
-            }
-            return new Observed(SupportState.FULL, "Backend rejected unauthenticated request (HTTP %d); Trino authenticated via %s".formatted(status, authProbe.method()));
-        });
+        CheckResult check = runObservedCheck(
+                checkId,
+                "auth",
+                quirks,
+                () -> probeAuthEnforcement(authProbe, uri, path, expectedStatus, capabilities));
         checks.add(check);
+    }
+
+    private Observed probeAuthEnforcement(
+            AuthProbeConfig authProbe,
+            String uri,
+            String path,
+            int expectedStatus,
+            Map<String, CapabilityResult> capabilities)
+            throws SQLException
+    {
+        int status = sendHttpProbe(uri, "GET", null);
+        if (status != expectedStatus) {
+            return new Observed(SupportState.FAILED, "Expected HTTP %d without credentials at %s, got %d".formatted(expectedStatus, path, status));
+        }
+        CapabilityResult readCap = capabilities.get("read");
+        if (readCap == null || (readCap.state() != SupportState.FULL && readCap.state() != SupportState.PARTIAL)) {
+            return new Observed(SupportState.FAILED, "Unauthenticated request rejected (%d), but authenticated Trino read did not succeed".formatted(status));
+        }
+        return new Observed(SupportState.FULL, "Backend rejected unauthenticated request (HTTP %d); Trino authenticated via %s".formatted(status, authProbe.method()));
     }
 
     private Map<String, CapabilityResult> executeNonConnectorChecks(
@@ -1857,21 +2000,18 @@ public final class VerificationRunner
             List<CheckResult> checks,
             ManagedEnvironment environment)
     {
-        checks.add(runObservedCheck("lifecycle.server_ready", "lifecycle", quirks, () -> {
-            QueryResult queryResult = executeQuery(connection, "SELECT 1", SAMPLE_QUERY_MAX_ROWS);
-            return new Observed(SupportState.FULL, "SELECT 1 returned %s".formatted(queryResult.rows()));
-        }));
+        checks.add(runObservedCheck("lifecycle.server_ready", "lifecycle", quirks, () -> probeServerReady(connection)));
 
         VerifyConfig verifyConfig = descriptor.verifyConfig();
         boolean probedExtension = false;
 
         for (String pluginType : descriptor.pluginTypes()) {
-            NonConnectorProbe probe = nonConnectorProbes.get(pluginType);
-            if (probe == null) {
+            NonConnectorProbeSpec spec = nonConnectorProbes.get(pluginType);
+            if (spec == null) {
                 continue;
             }
             probedExtension = true;
-            checks.add(probe.run(connection, verifyConfig, quirks, environment));
+            checks.add(runObservedCheck(spec.checkId(), "lifecycle", quirks, () -> spec.probe().run(connection, verifyConfig, environment)));
         }
 
         if (!probedExtension) {
@@ -1891,364 +2031,311 @@ public final class VerificationRunner
         return capabilities.buildOrThrow();
     }
 
-    private CheckResult probeFunctions(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeServerReady(Connection connection)
+            throws SQLException
+    {
+        QueryResult queryResult = executeQuery(connection, "SELECT 1", SAMPLE_QUERY_MAX_ROWS);
+        return new Observed(SupportState.FULL, "SELECT 1 returned %s".formatted(queryResult.rows()));
+    }
+
+    private Observed probeFunctions(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         List<String> expectedFunctions = (verifyConfig != null && verifyConfig.expectedFunctionNames() != null)
                 ? verifyConfig.expectedFunctionNames()
                 : ImmutableList.of();
-        return runObservedCheck("lifecycle.show_functions", "lifecycle", quirks, () -> {
-            QueryResult queryResult = executeQuery(connection, "SHOW FUNCTIONS", SHOW_FUNCTIONS_MAX_ROWS);
-            Set<String> registered = new LinkedHashSet<>();
-            for (List<Object> row : queryResult.rows()) {
-                if (!row.isEmpty() && row.getFirst() != null) {
-                    registered.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
-                }
+        QueryResult queryResult = executeQuery(connection, "SHOW FUNCTIONS", SHOW_FUNCTIONS_MAX_ROWS);
+        Set<String> registered = new LinkedHashSet<>();
+        for (List<Object> row : queryResult.rows()) {
+            if (!row.isEmpty() && row.getFirst() != null) {
+                registered.add(row.getFirst().toString().toLowerCase(Locale.ROOT));
             }
-            if (expectedFunctions.isEmpty()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "SHOW FUNCTIONS returned %d functions; configure verify_config.expected_function_names to verify plugin registration"
-                                .formatted(registered.size()));
+        }
+        if (expectedFunctions.isEmpty()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "SHOW FUNCTIONS returned %d functions; configure verify_config.expected_function_names to verify plugin registration"
+                            .formatted(registered.size()));
+        }
+        List<String> missing = expectedFunctions.stream()
+                .filter(functionName -> !registered.contains(functionName.toLowerCase(Locale.ROOT)))
+                .collect(toImmutableList());
+        if (!missing.isEmpty()) {
+            return new Observed(SupportState.FAILED, "Missing expected functions: %s".formatted(String.join(", ", missing)));
+        }
+        String sampleQuery = verifyConfig == null ? null : verifyConfig.sampleFunctionQuery();
+        if (sampleQuery != null && !sampleQuery.isBlank()) {
+            QueryResult executionResult = executeQuery(connection, sampleQuery, 1);
+            if (executionResult.rows().isEmpty() || executionResult.rows().getFirst().isEmpty()) {
+                return new Observed(SupportState.FAILED, "Sample function query returned 0 rows");
             }
-            List<String> missing = expectedFunctions.stream()
-                    .filter(functionName -> !registered.contains(functionName.toLowerCase(Locale.ROOT)))
-                    .collect(toImmutableList());
-            if (!missing.isEmpty()) {
-                return new Observed(SupportState.FAILED, "Missing expected functions: %s".formatted(String.join(", ", missing)));
+            String expected = verifyConfig.expectedFunctionResult();
+            Object actual = executionResult.rows().getFirst().getFirst();
+            if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+                return new Observed(SupportState.FAILED, "Expected '%s' from sample function query, got '%s'".formatted(expected, actual));
             }
-            String sampleQuery = verifyConfig == null ? null : verifyConfig.sampleFunctionQuery();
-            if (sampleQuery != null && !sampleQuery.isBlank()) {
-                QueryResult executionResult = executeQuery(connection, sampleQuery, 1);
-                if (executionResult.rows().isEmpty() || executionResult.rows().getFirst().isEmpty()) {
-                    return new Observed(SupportState.FAILED, "Sample function query returned 0 rows");
-                }
-                String expected = verifyConfig.expectedFunctionResult();
-                Object actual = executionResult.rows().getFirst().getFirst();
-                if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
-                    return new Observed(SupportState.FAILED, "Expected '%s' from sample function query, got '%s'".formatted(expected, actual));
-                }
-                return new Observed(SupportState.FULL, "Verified %d registered function(s) and executed sample query (-> %s)"
-                        .formatted(expectedFunctions.size(), actual));
-            }
-            return new Observed(SupportState.FULL, "Verified %d registered function(s): %s".formatted(
-                    expectedFunctions.size(), String.join(", ", expectedFunctions)));
-        });
+            return new Observed(SupportState.FULL, "Verified %d registered function(s) and executed sample query (-> %s)"
+                    .formatted(expectedFunctions.size(), actual));
+        }
+        return new Observed(SupportState.FULL, "Verified %d registered function(s): %s".formatted(
+                expectedFunctions.size(), String.join(", ", expectedFunctions)));
     }
 
-    private CheckResult probeTypes(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeTypes(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         Map<String, String> typeQueries = verifyConfig == null ? null : verifyConfig.typeProbeQueries();
-        return runObservedCheck("lifecycle.types", "lifecycle", quirks, () -> {
-            if (typeQueries == null || typeQueries.isEmpty()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.type_probe_queries to verify registered SQL types");
+        if (typeQueries == null || typeQueries.isEmpty()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.type_probe_queries to verify registered SQL types");
+        }
+        List<String> verified = new ArrayList<>();
+        for (Map.Entry<String, String> entry : typeQueries.entrySet()) {
+            String expectedType = entry.getKey();
+            QueryResult result = executeQuery(connection, entry.getValue(), 1);
+            if (result.rows().isEmpty() || result.rows().getFirst().isEmpty() || result.rows().getFirst().getFirst() == null) {
+                return new Observed(SupportState.FAILED, "Type probe for %s returned no value".formatted(expectedType));
             }
-            List<String> verified = new ArrayList<>();
-            for (Map.Entry<String, String> entry : typeQueries.entrySet()) {
-                String expectedType = entry.getKey();
-                QueryResult result = executeQuery(connection, entry.getValue(), 1);
-                if (result.rows().isEmpty() || result.rows().getFirst().isEmpty() || result.rows().getFirst().getFirst() == null) {
-                    return new Observed(SupportState.FAILED, "Type probe for %s returned no value".formatted(expectedType));
-                }
-                String actualType = String.valueOf(result.rows().getFirst().getFirst());
-                if (!actualType.toLowerCase(Locale.ROOT).contains(expectedType.toLowerCase(Locale.ROOT))) {
-                    return new Observed(SupportState.FAILED, "Expected type containing '%s', got '%s'".formatted(expectedType, actualType));
-                }
-                verified.add(actualType);
+            String actualType = String.valueOf(result.rows().getFirst().getFirst());
+            if (!actualType.toLowerCase(Locale.ROOT).contains(expectedType.toLowerCase(Locale.ROOT))) {
+                return new Observed(SupportState.FAILED, "Expected type containing '%s', got '%s'".formatted(expectedType, actualType));
             }
-            return new Observed(SupportState.FULL, "Verified registered type(s): %s".formatted(String.join(", ", verified)));
-        });
+            verified.add(actualType);
+        }
+        return new Observed(SupportState.FULL, "Verified registered type(s): %s".formatted(String.join(", ", verified)));
     }
 
-    private CheckResult probeGroupProvider(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeGroupProvider(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         List<String> expectedGroups = (verifyConfig != null && verifyConfig.expectedGroups() != null)
                 ? verifyConfig.expectedGroups()
                 : ImmutableList.of();
-        return runObservedCheck("lifecycle.current_groups", "lifecycle", quirks, () -> {
-            QueryResult queryResult = executeQuery(connection, "SELECT current_groups()", SAMPLE_QUERY_MAX_ROWS);
-            Set<String> resolved = extractStringArray(queryResult);
-            if (expectedGroups.isEmpty()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "SELECT current_groups() returned %s; configure verify_config.expected_groups to verify resolution"
-                                .formatted(resolved));
-            }
-            List<String> missing = expectedGroups.stream()
-                    .filter(group -> !resolved.contains(group))
-                    .collect(toImmutableList());
-            if (!missing.isEmpty()) {
-                return new Observed(
-                        SupportState.FAILED,
-                        "Missing expected group(s) %s; resolved=%s".formatted(missing, resolved));
-            }
+        QueryResult queryResult = executeQuery(connection, "SELECT current_groups()", SAMPLE_QUERY_MAX_ROWS);
+        Set<String> resolved = extractStringArray(queryResult);
+        if (expectedGroups.isEmpty()) {
             return new Observed(
-                    SupportState.FULL,
-                    "Verified resolved group(s): %s".formatted(String.join(", ", expectedGroups)));
-        });
+                    SupportState.INCONCLUSIVE,
+                    "SELECT current_groups() returned %s; configure verify_config.expected_groups to verify resolution"
+                            .formatted(resolved));
+        }
+        List<String> missing = expectedGroups.stream()
+                .filter(group -> !resolved.contains(group))
+                .collect(toImmutableList());
+        if (!missing.isEmpty()) {
+            return new Observed(
+                    SupportState.FAILED,
+                    "Missing expected group(s) %s; resolved=%s".formatted(missing, resolved));
+        }
+        return new Observed(
+                SupportState.FULL,
+                "Verified resolved group(s): %s".formatted(String.join(", ", expectedGroups)));
     }
 
-    private CheckResult probeAccessControl(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeAccessControl(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         String deniedQuery = verifyConfig == null ? null : verifyConfig.accessControlDeniedQuery();
-        return runObservedCheck("lifecycle.access_control_enforcement", "lifecycle", quirks, () -> {
-            if (deniedQuery == null || deniedQuery.isBlank()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.access_control_denied_query to verify policy enforcement");
+        if (deniedQuery == null || deniedQuery.isBlank()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.access_control_denied_query to verify policy enforcement");
+        }
+        try {
+            executeQuery(connection, deniedQuery, SAMPLE_QUERY_MAX_ROWS);
+            return new Observed(SupportState.FAILED, "Expected Access Denied for query: %s".formatted(deniedQuery));
+        }
+        catch (SQLException exception) {
+            String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+            if (message.contains("access denied") || message.contains("cannot ") || message.contains("permission")) {
+                return new Observed(SupportState.FULL, "Access control denied query as expected");
             }
-            try {
-                executeQuery(connection, deniedQuery, SAMPLE_QUERY_MAX_ROWS);
-                return new Observed(SupportState.FAILED, "Expected Access Denied for query: %s".formatted(deniedQuery));
-            }
-            catch (SQLException exception) {
-                String message = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
-                if (message.contains("access denied") || message.contains("cannot ") || message.contains("permission")) {
-                    return new Observed(SupportState.FULL, "Access control denied query as expected");
-                }
-                throw exception;
-            }
-        });
+            throw exception;
+        }
     }
 
-    private CheckResult probeEventListener(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeEventListener(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         List<String> verifyCommand = verifyConfig == null ? null : verifyConfig.eventListenerVerifyCommand();
         String expectedOutput = verifyConfig == null ? null : verifyConfig.eventListenerExpectedOutput();
-        return runObservedCheck("lifecycle.event_listener", "lifecycle", quirks, () -> {
-            if (verifyCommand == null || verifyCommand.isEmpty() || environment == null) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.event_listener_verify_command to verify event delivery");
-            }
-            executeQuery(connection, "SELECT 'trino_verify_event_probe'", 1);
-            GenericContainer<?> target = environment.backend() != null ? environment.backend() : environment.trino();
-            String lastOutput = "";
-            for (int attempt = 1; attempt <= 10; attempt++) {
-                try {
-                    ExecResult execResult = target.execInContainer(verifyCommand.toArray(String[]::new));
-                    lastOutput = (execResult.getStdout() + execResult.getStderr()).trim();
-                    if (execResult.getExitCode() == 0
-                            && (expectedOutput == null || expectedOutput.isBlank() || lastOutput.contains(expectedOutput))) {
-                        return new Observed(SupportState.FULL, "Verified query event delivery: %s".formatted(
-                                lastOutput.length() > 120 ? lastOutput.substring(0, 120) : lastOutput));
-                    }
-                    Thread.sleep(500);
+        if (verifyCommand == null || verifyCommand.isEmpty() || environment == null) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.event_listener_verify_command to verify event delivery");
+        }
+        executeQuery(connection, "SELECT 'trino_verify_event_probe'", 1);
+        GenericContainer<?> target = environment.backend() != null ? environment.backend() : environment.trino();
+        String lastOutput = "";
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            try {
+                ExecResult execResult = target.execInContainer(verifyCommand.toArray(String[]::new));
+                lastOutput = (execResult.getStdout() + execResult.getStderr()).trim();
+                if (execResult.getExitCode() == 0
+                        && (expectedOutput == null || expectedOutput.isBlank() || lastOutput.contains(expectedOutput))) {
+                    return new Observed(SupportState.FULL, "Verified query event delivery: %s".formatted(
+                            lastOutput.length() > 120 ? lastOutput.substring(0, 120) : lastOutput));
                 }
-                catch (IOException | InterruptedException exception) {
-                    if (exception instanceof InterruptedException) {
-                        Thread.currentThread().interrupt();
-                    }
-                    return new Observed(SupportState.FAILED, "Event listener verification command failed: %s".formatted(exception.getMessage()));
-                }
+                Thread.sleep(500);
             }
-            return new Observed(SupportState.FAILED, "Expected event output '%s' not observed; last output: %s".formatted(expectedOutput, lastOutput));
-        });
+            catch (IOException | InterruptedException exception) {
+                if (exception instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                }
+                return new Observed(SupportState.FAILED, "Event listener verification command failed: %s".formatted(exception.getMessage()));
+            }
+        }
+        return new Observed(SupportState.FAILED, "Expected event output '%s' not observed; last output: %s".formatted(expectedOutput, lastOutput));
     }
 
-    private CheckResult probeBlobCache(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeBlobCache(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         String verifyQuery = verifyConfig != null && verifyConfig.blobCacheVerifyQuery() != null && !verifyConfig.blobCacheVerifyQuery().isBlank()
                 ? verifyConfig.blobCacheVerifyQuery()
                 : "SHOW TABLES FROM jmx.current LIKE '%cache%'";
-        return runObservedCheck("lifecycle.blob_cache", "lifecycle", quirks, () -> {
-            QueryResult result = executeQuery(connection, verifyQuery, DEFAULT_MAX_ROWS);
-            if (result.rows().isEmpty()) {
-                return new Observed(SupportState.FAILED, "Blob cache verification query returned 0 rows: %s".formatted(verifyQuery));
-            }
-            return new Observed(SupportState.FULL, "Verified blob cache active (%d MBean/result row(s))".formatted(result.rows().size()));
-        });
+        QueryResult result = executeQuery(connection, verifyQuery, DEFAULT_MAX_ROWS);
+        if (result.rows().isEmpty()) {
+            return new Observed(SupportState.FAILED, "Blob cache verification query returned 0 rows: %s".formatted(verifyQuery));
+        }
+        return new Observed(SupportState.FULL, "Verified blob cache active (%d MBean/result row(s))".formatted(result.rows().size()));
     }
 
-    private CheckResult probeExchangeManager(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeExchangeManager(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
-        return runObservedCheck("lifecycle.exchange_manager", "lifecycle", quirks, () -> {
-            executeUpdate(connection, "SET SESSION retry_policy = 'TASK'");
+        executeUpdate(connection, "SET SESSION retry_policy = 'TASK'");
+        try {
+            QueryResult result = executeQuery(connection, "SELECT count(*) FROM tpch.tiny.nation", 1);
+            long count = result.rows().isEmpty() ? -1 : ((Number) result.rows().getFirst().getFirst()).longValue();
+            if (count != 25) {
+                return new Observed(SupportState.FAILED, "Expected 25 rows under retry_policy=TASK, got %d".formatted(count));
+            }
+            return new Observed(SupportState.FULL, "Verified task-level exchange spooling (SELECT count(*) FROM tpch.tiny.nation = 25)");
+        }
+        finally {
             try {
-                QueryResult result = executeQuery(connection, "SELECT count(*) FROM tpch.tiny.nation", 1);
-                long count = result.rows().isEmpty() ? -1 : ((Number) result.rows().getFirst().getFirst()).longValue();
-                if (count != 25) {
-                    return new Observed(SupportState.FAILED, "Expected 25 rows under retry_policy=TASK, got %d".formatted(count));
-                }
-                return new Observed(SupportState.FULL, "Verified task-level exchange spooling (SELECT count(*) FROM tpch.tiny.nation = 25)");
+                executeUpdate(connection, "SET SESSION retry_policy = 'NONE'");
             }
-            finally {
-                try {
-                    executeUpdate(connection, "SET SESSION retry_policy = 'NONE'");
-                }
-                catch (SQLException ignored) {
-                    // Best-effort session reset
-                }
+            catch (SQLException ignored) {
+                // Best-effort session reset
             }
-        });
+        }
     }
 
-    private CheckResult probeAuthenticator(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeAuthenticator(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         AuthenticatorProbeConfig authConfig = verifyConfig == null ? null : verifyConfig.authenticatorProbe();
-        return runObservedCheck("lifecycle.authenticator", "lifecycle", quirks, () -> {
-            if (authConfig == null || environment == null) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.authenticator_probe to verify authentication enforcement");
-            }
-            int expectedStatus = authConfig.expectedUnauthenticatedStatus() != null ? authConfig.expectedUnauthenticatedStatus() : 401;
-            String statementUri = "http://%s:%d/v1/statement".formatted(
-                    environment.trino().getHost(),
-                    environment.trino().getMappedPort(8080));
-            int unauthStatus = sendHttpProbe(statementUri, "POST", "SELECT 1");
-            if (unauthStatus != expectedStatus) {
-                return new Observed(SupportState.FAILED, "Expected HTTP %d for unauthenticated /v1/statement, got %d".formatted(expectedStatus, unauthStatus));
-            }
-            QueryResult currentUser = executeQuery(connection, "SELECT current_user", 1);
-            String actualUser = currentUser.rows().isEmpty() ? "" : String.valueOf(currentUser.rows().getFirst().getFirst());
-            if (!authConfig.username().equals(actualUser)) {
-                return new Observed(SupportState.FAILED, "Expected authenticated user '%s', got '%s'".formatted(authConfig.username(), actualUser));
-            }
-            return new Observed(SupportState.FULL, "Rejected unauthenticated request (HTTP %d) and authenticated user '%s'".formatted(unauthStatus, actualUser));
-        });
+        if (authConfig == null || environment == null) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.authenticator_probe to verify authentication enforcement");
+        }
+        int expectedStatus = authConfig.expectedUnauthenticatedStatus() != null ? authConfig.expectedUnauthenticatedStatus() : 401;
+        String statementUri = "http://%s:%d/v1/statement".formatted(
+                environment.trino().getHost(),
+                environment.trino().getMappedPort(8080));
+        int unauthStatus = sendHttpProbe(statementUri, "POST", "SELECT 1");
+        if (unauthStatus != expectedStatus) {
+            return new Observed(SupportState.FAILED, "Expected HTTP %d for unauthenticated /v1/statement, got %d".formatted(expectedStatus, unauthStatus));
+        }
+        QueryResult currentUser = executeQuery(connection, "SELECT current_user", 1);
+        String actualUser = currentUser.rows().isEmpty() ? "" : String.valueOf(currentUser.rows().getFirst().getFirst());
+        if (!authConfig.username().equals(actualUser)) {
+            return new Observed(SupportState.FAILED, "Expected authenticated user '%s', got '%s'".formatted(authConfig.username(), actualUser));
+        }
+        return new Observed(SupportState.FULL, "Rejected unauthenticated request (HTTP %d) and authenticated user '%s'".formatted(unauthStatus, actualUser));
     }
 
-    private CheckResult probeResourceGroupManager(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeResourceGroupManager(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         String expectedGroup = verifyConfig == null ? null : verifyConfig.expectedResourceGroup();
-        return runObservedCheck("lifecycle.resource_group_manager", "lifecycle", quirks, () -> {
-            if (expectedGroup == null || expectedGroup.isBlank()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.expected_resource_group to verify routing");
-            }
-            executeQuery(connection, "SELECT 'trino_verify_rg_probe'", 1);
-            QueryResult result = executeQuery(
-                    connection,
-                    "SELECT resource_group_id FROM system.runtime.queries WHERE query LIKE '%trino_verify_rg_probe%' AND query NOT LIKE '%system.runtime.queries%' LIMIT 5",
-                    5);
-            for (List<Object> row : result.rows()) {
-                if (!row.isEmpty() && row.getFirst() != null) {
-                    String group = formatResourceGroupId(row.getFirst());
-                    if (group.contains(expectedGroup)) {
-                        return new Observed(SupportState.FULL, "Verified query routed to resource group %s".formatted(group));
-                    }
+        if (expectedGroup == null || expectedGroup.isBlank()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.expected_resource_group to verify routing");
+        }
+        executeQuery(connection, "SELECT 'trino_verify_rg_probe'", 1);
+        QueryResult result = executeQuery(
+                connection,
+                "SELECT resource_group_id FROM system.runtime.queries WHERE query LIKE '%trino_verify_rg_probe%' AND query NOT LIKE '%system.runtime.queries%' LIMIT 5",
+                5);
+        for (List<Object> row : result.rows()) {
+            if (!row.isEmpty() && row.getFirst() != null) {
+                String group = formatResourceGroupId(row.getFirst());
+                if (group.contains(expectedGroup)) {
+                    return new Observed(SupportState.FULL, "Verified query routed to resource group %s".formatted(group));
                 }
             }
-            return new Observed(SupportState.FAILED, "Expected resource group '%s' not matched in system.runtime.queries: %s".formatted(expectedGroup, result.rows()));
-        });
+        }
+        return new Observed(SupportState.FAILED, "Expected resource group '%s' not matched in system.runtime.queries: %s".formatted(expectedGroup, result.rows()));
     }
 
-    private CheckResult probeSessionPropertyManager(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeSessionPropertyManager(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         Map<String, String> expectedProps = verifyConfig == null ? null : verifyConfig.expectedSessionProperties();
-        return runObservedCheck("lifecycle.session_property_manager", "lifecycle", quirks, () -> {
-            if (expectedProps == null || expectedProps.isEmpty()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.expected_session_properties to verify overrides");
+        if (expectedProps == null || expectedProps.isEmpty()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.expected_session_properties to verify overrides");
+        }
+        QueryResult result = executeQuery(connection, "SHOW SESSION", SHOW_FUNCTIONS_MAX_ROWS);
+        Map<String, String> actual = new LinkedHashMap<>();
+        for (List<Object> row : result.rows()) {
+            if (row.size() >= 2 && row.get(0) != null && row.get(1) != null) {
+                actual.put(row.get(0).toString(), row.get(1).toString());
             }
-            QueryResult result = executeQuery(connection, "SHOW SESSION", SHOW_FUNCTIONS_MAX_ROWS);
-            Map<String, String> actual = new LinkedHashMap<>();
-            for (List<Object> row : result.rows()) {
-                if (row.size() >= 2 && row.get(0) != null && row.get(1) != null) {
-                    actual.put(row.get(0).toString(), row.get(1).toString());
-                }
+        }
+        List<String> mismatches = new ArrayList<>();
+        for (Map.Entry<String, String> entry : expectedProps.entrySet()) {
+            String value = actual.get(entry.getKey());
+            if (!entry.getValue().equals(value)) {
+                mismatches.add("%s expected=%s actual=%s".formatted(entry.getKey(), entry.getValue(), value));
             }
-            List<String> mismatches = new ArrayList<>();
-            for (Map.Entry<String, String> entry : expectedProps.entrySet()) {
-                String value = actual.get(entry.getKey());
-                if (!entry.getValue().equals(value)) {
-                    mismatches.add("%s expected=%s actual=%s".formatted(entry.getKey(), entry.getValue(), value));
-                }
-            }
-            if (!mismatches.isEmpty()) {
-                return new Observed(SupportState.FAILED, "Session property mismatches: %s".formatted(String.join("; ", mismatches)));
-            }
-            return new Observed(SupportState.FULL, "Verified %d session property override(s): %s".formatted(
-                    expectedProps.size(), String.join(", ", expectedProps.keySet())));
-        });
+        }
+        if (!mismatches.isEmpty()) {
+            return new Observed(SupportState.FAILED, "Session property mismatches: %s".formatted(String.join("; ", mismatches)));
+        }
+        return new Observed(SupportState.FULL, "Verified %d session property override(s): %s".formatted(
+                expectedProps.size(), String.join(", ", expectedProps.keySet())));
     }
 
-    private CheckResult probeSpoolingManager(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeSpoolingManager(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         String query = verifyConfig != null && verifyConfig.spoolingProbeQuery() != null && !verifyConfig.spoolingProbeQuery().isBlank()
                 ? verifyConfig.spoolingProbeQuery()
                 : "SELECT nationkey, name FROM tpch.tiny.nation ORDER BY nationkey";
-        return runObservedCheck("lifecycle.spooling_manager", "lifecycle", quirks, () -> {
-            QueryResult result = executeQuery(connection, query, DEFAULT_MAX_ROWS);
-            if (result.rows().isEmpty()) {
-                return new Observed(SupportState.FAILED, "Spooling probe query returned 0 rows");
-            }
-            return new Observed(SupportState.FULL, "Verified spooling-enabled query execution (%d row(s))".formatted(result.rows().size()));
-        });
+        QueryResult result = executeQuery(connection, query, DEFAULT_MAX_ROWS);
+        if (result.rows().isEmpty()) {
+            return new Observed(SupportState.FAILED, "Spooling probe query returned 0 rows");
+        }
+        return new Observed(SupportState.FULL, "Verified spooling-enabled query execution (%d row(s))".formatted(result.rows().size()));
     }
 
-    private CheckResult probeLanguageFunctionEngine(
-            Connection connection,
-            VerifyConfig verifyConfig,
-            Map<String, QuirkOverride> quirks,
-            ManagedEnvironment environment)
+    private Observed probeLanguageFunctionEngine(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+            throws SQLException
     {
         String sql = verifyConfig == null ? null : verifyConfig.languageFunctionProbeSql();
         String expected = verifyConfig == null ? null : verifyConfig.expectedLanguageFunctionResult();
-        return runObservedCheck("lifecycle.language_function_engine", "lifecycle", quirks, () -> {
-            if (sql == null || sql.isBlank()) {
-                return new Observed(
-                        SupportState.INCONCLUSIVE,
-                        "Server started cleanly; configure verify_config.language_function_probe_sql to verify execution");
-            }
-            QueryResult result = executeQuery(connection, sql, 1);
-            if (result.rows().isEmpty() || result.rows().getFirst().isEmpty()) {
-                return new Observed(SupportState.FAILED, "Language function query returned 0 rows");
-            }
-            Object actual = result.rows().getFirst().getFirst();
-            if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
-                return new Observed(SupportState.FAILED, "Expected '%s', got '%s'".formatted(expected, actual));
-            }
-            return new Observed(SupportState.FULL, "Executed language function and verified result: %s".formatted(actual));
-        });
+        if (sql == null || sql.isBlank()) {
+            return new Observed(
+                    SupportState.INCONCLUSIVE,
+                    "Server started cleanly; configure verify_config.language_function_probe_sql to verify execution");
+        }
+        QueryResult result = executeQuery(connection, sql, 1);
+        if (result.rows().isEmpty() || result.rows().getFirst().isEmpty()) {
+            return new Observed(SupportState.FAILED, "Language function query returned 0 rows");
+        }
+        Object actual = result.rows().getFirst().getFirst();
+        if (expected != null && !expected.isBlank() && !expected.equals(String.valueOf(actual))) {
+            return new Observed(SupportState.FAILED, "Expected '%s', got '%s'".formatted(expected, actual));
+        }
+        return new Observed(SupportState.FULL, "Executed language function and verified result: %s".formatted(actual));
     }
 
     private CheckResult runObservedCheck(
@@ -3224,9 +3311,56 @@ public final class VerificationRunner
     }
 
     @FunctionalInterface
-    private interface NonConnectorProbe
+    private interface NonConnectorSqlProbe
     {
-        CheckResult run(Connection connection, VerifyConfig verifyConfig, Map<String, QuirkOverride> quirks, ManagedEnvironment environment);
+        Observed run(Connection connection, VerifyConfig verifyConfig, ManagedEnvironment environment)
+                throws SQLException;
+    }
+
+    private record NonConnectorProbeSpec(String checkId, NonConnectorSqlProbe probe) {}
+
+    private static final class LifecycleState
+    {
+        private boolean catalogFound;
+        private final List<String> schemas = new ArrayList<>();
+        private String chosenTable;
+        private final List<ColumnDefinition> columns = new ArrayList<>();
+
+        private LifecycleState(String initialTable)
+        {
+            this.chosenTable = initialTable;
+        }
+    }
+
+    private static final class DmlDdlState
+    {
+        private boolean createSucceeded;
+        private boolean insertSucceeded;
+        private boolean deleteSucceeded;
+        private boolean updateSucceeded;
+        private boolean mergeSucceeded;
+        private boolean alterSucceeded;
+        private boolean truncateSucceeded;
+        private boolean createSchemaSucceeded;
+        private boolean viewCreated;
+        private boolean mvCreated;
+        private String capturedKey;
+    }
+
+    private static final class TypeProbeState
+    {
+        private String returnedType;
+        private final List<String> extraCaveats = new ArrayList<>();
+
+        private TypeProbeState()
+        {
+            this("");
+        }
+
+        private TypeProbeState(String initialType)
+        {
+            this.returnedType = initialType;
+        }
     }
 
     @FunctionalInterface
