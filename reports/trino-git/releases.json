@@ -1,8 +1,22 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-git",
-  "scanned_at" : "2026-12-27T22:03:40.650053303Z",
+  "scanned_at" : "2026-12-28T07:34:48.500915755Z",
   "releases" : [ {
+    "version" : "v2.0",
+    "released_at" : "2026-12-28",
+    "download_url" : "https://github.com/nineinchnick/trino-git/releases/download/v2.0/trino-git-2.0.zip",
+    "asset_name" : "trino-git-2.0.zip",
+    "target_trino_version" : "484",
+    "compatible_trino_versions" : [ "484" ],
+    "incompatible_trino_versions" : [ "483" ],
+    "trino_compatibility" : {
+      "483" : "incompatible",
+      "484" : "verified"
+    },
+    "spi_verified" : true,
+    "strict_spi_version_match" : true
+  }, {
     "version" : "v1.1",
     "released_at" : "2026-12-27",
     "download_url" : "https://github.com/nineinchnick/trino-git/releases/download/v1.1/trino-git-1.1.zip",
@@ -36,12 +50,11 @@
     "download_url" : "https://github.com/nineinchnick/trino-git/releases/download/v0.104/trino-git-0.104.zip",
     "asset_name" : "trino-git-0.104.zip",
     "target_trino_version" : "484",
-    "compatible_trino_versions" : [ "483", "484" ],
+    "compatible_trino_versions" : [ "484" ],
     "trino_compatibility" : {
-      "483" : "verified",
-      "484" : "verified"
+      "484" : "declared"
     },
-    "spi_verified" : true
+    "spi_verified" : false
   }, {
     "version" : "v0.103",
     "released_at" : "2026-08-16",
@@ -128,17 +141,6 @@
     "compatible_trino_versions" : [ "473" ],
     "trino_compatibility" : {
       "473" : "declared"
-    },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.94",
-    "released_at" : "2025-03-06",
-    "download_url" : "https://github.com/nineinchnick/trino-git/releases/download/v0.94/trino-git-0.94.zip",
-    "asset_name" : "trino-git-0.94.zip",
-    "target_trino_version" : "472",
-    "compatible_trino_versions" : [ "472" ],
-    "trino_compatibility" : {
-      "472" : "declared"
     },
     "spi_verified" : false
   } ]

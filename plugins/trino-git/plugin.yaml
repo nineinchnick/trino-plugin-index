@@ -3,7 +3,7 @@ name: Trino Git
 plugin_types:
   - connector
 connector_name: git
-description: Query Git repository commits, branches, tags, trees, files, and diffs as SQL tables.
+description: Query and mutate Git repositories (commits, diffs, trees, files with time travel, branches, tags, notes, table/scalar functions, SQL DML, and dynamic repository DDL) with SQL.
 source_type: third-party
 category: devops-infra
 status: beta
@@ -15,31 +15,98 @@ maintainers:
 profiles:
   - lifecycle
   - readonly
+  - relational
+  - dml-ddl
+  - functions
 artifact:
   type: github-release-zip
   repo: nineinchnick/trino-git
-  tag: v1.1
-  asset: trino-git-1.1.zip
-  url: https://github.com/nineinchnick/trino-git/releases/download/v1.1/trino-git-1.1.zip
+  tag: v2.0
+  asset: trino-git-2.0.zip
+  url: https://github.com/nineinchnick/trino-git/releases/download/v2.0/trino-git-2.0.zip
   target_trino_version: "484"
-  released_at: "2026-12-27"
+  released_at: "2026-12-28"
 auth_methods:
   - Username / Password
   - Token / API Key
+  - SSH Key
 external_test_dependency:
-  kind: embedded
-  backend: Local or public Git repository
-  notes: Can be tested offline against any local Git checkout or public HTTPS repo.
+  kind: container
+  backend: Local Git daemon bare repository container
+  notes: Tested offline against a writable local bare Git repository served over git-daemon.
 declared_capabilities:
   fte:
     state: partial
     caveats:
-      - Read-only connector; works with query retries on immutable commit history
+      - Read-only queries work with task retries on immutable commit snapshots; write retries depend on repository ref leases
 verify_config:
   catalog_properties:
     connector.name: git
-    git.url: https://github.com/nineinchnick/trino-plugin-index.git
+    git.url: git://gitserver:9418/repo.git
+    git.allowed-schemes: git
+    git.allow-writes: "true"
+    git.writable: "true"
+    git.allow-protected-branch-writes: "true"
+    git.allow-auto-commit-message: "true"
   sample_schema: default
-  sample_table: commits
-  sample_filter_column: object_id
-  sample_filter_literal: "'f929812e1847495ecec4cf57daafe0ab792703fc'"
+  sample_table: files
+  sample_filter_column: path
+  sample_filter_literal: "'README.md'"
+  sample_ptf_query: >-
+    SELECT commit_order, object_id, subject
+    FROM TABLE("${catalog}".system.log(schema => 'default', max_count => 5))
+  dml_probe:
+    insert_sql: >-
+      INSERT INTO "${catalog}"."default"."files" (path, text)
+      VALUES ('verify.txt', 'v1')
+    verify_insert_sql: >-
+      SELECT count(*) FROM "${catalog}"."default"."files"
+      WHERE path = 'verify.txt' AND text = 'v1'
+    update_sql: >-
+      UPDATE "${catalog}"."default"."files"
+      SET text = 'v2'
+      WHERE path = 'verify.txt'
+    verify_update_sql: >-
+      SELECT text FROM "${catalog}"."default"."files"
+      WHERE path = 'verify.txt'
+    expected_update_value: v2
+    delete_sql: >-
+      DELETE FROM "${catalog}"."default"."files"
+      WHERE path = 'verify.txt'
+    verify_delete_sql: >-
+      SELECT count(*) FROM "${catalog}"."default"."files"
+      WHERE path = 'verify.txt'
+    merge_sql: >-
+      MERGE INTO "${catalog}"."default"."files" t
+      USING (VALUES ('notes.txt', 'merged-updated'), ('merged.txt', 'merged-inserted')) AS s(path, text)
+      ON t.path = s.path
+      WHEN MATCHED THEN UPDATE SET text = s.text
+      WHEN NOT MATCHED THEN INSERT (path, text) VALUES (s.path, s.text)
+    verify_merge_sql: >-
+      SELECT count(*) FROM "${catalog}"."default"."files"
+      WHERE (path = 'notes.txt' AND text = 'merged-updated')
+         OR (path = 'merged.txt' AND text = 'merged-inserted')
+  backend_container:
+    type: generic
+    image: docker.io/library/alpine:3.21
+    network_alias: gitserver
+    wait_port: 9418
+    command:
+      - sh
+      - -c
+      - >-
+        apk add --no-cache git git-daemon &&
+        mkdir -p /repos &&
+        git init --bare --initial-branch=main /repos/repo.git &&
+        git init --initial-branch=main /tmp/work &&
+        cd /tmp/work &&
+        git config user.name "Verify Bot" &&
+        git config user.email "verify@example.com" &&
+        printf "hello trino-git\n" > README.md &&
+        printf "initial\n" > notes.txt &&
+        printf "*.md text\n" > .gitattributes &&
+        git add README.md notes.txt .gitattributes &&
+        git commit -m "Initial commit" &&
+        git remote add origin /repos/repo.git &&
+        git push -u origin main &&
+        exec git daemon --reuseaddr --base-path=/repos --export-all --enable=receive-pack --listen=0.0.0.0 --port=9418 /repos

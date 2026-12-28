@@ -65,6 +65,7 @@ verify_config:
     connector.name: openapi
     spec-location: http://mockapi:8000/openapi.json
     base-uri: http://mockapi:8000
+    table-statistics.probe-enabled: "true"
     authentication.type: http
     authentication.scheme: bearer
     authentication.bearer-token: verify-secret-token
@@ -106,21 +107,34 @@ verify_config:
         from urllib.parse import parse_qs, urlparse
 
         TOKEN = "Bearer verify-secret-token"
+        ITEM_PROPERTIES = {
+            "id": {"type": "integer", "format": "int32", "minimum": 1, "maximum": 1000},
+            "name": {"type": "string"},
+            "tags": {"type": "array", "items": {"type": "string"}},
+            "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+            "meta": {
+                "type": "object",
+                "properties": {
+                    "score": {"type": "integer", "format": "int32"},
+                    "note": {"type": "string"},
+                },
+            },
+        }
         ITEM_SCHEMA = {
             "type": "object",
-            "required": ["name"],
+            "required": ["id", "name"],
+            "properties": ITEM_PROPERTIES,
+        }
+        ITEM_PATCH_SCHEMA = {
+            "type": "object",
+            "properties": {k: v for k, v in ITEM_PROPERTIES.items() if k != "id"},
+        }
+        ITEMS_PAGE_SCHEMA = {
+            "type": "object",
+            "required": ["results", "total_results"],
             "properties": {
-                "id": {"type": "integer", "format": "int32", "minimum": 1, "maximum": 1000},
-                "name": {"type": "string"},
-                "tags": {"type": "array", "items": {"type": "string"}},
-                "labels": {"type": "object", "additionalProperties": {"type": "string"}},
-                "meta": {
-                    "type": "object",
-                    "properties": {
-                        "score": {"type": "integer", "format": "int32"},
-                        "note": {"type": "string"},
-                    },
-                },
+                "results": {"type": "array", "items": ITEM_SCHEMA},
+                "total_results": {"type": "integer", "format": "int32"},
             },
         }
         SPEC = {
@@ -133,6 +147,8 @@ verify_config:
                         "x-trino": {
                             "pageParam": "page",
                             "limitParam": "per_page",
+                            "resultsPath": "$response.body#/results",
+                            "totalResultsPath": "$response.body#/total_results",
                             "sortParam": "sort",
                             "sortValues": {"id": "id", "name": "name"},
                             "directionParam": "direction",
@@ -151,7 +167,7 @@ verify_config:
                                 "description": "OK",
                                 "content": {
                                     "application/json": {
-                                        "schema": {"type": "array", "items": ITEM_SCHEMA}
+                                        "schema": ITEMS_PAGE_SCHEMA
                                     }
                                 },
                             }
@@ -188,7 +204,7 @@ verify_config:
                         "operationId": "updateItem",
                         "requestBody": {
                             "required": True,
-                            "content": {"application/json": {"schema": ITEM_SCHEMA}},
+                            "content": {"application/json": {"schema": ITEM_PATCH_SCHEMA}},
                         },
                         "responses": {
                             "200": {
@@ -246,6 +262,7 @@ verify_config:
                         key = qs["sort"][0]
                         rev = qs.get("direction", ["asc"])[0] == "desc"
                         rows.sort(key=lambda r: r.get(key), reverse=rev)
+                    total = len(rows)
                     page = int(qs.get("page", ["1"])[0])
                     if "per_page" in qs:
                         per_page = int(qs["per_page"][0])
@@ -253,7 +270,7 @@ verify_config:
                         rows = rows[start : start + per_page]
                     elif page > 1:
                         rows = []
-                    self._send_json(200, rows)
+                    self._send_json(200, {"results": rows, "total_results": total})
                 elif parsed.path.startswith("/items/"):
                     want = int(parsed.path.rsplit("/", 1)[1])
                     found = next((item for item in ITEMS if item["id"] == want), None)
