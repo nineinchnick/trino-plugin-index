@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "loki",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:22.942417516Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,24 +18,33 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 872
-    } ],
-    "config_properties" : [ {
-      "name" : "loki.query-timeout",
-      "description" : "How much time a query to Loki has before timing out"
-    }, {
-      "name" : "loki.uri",
-      "description" : "Loki API endpoint base"
-    } ],
-    "implemented_hooks" : [ "applyTableFunction" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 872
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "loki.query-timeout",
+        "description" : "How much time a query to Loki has before timing out"
+      },
+      {
+        "name" : "loki.uri",
+        "description" : "Loki API endpoint base"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyTableFunction"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -86,12 +97,16 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "partial",
       "profile" : "functions",
-      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyTableFunction); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "table_statistics" : {

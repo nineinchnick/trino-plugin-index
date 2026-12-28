@@ -1,14 +1,17 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "password-authenticators",
-  "plugin_types" : [ "authenticator", "group-provider" ],
+  "plugin_types" : [
+    "authenticator",
+    "group-provider"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:30.617218013Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,123 +19,176 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "authenticator", "group-provider" ],
+    "detected_plugin_types" : [
+      "authenticator",
+      "group-provider"
+    ],
     "strict_spi_version_match" : false,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 824
-    } ],
-    "config_properties" : [ {
-      "name" : "file.auth-token-cache.max-size",
-      "description" : "Max number of cached authenticated passwords"
-    }, {
-      "name" : "file.group-file",
-      "description" : "Location of the file that provides user group membership"
-    }, {
-      "name" : "file.password-file",
-      "description" : "Location of the file that provides user names and passwords"
-    }, {
-      "name" : "file.refresh-period",
-      "description" : "How often to reload the password file"
-    }, {
-      "name" : "ldap.bind-dn",
-      "description" : "Bind distinguished name. Example: CN=User Name,OU=CITY_OU,OU=STATE_OU,DC=domain,DC=domain_root"
-    }, {
-      "name" : "ldap.bind-password",
-      "description" : "Bind password used. Example: password1234",
-      "sensitive" : true
-    }, {
-      "name" : "ldap.cache-ttl"
-    }, {
-      "name" : "ldap.group-auth-pattern",
-      "description" : "Custom group authorization check query. Example: &(objectClass=user)(memberOf=cn=group)(user=username)"
-    }, {
-      "name" : "ldap.user-base-dn",
-      "description" : "Base distinguished name of the user. Example: dc=example,dc=com"
-    }, {
-      "name" : "ldap.user-bind-pattern",
-      "description" : "Custom user bind pattern. Example: ${USER}@example.com"
-    }, {
-      "name" : "salesforce.allowed-organizations",
-      "description" : "Comma separated list of Salesforce 18 Character Organization Ids."
-    }, {
-      "name" : "salesforce.cache-expire-duration",
-      "description" : "Expire duration for an entry in cache since last write."
-    }, {
-      "name" : "salesforce.cache-size",
-      "description" : "Maximum size of the cache that holds authenticated users.  Default is 4096 entries."
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 824
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "file.auth-token-cache.max-size",
+        "description" : "Max number of cached authenticated passwords"
+      },
+      {
+        "name" : "file.group-file",
+        "description" : "Location of the file that provides user group membership"
+      },
+      {
+        "name" : "file.password-file",
+        "description" : "Location of the file that provides user names and passwords"
+      },
+      {
+        "name" : "file.refresh-period",
+        "description" : "How often to reload the password file"
+      },
+      {
+        "name" : "ldap.bind-dn",
+        "description" : "Bind distinguished name. Example: CN=User Name,OU=CITY_OU,OU=STATE_OU,DC=domain,DC=domain_root"
+      },
+      {
+        "name" : "ldap.bind-password",
+        "description" : "Bind password used. Example: password1234",
+        "sensitive" : true
+      },
+      {
+        "name" : "ldap.cache-ttl"
+      },
+      {
+        "name" : "ldap.group-auth-pattern",
+        "description" : "Custom group authorization check query. Example: &(objectClass=user)(memberOf=cn=group)(user=username)"
+      },
+      {
+        "name" : "ldap.user-base-dn",
+        "description" : "Base distinguished name of the user. Example: dc=example,dc=com"
+      },
+      {
+        "name" : "ldap.user-bind-pattern",
+        "description" : "Custom user bind pattern. Example: ${USER}@example.com"
+      },
+      {
+        "name" : "salesforce.allowed-organizations",
+        "description" : "Comma separated list of Salesforce 18 Character Organization Ids."
+      },
+      {
+        "name" : "salesforce.cache-expire-duration",
+        "description" : "Expire duration for an entry in cache since last write."
+      },
+      {
+        "name" : "salesforce.cache-size",
+        "description" : "Maximum size of the cache that holds authenticated users.  Default is 4096 entries."
+      }
+    ],
     "implemented_hooks" : [ ]
   },
-  "auth_methods" : [ "LDAP" ],
+  "auth_methods" : [
+    "LDAP"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dynamic_filtering" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_statistics" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "time_travel" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "transactions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   }
 }

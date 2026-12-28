@@ -1,140 +1,182 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "redis-sql-trino",
-  "scanned_at" : "2026-12-27T22:03:27.844737675Z",
-  "releases" : [ {
-    "version" : "v0.4.3",
-    "released_at" : "2026-11-22",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.3/redis-sql-trino-0.4.3.zip",
-    "asset_name" : "redis-sql-trino-0.4.3.zip",
-    "target_trino_version" : "484",
-    "compatible_trino_versions" : [ "484" ],
-    "incompatible_trino_versions" : [ "483" ],
-    "trino_compatibility" : {
-      "483" : "incompatible",
-      "484" : "verified"
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "v0.4.3",
+      "released_at" : "2026-11-22",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.3/redis-sql-trino-0.4.3.zip",
+      "asset_name" : "redis-sql-trino-0.4.3.zip",
+      "target_trino_version" : "484",
+      "compatible_trino_versions" : [
+        "484"
+      ],
+      "incompatible_trino_versions" : [
+        "483"
+      ],
+      "trino_compatibility" : {
+        "483" : "incompatible",
+        "484" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "early-access",
-    "released_at" : "2026-11-22",
-    "prerelease" : true,
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/early-access/redis-sql-trino-early-access.zip",
-    "asset_name" : "redis-sql-trino-early-access.zip",
-    "target_trino_version" : "484",
-    "compatible_trino_versions" : [ "484" ],
-    "incompatible_trino_versions" : [ "483" ],
-    "trino_compatibility" : {
-      "483" : "incompatible",
-      "484" : "verified"
+    {
+      "version" : "early-access",
+      "released_at" : "2026-11-22",
+      "prerelease" : true,
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/early-access/redis-sql-trino-early-access.zip",
+      "asset_name" : "redis-sql-trino-early-access.zip",
+      "target_trino_version" : "484",
+      "compatible_trino_versions" : [
+        "484"
+      ],
+      "incompatible_trino_versions" : [
+        "483"
+      ],
+      "trino_compatibility" : {
+        "483" : "incompatible",
+        "484" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "v0.4.2",
-    "released_at" : "2026-10-09",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.2/redis-sql-trino-0.4.2.zip",
-    "asset_name" : "redis-sql-trino-0.4.2.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "482", "483" ],
-    "trino_compatibility" : {
-      "482" : "verified",
-      "483" : "verified"
+    {
+      "version" : "v0.4.2",
+      "released_at" : "2026-10-09",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.2/redis-sql-trino-0.4.2.zip",
+      "asset_name" : "redis-sql-trino-0.4.2.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "482",
+        "483"
+      ],
+      "trino_compatibility" : {
+        "482" : "verified",
+        "483" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "v0.4.1",
-    "released_at" : "2026-10-07",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.1/redis-sql-trino-0.4.1.zip",
-    "asset_name" : "redis-sql-trino-0.4.1.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "483" ],
-    "trino_compatibility" : {
-      "483" : "declared"
+    {
+      "version" : "v0.4.1",
+      "released_at" : "2026-10-07",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.1/redis-sql-trino-0.4.1.zip",
+      "asset_name" : "redis-sql-trino-0.4.1.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "483"
+      ],
+      "trino_compatibility" : {
+        "483" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.4.0",
-    "released_at" : "2026-10-01",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.0/redis-sql-trino-0.4.0.zip",
-    "asset_name" : "redis-sql-trino-0.4.0.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "483" ],
-    "trino_compatibility" : {
-      "483" : "declared"
+    {
+      "version" : "v0.4.0",
+      "released_at" : "2026-10-01",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.4.0/redis-sql-trino-0.4.0.zip",
+      "asset_name" : "redis-sql-trino-0.4.0.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "483"
+      ],
+      "trino_compatibility" : {
+        "483" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.4",
-    "released_at" : "2023-09-26",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.4/redis-sql-trino-0.3.4.zip",
-    "asset_name" : "redis-sql-trino-0.3.4.zip",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.3.4",
+      "released_at" : "2023-09-26",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.4/redis-sql-trino-0.3.4.zip",
+      "asset_name" : "redis-sql-trino-0.3.4.zip",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.3",
-    "released_at" : "2023-04-03",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.3/redis-sql-trino-0.3.3.zip",
-    "asset_name" : "redis-sql-trino-0.3.3.zip",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.3.3",
+      "released_at" : "2023-04-03",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.3/redis-sql-trino-0.3.3.zip",
+      "asset_name" : "redis-sql-trino-0.3.3.zip",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.2",
-    "released_at" : "2023-03-30",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.2/redis-sql-trino-0.3.2.zip",
-    "asset_name" : "redis-sql-trino-0.3.2.zip",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.3.2",
+      "released_at" : "2023-03-30",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.2/redis-sql-trino-0.3.2.zip",
+      "asset_name" : "redis-sql-trino-0.3.2.zip",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.1",
-    "released_at" : "2023-03-28",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.1/redis-sql-trino-0.3.1.zip",
-    "asset_name" : "redis-sql-trino-0.3.1.zip",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.3.1",
+      "released_at" : "2023-03-28",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.1/redis-sql-trino-0.3.1.zip",
+      "asset_name" : "redis-sql-trino-0.3.1.zip",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.0",
-    "released_at" : "2023-01-25",
-    "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.0/redis-sql-trino-0.3.0.zip",
-    "asset_name" : "redis-sql-trino-0.3.0.zip",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.3.0",
+      "released_at" : "2023-01-25",
+      "download_url" : "https://github.com/redis-field-engineering/redis-sql-trino/releases/download/v0.3.0/redis-sql-trino-0.3.0.zip",
+      "asset_name" : "redis-sql-trino-0.3.0.zip",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.2.9",
-    "released_at" : "2023-01-05",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
+    {
+      "version" : "v0.2.9",
+      "released_at" : "2023-01-05",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.2.8",
-    "released_at" : "2023-01-02",
-    "target_trino_version" : "403",
-    "compatible_trino_versions" : [ "403" ],
-    "trino_compatibility" : {
-      "403" : "declared"
-    },
-    "spi_verified" : false
-  } ]
+    {
+      "version" : "v0.2.8",
+      "released_at" : "2023-01-02",
+      "target_trino_version" : "403",
+      "compatible_trino_versions" : [
+        "403"
+      ],
+      "trino_compatibility" : {
+        "403" : "declared"
+      },
+      "spi_verified" : false
+    }
+  ]
 }

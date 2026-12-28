@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "faker",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:52.180111236Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,33 +18,50 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1118
-    } ],
-    "config_properties" : [ {
-      "name" : "faker.default-limit",
-      "description" : "Default number of rows for each table, when the LIMIT clause is not specified in the query"
-    }, {
-      "name" : "faker.dictionary-detection-enabled",
-      "description" : "If true, when creating a table using existing data, columns with a low number of distinct values\nare treated as dictionaries, and get the allowed_values column property populated with random values"
-    }, {
-      "name" : "faker.locale",
-      "description" : "Default locale for generating character based data, specified as a IETF BCP 47 language tag string"
-    }, {
-      "name" : "faker.null-probability",
-      "description" : "Default null probability for any column in any table that allows them"
-    }, {
-      "name" : "faker.sequence-detection-enabled",
-      "description" : "If true, when creating a table using existing data, columns with the number of distinct values close to\nthe number of rows are treated as sequences"
-    } ],
-    "implemented_hooks" : [ "applyLimit", "beginCreateTable", "createSchema", "createTable", "createView", "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1118
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "faker.default-limit",
+        "description" : "Default number of rows for each table, when the LIMIT clause is not specified in the query"
+      },
+      {
+        "name" : "faker.dictionary-detection-enabled",
+        "description" : "If true, when creating a table using existing data, columns with a low number of distinct values\nare treated as dictionaries, and get the allowed_values column property populated with random values"
+      },
+      {
+        "name" : "faker.locale",
+        "description" : "Default locale for generating character based data, specified as a IETF BCP 47 language tag string"
+      },
+      {
+        "name" : "faker.null-probability",
+        "description" : "Default null probability for any column in any table that allows them"
+      },
+      {
+        "name" : "faker.sequence-detection-enabled",
+        "description" : "If true, when creating a table using existing data, columns with the number of distinct values close to\nthe number of rows are treated as sequences"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyLimit",
+      "beginCreateTable",
+      "createSchema",
+      "createTable",
+      "createView",
+      "getTableStatistics"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -58,7 +77,9 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
@@ -88,7 +109,9 @@
     "limit_pushdown" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyLimit); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
@@ -99,7 +122,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",
@@ -108,7 +133,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements getTableStatistics); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "time_travel" : {
@@ -123,7 +150,9 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements createView); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     }
   }

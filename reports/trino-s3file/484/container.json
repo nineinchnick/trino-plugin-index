@@ -1,7 +1,9 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-s3file",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "v0.11",
   "plugin_released_at" : "2026-12-27",
   "trino_version" : "484",
@@ -9,57 +11,71 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:49:19.839677120Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : false,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "474",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    }, {
-      "trino_version" : "476",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    }, {
-      "trino_version" : "480",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    }, {
-      "trino_version" : "482",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    }, {
-      "trino_version" : "483",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    }, {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 149
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "474",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      },
+      {
+        "trino_version" : "476",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      },
+      {
+        "trino_version" : "480",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      },
+      {
+        "trino_version" : "482",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      },
+      {
+        "trino_version" : "483",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      },
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 149
+      }
+    ],
     "config_properties" : [ ],
-    "implemented_hooks" : [ "applyTableFunction", "getTableStatistics" ]
+    "implemented_hooks" : [
+      "applyTableFunction",
+      "getTableStatistics"
+    ]
   },
-  "auth_methods" : [ "AWS Credentials / IAM" ],
+  "auth_methods" : [
+    "AWS Credentials / IAM"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
@@ -84,7 +100,9 @@
     "filter_pushdown" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "fte" : {
       "state" : "unknown",
@@ -101,12 +119,16 @@
     "projection_pushdown" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "read" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "table_functions" : {
       "state" : "full",
@@ -116,12 +138,16 @@
     "table_statistics" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "time_travel" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "transactions" : {
       "state" : "na",
@@ -132,23 +158,27 @@
       "profile" : "dml-ddl"
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 256,
-    "detail" : "Found catalog trino_s3file"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 120,
-    "detail" : "0 schema(s)"
-  }, {
-    "id" : "functions.table_function",
-    "profile" : "functions",
-    "state" : "full",
-    "duration_ms" : 527,
-    "detail" : "2 row(s)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog trino_s3file"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "0 schema(s)"
+    },
+    {
+      "id" : "functions.table_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "2 row(s)"
+    }
+  ]
 }

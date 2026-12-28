@@ -1,7 +1,9 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "spooling-filesystem",
-  "plugin_types" : [ "spooling-manager" ],
+  "plugin_types" : [
+    "spooling-manager"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
@@ -9,73 +11,105 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T21:57:49.324662015Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.2.1-SNAPSHOT",
     "runner" : "cli"
   },
-  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
+  "auth_methods" : [
+    "Azure AD / Entra ID",
+    "OAuth2",
+    "Username / Password",
+    "AWS Credentials / IAM"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.server_ready",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 50,
-    "detail" : "SELECT 1 returned [[1]]"
-  }, {
-    "id" : "lifecycle.spooling_manager",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 1424,
-    "detail" : "Verified spooled query execution (25 row(s)) and segment storage (segments=4 segments/01MAY1B5Q8Q8P5ECN9BERBFJYDC0FC9468730C2E93.json+zstd)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.server_ready",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "SELECT 1 returned [[1]]"
+    },
+    {
+      "id" : "lifecycle.spooling_manager",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 1000,
+      "detail" : "Verified spooled query execution (25 row(s)) and segment storage (segments=4 segments/01MAY1B5Q8Q8P5ECN9BERBFJYDC0FC9468730C2E93.json+zstd)"
+    }
+  ]
 }

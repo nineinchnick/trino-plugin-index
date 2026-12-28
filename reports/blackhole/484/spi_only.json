@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "blackhole",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:32.804449229Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,18 +18,33 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 930
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 930
+      }
+    ],
     "config_properties" : [ ],
-    "implemented_hooks" : [ "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
+    "implemented_hooks" : [
+      "beginCreateTable",
+      "beginInsert",
+      "beginMerge",
+      "beginStatisticsCollection",
+      "createSchema",
+      "createTable",
+      "createView",
+      "finishStatisticsCollection",
+      "getStatisticsCollectionMetadata",
+      "getTableStatistics"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -42,13 +59,17 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert, beginMerge); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
@@ -86,7 +107,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "time_travel" : {
@@ -100,7 +123,9 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements createView); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     }
   }

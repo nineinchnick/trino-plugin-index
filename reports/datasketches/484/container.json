@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "datasketches",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:46:59.868870203Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
@@ -58,7 +60,9 @@
     "read" : {
       "state" : "na",
       "profile" : "readonly",
-      "caveats" : [ "Not a read connector" ]
+      "caveats" : [
+        "Not a read connector"
+      ]
     },
     "table_functions" : {
       "state" : "na",
@@ -81,23 +85,27 @@
       "profile" : "dml-ddl"
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 320,
-    "detail" : "Found catalog datasketches"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 130,
-    "detail" : "0 schema(s)"
-  }, {
-    "id" : "functions.sample_function",
-    "profile" : "functions",
-    "state" : "full",
-    "duration_ms" : 159,
-    "detail" : "Executed sample function query (-> 3.0)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog datasketches"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "0 schema(s)"
+    },
+    {
+      "id" : "functions.sample_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Executed sample function query (-> 3.0)"
+    }
+  ]
 }

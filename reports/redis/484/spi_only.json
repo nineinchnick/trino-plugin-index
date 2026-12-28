@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "redis",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:38.993721333Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,80 +18,109 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1010
-    } ],
-    "config_properties" : [ {
-      "name" : "redis.connect-timeout",
-      "description" : "Timeout to connect to Redis"
-    }, {
-      "name" : "redis.database-index",
-      "description" : "Index of the Redis DB to connect to"
-    }, {
-      "name" : "redis.default-schema",
-      "description" : "The schema name to use in the connector"
-    }, {
-      "name" : "redis.hide-internal-columns",
-      "description" : "Whether internal columns are shown in table metadata or not. Default is no"
-    }, {
-      "name" : "redis.key-delimiter",
-      "description" : "Delimiter for separating schema name and table name in the KEY prefix"
-    }, {
-      "name" : "redis.key-prefix-schema-table",
-      "description" : "Whether Redis key string follows \"schema:table:*\" format"
-    }, {
-      "name" : "redis.max-keys-per-fetch",
-      "description" : "Get values associated with the specified number of keys in the command such as MGET(key...)"
-    }, {
-      "name" : "redis.nodes",
-      "description" : "Seed nodes for Redis cluster. At least one must exist"
-    }, {
-      "name" : "redis.password",
-      "description" : "Password for a password-protected Redis server",
-      "sensitive" : true
-    }, {
-      "name" : "redis.scan-count",
-      "description" : "Count parameter for Redis scan command"
-    }, {
-      "name" : "redis.table-description-cache-ttl",
-      "description" : "The cache time for redis table description files"
-    }, {
-      "name" : "redis.table-description-dir",
-      "description" : "Folder holding the JSON description files for Redis values"
-    }, {
-      "name" : "redis.table-names",
-      "description" : "Set of tables known to this connector. For each table, a description file may be present in the catalog folder which describes columns for the given table"
-    }, {
-      "name" : "redis.tls.enabled",
-      "description" : "Whether TLS security is enabled"
-    }, {
-      "name" : "redis.tls.keystore-password",
-      "description" : "Password for the key store",
-      "sensitive" : true
-    }, {
-      "name" : "redis.tls.keystore-path",
-      "description" : "Path to the JKS or PKCS12 key store file"
-    }, {
-      "name" : "redis.tls.truststore-password",
-      "description" : "Password for the trust store",
-      "sensitive" : true
-    }, {
-      "name" : "redis.tls.truststore-path",
-      "description" : "Path to the JKS or PKCS12 trust store file"
-    }, {
-      "name" : "redis.user",
-      "description" : "Username for a Redis server"
-    } ],
-    "implemented_hooks" : [ "applyFilter" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1010
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "redis.connect-timeout",
+        "description" : "Timeout to connect to Redis"
+      },
+      {
+        "name" : "redis.database-index",
+        "description" : "Index of the Redis DB to connect to"
+      },
+      {
+        "name" : "redis.default-schema",
+        "description" : "The schema name to use in the connector"
+      },
+      {
+        "name" : "redis.hide-internal-columns",
+        "description" : "Whether internal columns are shown in table metadata or not. Default is no"
+      },
+      {
+        "name" : "redis.key-delimiter",
+        "description" : "Delimiter for separating schema name and table name in the KEY prefix"
+      },
+      {
+        "name" : "redis.key-prefix-schema-table",
+        "description" : "Whether Redis key string follows \"schema:table:*\" format"
+      },
+      {
+        "name" : "redis.max-keys-per-fetch",
+        "description" : "Get values associated with the specified number of keys in the command such as MGET(key...)"
+      },
+      {
+        "name" : "redis.nodes",
+        "description" : "Seed nodes for Redis cluster. At least one must exist"
+      },
+      {
+        "name" : "redis.password",
+        "description" : "Password for a password-protected Redis server",
+        "sensitive" : true
+      },
+      {
+        "name" : "redis.scan-count",
+        "description" : "Count parameter for Redis scan command"
+      },
+      {
+        "name" : "redis.table-description-cache-ttl",
+        "description" : "The cache time for redis table description files"
+      },
+      {
+        "name" : "redis.table-description-dir",
+        "description" : "Folder holding the JSON description files for Redis values"
+      },
+      {
+        "name" : "redis.table-names",
+        "description" : "Set of tables known to this connector. For each table, a description file may be present in the catalog folder which describes columns for the given table"
+      },
+      {
+        "name" : "redis.tls.enabled",
+        "description" : "Whether TLS security is enabled"
+      },
+      {
+        "name" : "redis.tls.keystore-password",
+        "description" : "Password for the key store",
+        "sensitive" : true
+      },
+      {
+        "name" : "redis.tls.keystore-path",
+        "description" : "Path to the JKS or PKCS12 key store file"
+      },
+      {
+        "name" : "redis.tls.truststore-password",
+        "description" : "Password for the trust store",
+        "sensitive" : true
+      },
+      {
+        "name" : "redis.tls.truststore-path",
+        "description" : "Path to the JKS or PKCS12 trust store file"
+      },
+      {
+        "name" : "redis.user",
+        "description" : "Username for a Redis server"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter"
+    ]
   },
-  "auth_methods" : [ "Username / Password", "mTLS" ],
+  "auth_methods" : [
+    "Username / Password",
+    "mTLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -116,7 +147,9 @@
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -141,7 +174,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",

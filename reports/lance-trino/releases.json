@@ -1,147 +1,190 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "lance-trino",
-  "scanned_at" : "2026-12-27T22:03:20.194853976Z",
-  "releases" : [ {
-    "version" : "v0.4.1",
-    "released_at" : "2026-11-18",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.4.1/lance-trino-0.4.1-trino476.zip",
-    "asset_name" : "lance-trino-0.4.1-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "incompatible_trino_versions" : [ "475" ],
-    "trino_compatibility" : {
-      "475" : "incompatible",
-      "476" : "verified"
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "v0.4.1",
+      "released_at" : "2026-11-18",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.4.1/lance-trino-0.4.1-trino476.zip",
+      "asset_name" : "lance-trino-0.4.1-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "incompatible_trino_versions" : [
+        "475"
+      ],
+      "trino_compatibility" : {
+        "475" : "incompatible",
+        "476" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "v0.4.0",
-    "released_at" : "2026-11-10",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.4.0/lance-trino-0.4.0-trino476.zip",
-    "asset_name" : "lance-trino-0.4.0-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "incompatible_trino_versions" : [ "475" ],
-    "trino_compatibility" : {
-      "475" : "incompatible",
-      "476" : "verified"
+    {
+      "version" : "v0.4.0",
+      "released_at" : "2026-11-10",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.4.0/lance-trino-0.4.0-trino476.zip",
+      "asset_name" : "lance-trino-0.4.0-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "incompatible_trino_versions" : [
+        "475"
+      ],
+      "trino_compatibility" : {
+        "475" : "incompatible",
+        "476" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "v0.3.4",
-    "released_at" : "2026-08-21",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.4/lance-trino-0.3.4-trino476.zip",
-    "asset_name" : "lance-trino-0.3.4-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "incompatible_trino_versions" : [ "475" ],
-    "trino_compatibility" : {
-      "475" : "incompatible",
-      "476" : "verified"
+    {
+      "version" : "v0.3.4",
+      "released_at" : "2026-08-21",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.4/lance-trino-0.3.4-trino476.zip",
+      "asset_name" : "lance-trino-0.3.4-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "incompatible_trino_versions" : [
+        "475"
+      ],
+      "trino_compatibility" : {
+        "475" : "incompatible",
+        "476" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "v0.3.3",
-    "released_at" : "2026-07-06",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.3/lance-trino-0.3.3-trino476.zip",
-    "asset_name" : "lance-trino-0.3.3-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.3.3",
+      "released_at" : "2026-07-06",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.3/lance-trino-0.3.3-trino476.zip",
+      "asset_name" : "lance-trino-0.3.3-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.2",
-    "released_at" : "2026-06-15",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.2/lance-trino-0.3.2-trino476.zip",
-    "asset_name" : "lance-trino-0.3.2-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.3.2",
+      "released_at" : "2026-06-15",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.2/lance-trino-0.3.2-trino476.zip",
+      "asset_name" : "lance-trino-0.3.2-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.3.0",
-    "released_at" : "2026-05-13",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.0/lance-trino-0.3.0-trino476.zip",
-    "asset_name" : "lance-trino-0.3.0-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.3.0",
+      "released_at" : "2026-05-13",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.3.0/lance-trino-0.3.0-trino476.zip",
+      "asset_name" : "lance-trino-0.3.0-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.2.2-beta.1",
-    "released_at" : "2026-04-28",
-    "prerelease" : true,
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.2.2-beta.1/lance-trino-0.2.2-beta.1-trino476.zip",
-    "asset_name" : "lance-trino-0.2.2-beta.1-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.2.2-beta.1",
+      "released_at" : "2026-04-28",
+      "prerelease" : true,
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.2.2-beta.1/lance-trino-0.2.2-beta.1-trino476.zip",
+      "asset_name" : "lance-trino-0.2.2-beta.1-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.2.1",
-    "released_at" : "2026-03-31",
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.2.1/lance-trino-0.2.1-trino476.zip",
-    "asset_name" : "lance-trino-0.2.1-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.2.1",
+      "released_at" : "2026-03-31",
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.2.1/lance-trino-0.2.1-trino476.zip",
+      "asset_name" : "lance-trino-0.2.1-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.2.0",
-    "released_at" : "2026-03-31",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.2.0",
+      "released_at" : "2026-03-31",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.1.1-beta.1",
-    "released_at" : "2026-03-23",
-    "prerelease" : true,
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.1.1-beta.1/lance-trino-0.1.1-beta.1-trino476.zip",
-    "asset_name" : "lance-trino-0.1.1-beta.1-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.1.1-beta.1",
+      "released_at" : "2026-03-23",
+      "prerelease" : true,
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.1.1-beta.1/lance-trino-0.1.1-beta.1-trino476.zip",
+      "asset_name" : "lance-trino-0.1.1-beta.1-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.1.0-beta.7",
-    "released_at" : "2026-03-10",
-    "prerelease" : true,
-    "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.1.0-beta.7/lance-trino-0.1.0-beta.7-trino476.zip",
-    "asset_name" : "lance-trino-0.1.0-beta.7-trino476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.1.0-beta.7",
+      "released_at" : "2026-03-10",
+      "prerelease" : true,
+      "download_url" : "https://github.com/lance-format/lance-trino/releases/download/v0.1.0-beta.7/lance-trino-0.1.0-beta.7-trino476.zip",
+      "asset_name" : "lance-trino-0.1.0-beta.7-trino476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.1.0-beta.6",
-    "released_at" : "2026-03-10",
-    "prerelease" : true,
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
-    },
-    "spi_verified" : false
-  } ]
+    {
+      "version" : "v0.1.0-beta.6",
+      "released_at" : "2026-03-10",
+      "prerelease" : true,
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
+    }
+  ]
 }

@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "hudi",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:05.270098452Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,277 +18,384 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1671
-    } ],
-    "config_properties" : [ {
-      "name" : "azure.access-key",
-      "sensitive" : true
-    }, {
-      "name" : "azure.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "azure.auth-type"
-    }, {
-      "name" : "azure.connection-pool-max-idle-time",
-      "description" : "Maximum idle time for pooled HTTP connections"
-    }, {
-      "name" : "azure.endpoint"
-    }, {
-      "name" : "azure.http-request-timeout",
-      "description" : "Maximum time for an HTTP request to complete"
-    }, {
-      "name" : "azure.max-http-connections",
-      "description" : "Maximum number of pooled HTTP connections"
-    }, {
-      "name" : "azure.max-http-requests",
-      "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
-    }, {
-      "name" : "azure.max-single-upload-size"
-    }, {
-      "name" : "azure.max-write-concurrency"
-    }, {
-      "name" : "azure.multipart-write-enabled",
-      "description" : "Enable multipart writes for large files"
-    }, {
-      "name" : "azure.oauth.client-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.endpoint",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.secret",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.tenant-id"
-    }, {
-      "name" : "azure.read-block-size"
-    }, {
-      "name" : "azure.user-assigned-managed-identity.client-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.user-assigned-managed-identity.resource-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.write-block-size"
-    }, {
-      "name" : "gcs.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "gcs.auth-type"
-    }, {
-      "name" : "gcs.batch-size",
-      "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
-    }, {
-      "name" : "gcs.client.backoff-scale-factor",
-      "description" : "Scale factor for RPC retry delay"
-    }, {
-      "name" : "gcs.client.max-backoff-delay",
-      "description" : "Maximum delay between RPC retries."
-    }, {
-      "name" : "gcs.client.max-retries",
-      "description" : "Maximum number of RPC attempts"
-    }, {
-      "name" : "gcs.client.max-retry-time",
-      "description" : "Total time limit for an RPC to be retried"
-    }, {
-      "name" : "gcs.client.min-backoff-delay",
-      "description" : "Minimum delay between RPC retries"
-    }, {
-      "name" : "gcs.endpoint",
-      "description" : "Endpoint to use for GCS requests"
-    }, {
-      "name" : "gcs.json-key",
-      "sensitive" : true
-    }, {
-      "name" : "gcs.json-key-file-path",
-      "description" : "JSON key file used to access Google Cloud Storage"
-    }, {
-      "name" : "gcs.page-size",
-      "description" : "The maximum number of blobs to return per page."
-    }, {
-      "name" : "gcs.project-id"
-    }, {
-      "name" : "gcs.read-block-size",
-      "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
-    }, {
-      "name" : "gcs.write-block-size",
-      "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
-    }, {
-      "name" : "hudi.columns-to-hide",
-      "description" : "List of column names that will be hidden from the query output. It can be used to hide Hudi meta fields. By default, no fields are hidden."
-    }, {
-      "name" : "hudi.ignore-absent-partitions"
-    }, {
-      "name" : "hudi.max-outstanding-splits",
-      "description" : "Maximum outstanding splits in a batch enqueued for processing."
-    }, {
-      "name" : "hudi.max-split-size",
-      "description" : "Maximum size for a single split. Defaults to 120MB."
-    }, {
-      "name" : "hudi.max-splits-per-second",
-      "description" : "Rate at which splits are enqueued for processing. The queue will throttle if this rate limit is breached."
-    }, {
-      "name" : "hudi.minimum-assigned-split-weight",
-      "description" : "Minimum weight that a split can be assigned when size based split weights are enabled."
-    }, {
-      "name" : "hudi.parquet.use-column-names",
-      "description" : "Access Parquet columns using names from the file. If disabled, then columns are accessed using index.Only applicable to Parquet file format."
-    }, {
-      "name" : "hudi.per-transaction-metastore-cache-maximum-size"
-    }, {
-      "name" : "hudi.query-partition-filter-required",
-      "description" : "Require a filter on at least one partition column"
-    }, {
-      "name" : "hudi.size-based-split-weights-enabled",
-      "description" : "Unlike uniform splitting, size-based splitting ensures that each batch of splits has enough data to process. By default, it is enabled to improve performance."
-    }, {
-      "name" : "hudi.split-generator-parallelism",
-      "description" : "Number of threads to generate splits from partitions."
-    }, {
-      "name" : "hudi.split-loader-parallelism",
-      "description" : "Number of threads to run background split loader. A single background split loader is needed per query."
-    }, {
-      "name" : "hudi.standard-split-weight-size",
-      "description" : "The split size corresponding to the standard weight (1.0) when size based split weights are enabled."
-    }, {
-      "name" : "s3.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "s3.auth-type",
-      "description" : "Authentication mode for accessing S3"
-    }, {
-      "name" : "s3.aws-access-key"
-    }, {
-      "name" : "s3.aws-secret-key",
-      "sensitive" : true
-    }, {
-      "name" : "s3.canned-acl",
-      "description" : "Canned ACL (predefined grants) to manage access to objects"
-    }, {
-      "name" : "s3.checksum-algorithm",
-      "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
-    }, {
-      "name" : "s3.chunked-encoding-enabled",
-      "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
-    }, {
-      "name" : "s3.connection-max-idle-time",
-      "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
-    }, {
-      "name" : "s3.connection-ttl",
-      "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
-    }, {
-      "name" : "s3.cross-region-access",
-      "description" : "Enable S3 cross region access"
-    }, {
-      "name" : "s3.endpoint"
-    }, {
-      "name" : "s3.expect-continue-enabled",
-      "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
-    }, {
-      "name" : "s3.external-id",
-      "description" : "External ID for the IAM role trust policy when connecting to S3"
-    }, {
-      "name" : "s3.http-proxy"
-    }, {
-      "name" : "s3.http-proxy.non-proxy-hosts"
-    }, {
-      "name" : "s3.http-proxy.password",
-      "sensitive" : true
-    }, {
-      "name" : "s3.http-proxy.preemptive-basic-auth"
-    }, {
-      "name" : "s3.http-proxy.secure"
-    }, {
-      "name" : "s3.http-proxy.username"
-    }, {
-      "name" : "s3.iam-role",
-      "description" : "ARN of an IAM role to assume when connecting to S3"
-    }, {
-      "name" : "s3.max-connections"
-    }, {
-      "name" : "s3.max-error-retries"
-    }, {
-      "name" : "s3.path-style-access",
-      "description" : "Use path-style access for all requests to S3"
-    }, {
-      "name" : "s3.region"
-    }, {
-      "name" : "s3.requester-pays"
-    }, {
-      "name" : "s3.retry-mode",
-      "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
-    }, {
-      "name" : "s3.role-session-name",
-      "description" : "Role session name to use when connecting to S3"
-    }, {
-      "name" : "s3.security-mapping.colon-replacement",
-      "description" : "Value used in place of colon for IAM role name in extra credentials"
-    }, {
-      "name" : "s3.security-mapping.config-file",
-      "description" : "Path to the JSON security mappings file"
-    }, {
-      "name" : "s3.security-mapping.config-uri",
-      "description" : "HTTP URI of the JSON security mappings"
-    }, {
-      "name" : "s3.security-mapping.enabled"
-    }, {
-      "name" : "s3.security-mapping.iam-role-credential-name",
-      "description" : "Name of the extra credential used to provide IAM role"
-    }, {
-      "name" : "s3.security-mapping.json-pointer",
-      "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
-    }, {
-      "name" : "s3.security-mapping.kms-key-id-credential-name",
-      "description" : "Name of the extra credential used to provide KMS Key ID"
-    }, {
-      "name" : "s3.security-mapping.refresh-period",
-      "description" : "How often to refresh the security mapping configuration"
-    }, {
-      "name" : "s3.security-mapping.sse-customer-key-credential-name",
-      "description" : "Name of the extra credential used to provide SSE Customer key"
-    }, {
-      "name" : "s3.signer-type",
-      "description" : "AWS signing protocol to use while authenticating S3 requests"
-    }, {
-      "name" : "s3.socket-connect-timeout",
-      "description" : "Maximum time allowed for socket connect to complete before timing out"
-    }, {
-      "name" : "s3.socket-timeout",
-      "description" : "Maximum time allowed for socket reads/writes before timing out"
-    }, {
-      "name" : "s3.sse.customer-key",
-      "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
-      "sensitive" : true
-    }, {
-      "name" : "s3.sse.kms-key-id",
-      "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
-    }, {
-      "name" : "s3.sse.type"
-    }, {
-      "name" : "s3.storage-class",
-      "description" : "The S3 storage class to use when writing the data"
-    }, {
-      "name" : "s3.streaming.part-size",
-      "description" : "Part size for S3 streaming upload"
-    }, {
-      "name" : "s3.sts.endpoint"
-    }, {
-      "name" : "s3.sts.region"
-    }, {
-      "name" : "s3.tcp-keep-alive",
-      "description" : "Enable TCP keep alive on created connections"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "dynamicFilter" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1671
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "azure.access-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "azure.auth-type"
+      },
+      {
+        "name" : "azure.connection-pool-max-idle-time",
+        "description" : "Maximum idle time for pooled HTTP connections"
+      },
+      {
+        "name" : "azure.endpoint"
+      },
+      {
+        "name" : "azure.http-request-timeout",
+        "description" : "Maximum time for an HTTP request to complete"
+      },
+      {
+        "name" : "azure.max-http-connections",
+        "description" : "Maximum number of pooled HTTP connections"
+      },
+      {
+        "name" : "azure.max-http-requests",
+        "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
+      },
+      {
+        "name" : "azure.max-single-upload-size"
+      },
+      {
+        "name" : "azure.max-write-concurrency"
+      },
+      {
+        "name" : "azure.multipart-write-enabled",
+        "description" : "Enable multipart writes for large files"
+      },
+      {
+        "name" : "azure.oauth.client-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.endpoint",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.secret",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.tenant-id"
+      },
+      {
+        "name" : "azure.read-block-size"
+      },
+      {
+        "name" : "azure.user-assigned-managed-identity.client-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.user-assigned-managed-identity.resource-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.write-block-size"
+      },
+      {
+        "name" : "gcs.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "gcs.auth-type"
+      },
+      {
+        "name" : "gcs.batch-size",
+        "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
+      },
+      {
+        "name" : "gcs.client.backoff-scale-factor",
+        "description" : "Scale factor for RPC retry delay"
+      },
+      {
+        "name" : "gcs.client.max-backoff-delay",
+        "description" : "Maximum delay between RPC retries."
+      },
+      {
+        "name" : "gcs.client.max-retries",
+        "description" : "Maximum number of RPC attempts"
+      },
+      {
+        "name" : "gcs.client.max-retry-time",
+        "description" : "Total time limit for an RPC to be retried"
+      },
+      {
+        "name" : "gcs.client.min-backoff-delay",
+        "description" : "Minimum delay between RPC retries"
+      },
+      {
+        "name" : "gcs.endpoint",
+        "description" : "Endpoint to use for GCS requests"
+      },
+      {
+        "name" : "gcs.json-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "gcs.json-key-file-path",
+        "description" : "JSON key file used to access Google Cloud Storage"
+      },
+      {
+        "name" : "gcs.page-size",
+        "description" : "The maximum number of blobs to return per page."
+      },
+      {
+        "name" : "gcs.project-id"
+      },
+      {
+        "name" : "gcs.read-block-size",
+        "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
+      },
+      {
+        "name" : "gcs.write-block-size",
+        "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
+      },
+      {
+        "name" : "hudi.columns-to-hide",
+        "description" : "List of column names that will be hidden from the query output. It can be used to hide Hudi meta fields. By default, no fields are hidden."
+      },
+      {
+        "name" : "hudi.ignore-absent-partitions"
+      },
+      {
+        "name" : "hudi.max-outstanding-splits",
+        "description" : "Maximum outstanding splits in a batch enqueued for processing."
+      },
+      {
+        "name" : "hudi.max-split-size",
+        "description" : "Maximum size for a single split. Defaults to 120MB."
+      },
+      {
+        "name" : "hudi.max-splits-per-second",
+        "description" : "Rate at which splits are enqueued for processing. The queue will throttle if this rate limit is breached."
+      },
+      {
+        "name" : "hudi.minimum-assigned-split-weight",
+        "description" : "Minimum weight that a split can be assigned when size based split weights are enabled."
+      },
+      {
+        "name" : "hudi.parquet.use-column-names",
+        "description" : "Access Parquet columns using names from the file. If disabled, then columns are accessed using index.Only applicable to Parquet file format."
+      },
+      {
+        "name" : "hudi.per-transaction-metastore-cache-maximum-size"
+      },
+      {
+        "name" : "hudi.query-partition-filter-required",
+        "description" : "Require a filter on at least one partition column"
+      },
+      {
+        "name" : "hudi.size-based-split-weights-enabled",
+        "description" : "Unlike uniform splitting, size-based splitting ensures that each batch of splits has enough data to process. By default, it is enabled to improve performance."
+      },
+      {
+        "name" : "hudi.split-generator-parallelism",
+        "description" : "Number of threads to generate splits from partitions."
+      },
+      {
+        "name" : "hudi.split-loader-parallelism",
+        "description" : "Number of threads to run background split loader. A single background split loader is needed per query."
+      },
+      {
+        "name" : "hudi.standard-split-weight-size",
+        "description" : "The split size corresponding to the standard weight (1.0) when size based split weights are enabled."
+      },
+      {
+        "name" : "s3.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "s3.auth-type",
+        "description" : "Authentication mode for accessing S3"
+      },
+      {
+        "name" : "s3.aws-access-key"
+      },
+      {
+        "name" : "s3.aws-secret-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.canned-acl",
+        "description" : "Canned ACL (predefined grants) to manage access to objects"
+      },
+      {
+        "name" : "s3.checksum-algorithm",
+        "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
+      },
+      {
+        "name" : "s3.chunked-encoding-enabled",
+        "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
+      },
+      {
+        "name" : "s3.connection-max-idle-time",
+        "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
+      },
+      {
+        "name" : "s3.connection-ttl",
+        "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
+      },
+      {
+        "name" : "s3.cross-region-access",
+        "description" : "Enable S3 cross region access"
+      },
+      {
+        "name" : "s3.endpoint"
+      },
+      {
+        "name" : "s3.expect-continue-enabled",
+        "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
+      },
+      {
+        "name" : "s3.external-id",
+        "description" : "External ID for the IAM role trust policy when connecting to S3"
+      },
+      {
+        "name" : "s3.http-proxy"
+      },
+      {
+        "name" : "s3.http-proxy.non-proxy-hosts"
+      },
+      {
+        "name" : "s3.http-proxy.password",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.http-proxy.preemptive-basic-auth"
+      },
+      {
+        "name" : "s3.http-proxy.secure"
+      },
+      {
+        "name" : "s3.http-proxy.username"
+      },
+      {
+        "name" : "s3.iam-role",
+        "description" : "ARN of an IAM role to assume when connecting to S3"
+      },
+      {
+        "name" : "s3.max-connections"
+      },
+      {
+        "name" : "s3.max-error-retries"
+      },
+      {
+        "name" : "s3.path-style-access",
+        "description" : "Use path-style access for all requests to S3"
+      },
+      {
+        "name" : "s3.region"
+      },
+      {
+        "name" : "s3.requester-pays"
+      },
+      {
+        "name" : "s3.retry-mode",
+        "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
+      },
+      {
+        "name" : "s3.role-session-name",
+        "description" : "Role session name to use when connecting to S3"
+      },
+      {
+        "name" : "s3.security-mapping.colon-replacement",
+        "description" : "Value used in place of colon for IAM role name in extra credentials"
+      },
+      {
+        "name" : "s3.security-mapping.config-file",
+        "description" : "Path to the JSON security mappings file"
+      },
+      {
+        "name" : "s3.security-mapping.config-uri",
+        "description" : "HTTP URI of the JSON security mappings"
+      },
+      {
+        "name" : "s3.security-mapping.enabled"
+      },
+      {
+        "name" : "s3.security-mapping.iam-role-credential-name",
+        "description" : "Name of the extra credential used to provide IAM role"
+      },
+      {
+        "name" : "s3.security-mapping.json-pointer",
+        "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
+      },
+      {
+        "name" : "s3.security-mapping.kms-key-id-credential-name",
+        "description" : "Name of the extra credential used to provide KMS Key ID"
+      },
+      {
+        "name" : "s3.security-mapping.refresh-period",
+        "description" : "How often to refresh the security mapping configuration"
+      },
+      {
+        "name" : "s3.security-mapping.sse-customer-key-credential-name",
+        "description" : "Name of the extra credential used to provide SSE Customer key"
+      },
+      {
+        "name" : "s3.signer-type",
+        "description" : "AWS signing protocol to use while authenticating S3 requests"
+      },
+      {
+        "name" : "s3.socket-connect-timeout",
+        "description" : "Maximum time allowed for socket connect to complete before timing out"
+      },
+      {
+        "name" : "s3.socket-timeout",
+        "description" : "Maximum time allowed for socket reads/writes before timing out"
+      },
+      {
+        "name" : "s3.sse.customer-key",
+        "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.sse.kms-key-id",
+        "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
+      },
+      {
+        "name" : "s3.sse.type"
+      },
+      {
+        "name" : "s3.storage-class",
+        "description" : "The S3 storage class to use when writing the data"
+      },
+      {
+        "name" : "s3.streaming.part-size",
+        "description" : "Part size for S3 streaming upload"
+      },
+      {
+        "name" : "s3.sts.endpoint"
+      },
+      {
+        "name" : "s3.sts.region"
+      },
+      {
+        "name" : "s3.tcp-keep-alive",
+        "description" : "Enable TCP keep alive on created connections"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "dynamicFilter"
+    ]
   },
-  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Username / Password", "AWS Credentials / IAM" ],
+  "auth_methods" : [
+    "Azure AD / Entra ID",
+    "OAuth2",
+    "Username / Password",
+    "AWS Credentials / IAM"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -308,13 +417,17 @@
     "dynamic_filtering" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements dynamicFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -339,7 +452,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",

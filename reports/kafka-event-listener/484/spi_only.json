@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "kafka-event-listener",
-  "plugin_types" : [ "event-listener" ],
+  "plugin_types" : [
+    "event-listener"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:15.979114392Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,121 +18,172 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "event-listener" ],
+    "detected_plugin_types" : [
+      "event-listener"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1071
-    } ],
-    "config_properties" : [ {
-      "name" : "kafka-event-listener.anonymization.enabled"
-    }, {
-      "name" : "kafka-event-listener.batch-size",
-      "description" : "Value that specifies the size to batch before sending records to Kafka"
-    }, {
-      "name" : "kafka-event-listener.broker-endpoints"
-    }, {
-      "name" : "kafka-event-listener.client-id"
-    }, {
-      "name" : "kafka-event-listener.completed-event.topic"
-    }, {
-      "name" : "kafka-event-listener.config.resources",
-      "description" : "Optional config files"
-    }, {
-      "name" : "kafka-event-listener.created-event.topic"
-    }, {
-      "name" : "kafka-event-listener.env-var-prefix",
-      "description" : "When set, Kafka events will be sent with additional metadata populated from environment variables. E.g. if env-var-prefix is set to 'TRINO_INSIGHTS_' and there is an env var TRINO_INSIGHTS_CLUSTER_ID=foo, then Kafka payload metadata will contain CLUSTER_ID=foo."
-    }, {
-      "name" : "kafka-event-listener.excluded-fields",
-      "description" : "Comma-separated list of field names to be excluded from the Kafka event (their value will be replaced with null). E.g.: 'payload,user'"
-    }, {
-      "name" : "kafka-event-listener.max-request-size",
-      "description" : "The maximum size of a request/message in bytes"
-    }, {
-      "name" : "kafka-event-listener.publish-completed-event",
-      "description" : "Whether to publish io.trino.spi.eventlistener.QueryCompletedEvent"
-    }, {
-      "name" : "kafka-event-listener.publish-created-event",
-      "description" : "Whether to publish io.trino.spi.eventlistener.QueryCreatedEvent"
-    }, {
-      "name" : "kafka-event-listener.request-timeout",
-      "description" : "Timeout value to complete a kafka request."
-    }, {
-      "name" : "kafka-event-listener.terminate-on-initialization-failure",
-      "description" : "Kafka publisher initialization might fail due to network issues reaching the Kafka brokers. This flag controls whether to throw an exception in such cases."
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1071
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "kafka-event-listener.anonymization.enabled"
+      },
+      {
+        "name" : "kafka-event-listener.batch-size",
+        "description" : "Value that specifies the size to batch before sending records to Kafka"
+      },
+      {
+        "name" : "kafka-event-listener.broker-endpoints"
+      },
+      {
+        "name" : "kafka-event-listener.client-id"
+      },
+      {
+        "name" : "kafka-event-listener.completed-event.topic"
+      },
+      {
+        "name" : "kafka-event-listener.config.resources",
+        "description" : "Optional config files"
+      },
+      {
+        "name" : "kafka-event-listener.created-event.topic"
+      },
+      {
+        "name" : "kafka-event-listener.env-var-prefix",
+        "description" : "When set, Kafka events will be sent with additional metadata populated from environment variables. E.g. if env-var-prefix is set to 'TRINO_INSIGHTS_' and there is an env var TRINO_INSIGHTS_CLUSTER_ID=foo, then Kafka payload metadata will contain CLUSTER_ID=foo."
+      },
+      {
+        "name" : "kafka-event-listener.excluded-fields",
+        "description" : "Comma-separated list of field names to be excluded from the Kafka event (their value will be replaced with null). E.g.: 'payload,user'"
+      },
+      {
+        "name" : "kafka-event-listener.max-request-size",
+        "description" : "The maximum size of a request/message in bytes"
+      },
+      {
+        "name" : "kafka-event-listener.publish-completed-event",
+        "description" : "Whether to publish io.trino.spi.eventlistener.QueryCompletedEvent"
+      },
+      {
+        "name" : "kafka-event-listener.publish-created-event",
+        "description" : "Whether to publish io.trino.spi.eventlistener.QueryCreatedEvent"
+      },
+      {
+        "name" : "kafka-event-listener.request-timeout",
+        "description" : "Timeout value to complete a kafka request."
+      },
+      {
+        "name" : "kafka-event-listener.terminate-on-initialization-failure",
+        "description" : "Kafka publisher initialization might fail due to network issues reaching the Kafka brokers. This flag controls whether to throw an exception in such cases."
+      }
+    ],
     "implemented_hooks" : [ ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dynamic_filtering" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_statistics" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "time_travel" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "transactions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   }
 }

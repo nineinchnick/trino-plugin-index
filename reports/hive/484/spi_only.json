@@ -1,14 +1,17 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "hive",
-  "plugin_types" : [ "connector", "functions" ],
+  "plugin_types" : [
+    "connector",
+    "functions"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:59.461115831Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,743 +19,1035 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector", "functions" ],
+    "detected_plugin_types" : [
+      "connector",
+      "functions"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1665
-    } ],
-    "config_properties" : [ {
-      "name" : "azure.access-key",
-      "sensitive" : true
-    }, {
-      "name" : "azure.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "azure.auth-type"
-    }, {
-      "name" : "azure.connection-pool-max-idle-time",
-      "description" : "Maximum idle time for pooled HTTP connections"
-    }, {
-      "name" : "azure.endpoint"
-    }, {
-      "name" : "azure.http-request-timeout",
-      "description" : "Maximum time for an HTTP request to complete"
-    }, {
-      "name" : "azure.max-http-connections",
-      "description" : "Maximum number of pooled HTTP connections"
-    }, {
-      "name" : "azure.max-http-requests",
-      "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
-    }, {
-      "name" : "azure.max-single-upload-size"
-    }, {
-      "name" : "azure.max-write-concurrency"
-    }, {
-      "name" : "azure.multipart-write-enabled",
-      "description" : "Enable multipart writes for large files"
-    }, {
-      "name" : "azure.oauth.client-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.endpoint",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.secret",
-      "sensitive" : true
-    }, {
-      "name" : "azure.oauth.tenant-id"
-    }, {
-      "name" : "azure.read-block-size"
-    }, {
-      "name" : "azure.user-assigned-managed-identity.client-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.user-assigned-managed-identity.resource-id",
-      "sensitive" : true
-    }, {
-      "name" : "azure.write-block-size"
-    }, {
-      "name" : "gcs.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "gcs.auth-type"
-    }, {
-      "name" : "gcs.batch-size",
-      "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
-    }, {
-      "name" : "gcs.client.backoff-scale-factor",
-      "description" : "Scale factor for RPC retry delay"
-    }, {
-      "name" : "gcs.client.max-backoff-delay",
-      "description" : "Maximum delay between RPC retries."
-    }, {
-      "name" : "gcs.client.max-retries",
-      "description" : "Maximum number of RPC attempts"
-    }, {
-      "name" : "gcs.client.max-retry-time",
-      "description" : "Total time limit for an RPC to be retried"
-    }, {
-      "name" : "gcs.client.min-backoff-delay",
-      "description" : "Minimum delay between RPC retries"
-    }, {
-      "name" : "gcs.endpoint",
-      "description" : "Endpoint to use for GCS requests"
-    }, {
-      "name" : "gcs.json-key",
-      "sensitive" : true
-    }, {
-      "name" : "gcs.json-key-file-path",
-      "description" : "JSON key file used to access Google Cloud Storage"
-    }, {
-      "name" : "gcs.page-size",
-      "description" : "The maximum number of blobs to return per page."
-    }, {
-      "name" : "gcs.project-id"
-    }, {
-      "name" : "gcs.read-block-size",
-      "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
-    }, {
-      "name" : "gcs.write-block-size",
-      "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
-    }, {
-      "name" : "hive.allow-register-partition-procedure"
-    }, {
-      "name" : "hive.auto-purge"
-    }, {
-      "name" : "hive.bucket-execution",
-      "description" : "Enable bucket-aware execution: use physical bucketing information to optimize queries"
-    }, {
-      "name" : "hive.collect-column-statistics-on-write",
-      "description" : "Enables automatic column level statistics collection on write"
-    }, {
-      "name" : "hive.compression-codec"
-    }, {
-      "name" : "hive.create-empty-bucket-files",
-      "description" : "Create empty files for buckets that have no data"
-    }, {
-      "name" : "hive.delegate-transactional-managed-table-location-to-metastore",
-      "description" : "When transactional, managed table is created via Trino the location will not be set in request sent to HMS and location will be determined by metastore; if this value is set to true, CREATE TABLE AS queries are not supported."
-    }, {
-      "name" : "hive.delete-schema-locations-fallback",
-      "description" : "Whether schema locations should be deleted when Trino can't determine whether they contain external files."
-    }, {
-      "name" : "hive.delta-lake-catalog-name",
-      "description" : "Catalog to redirect to when a Delta Lake table is referenced"
-    }, {
-      "name" : "hive.domain-compaction-threshold",
-      "description" : "Maximum ranges to allow in a tuple domain without compacting it"
-    }, {
-      "name" : "hive.dynamic-filtering.wait-timeout",
-      "description" : "Duration to wait for completion of dynamic filters during split generation"
-    }, {
-      "name" : "hive.file-status-cache-expire-time"
-    }, {
-      "name" : "hive.file-status-cache-tables"
-    }, {
-      "name" : "hive.file-status-cache.excluded-tables",
-      "description" : "List of tables that should be excluded from file status caching"
-    }, {
-      "name" : "hive.file-status-cache.max-retained-size"
-    }, {
-      "name" : "hive.force-local-scheduling"
-    }, {
-      "name" : "hive.hide-delta-lake-tables",
-      "description" : "Hide Delta Lake tables in table listings"
-    }, {
-      "name" : "hive.hive-views.enabled",
-      "description" : "Experimental: Allow translation of Hive views into Trino views"
-    }, {
-      "name" : "hive.hive-views.legacy-translation",
-      "description" : "Use legacy Hive view translation mechanism"
-    }, {
-      "name" : "hive.hive-views.run-as-invoker",
-      "description" : "Execute Hive views with permissions of invoker"
-    }, {
-      "name" : "hive.hudi-catalog-name",
-      "description" : "Catalog to redirect to when a Hudi table is referenced"
-    }, {
-      "name" : "hive.iceberg-catalog-name",
-      "description" : "The catalog to redirect iceberg tables to"
-    }, {
-      "name" : "hive.idle-writer-min-file-size",
-      "description" : "Minimum data written by a single partition writer before it can be consider as 'idle' and could be closed by the engine"
-    }, {
-      "name" : "hive.ignore-absent-partitions"
-    }, {
-      "name" : "hive.ignore-corrupted-statistics",
-      "description" : "Ignore corrupted statistics rather than failing"
-    }, {
-      "name" : "hive.immutable-partitions",
-      "description" : "Can new data be inserted into existing partitions or existing unpartitioned tables"
-    }, {
-      "name" : "hive.insert-existing-partitions-behavior",
-      "description" : "Default value for insert existing partitions behavior"
-    }, {
-      "name" : "hive.max-concurrent-file-system-operations"
-    }, {
-      "name" : "hive.max-concurrent-metastore-drops"
-    }, {
-      "name" : "hive.max-concurrent-metastore-updates"
-    }, {
-      "name" : "hive.max-outstanding-splits",
-      "description" : "Target number of buffered splits for each table scan in a query, before the scheduler tries to pause itself"
-    }, {
-      "name" : "hive.max-outstanding-splits-size",
-      "description" : "Maximum amount of memory allowed for split buffering for each table scan in a query, before the query is failed"
-    }, {
-      "name" : "hive.max-partition-drops-per-query"
-    }, {
-      "name" : "hive.max-partitions-for-eager-load",
-      "description" : "Maximum allowed partitions for a single table scan to be loaded eagerly on coordinator. Certain optimizations are not possible without eager loading."
-    }, {
-      "name" : "hive.max-partitions-per-scan",
-      "description" : "Maximum allowed partitions for a single table scan"
-    }, {
-      "name" : "hive.max-partitions-per-writers",
-      "description" : "Maximum number of partitions per writer"
-    }, {
-      "name" : "hive.max-split-iterator-threads"
-    }, {
-      "name" : "hive.max-split-size"
-    }, {
-      "name" : "hive.max-splits-per-second",
-      "description" : "Throttles the maximum number of splits that can be assigned to tasks per second"
-    }, {
-      "name" : "hive.metadata.parallelism",
-      "description" : "Limits metadata enumeration calls parallelism"
-    }, {
-      "name" : "hive.metadata.virtual-threads-enabled",
-      "description" : "Run blocking metadata enumeration I/O on virtual threads"
-    }, {
-      "name" : "hive.metastore"
-    }, {
-      "name" : "hive.metastore.authentication.type",
-      "description" : "Thrift metastore authentication type"
-    }, {
-      "name" : "hive.metastore.catalog.dir",
-      "description" : "Hive file-based metastore catalog directory"
-    }, {
-      "name" : "hive.metastore.client.credential-cache.location",
-      "description" : "Hive Metastore client credential cache location"
-    }, {
-      "name" : "hive.metastore.client.keytab",
-      "description" : "Hive Metastore client keytab location"
-    }, {
-      "name" : "hive.metastore.client.principal",
-      "description" : "Hive Metastore client principal"
-    }, {
-      "name" : "hive.metastore.disable-location-checks"
-    }, {
-      "name" : "hive.metastore.glue.assume-canonical-partition-keys",
-      "description" : "Allow conversion of non-char types (eg BIGINT, date) to canonical string formats"
-    }, {
-      "name" : "hive.metastore.glue.aws-access-key",
-      "description" : "Hive Glue metastore AWS access key"
-    }, {
-      "name" : "hive.metastore.glue.aws-secret-key",
-      "description" : "Hive Glue metastore AWS secret key",
-      "sensitive" : true
-    }, {
-      "name" : "hive.metastore.glue.catalogid",
-      "description" : "Hive Glue metastore catalog id"
-    }, {
-      "name" : "hive.metastore.glue.default-warehouse-dir",
-      "description" : "Hive Glue metastore default warehouse directory"
-    }, {
-      "name" : "hive.metastore.glue.endpoint-url",
-      "description" : "Glue API endpoint URL"
-    }, {
-      "name" : "hive.metastore.glue.external-id",
-      "description" : "External ID for the IAM role trust policy when connecting to Glue"
-    }, {
-      "name" : "hive.metastore.glue.iam-role",
-      "description" : "ARN of an IAM role to assume when connecting to Glue"
-    }, {
-      "name" : "hive.metastore.glue.max-connections",
-      "description" : "Max number of concurrent connections to Glue"
-    }, {
-      "name" : "hive.metastore.glue.max-error-retries",
-      "description" : "Maximum number of error retries for the Glue client"
-    }, {
-      "name" : "hive.metastore.glue.partitions-segments",
-      "description" : "Number of segments for partitioned Glue tables"
-    }, {
-      "name" : "hive.metastore.glue.pin-client-to-current-region",
-      "description" : "Should the Glue client be pinned to the current EC2 region"
-    }, {
-      "name" : "hive.metastore.glue.region",
-      "description" : "AWS Region for Glue Data Catalog"
-    }, {
-      "name" : "hive.metastore.glue.skip-archive",
-      "description" : "Skip archiving an old table version when updating a table in the Glue metastore"
-    }, {
-      "name" : "hive.metastore.glue.sts.endpoint",
-      "description" : "AWS STS endpoint for Glue authentication"
-    }, {
-      "name" : "hive.metastore.glue.sts.region",
-      "description" : "AWS STS signing region for Glue authentication"
-    }, {
-      "name" : "hive.metastore.glue.threads",
-      "description" : "Number of threads for parallel operations"
-    }, {
-      "name" : "hive.metastore.glue.use-web-identity-token-credentials-provider",
-      "description" : "If true, explicitly use the WebIdentityTokenCredentialsProvider instead of the default credential provider chain."
-    }, {
-      "name" : "hive.metastore.partition-batch-size.max"
-    }, {
-      "name" : "hive.metastore.partition-batch-size.min"
-    }, {
-      "name" : "hive.metastore.service.principal",
-      "description" : "Hive Metastore service principal"
-    }, {
-      "name" : "hive.metastore.thrift.assume-canonical-partition-keys"
-    }, {
-      "name" : "hive.metastore.thrift.catalog-name",
-      "description" : "Hive metastore thrift catalog name"
-    }, {
-      "name" : "hive.metastore.thrift.client.backoff-scale-factor",
-      "description" : "Scale factor for metastore request retry delay"
-    }, {
-      "name" : "hive.metastore.thrift.client.connect-timeout",
-      "description" : "Socket connect timeout for metastore client"
-    }, {
-      "name" : "hive.metastore.thrift.client.max-backoff-delay",
-      "description" : "Maximum delay between metastore request retries"
-    }, {
-      "name" : "hive.metastore.thrift.client.max-retries",
-      "description" : "Maximum number of retry attempts for metastore requests"
-    }, {
-      "name" : "hive.metastore.thrift.client.max-retry-time",
-      "description" : "Total time limit for a metastore request to be retried"
-    }, {
-      "name" : "hive.metastore.thrift.client.min-backoff-delay",
-      "description" : "Minimum delay between metastore request retries"
-    }, {
-      "name" : "hive.metastore.thrift.client.read-timeout",
-      "description" : "Socket read timeout for metastore client"
-    }, {
-      "name" : "hive.metastore.thrift.client.socks-proxy"
-    }, {
-      "name" : "hive.metastore.thrift.client.ssl.enabled",
-      "description" : "Whether TLS security is enabled"
-    }, {
-      "name" : "hive.metastore.thrift.client.ssl.key",
-      "description" : "Path to the key store"
-    }, {
-      "name" : "hive.metastore.thrift.client.ssl.key-password",
-      "description" : "Password for the key store",
-      "sensitive" : true
-    }, {
-      "name" : "hive.metastore.thrift.client.ssl.trust-certificate",
-      "description" : "Path to the trust store"
-    }, {
-      "name" : "hive.metastore.thrift.client.ssl.trust-certificate-password",
-      "description" : "Password for the trust store",
-      "sensitive" : true
-    }, {
-      "name" : "hive.metastore.thrift.delegation-token.cache-maximum-size",
-      "description" : "Delegation token cache maximum size"
-    }, {
-      "name" : "hive.metastore.thrift.delegation-token.cache-ttl",
-      "description" : "Time to live delegation token cache for metastore"
-    }, {
-      "name" : "hive.metastore.thrift.delete-files-on-drop",
-      "description" : "Delete files on drop in case the metastore doesn't do it"
-    }, {
-      "name" : "hive.metastore.thrift.impersonation.enabled",
-      "description" : "Should end user be impersonated when communicating with metastore"
-    }, {
-      "name" : "hive.metastore.thrift.txn-lock-max-wait",
-      "description" : "Maximum time to wait to acquire hive transaction lock"
-    }, {
-      "name" : "hive.metastore.thrift.use-spark-table-statistics-fallback",
-      "description" : "Enable usage of table statistics generated by Apache Spark when hive table statistics are not available"
-    }, {
-      "name" : "hive.metastore.thrift.write-statistics-threads",
-      "description" : "Number of threads for parallel statistics writes"
-    }, {
-      "name" : "hive.metastore.uri",
-      "description" : "Hive metastore URIs (comma separated)"
-    }, {
-      "name" : "hive.metastore.user",
-      "description" : "Hive file-based metastore username for file access"
-    }, {
-      "name" : "hive.metastore.username",
-      "description" : "Optional username for accessing the Hive metastore"
-    }, {
-      "name" : "hive.metastore.version-compatibility"
-    }, {
-      "name" : "hive.minimum-assigned-split-weight",
-      "description" : "Minimum weight that a split can be assigned when size based split weights are enabled"
-    }, {
-      "name" : "hive.non-managed-table-creates-enabled",
-      "description" : "Enable non-managed (external) table creates"
-    }, {
-      "name" : "hive.non-managed-table-writes-enabled",
-      "description" : "Enable writes to non-managed (external) tables"
-    }, {
-      "name" : "hive.optimize-mismatched-bucket-count"
-    }, {
-      "name" : "hive.orc.bloom-filters.enabled"
-    }, {
-      "name" : "hive.orc.default-bloom-filter-fpp",
-      "description" : "ORC Bloom filter false positive probability"
-    }, {
-      "name" : "hive.orc.lazy-read-small-ranges",
-      "description" : "ORC read small disk ranges lazily"
-    }, {
-      "name" : "hive.orc.max-buffer-size"
-    }, {
-      "name" : "hive.orc.max-merge-distance"
-    }, {
-      "name" : "hive.orc.max-read-block-size"
-    }, {
-      "name" : "hive.orc.nested-lazy",
-      "description" : "ORC lazily read nested data"
-    }, {
-      "name" : "hive.orc.read-legacy-short-zone-id",
-      "description" : "Allow reads on ORC files with short zone ID in the stripe footer"
-    }, {
-      "name" : "hive.orc.stream-buffer-size"
-    }, {
-      "name" : "hive.orc.time-zone",
-      "description" : "Time zone for legacy ORC files that do not contain a time zone"
-    }, {
-      "name" : "hive.orc.tiny-stripe-threshold"
-    }, {
-      "name" : "hive.orc.use-column-names",
-      "description" : "Access ORC columns using names from the file"
-    }, {
-      "name" : "hive.orc.writer.dictionary-max-memory"
-    }, {
-      "name" : "hive.orc.writer.max-compression-buffer-size"
-    }, {
-      "name" : "hive.orc.writer.row-group-max-rows"
-    }, {
-      "name" : "hive.orc.writer.string-statistics-limit"
-    }, {
-      "name" : "hive.orc.writer.stripe-max-rows"
-    }, {
-      "name" : "hive.orc.writer.stripe-max-size"
-    }, {
-      "name" : "hive.orc.writer.stripe-min-size"
-    }, {
-      "name" : "hive.orc.writer.validation-mode",
-      "description" : "Level of detail in ORC validation. Lower levels require more memory."
-    }, {
-      "name" : "hive.orc.writer.validation-percentage",
-      "description" : "Percentage of ORC files to validate after write by re-reading the whole file"
-    }, {
-      "name" : "hive.orc.writer.writer-identification"
-    }, {
-      "name" : "hive.parallel-partitioned-bucketed-writes",
-      "description" : "Improve parallelism of partitioned and bucketed table writes"
-    }, {
-      "name" : "hive.parquet.max-split-size",
-      "description" : "Largest size of a single file section assigned to a worker for Parquet files"
-    }, {
-      "name" : "hive.parquet.time-zone",
-      "description" : "Time zone for Parquet read and write"
-    }, {
-      "name" : "hive.parquet.use-column-names",
-      "description" : "Access Parquet columns using names from the file"
-    }, {
-      "name" : "hive.partition-projection-enabled",
-      "description" : "Enables AWS Athena partition projection"
-    }, {
-      "name" : "hive.partition-statistics-sample-size",
-      "description" : "Maximum sample size of the partitions column statistics"
-    }, {
-      "name" : "hive.per-transaction-file-status-cache.max-retained-size",
-      "description" : "Maximum retained size of file statuses cached by transactional file status cache"
-    }, {
-      "name" : "hive.per-transaction-metastore-cache-maximum-size"
-    }, {
-      "name" : "hive.projection-pushdown-enabled",
-      "description" : "Projection pushdown into hive is enabled through applyProjection"
-    }, {
-      "name" : "hive.propagate-table-scan-sorting-properties",
-      "description" : "Use sorted table layout to generate more efficient execution plans. May lead to incorrect results if files are not sorted as per table definition."
-    }, {
-      "name" : "hive.protobuf.descriptors.cache.max-size",
-      "description" : "The maximum amount of protobuf descriptors to keep in memory"
-    }, {
-      "name" : "hive.protobuf.descriptors.cache.refresh-interval",
-      "description" : "Interval on when loaded descriptors should be refreshed"
-    }, {
-      "name" : "hive.protobuf.descriptors.location",
-      "description" : "Directory where binary protobuf descriptors are stored to use for deserializing protobufs"
-    }, {
-      "name" : "hive.query-partition-filter-required",
-      "description" : "Require filter on at least one partition column"
-    }, {
-      "name" : "hive.query-partition-filter-required-schemas",
-      "description" : "List of schemas for which filter on partition column is enforced"
-    }, {
-      "name" : "hive.rcfile.time-zone",
-      "description" : "Time zone for RCFile binary read and write"
-    }, {
-      "name" : "hive.rcfile.writer.validate",
-      "description" : "Validate RCFile after write by re-reading the whole file"
-    }, {
-      "name" : "hive.recursive-directories"
-    }, {
-      "name" : "hive.respect-table-format",
-      "description" : "Should new partitions be written using the existing table format or the default Trino format"
-    }, {
-      "name" : "hive.s3-glacier-filter",
-      "description" : "Filter based on storage class of S3 object"
-    }, {
-      "name" : "hive.security"
-    }, {
-      "name" : "hive.single-statement-writes",
-      "description" : "Require transaction to be in auto-commit mode for writes"
-    }, {
-      "name" : "hive.size-based-split-weights-enabled"
-    }, {
-      "name" : "hive.skip-deletion-for-alter",
-      "description" : "Skip deletion of old partition data when a partition is deleted and then inserted in the same transaction"
-    }, {
-      "name" : "hive.skip-target-cleanup-on-rollback",
-      "description" : "Skip deletion of target directories when a metastore operation fails"
-    }, {
-      "name" : "hive.sorted-writing",
-      "description" : "Enable writing to bucketed sorted tables"
-    }, {
-      "name" : "hive.split-loader-concurrency"
-    }, {
-      "name" : "hive.storage-format"
-    }, {
-      "name" : "hive.table-statistics-enabled",
-      "description" : "Enable use of table statistics"
-    }, {
-      "name" : "hive.target-max-file-size",
-      "description" : "Target maximum size of written files; the actual size may be larger"
-    }, {
-      "name" : "hive.temporary-staging-directory-enabled",
-      "description" : "Should use (if possible) temporary staging directory for write operations"
-    }, {
-      "name" : "hive.temporary-staging-directory-path",
-      "description" : "Location of temporary staging directory for write operations. Use ${USER} placeholder to use different location for each user."
-    }, {
-      "name" : "hive.text.max-line-length",
-      "description" : "Maximum line length for text files"
-    }, {
-      "name" : "hive.timestamp-precision",
-      "description" : "Precision used to represent timestamps"
-    }, {
-      "name" : "hive.transaction-heartbeat-interval",
-      "description" : "Interval after which heartbeat is sent for open Hive transaction"
-    }, {
-      "name" : "hive.transaction-heartbeat-threads",
-      "description" : "Number of threads to run in the Hive transaction heartbeat service"
-    }, {
-      "name" : "hive.validate-bucketing",
-      "description" : "Verify that data is bucketed correctly when reading"
-    }, {
-      "name" : "max-open-sort-files",
-      "description" : "Maximum number of writer temporary files to read in one pass"
-    }, {
-      "name" : "parquet.experimental.vectorized-decoding.enabled",
-      "description" : "Enable using Java Vector API for faster decoding of parquet files"
-    }, {
-      "name" : "parquet.footer-read-size",
-      "description" : "Expected size of the Parquet footer to read before falling back to a second read"
-    }, {
-      "name" : "parquet.ignore-statistics",
-      "description" : "Ignore statistics from Parquet to allow querying files with corrupted or incorrect statistics"
-    }, {
-      "name" : "parquet.max-buffer-size"
-    }, {
-      "name" : "parquet.max-footer-read-size",
-      "description" : "Maximum allowed size of the parquet footer. Files with footers larger than this will generate an exception on read"
-    }, {
-      "name" : "parquet.max-merge-distance"
-    }, {
-      "name" : "parquet.max-page-read-size",
-      "description" : "Maximum allowed size of a parquet page during reads. Files with parquet pages larger than this will generate an exception on read"
-    }, {
-      "name" : "parquet.max-read-block-row-count",
-      "description" : "Maximum number of rows read in a batch"
-    }, {
-      "name" : "parquet.max-read-block-size"
-    }, {
-      "name" : "parquet.selected-positions-pushdown-enabled",
-      "description" : "Enable pushing selected positions into Parquet column readers"
-    }, {
-      "name" : "parquet.small-file-threshold",
-      "description" : "Size below which a parquet file will be read entirely"
-    }, {
-      "name" : "parquet.use-bloom-filter",
-      "description" : "Use Parquet Bloom filters"
-    }, {
-      "name" : "parquet.use-column-index",
-      "description" : "Enable using Parquet column indexes"
-    }, {
-      "name" : "parquet.writer.batch-size",
-      "description" : "Maximum number of rows passed to the writer in each batch"
-    }, {
-      "name" : "parquet.writer.delta-length-byte-array-encoding-enabled",
-      "description" : "Use DELTA_LENGTH_BYTE_ARRAY encoding instead of PLAIN as the non-dictionary fallback for BYTE_ARRAY columns"
-    }, {
-      "name" : "parquet.writer.page-size"
-    }, {
-      "name" : "parquet.writer.page-value-count"
-    }, {
-      "name" : "parquet.writer.row-group-max-row-count",
-      "description" : "Maximum row count of row groups created by the Parquet writer"
-    }, {
-      "name" : "parquet.writer.row-group-size"
-    }, {
-      "name" : "parquet.writer.validation-percentage",
-      "description" : "Percentage of parquet files to validate after write by re-reading the whole file"
-    }, {
-      "name" : "pme.aad-prefix",
-      "description" : "AAD prefix used to decode Parquet files"
-    }, {
-      "name" : "pme.check-footer-integrity",
-      "description" : "Validate signature for plaintext footer files"
-    }, {
-      "name" : "pme.environment-key-retriever.enabled",
-      "description" : "Enable the key retriever that retrieves keys from the environment variable"
-    }, {
-      "name" : "s3.application-id",
-      "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
-    }, {
-      "name" : "s3.auth-type",
-      "description" : "Authentication mode for accessing S3"
-    }, {
-      "name" : "s3.aws-access-key"
-    }, {
-      "name" : "s3.aws-secret-key",
-      "sensitive" : true
-    }, {
-      "name" : "s3.canned-acl",
-      "description" : "Canned ACL (predefined grants) to manage access to objects"
-    }, {
-      "name" : "s3.checksum-algorithm",
-      "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
-    }, {
-      "name" : "s3.chunked-encoding-enabled",
-      "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
-    }, {
-      "name" : "s3.connection-max-idle-time",
-      "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
-    }, {
-      "name" : "s3.connection-ttl",
-      "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
-    }, {
-      "name" : "s3.cross-region-access",
-      "description" : "Enable S3 cross region access"
-    }, {
-      "name" : "s3.endpoint"
-    }, {
-      "name" : "s3.expect-continue-enabled",
-      "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
-    }, {
-      "name" : "s3.external-id",
-      "description" : "External ID for the IAM role trust policy when connecting to S3"
-    }, {
-      "name" : "s3.http-proxy"
-    }, {
-      "name" : "s3.http-proxy.non-proxy-hosts"
-    }, {
-      "name" : "s3.http-proxy.password",
-      "sensitive" : true
-    }, {
-      "name" : "s3.http-proxy.preemptive-basic-auth"
-    }, {
-      "name" : "s3.http-proxy.secure"
-    }, {
-      "name" : "s3.http-proxy.username"
-    }, {
-      "name" : "s3.iam-role",
-      "description" : "ARN of an IAM role to assume when connecting to S3"
-    }, {
-      "name" : "s3.max-connections"
-    }, {
-      "name" : "s3.max-error-retries"
-    }, {
-      "name" : "s3.path-style-access",
-      "description" : "Use path-style access for all requests to S3"
-    }, {
-      "name" : "s3.region"
-    }, {
-      "name" : "s3.requester-pays"
-    }, {
-      "name" : "s3.retry-mode",
-      "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
-    }, {
-      "name" : "s3.role-session-name",
-      "description" : "Role session name to use when connecting to S3"
-    }, {
-      "name" : "s3.security-mapping.colon-replacement",
-      "description" : "Value used in place of colon for IAM role name in extra credentials"
-    }, {
-      "name" : "s3.security-mapping.config-file",
-      "description" : "Path to the JSON security mappings file"
-    }, {
-      "name" : "s3.security-mapping.config-uri",
-      "description" : "HTTP URI of the JSON security mappings"
-    }, {
-      "name" : "s3.security-mapping.enabled"
-    }, {
-      "name" : "s3.security-mapping.iam-role-credential-name",
-      "description" : "Name of the extra credential used to provide IAM role"
-    }, {
-      "name" : "s3.security-mapping.json-pointer",
-      "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
-    }, {
-      "name" : "s3.security-mapping.kms-key-id-credential-name",
-      "description" : "Name of the extra credential used to provide KMS Key ID"
-    }, {
-      "name" : "s3.security-mapping.refresh-period",
-      "description" : "How often to refresh the security mapping configuration"
-    }, {
-      "name" : "s3.security-mapping.sse-customer-key-credential-name",
-      "description" : "Name of the extra credential used to provide SSE Customer key"
-    }, {
-      "name" : "s3.signer-type",
-      "description" : "AWS signing protocol to use while authenticating S3 requests"
-    }, {
-      "name" : "s3.socket-connect-timeout",
-      "description" : "Maximum time allowed for socket connect to complete before timing out"
-    }, {
-      "name" : "s3.socket-timeout",
-      "description" : "Maximum time allowed for socket reads/writes before timing out"
-    }, {
-      "name" : "s3.sse.customer-key",
-      "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
-      "sensitive" : true
-    }, {
-      "name" : "s3.sse.kms-key-id",
-      "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
-    }, {
-      "name" : "s3.sse.type"
-    }, {
-      "name" : "s3.storage-class",
-      "description" : "The S3 storage class to use when writing the data"
-    }, {
-      "name" : "s3.streaming.part-size",
-      "description" : "Part size for S3 streaming upload"
-    }, {
-      "name" : "s3.sts.endpoint"
-    }, {
-      "name" : "s3.sts.region"
-    }, {
-      "name" : "s3.tcp-keep-alive",
-      "description" : "Enable TCP keep alive on created connections"
-    }, {
-      "name" : "writer-sort-buffer-size"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "beginStatisticsCollection", "createSchema", "createTable", "createView", "dynamicFilter", "executeDelete", "finishStatisticsCollection", "getStatisticsCollectionMetadata", "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1665
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "azure.access-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "azure.auth-type"
+      },
+      {
+        "name" : "azure.connection-pool-max-idle-time",
+        "description" : "Maximum idle time for pooled HTTP connections"
+      },
+      {
+        "name" : "azure.endpoint"
+      },
+      {
+        "name" : "azure.http-request-timeout",
+        "description" : "Maximum time for an HTTP request to complete"
+      },
+      {
+        "name" : "azure.max-http-connections",
+        "description" : "Maximum number of pooled HTTP connections"
+      },
+      {
+        "name" : "azure.max-http-requests",
+        "description" : "Maximum number of concurrent HTTP requests to Azure on every node"
+      },
+      {
+        "name" : "azure.max-single-upload-size"
+      },
+      {
+        "name" : "azure.max-write-concurrency"
+      },
+      {
+        "name" : "azure.multipart-write-enabled",
+        "description" : "Enable multipart writes for large files"
+      },
+      {
+        "name" : "azure.oauth.client-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.endpoint",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.secret",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.oauth.tenant-id"
+      },
+      {
+        "name" : "azure.read-block-size"
+      },
+      {
+        "name" : "azure.user-assigned-managed-identity.client-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.user-assigned-managed-identity.resource-id",
+        "sensitive" : true
+      },
+      {
+        "name" : "azure.write-block-size"
+      },
+      {
+        "name" : "gcs.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "gcs.auth-type"
+      },
+      {
+        "name" : "gcs.batch-size",
+        "description" : "Number of blobs to delete per batch. Recommended batch size is 100: https://cloud.google.com/storage/docs/batch"
+      },
+      {
+        "name" : "gcs.client.backoff-scale-factor",
+        "description" : "Scale factor for RPC retry delay"
+      },
+      {
+        "name" : "gcs.client.max-backoff-delay",
+        "description" : "Maximum delay between RPC retries."
+      },
+      {
+        "name" : "gcs.client.max-retries",
+        "description" : "Maximum number of RPC attempts"
+      },
+      {
+        "name" : "gcs.client.max-retry-time",
+        "description" : "Total time limit for an RPC to be retried"
+      },
+      {
+        "name" : "gcs.client.min-backoff-delay",
+        "description" : "Minimum delay between RPC retries"
+      },
+      {
+        "name" : "gcs.endpoint",
+        "description" : "Endpoint to use for GCS requests"
+      },
+      {
+        "name" : "gcs.json-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "gcs.json-key-file-path",
+        "description" : "JSON key file used to access Google Cloud Storage"
+      },
+      {
+        "name" : "gcs.page-size",
+        "description" : "The maximum number of blobs to return per page."
+      },
+      {
+        "name" : "gcs.project-id"
+      },
+      {
+        "name" : "gcs.read-block-size",
+        "description" : "Minimum size that will be read in one RPC. The default size is 2MiB, see com.google.cloud.BaseStorageReadChannel."
+      },
+      {
+        "name" : "gcs.write-block-size",
+        "description" : "Minimum size that will be written in one RPC. The default size is 16MiB, see com.google.cloud.BaseStorageWriteChannel."
+      },
+      {
+        "name" : "hive.allow-register-partition-procedure"
+      },
+      {
+        "name" : "hive.auto-purge"
+      },
+      {
+        "name" : "hive.bucket-execution",
+        "description" : "Enable bucket-aware execution: use physical bucketing information to optimize queries"
+      },
+      {
+        "name" : "hive.collect-column-statistics-on-write",
+        "description" : "Enables automatic column level statistics collection on write"
+      },
+      {
+        "name" : "hive.compression-codec"
+      },
+      {
+        "name" : "hive.create-empty-bucket-files",
+        "description" : "Create empty files for buckets that have no data"
+      },
+      {
+        "name" : "hive.delegate-transactional-managed-table-location-to-metastore",
+        "description" : "When transactional, managed table is created via Trino the location will not be set in request sent to HMS and location will be determined by metastore; if this value is set to true, CREATE TABLE AS queries are not supported."
+      },
+      {
+        "name" : "hive.delete-schema-locations-fallback",
+        "description" : "Whether schema locations should be deleted when Trino can't determine whether they contain external files."
+      },
+      {
+        "name" : "hive.delta-lake-catalog-name",
+        "description" : "Catalog to redirect to when a Delta Lake table is referenced"
+      },
+      {
+        "name" : "hive.domain-compaction-threshold",
+        "description" : "Maximum ranges to allow in a tuple domain without compacting it"
+      },
+      {
+        "name" : "hive.dynamic-filtering.wait-timeout",
+        "description" : "Duration to wait for completion of dynamic filters during split generation"
+      },
+      {
+        "name" : "hive.file-status-cache-expire-time"
+      },
+      {
+        "name" : "hive.file-status-cache-tables"
+      },
+      {
+        "name" : "hive.file-status-cache.excluded-tables",
+        "description" : "List of tables that should be excluded from file status caching"
+      },
+      {
+        "name" : "hive.file-status-cache.max-retained-size"
+      },
+      {
+        "name" : "hive.force-local-scheduling"
+      },
+      {
+        "name" : "hive.hide-delta-lake-tables",
+        "description" : "Hide Delta Lake tables in table listings"
+      },
+      {
+        "name" : "hive.hive-views.enabled",
+        "description" : "Experimental: Allow translation of Hive views into Trino views"
+      },
+      {
+        "name" : "hive.hive-views.legacy-translation",
+        "description" : "Use legacy Hive view translation mechanism"
+      },
+      {
+        "name" : "hive.hive-views.run-as-invoker",
+        "description" : "Execute Hive views with permissions of invoker"
+      },
+      {
+        "name" : "hive.hudi-catalog-name",
+        "description" : "Catalog to redirect to when a Hudi table is referenced"
+      },
+      {
+        "name" : "hive.iceberg-catalog-name",
+        "description" : "The catalog to redirect iceberg tables to"
+      },
+      {
+        "name" : "hive.idle-writer-min-file-size",
+        "description" : "Minimum data written by a single partition writer before it can be consider as 'idle' and could be closed by the engine"
+      },
+      {
+        "name" : "hive.ignore-absent-partitions"
+      },
+      {
+        "name" : "hive.ignore-corrupted-statistics",
+        "description" : "Ignore corrupted statistics rather than failing"
+      },
+      {
+        "name" : "hive.immutable-partitions",
+        "description" : "Can new data be inserted into existing partitions or existing unpartitioned tables"
+      },
+      {
+        "name" : "hive.insert-existing-partitions-behavior",
+        "description" : "Default value for insert existing partitions behavior"
+      },
+      {
+        "name" : "hive.max-concurrent-file-system-operations"
+      },
+      {
+        "name" : "hive.max-concurrent-metastore-drops"
+      },
+      {
+        "name" : "hive.max-concurrent-metastore-updates"
+      },
+      {
+        "name" : "hive.max-outstanding-splits",
+        "description" : "Target number of buffered splits for each table scan in a query, before the scheduler tries to pause itself"
+      },
+      {
+        "name" : "hive.max-outstanding-splits-size",
+        "description" : "Maximum amount of memory allowed for split buffering for each table scan in a query, before the query is failed"
+      },
+      {
+        "name" : "hive.max-partition-drops-per-query"
+      },
+      {
+        "name" : "hive.max-partitions-for-eager-load",
+        "description" : "Maximum allowed partitions for a single table scan to be loaded eagerly on coordinator. Certain optimizations are not possible without eager loading."
+      },
+      {
+        "name" : "hive.max-partitions-per-scan",
+        "description" : "Maximum allowed partitions for a single table scan"
+      },
+      {
+        "name" : "hive.max-partitions-per-writers",
+        "description" : "Maximum number of partitions per writer"
+      },
+      {
+        "name" : "hive.max-split-iterator-threads"
+      },
+      {
+        "name" : "hive.max-split-size"
+      },
+      {
+        "name" : "hive.max-splits-per-second",
+        "description" : "Throttles the maximum number of splits that can be assigned to tasks per second"
+      },
+      {
+        "name" : "hive.metadata.parallelism",
+        "description" : "Limits metadata enumeration calls parallelism"
+      },
+      {
+        "name" : "hive.metadata.virtual-threads-enabled",
+        "description" : "Run blocking metadata enumeration I/O on virtual threads"
+      },
+      {
+        "name" : "hive.metastore"
+      },
+      {
+        "name" : "hive.metastore.authentication.type",
+        "description" : "Thrift metastore authentication type"
+      },
+      {
+        "name" : "hive.metastore.catalog.dir",
+        "description" : "Hive file-based metastore catalog directory"
+      },
+      {
+        "name" : "hive.metastore.client.credential-cache.location",
+        "description" : "Hive Metastore client credential cache location"
+      },
+      {
+        "name" : "hive.metastore.client.keytab",
+        "description" : "Hive Metastore client keytab location"
+      },
+      {
+        "name" : "hive.metastore.client.principal",
+        "description" : "Hive Metastore client principal"
+      },
+      {
+        "name" : "hive.metastore.disable-location-checks"
+      },
+      {
+        "name" : "hive.metastore.glue.assume-canonical-partition-keys",
+        "description" : "Allow conversion of non-char types (eg BIGINT, date) to canonical string formats"
+      },
+      {
+        "name" : "hive.metastore.glue.aws-access-key",
+        "description" : "Hive Glue metastore AWS access key"
+      },
+      {
+        "name" : "hive.metastore.glue.aws-secret-key",
+        "description" : "Hive Glue metastore AWS secret key",
+        "sensitive" : true
+      },
+      {
+        "name" : "hive.metastore.glue.catalogid",
+        "description" : "Hive Glue metastore catalog id"
+      },
+      {
+        "name" : "hive.metastore.glue.default-warehouse-dir",
+        "description" : "Hive Glue metastore default warehouse directory"
+      },
+      {
+        "name" : "hive.metastore.glue.endpoint-url",
+        "description" : "Glue API endpoint URL"
+      },
+      {
+        "name" : "hive.metastore.glue.external-id",
+        "description" : "External ID for the IAM role trust policy when connecting to Glue"
+      },
+      {
+        "name" : "hive.metastore.glue.iam-role",
+        "description" : "ARN of an IAM role to assume when connecting to Glue"
+      },
+      {
+        "name" : "hive.metastore.glue.max-connections",
+        "description" : "Max number of concurrent connections to Glue"
+      },
+      {
+        "name" : "hive.metastore.glue.max-error-retries",
+        "description" : "Maximum number of error retries for the Glue client"
+      },
+      {
+        "name" : "hive.metastore.glue.partitions-segments",
+        "description" : "Number of segments for partitioned Glue tables"
+      },
+      {
+        "name" : "hive.metastore.glue.pin-client-to-current-region",
+        "description" : "Should the Glue client be pinned to the current EC2 region"
+      },
+      {
+        "name" : "hive.metastore.glue.region",
+        "description" : "AWS Region for Glue Data Catalog"
+      },
+      {
+        "name" : "hive.metastore.glue.skip-archive",
+        "description" : "Skip archiving an old table version when updating a table in the Glue metastore"
+      },
+      {
+        "name" : "hive.metastore.glue.sts.endpoint",
+        "description" : "AWS STS endpoint for Glue authentication"
+      },
+      {
+        "name" : "hive.metastore.glue.sts.region",
+        "description" : "AWS STS signing region for Glue authentication"
+      },
+      {
+        "name" : "hive.metastore.glue.threads",
+        "description" : "Number of threads for parallel operations"
+      },
+      {
+        "name" : "hive.metastore.glue.use-web-identity-token-credentials-provider",
+        "description" : "If true, explicitly use the WebIdentityTokenCredentialsProvider instead of the default credential provider chain."
+      },
+      {
+        "name" : "hive.metastore.partition-batch-size.max"
+      },
+      {
+        "name" : "hive.metastore.partition-batch-size.min"
+      },
+      {
+        "name" : "hive.metastore.service.principal",
+        "description" : "Hive Metastore service principal"
+      },
+      {
+        "name" : "hive.metastore.thrift.assume-canonical-partition-keys"
+      },
+      {
+        "name" : "hive.metastore.thrift.catalog-name",
+        "description" : "Hive metastore thrift catalog name"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.backoff-scale-factor",
+        "description" : "Scale factor for metastore request retry delay"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.connect-timeout",
+        "description" : "Socket connect timeout for metastore client"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.max-backoff-delay",
+        "description" : "Maximum delay between metastore request retries"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.max-retries",
+        "description" : "Maximum number of retry attempts for metastore requests"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.max-retry-time",
+        "description" : "Total time limit for a metastore request to be retried"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.min-backoff-delay",
+        "description" : "Minimum delay between metastore request retries"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.read-timeout",
+        "description" : "Socket read timeout for metastore client"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.socks-proxy"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.ssl.enabled",
+        "description" : "Whether TLS security is enabled"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.ssl.key",
+        "description" : "Path to the key store"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.ssl.key-password",
+        "description" : "Password for the key store",
+        "sensitive" : true
+      },
+      {
+        "name" : "hive.metastore.thrift.client.ssl.trust-certificate",
+        "description" : "Path to the trust store"
+      },
+      {
+        "name" : "hive.metastore.thrift.client.ssl.trust-certificate-password",
+        "description" : "Password for the trust store",
+        "sensitive" : true
+      },
+      {
+        "name" : "hive.metastore.thrift.delegation-token.cache-maximum-size",
+        "description" : "Delegation token cache maximum size"
+      },
+      {
+        "name" : "hive.metastore.thrift.delegation-token.cache-ttl",
+        "description" : "Time to live delegation token cache for metastore"
+      },
+      {
+        "name" : "hive.metastore.thrift.delete-files-on-drop",
+        "description" : "Delete files on drop in case the metastore doesn't do it"
+      },
+      {
+        "name" : "hive.metastore.thrift.impersonation.enabled",
+        "description" : "Should end user be impersonated when communicating with metastore"
+      },
+      {
+        "name" : "hive.metastore.thrift.txn-lock-max-wait",
+        "description" : "Maximum time to wait to acquire hive transaction lock"
+      },
+      {
+        "name" : "hive.metastore.thrift.use-spark-table-statistics-fallback",
+        "description" : "Enable usage of table statistics generated by Apache Spark when hive table statistics are not available"
+      },
+      {
+        "name" : "hive.metastore.thrift.write-statistics-threads",
+        "description" : "Number of threads for parallel statistics writes"
+      },
+      {
+        "name" : "hive.metastore.uri",
+        "description" : "Hive metastore URIs (comma separated)"
+      },
+      {
+        "name" : "hive.metastore.user",
+        "description" : "Hive file-based metastore username for file access"
+      },
+      {
+        "name" : "hive.metastore.username",
+        "description" : "Optional username for accessing the Hive metastore"
+      },
+      {
+        "name" : "hive.metastore.version-compatibility"
+      },
+      {
+        "name" : "hive.minimum-assigned-split-weight",
+        "description" : "Minimum weight that a split can be assigned when size based split weights are enabled"
+      },
+      {
+        "name" : "hive.non-managed-table-creates-enabled",
+        "description" : "Enable non-managed (external) table creates"
+      },
+      {
+        "name" : "hive.non-managed-table-writes-enabled",
+        "description" : "Enable writes to non-managed (external) tables"
+      },
+      {
+        "name" : "hive.optimize-mismatched-bucket-count"
+      },
+      {
+        "name" : "hive.orc.bloom-filters.enabled"
+      },
+      {
+        "name" : "hive.orc.default-bloom-filter-fpp",
+        "description" : "ORC Bloom filter false positive probability"
+      },
+      {
+        "name" : "hive.orc.lazy-read-small-ranges",
+        "description" : "ORC read small disk ranges lazily"
+      },
+      {
+        "name" : "hive.orc.max-buffer-size"
+      },
+      {
+        "name" : "hive.orc.max-merge-distance"
+      },
+      {
+        "name" : "hive.orc.max-read-block-size"
+      },
+      {
+        "name" : "hive.orc.nested-lazy",
+        "description" : "ORC lazily read nested data"
+      },
+      {
+        "name" : "hive.orc.read-legacy-short-zone-id",
+        "description" : "Allow reads on ORC files with short zone ID in the stripe footer"
+      },
+      {
+        "name" : "hive.orc.stream-buffer-size"
+      },
+      {
+        "name" : "hive.orc.time-zone",
+        "description" : "Time zone for legacy ORC files that do not contain a time zone"
+      },
+      {
+        "name" : "hive.orc.tiny-stripe-threshold"
+      },
+      {
+        "name" : "hive.orc.use-column-names",
+        "description" : "Access ORC columns using names from the file"
+      },
+      {
+        "name" : "hive.orc.writer.dictionary-max-memory"
+      },
+      {
+        "name" : "hive.orc.writer.max-compression-buffer-size"
+      },
+      {
+        "name" : "hive.orc.writer.row-group-max-rows"
+      },
+      {
+        "name" : "hive.orc.writer.string-statistics-limit"
+      },
+      {
+        "name" : "hive.orc.writer.stripe-max-rows"
+      },
+      {
+        "name" : "hive.orc.writer.stripe-max-size"
+      },
+      {
+        "name" : "hive.orc.writer.stripe-min-size"
+      },
+      {
+        "name" : "hive.orc.writer.validation-mode",
+        "description" : "Level of detail in ORC validation. Lower levels require more memory."
+      },
+      {
+        "name" : "hive.orc.writer.validation-percentage",
+        "description" : "Percentage of ORC files to validate after write by re-reading the whole file"
+      },
+      {
+        "name" : "hive.orc.writer.writer-identification"
+      },
+      {
+        "name" : "hive.parallel-partitioned-bucketed-writes",
+        "description" : "Improve parallelism of partitioned and bucketed table writes"
+      },
+      {
+        "name" : "hive.parquet.max-split-size",
+        "description" : "Largest size of a single file section assigned to a worker for Parquet files"
+      },
+      {
+        "name" : "hive.parquet.time-zone",
+        "description" : "Time zone for Parquet read and write"
+      },
+      {
+        "name" : "hive.parquet.use-column-names",
+        "description" : "Access Parquet columns using names from the file"
+      },
+      {
+        "name" : "hive.partition-projection-enabled",
+        "description" : "Enables AWS Athena partition projection"
+      },
+      {
+        "name" : "hive.partition-statistics-sample-size",
+        "description" : "Maximum sample size of the partitions column statistics"
+      },
+      {
+        "name" : "hive.per-transaction-file-status-cache.max-retained-size",
+        "description" : "Maximum retained size of file statuses cached by transactional file status cache"
+      },
+      {
+        "name" : "hive.per-transaction-metastore-cache-maximum-size"
+      },
+      {
+        "name" : "hive.projection-pushdown-enabled",
+        "description" : "Projection pushdown into hive is enabled through applyProjection"
+      },
+      {
+        "name" : "hive.propagate-table-scan-sorting-properties",
+        "description" : "Use sorted table layout to generate more efficient execution plans. May lead to incorrect results if files are not sorted as per table definition."
+      },
+      {
+        "name" : "hive.protobuf.descriptors.cache.max-size",
+        "description" : "The maximum amount of protobuf descriptors to keep in memory"
+      },
+      {
+        "name" : "hive.protobuf.descriptors.cache.refresh-interval",
+        "description" : "Interval on when loaded descriptors should be refreshed"
+      },
+      {
+        "name" : "hive.protobuf.descriptors.location",
+        "description" : "Directory where binary protobuf descriptors are stored to use for deserializing protobufs"
+      },
+      {
+        "name" : "hive.query-partition-filter-required",
+        "description" : "Require filter on at least one partition column"
+      },
+      {
+        "name" : "hive.query-partition-filter-required-schemas",
+        "description" : "List of schemas for which filter on partition column is enforced"
+      },
+      {
+        "name" : "hive.rcfile.time-zone",
+        "description" : "Time zone for RCFile binary read and write"
+      },
+      {
+        "name" : "hive.rcfile.writer.validate",
+        "description" : "Validate RCFile after write by re-reading the whole file"
+      },
+      {
+        "name" : "hive.recursive-directories"
+      },
+      {
+        "name" : "hive.respect-table-format",
+        "description" : "Should new partitions be written using the existing table format or the default Trino format"
+      },
+      {
+        "name" : "hive.s3-glacier-filter",
+        "description" : "Filter based on storage class of S3 object"
+      },
+      {
+        "name" : "hive.security"
+      },
+      {
+        "name" : "hive.single-statement-writes",
+        "description" : "Require transaction to be in auto-commit mode for writes"
+      },
+      {
+        "name" : "hive.size-based-split-weights-enabled"
+      },
+      {
+        "name" : "hive.skip-deletion-for-alter",
+        "description" : "Skip deletion of old partition data when a partition is deleted and then inserted in the same transaction"
+      },
+      {
+        "name" : "hive.skip-target-cleanup-on-rollback",
+        "description" : "Skip deletion of target directories when a metastore operation fails"
+      },
+      {
+        "name" : "hive.sorted-writing",
+        "description" : "Enable writing to bucketed sorted tables"
+      },
+      {
+        "name" : "hive.split-loader-concurrency"
+      },
+      {
+        "name" : "hive.storage-format"
+      },
+      {
+        "name" : "hive.table-statistics-enabled",
+        "description" : "Enable use of table statistics"
+      },
+      {
+        "name" : "hive.target-max-file-size",
+        "description" : "Target maximum size of written files; the actual size may be larger"
+      },
+      {
+        "name" : "hive.temporary-staging-directory-enabled",
+        "description" : "Should use (if possible) temporary staging directory for write operations"
+      },
+      {
+        "name" : "hive.temporary-staging-directory-path",
+        "description" : "Location of temporary staging directory for write operations. Use ${USER} placeholder to use different location for each user."
+      },
+      {
+        "name" : "hive.text.max-line-length",
+        "description" : "Maximum line length for text files"
+      },
+      {
+        "name" : "hive.timestamp-precision",
+        "description" : "Precision used to represent timestamps"
+      },
+      {
+        "name" : "hive.transaction-heartbeat-interval",
+        "description" : "Interval after which heartbeat is sent for open Hive transaction"
+      },
+      {
+        "name" : "hive.transaction-heartbeat-threads",
+        "description" : "Number of threads to run in the Hive transaction heartbeat service"
+      },
+      {
+        "name" : "hive.validate-bucketing",
+        "description" : "Verify that data is bucketed correctly when reading"
+      },
+      {
+        "name" : "max-open-sort-files",
+        "description" : "Maximum number of writer temporary files to read in one pass"
+      },
+      {
+        "name" : "parquet.experimental.vectorized-decoding.enabled",
+        "description" : "Enable using Java Vector API for faster decoding of parquet files"
+      },
+      {
+        "name" : "parquet.footer-read-size",
+        "description" : "Expected size of the Parquet footer to read before falling back to a second read"
+      },
+      {
+        "name" : "parquet.ignore-statistics",
+        "description" : "Ignore statistics from Parquet to allow querying files with corrupted or incorrect statistics"
+      },
+      {
+        "name" : "parquet.max-buffer-size"
+      },
+      {
+        "name" : "parquet.max-footer-read-size",
+        "description" : "Maximum allowed size of the parquet footer. Files with footers larger than this will generate an exception on read"
+      },
+      {
+        "name" : "parquet.max-merge-distance"
+      },
+      {
+        "name" : "parquet.max-page-read-size",
+        "description" : "Maximum allowed size of a parquet page during reads. Files with parquet pages larger than this will generate an exception on read"
+      },
+      {
+        "name" : "parquet.max-read-block-row-count",
+        "description" : "Maximum number of rows read in a batch"
+      },
+      {
+        "name" : "parquet.max-read-block-size"
+      },
+      {
+        "name" : "parquet.selected-positions-pushdown-enabled",
+        "description" : "Enable pushing selected positions into Parquet column readers"
+      },
+      {
+        "name" : "parquet.small-file-threshold",
+        "description" : "Size below which a parquet file will be read entirely"
+      },
+      {
+        "name" : "parquet.use-bloom-filter",
+        "description" : "Use Parquet Bloom filters"
+      },
+      {
+        "name" : "parquet.use-column-index",
+        "description" : "Enable using Parquet column indexes"
+      },
+      {
+        "name" : "parquet.writer.batch-size",
+        "description" : "Maximum number of rows passed to the writer in each batch"
+      },
+      {
+        "name" : "parquet.writer.delta-length-byte-array-encoding-enabled",
+        "description" : "Use DELTA_LENGTH_BYTE_ARRAY encoding instead of PLAIN as the non-dictionary fallback for BYTE_ARRAY columns"
+      },
+      {
+        "name" : "parquet.writer.page-size"
+      },
+      {
+        "name" : "parquet.writer.page-value-count"
+      },
+      {
+        "name" : "parquet.writer.row-group-max-row-count",
+        "description" : "Maximum row count of row groups created by the Parquet writer"
+      },
+      {
+        "name" : "parquet.writer.row-group-size"
+      },
+      {
+        "name" : "parquet.writer.validation-percentage",
+        "description" : "Percentage of parquet files to validate after write by re-reading the whole file"
+      },
+      {
+        "name" : "pme.aad-prefix",
+        "description" : "AAD prefix used to decode Parquet files"
+      },
+      {
+        "name" : "pme.check-footer-integrity",
+        "description" : "Validate signature for plaintext footer files"
+      },
+      {
+        "name" : "pme.environment-key-retriever.enabled",
+        "description" : "Enable the key retriever that retrieves keys from the environment variable"
+      },
+      {
+        "name" : "s3.application-id",
+        "description" : "Suffix that will be added to HTTP User-Agent header to identify the application"
+      },
+      {
+        "name" : "s3.auth-type",
+        "description" : "Authentication mode for accessing S3"
+      },
+      {
+        "name" : "s3.aws-access-key"
+      },
+      {
+        "name" : "s3.aws-secret-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.canned-acl",
+        "description" : "Canned ACL (predefined grants) to manage access to objects"
+      },
+      {
+        "name" : "s3.checksum-algorithm",
+        "description" : "Checksum algorithm to use for S3 upload and delete requests; DEFAULT keeps the AWS SDK default behavior"
+      },
+      {
+        "name" : "s3.chunked-encoding-enabled",
+        "description" : "Enable chunked encoding for S3 upload requests; disable for S3-compatible storage systems that do not support it"
+      },
+      {
+        "name" : "s3.connection-max-idle-time",
+        "description" : "Maximum time allowed for connections to remain idle in the connection pool before being closed"
+      },
+      {
+        "name" : "s3.connection-ttl",
+        "description" : "Maximum time allowed for connections to be reused before being replaced in the connection pool"
+      },
+      {
+        "name" : "s3.cross-region-access",
+        "description" : "Enable S3 cross region access"
+      },
+      {
+        "name" : "s3.endpoint"
+      },
+      {
+        "name" : "s3.expect-continue-enabled",
+        "description" : "Enable HTTP expect-continue handshake for S3 PUT requests; disable for S3-compatible gateways that reject it"
+      },
+      {
+        "name" : "s3.external-id",
+        "description" : "External ID for the IAM role trust policy when connecting to S3"
+      },
+      {
+        "name" : "s3.http-proxy"
+      },
+      {
+        "name" : "s3.http-proxy.non-proxy-hosts"
+      },
+      {
+        "name" : "s3.http-proxy.password",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.http-proxy.preemptive-basic-auth"
+      },
+      {
+        "name" : "s3.http-proxy.secure"
+      },
+      {
+        "name" : "s3.http-proxy.username"
+      },
+      {
+        "name" : "s3.iam-role",
+        "description" : "ARN of an IAM role to assume when connecting to S3"
+      },
+      {
+        "name" : "s3.max-connections"
+      },
+      {
+        "name" : "s3.max-error-retries"
+      },
+      {
+        "name" : "s3.path-style-access",
+        "description" : "Use path-style access for all requests to S3"
+      },
+      {
+        "name" : "s3.region"
+      },
+      {
+        "name" : "s3.requester-pays"
+      },
+      {
+        "name" : "s3.retry-mode",
+        "description" : "Specifies how the AWS SDK attempts retries, default is LEGACY"
+      },
+      {
+        "name" : "s3.role-session-name",
+        "description" : "Role session name to use when connecting to S3"
+      },
+      {
+        "name" : "s3.security-mapping.colon-replacement",
+        "description" : "Value used in place of colon for IAM role name in extra credentials"
+      },
+      {
+        "name" : "s3.security-mapping.config-file",
+        "description" : "Path to the JSON security mappings file"
+      },
+      {
+        "name" : "s3.security-mapping.config-uri",
+        "description" : "HTTP URI of the JSON security mappings"
+      },
+      {
+        "name" : "s3.security-mapping.enabled"
+      },
+      {
+        "name" : "s3.security-mapping.iam-role-credential-name",
+        "description" : "Name of the extra credential used to provide IAM role"
+      },
+      {
+        "name" : "s3.security-mapping.json-pointer",
+        "description" : "JSON pointer (RFC 6901) to mappings inside JSON config"
+      },
+      {
+        "name" : "s3.security-mapping.kms-key-id-credential-name",
+        "description" : "Name of the extra credential used to provide KMS Key ID"
+      },
+      {
+        "name" : "s3.security-mapping.refresh-period",
+        "description" : "How often to refresh the security mapping configuration"
+      },
+      {
+        "name" : "s3.security-mapping.sse-customer-key-credential-name",
+        "description" : "Name of the extra credential used to provide SSE Customer key"
+      },
+      {
+        "name" : "s3.signer-type",
+        "description" : "AWS signing protocol to use while authenticating S3 requests"
+      },
+      {
+        "name" : "s3.socket-connect-timeout",
+        "description" : "Maximum time allowed for socket connect to complete before timing out"
+      },
+      {
+        "name" : "s3.socket-timeout",
+        "description" : "Maximum time allowed for socket reads/writes before timing out"
+      },
+      {
+        "name" : "s3.sse.customer-key",
+        "description" : "Customer Key to use for S3 server-side encryption with Customer key (SSE-C)",
+        "sensitive" : true
+      },
+      {
+        "name" : "s3.sse.kms-key-id",
+        "description" : "KMS Key ID to use for S3 server-side encryption with KMS-managed key"
+      },
+      {
+        "name" : "s3.sse.type"
+      },
+      {
+        "name" : "s3.storage-class",
+        "description" : "The S3 storage class to use when writing the data"
+      },
+      {
+        "name" : "s3.streaming.part-size",
+        "description" : "Part size for S3 streaming upload"
+      },
+      {
+        "name" : "s3.sts.endpoint"
+      },
+      {
+        "name" : "s3.sts.region"
+      },
+      {
+        "name" : "s3.tcp-keep-alive",
+        "description" : "Enable TCP keep alive on created connections"
+      },
+      {
+        "name" : "writer-sort-buffer-size"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "applyProjection",
+      "beginCreateTable",
+      "beginInsert",
+      "beginMerge",
+      "beginStatisticsCollection",
+      "createSchema",
+      "createTable",
+      "createView",
+      "dynamicFilter",
+      "executeDelete",
+      "finishStatisticsCollection",
+      "getStatisticsCollectionMetadata",
+      "getTableStatistics"
+    ]
   },
-  "auth_methods" : [ "Azure AD / Entra ID", "OAuth2", "Kerberos", "AWS Credentials / IAM", "Username / Password", "TLS" ],
+  "auth_methods" : [
+    "Azure AD / Entra ID",
+    "OAuth2",
+    "Kerberos",
+    "AWS Credentials / IAM",
+    "Username / Password",
+    "TLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -766,25 +1061,33 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert, beginMerge, executeDelete); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements dynamicFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -804,13 +1107,17 @@
     "projection_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyProjection); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "unsupported",
@@ -820,7 +1127,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginStatisticsCollection, getStatisticsCollectionMetadata, getTableStatistics); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "time_travel" : {
@@ -835,7 +1144,9 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements createView); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     }
   }

@@ -1,18 +1,23 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "viewzoo",
-  "scanned_at" : "2026-12-27T22:04:21.037155670Z",
-  "releases" : [ {
-    "version" : "483a",
-    "released_at" : "2026-10-21",
-    "download_url" : "https://github.com/robfromboulder/viewzoo/releases/download/483a/viewzoo-483a.zip",
-    "asset_name" : "viewzoo-483a.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "482", "483" ],
-    "trino_compatibility" : {
-      "482" : "verified",
-      "483" : "verified"
-    },
-    "spi_verified" : true
-  } ]
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "483a",
+      "released_at" : "2026-10-21",
+      "download_url" : "https://github.com/robfromboulder/viewzoo/releases/download/483a/viewzoo-483a.zip",
+      "asset_name" : "viewzoo-483a.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "482",
+        "483"
+      ],
+      "trino_compatibility" : {
+        "482" : "verified",
+        "483" : "verified"
+      },
+      "spi_verified" : true
+    }
+  ]
 }

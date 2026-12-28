@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "http-event-listener",
-  "plugin_types" : [ "event-listener" ],
+  "plugin_types" : [
+    "event-listener"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:59.767960294Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,111 +18,157 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "event-listener" ],
+    "detected_plugin_types" : [
+      "event-listener"
+    ],
     "strict_spi_version_match" : false,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 12
-    } ],
-    "config_properties" : [ {
-      "name" : "http-event-listener.connect-backoff-base",
-      "description" : "Base used for exponential backoff when retying on server error. Formula is attemptDelay = retryDelay * backoffBase ^ attemptCount. Attempt counting starts from 0. Leave empty or set to 1 to disable."
-    }, {
-      "name" : "http-event-listener.connect-http-headers",
-      "description" : "List of custom custom HTTP headers provided as: \"Header-Name-1: header value 1, Header-Value-2: header value 2, ...\" "
-    }, {
-      "name" : "http-event-listener.connect-http-method",
-      "description" : "Specifies the HTTP method to use for the request. Supported values are POST (default) and PUT."
-    }, {
-      "name" : "http-event-listener.connect-ingest-uri",
-      "description" : "URL of receiving server. Explicitly set the scheme https:// to use symmetric encryption"
-    }, {
-      "name" : "http-event-listener.connect-max-delay",
-      "description" : "Maximum delay between retries. This should be used with exponential backoff."
-    }, {
-      "name" : "http-event-listener.connect-retry-count",
-      "description" : "Number of retries on server error"
-    }, {
-      "name" : "http-event-listener.connect-retry-delay",
-      "description" : "Delay in seconds between retries"
-    }, {
-      "name" : "http-event-listener.log-completed",
-      "description" : "Will log io.trino.spi.eventlistener.QueryCompletedEvent"
-    }, {
-      "name" : "http-event-listener.log-created",
-      "description" : "Will log io.trino.spi.eventlistener.QueryCreatedEvent"
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 12
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "http-event-listener.connect-backoff-base",
+        "description" : "Base used for exponential backoff when retying on server error. Formula is attemptDelay = retryDelay * backoffBase ^ attemptCount. Attempt counting starts from 0. Leave empty or set to 1 to disable."
+      },
+      {
+        "name" : "http-event-listener.connect-http-headers",
+        "description" : "List of custom custom HTTP headers provided as: \"Header-Name-1: header value 1, Header-Value-2: header value 2, ...\" "
+      },
+      {
+        "name" : "http-event-listener.connect-http-method",
+        "description" : "Specifies the HTTP method to use for the request. Supported values are POST (default) and PUT."
+      },
+      {
+        "name" : "http-event-listener.connect-ingest-uri",
+        "description" : "URL of receiving server. Explicitly set the scheme https:// to use symmetric encryption"
+      },
+      {
+        "name" : "http-event-listener.connect-max-delay",
+        "description" : "Maximum delay between retries. This should be used with exponential backoff."
+      },
+      {
+        "name" : "http-event-listener.connect-retry-count",
+        "description" : "Number of retries on server error"
+      },
+      {
+        "name" : "http-event-listener.connect-retry-delay",
+        "description" : "Delay in seconds between retries"
+      },
+      {
+        "name" : "http-event-listener.log-completed",
+        "description" : "Will log io.trino.spi.eventlistener.QueryCompletedEvent"
+      },
+      {
+        "name" : "http-event-listener.log-created",
+        "description" : "Will log io.trino.spi.eventlistener.QueryCreatedEvent"
+      }
+    ],
     "implemented_hooks" : [ ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dynamic_filtering" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_statistics" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "time_travel" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "transactions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   }
 }

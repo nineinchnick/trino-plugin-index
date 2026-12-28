@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "memory",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:24.206269901Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,24 +18,41 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 929
-    } ],
-    "config_properties" : [ {
-      "name" : "memory.enable-lazy-dynamic-filtering"
-    }, {
-      "name" : "memory.max-data-per-node"
-    }, {
-      "name" : "memory.splits-per-node"
-    } ],
-    "implemented_hooks" : [ "applyLimit", "beginCreateTable", "beginInsert", "createSchema", "createTable", "createView", "dynamicFilter", "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 929
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "memory.enable-lazy-dynamic-filtering"
+      },
+      {
+        "name" : "memory.max-data-per-node"
+      },
+      {
+        "name" : "memory.splits-per-node"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyLimit",
+      "beginCreateTable",
+      "beginInsert",
+      "createSchema",
+      "createTable",
+      "createView",
+      "dynamicFilter",
+      "getTableStatistics"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -49,19 +68,25 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements dynamicFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
@@ -81,7 +106,9 @@
     "limit_pushdown" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyLimit); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
@@ -92,7 +119,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",
@@ -101,7 +130,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements getTableStatistics); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "time_travel" : {
@@ -116,7 +147,9 @@
     "views_mv" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements createView); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements createView); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     }
   }

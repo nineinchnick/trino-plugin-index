@@ -1,141 +1,182 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-cloud-aws",
-  "scanned_at" : "2026-12-27T22:03:35.720547050Z",
-  "releases" : [ {
-    "version" : "v1.0",
-    "released_at" : "2026-10-24",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v1.0/trino-cloud-aws-1.0.zip",
-    "asset_name" : "trino-cloud-aws-1.0.zip",
-    "target_trino_version" : "484",
-    "compatible_trino_versions" : [ "484" ],
-    "incompatible_trino_versions" : [ "483" ],
-    "trino_compatibility" : {
-      "483" : "incompatible",
-      "484" : "verified"
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "v1.0",
+      "released_at" : "2026-10-24",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v1.0/trino-cloud-aws-1.0.zip",
+      "asset_name" : "trino-cloud-aws-1.0.zip",
+      "target_trino_version" : "484",
+      "compatible_trino_versions" : [
+        "484"
+      ],
+      "incompatible_trino_versions" : [
+        "483"
+      ],
+      "trino_compatibility" : {
+        "483" : "incompatible",
+        "484" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "v0.83",
-    "released_at" : "2026-08-16",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.83/trino-cloud-aws-0.83.zip",
-    "asset_name" : "trino-cloud-aws-0.83.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "482", "483" ],
-    "trino_compatibility" : {
-      "482" : "verified",
-      "483" : "verified"
+    {
+      "version" : "v0.83",
+      "released_at" : "2026-08-16",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.83/trino-cloud-aws-0.83.zip",
+      "asset_name" : "trino-cloud-aws-0.83.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "482",
+        "483"
+      ],
+      "trino_compatibility" : {
+        "482" : "verified",
+        "483" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "v0.82",
-    "released_at" : "2025-12-15",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.82/trino-cloud-aws-0.82.zip",
-    "asset_name" : "trino-cloud-aws-0.82.zip",
-    "target_trino_version" : "479",
-    "compatible_trino_versions" : [ "478", "479" ],
-    "trino_compatibility" : {
-      "478" : "verified",
-      "479" : "verified"
+    {
+      "version" : "v0.82",
+      "released_at" : "2025-12-15",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.82/trino-cloud-aws-0.82.zip",
+      "asset_name" : "trino-cloud-aws-0.82.zip",
+      "target_trino_version" : "479",
+      "compatible_trino_versions" : [
+        "478",
+        "479"
+      ],
+      "trino_compatibility" : {
+        "478" : "verified",
+        "479" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "v0.81",
-    "released_at" : "2025-11-27",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.81/trino-cloud-aws-0.81.zip",
-    "asset_name" : "trino-cloud-aws-0.81.zip",
-    "target_trino_version" : "478",
-    "compatible_trino_versions" : [ "478" ],
-    "trino_compatibility" : {
-      "478" : "declared"
+    {
+      "version" : "v0.81",
+      "released_at" : "2025-11-27",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.81/trino-cloud-aws-0.81.zip",
+      "asset_name" : "trino-cloud-aws-0.81.zip",
+      "target_trino_version" : "478",
+      "compatible_trino_versions" : [
+        "478"
+      ],
+      "trino_compatibility" : {
+        "478" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.80",
-    "released_at" : "2025-10-07",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.80/trino-cloud-aws-0.80.zip",
-    "asset_name" : "trino-cloud-aws-0.80.zip",
-    "target_trino_version" : "477",
-    "compatible_trino_versions" : [ "477" ],
-    "trino_compatibility" : {
-      "477" : "declared"
+    {
+      "version" : "v0.80",
+      "released_at" : "2025-10-07",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.80/trino-cloud-aws-0.80.zip",
+      "asset_name" : "trino-cloud-aws-0.80.zip",
+      "target_trino_version" : "477",
+      "compatible_trino_versions" : [
+        "477"
+      ],
+      "trino_compatibility" : {
+        "477" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.79",
-    "released_at" : "2025-06-06",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.79/trino-cloud-aws-0.79.zip",
-    "asset_name" : "trino-cloud-aws-0.79.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "v0.79",
+      "released_at" : "2025-06-06",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.79/trino-cloud-aws-0.79.zip",
+      "asset_name" : "trino-cloud-aws-0.79.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.78",
-    "released_at" : "2025-04-24",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.78/trino-cloud-aws-0.78.zip",
-    "asset_name" : "trino-cloud-aws-0.78.zip",
-    "target_trino_version" : "475",
-    "compatible_trino_versions" : [ "475" ],
-    "trino_compatibility" : {
-      "475" : "declared"
+    {
+      "version" : "v0.78",
+      "released_at" : "2025-04-24",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.78/trino-cloud-aws-0.78.zip",
+      "asset_name" : "trino-cloud-aws-0.78.zip",
+      "target_trino_version" : "475",
+      "compatible_trino_versions" : [
+        "475"
+      ],
+      "trino_compatibility" : {
+        "475" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.77",
-    "released_at" : "2025-03-24",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.77/trino-cloud-aws-0.77.zip",
-    "asset_name" : "trino-cloud-aws-0.77.zip",
-    "target_trino_version" : "474",
-    "compatible_trino_versions" : [ "474" ],
-    "trino_compatibility" : {
-      "474" : "declared"
+    {
+      "version" : "v0.77",
+      "released_at" : "2025-03-24",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.77/trino-cloud-aws-0.77.zip",
+      "asset_name" : "trino-cloud-aws-0.77.zip",
+      "target_trino_version" : "474",
+      "compatible_trino_versions" : [
+        "474"
+      ],
+      "trino_compatibility" : {
+        "474" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.76",
-    "released_at" : "2025-03-20",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.76/trino-cloud-aws-0.76.zip",
-    "asset_name" : "trino-cloud-aws-0.76.zip",
-    "target_trino_version" : "473",
-    "compatible_trino_versions" : [ "473" ],
-    "trino_compatibility" : {
-      "473" : "declared"
+    {
+      "version" : "v0.76",
+      "released_at" : "2025-03-20",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.76/trino-cloud-aws-0.76.zip",
+      "asset_name" : "trino-cloud-aws-0.76.zip",
+      "target_trino_version" : "473",
+      "compatible_trino_versions" : [
+        "473"
+      ],
+      "trino_compatibility" : {
+        "473" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.75",
-    "released_at" : "2025-03-06",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.75/trino-cloud-aws-0.75.zip",
-    "asset_name" : "trino-cloud-aws-0.75.zip",
-    "target_trino_version" : "472",
-    "compatible_trino_versions" : [ "472" ],
-    "trino_compatibility" : {
-      "472" : "declared"
+    {
+      "version" : "v0.75",
+      "released_at" : "2025-03-06",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.75/trino-cloud-aws-0.75.zip",
+      "asset_name" : "trino-cloud-aws-0.75.zip",
+      "target_trino_version" : "472",
+      "compatible_trino_versions" : [
+        "472"
+      ],
+      "trino_compatibility" : {
+        "472" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.74",
-    "released_at" : "2025-02-20",
-    "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.74/trino-cloud-aws-0.74.zip",
-    "asset_name" : "trino-cloud-aws-0.74.zip",
-    "target_trino_version" : "471",
-    "compatible_trino_versions" : [ "471" ],
-    "trino_compatibility" : {
-      "471" : "declared"
+    {
+      "version" : "v0.74",
+      "released_at" : "2025-02-20",
+      "download_url" : "https://github.com/nineinchnick/trino-cloud/releases/download/v0.74/trino-cloud-aws-0.74.zip",
+      "asset_name" : "trino-cloud-aws-0.74.zip",
+      "target_trino_version" : "471",
+      "compatible_trino_versions" : [
+        "471"
+      ],
+      "trino_compatibility" : {
+        "471" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "v0.73",
-    "released_at" : "2025-02-06",
-    "target_trino_version" : "470",
-    "compatible_trino_versions" : [ "470" ],
-    "trino_compatibility" : {
-      "470" : "declared"
-    },
-    "spi_verified" : false
-  } ]
+    {
+      "version" : "v0.73",
+      "released_at" : "2025-02-06",
+      "target_trino_version" : "470",
+      "compatible_trino_versions" : [
+        "470"
+      ],
+      "trino_compatibility" : {
+        "470" : "declared"
+      },
+      "spi_verified" : false
+    }
+  ]
 }

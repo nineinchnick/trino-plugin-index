@@ -1,14 +1,18 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "mongodb",
-  "plugin_types" : [ "connector", "functions", "types" ],
+  "plugin_types" : [
+    "connector",
+    "functions",
+    "types"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:25.781630601Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,70 +20,112 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector", "functions", "types" ],
+    "detected_plugin_types" : [
+      "connector",
+      "functions",
+      "types"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1138
-    } ],
-    "config_properties" : [ {
-      "name" : "mongodb.allow-local-scheduling",
-      "description" : "Assign MongoDB splits to a specific host if worker and MongoDB share the same cluster"
-    }, {
-      "name" : "mongodb.case-insensitive-name-matching"
-    }, {
-      "name" : "mongodb.connection-timeout"
-    }, {
-      "name" : "mongodb.connection-url",
-      "sensitive" : true
-    }, {
-      "name" : "mongodb.connections-per-host"
-    }, {
-      "name" : "mongodb.cursor-batch-size"
-    }, {
-      "name" : "mongodb.dynamic-filtering.wait-timeout",
-      "description" : "Duration to wait for completion of dynamic filters during split generation"
-    }, {
-      "name" : "mongodb.implicit-row-field-prefix"
-    }, {
-      "name" : "mongodb.max-connection-idle-time"
-    }, {
-      "name" : "mongodb.max-wait-time"
-    }, {
-      "name" : "mongodb.min-connections-per-host"
-    }, {
-      "name" : "mongodb.projection-pushdown-enabled",
-      "description" : "Read only required fields from a row type"
-    }, {
-      "name" : "mongodb.read-preference"
-    }, {
-      "name" : "mongodb.required-replica-set"
-    }, {
-      "name" : "mongodb.schema-collection"
-    }, {
-      "name" : "mongodb.socket-timeout"
-    }, {
-      "name" : "mongodb.tls.enabled"
-    }, {
-      "name" : "mongodb.tls.keystore-password",
-      "sensitive" : true
-    }, {
-      "name" : "mongodb.tls.keystore-path"
-    }, {
-      "name" : "mongodb.tls.truststore-password",
-      "sensitive" : true
-    }, {
-      "name" : "mongodb.tls.truststore-path"
-    }, {
-      "name" : "mongodb.write-concern"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyProjection", "applyTableFunction", "beginCreateTable", "beginInsert", "createSchema", "createTable", "dynamicFilter", "executeDelete" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1138
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "mongodb.allow-local-scheduling",
+        "description" : "Assign MongoDB splits to a specific host if worker and MongoDB share the same cluster"
+      },
+      {
+        "name" : "mongodb.case-insensitive-name-matching"
+      },
+      {
+        "name" : "mongodb.connection-timeout"
+      },
+      {
+        "name" : "mongodb.connection-url",
+        "sensitive" : true
+      },
+      {
+        "name" : "mongodb.connections-per-host"
+      },
+      {
+        "name" : "mongodb.cursor-batch-size"
+      },
+      {
+        "name" : "mongodb.dynamic-filtering.wait-timeout",
+        "description" : "Duration to wait for completion of dynamic filters during split generation"
+      },
+      {
+        "name" : "mongodb.implicit-row-field-prefix"
+      },
+      {
+        "name" : "mongodb.max-connection-idle-time"
+      },
+      {
+        "name" : "mongodb.max-wait-time"
+      },
+      {
+        "name" : "mongodb.min-connections-per-host"
+      },
+      {
+        "name" : "mongodb.projection-pushdown-enabled",
+        "description" : "Read only required fields from a row type"
+      },
+      {
+        "name" : "mongodb.read-preference"
+      },
+      {
+        "name" : "mongodb.required-replica-set"
+      },
+      {
+        "name" : "mongodb.schema-collection"
+      },
+      {
+        "name" : "mongodb.socket-timeout"
+      },
+      {
+        "name" : "mongodb.tls.enabled"
+      },
+      {
+        "name" : "mongodb.tls.keystore-password",
+        "sensitive" : true
+      },
+      {
+        "name" : "mongodb.tls.keystore-path"
+      },
+      {
+        "name" : "mongodb.tls.truststore-password",
+        "sensitive" : true
+      },
+      {
+        "name" : "mongodb.tls.truststore-path"
+      },
+      {
+        "name" : "mongodb.write-concern"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "applyLimit",
+      "applyProjection",
+      "applyTableFunction",
+      "beginCreateTable",
+      "beginInsert",
+      "createSchema",
+      "createTable",
+      "dynamicFilter",
+      "executeDelete"
+    ]
   },
-  "auth_methods" : [ "mTLS" ],
+  "auth_methods" : [
+    "mTLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -93,25 +139,33 @@
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginCreateTable, createSchema, createTable); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert, executeDelete); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert, executeDelete); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements dynamicFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements dynamicFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -126,24 +180,32 @@
     "limit_pushdown" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyLimit); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyProjection); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "partial",
       "profile" : "functions",
-      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyTableFunction); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "table_statistics" : {
