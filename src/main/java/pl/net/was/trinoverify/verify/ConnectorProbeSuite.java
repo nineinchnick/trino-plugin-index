@@ -478,6 +478,18 @@ final class ConnectorProbeSuite
             DropResult tableDropResult)
     {
         if (createCheck.state() != SupportState.FULL && createCheck.state() != SupportState.PARTIAL) {
+            if (schemaCheck != null && (schemaCheck.state() == SupportState.FULL || schemaCheck.state() == SupportState.PARTIAL)) {
+                List<String> caveats = new ArrayList<>();
+                caveats.add("CREATE TABLE %s".formatted(createCheck.state().name().toLowerCase(Locale.ROOT)));
+                if (schemaCheck.caveats() != null) {
+                    caveats.addAll(schemaCheck.caveats());
+                }
+                return CapabilityResult.of(
+                        SupportState.PARTIAL,
+                        "dml-ddl",
+                        caveats,
+                        schemaCheck.detail() != null ? schemaCheck.detail() : "Verified CREATE/DROP SCHEMA");
+            }
             return CapabilityResult.of(createCheck.state(), "dml-ddl", createCheck.caveats(), createCheck.detail());
         }
 
@@ -1083,8 +1095,9 @@ final class ConnectorProbeSuite
     private Observed probeTopNPushdown(Connection connection, String qualifiedTable, String orderColName)
             throws SQLException
     {
-        String sql = "SELECT * FROM %s ORDER BY %s LIMIT %d"
-                .formatted(qualifiedTable, quoteIdentifier(orderColName), SAMPLE_QUERY_MAX_ROWS);
+        String quoted = quoteIdentifier(orderColName);
+        String sql = "SELECT %s FROM %s ORDER BY %s LIMIT %d"
+                .formatted(quoted, qualifiedTable, quoted, SAMPLE_QUERY_MAX_ROWS);
         PlanAnalysis analysis = VerificationRunner.analyzeExplainPlan(executor.explainJson(connection, sql), "topn", "", "");
         return new Observed(analysis.state(), analysis.detail());
     }
@@ -1322,21 +1335,6 @@ final class ConnectorProbeSuite
                 truncateCheck = executor.runObservedCheck("dml_ddl.truncate", "dml-ddl", quirks, () -> probeTruncateTable(connection, truncateTable, state, checks));
                 checks.add(truncateCheck);
 
-                if (liveExternal) {
-                    schemaCheck = new CheckResult(
-                            "dml_ddl.create_schema",
-                            "dml-ddl",
-                            SupportState.INCONCLUSIVE,
-                            0,
-                            "Skipped CREATE SCHEMA on live cluster to stay within --scratch-schema",
-                            null);
-                }
-                else {
-                    String tempSchema = "%s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier("trino_verify_sch_" + suffix));
-                    schemaCheck = executor.runObservedCheck("dml_ddl.create_schema", "dml-ddl", quirks, () -> probeCreateSchema(connection, tempSchema, checks));
-                }
-                checks.add(schemaCheck);
-
                 runTypeRoundTripProbes(connection, catalog, schema, state.insertSucceeded, quirks, checks, typeMappings, capabilities);
             }
             finally {
@@ -1361,6 +1359,21 @@ final class ConnectorProbeSuite
             mergeCheck = fixedChecks.mergeCheck();
             deleteCheck = fixedChecks.deleteCheck();
         }
+
+        if (liveExternal) {
+            schemaCheck = new CheckResult(
+                    "dml_ddl.create_schema",
+                    "dml-ddl",
+                    SupportState.INCONCLUSIVE,
+                    0,
+                    "Skipped CREATE SCHEMA on live cluster to stay within --scratch-schema",
+                    null);
+        }
+        else {
+            String tempSchema = "%s.%s".formatted(quoteIdentifier(catalog), quoteIdentifier("trino_verify_sch_" + suffix));
+            schemaCheck = executor.runObservedCheck("dml_ddl.create_schema", "dml-ddl", quirks, () -> probeCreateSchema(connection, tempSchema, checks));
+        }
+        checks.add(schemaCheck);
 
         if (!capabilities.containsKey("dml_write")) {
             capabilities.put("dml_write", aggregateDmlWriteCapability(insertCheck, deleteCheck, updateCheck, mergeCheck));

@@ -105,6 +105,17 @@ final class SqlProbeExecutor
             return DropResult.SUCCEEDED;
         }
         catch (SQLException exception) {
+            if ("SCHEMA".equalsIgnoreCase(kind)
+                    && exception.getMessage() != null
+                    && exception.getMessage().toLowerCase(Locale.ROOT).contains("non-empty")) {
+                try {
+                    executeUpdate(connection, "DROP SCHEMA IF EXISTS %s CASCADE".formatted(qualifiedName));
+                    return DropResult.SUCCEEDED;
+                }
+                catch (SQLException cascadeException) {
+                    exception = cascadeException;
+                }
+            }
             if (isUnsupportedFeature(exception)) {
                 return DropResult.UNSUPPORTED;
             }
