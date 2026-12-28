@@ -2453,7 +2453,13 @@ final class ConnectorProbeSuite
             if (message.contains("exchange manager") || message.contains("retry_policy")) {
                 return;
             }
-            checks.add(new CheckResult("fte.session", "fte", SupportState.INCONCLUSIVE, 0, exception.getMessage(), null));
+            checks.add(new CheckResult(
+                    "fte.session",
+                    "fte",
+                    SupportState.INCONCLUSIVE,
+                    0,
+                    ObjectMappers.stripTrinoQueryIds(exception.getMessage()),
+                    null));
             return;
         }
 

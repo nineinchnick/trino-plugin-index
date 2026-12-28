@@ -44,9 +44,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -217,7 +214,7 @@ public final class VerificationRunner
                         descriptor.id(),
                         trinoVersion,
                         options.verificationTier(),
-                        DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC)))
+                        ObjectMappers.utcDayTimestamp())
                 .pluginTypes(descriptor.pluginTypes())
                 .pluginVersion(pluginMetadata.version())
                 .pluginReleasedAt(pluginMetadata.releasedAt())
@@ -757,7 +754,7 @@ public final class VerificationRunner
                         descriptor.id(),
                         targetTrinoVersion,
                         VerificationTier.SPI_ONLY,
-                        DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC)))
+                        ObjectMappers.utcDayTimestamp())
                 .pluginTypes(descriptor.pluginTypes())
                 .pluginVersion(pluginMetadata.version())
                 .pluginReleasedAt(pluginMetadata.releasedAt())

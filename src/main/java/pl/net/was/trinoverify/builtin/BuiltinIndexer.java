@@ -45,9 +45,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -140,7 +137,11 @@ public final class BuiltinIndexer
 
             VerificationReport report = buildArtifactReport(pluginId, validatedVersion, releasedAt, descriptor, analysis);
             Path reportPath = ObjectMappers.resolveSafeChild(registryDirectory, "reports", pluginId, validatedVersion, "spi_only.json");
-            ObjectMappers.writeStringAtomically(reportPath, jsonMapper.writeValueAsString(report));
+            ObjectMappers.writeJsonIfSemanticallyChanged(
+                    reportPath,
+                    jsonMapper,
+                    jsonMapper.writeValueAsString(report),
+                    ImmutableSet.of("generated_at"));
             indexedCount++;
         }
 
@@ -178,11 +179,15 @@ public final class BuiltinIndexer
 
         BuiltinInventory inventory = new BuiltinInventory(
                 ObjectMappers.SCHEMA_VERSION,
-                DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC)),
+                ObjectMappers.utcDayTimestamp(),
                 versions);
 
         Path outputPath = ObjectMappers.resolveSafeChild(registryDirectory, "reports", "trino-builtin-inventory.json");
-        ObjectMappers.writeStringAtomically(outputPath, jsonMapper.writeValueAsString(inventory));
+        ObjectMappers.writeJsonIfSemanticallyChanged(
+                outputPath,
+                jsonMapper,
+                jsonMapper.writeValueAsString(inventory),
+                ImmutableSet.of("generated_at"));
         return versions.size();
     }
 
@@ -502,7 +507,7 @@ public final class BuiltinIndexer
                         pluginId,
                         trinoVersion,
                         VerificationTier.SPI_ONLY,
-                        DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC)))
+                        ObjectMappers.utcDayTimestamp())
                 .pluginTypes(analysis.detectedPluginTypes())
                 .pluginVersion(trinoVersion)
                 .pluginReleasedAt(releasedAt)

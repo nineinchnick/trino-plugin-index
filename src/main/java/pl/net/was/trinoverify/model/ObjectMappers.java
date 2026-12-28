@@ -14,8 +14,12 @@
 package pl.net.was.trinoverify.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.util.DefaultIndenter;
+import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.toml.TomlMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator;
@@ -27,10 +31,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -62,19 +70,29 @@ public final class ObjectMappers
             "time_travel",
             "fte");
 
+    private static final long DURATION_SECOND_THRESHOLD_MS = 1_000L;
+    private static final long DURATION_FIVE_SECOND_THRESHOLD_MS = 10_000L;
+    private static final double DURATION_SECOND_BUCKET_MS = 1_000.0;
+    private static final double DURATION_FIVE_SECOND_BUCKET_MS = 5_000.0;
     private static final Pattern VERSION_TOKEN = Pattern.compile("(\\d+)|([^\\d.-]+)");
     private static final Pattern SAFE_PLUGIN_ID = Pattern.compile("^[a-z0-9][a-z0-9-]*$");
     private static final Pattern SAFE_VERSION_SEGMENT = Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._-]*$");
+    private static final Pattern TRINO_QUERY_ID = Pattern.compile("\\s*\\(#[0-9]{8}_[0-9]{6}_[0-9]{5}_[a-z0-9]+\\)", Pattern.CASE_INSENSITIVE);
 
     private ObjectMappers() {}
 
     public static ObjectMapper jsonMapper()
     {
+        DefaultIndenter indenter = new DefaultIndenter("  ", "\n");
+        DefaultPrettyPrinter prettyPrinter = new DefaultPrettyPrinter();
+        prettyPrinter.indentArraysWith(indenter);
+        prettyPrinter.indentObjectsWith(indenter);
         return new ObjectMapper()
                 .registerModule(new GuavaModule())
                 .registerModule(new Jdk8Module())
                 .enable(SerializationFeature.INDENT_OUTPUT)
                 .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
+                .setDefaultPrettyPrinter(prettyPrinter)
                 .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
     }
 
@@ -156,6 +174,65 @@ public final class ObjectMappers
             Files.deleteIfExists(temporaryFile);
             throw exception;
         }
+    }
+
+    public static boolean writeJsonIfSemanticallyChanged(
+            Path target,
+            ObjectMapper mapper,
+            String newJson,
+            Set<String> ignoredTopLevelFields)
+            throws IOException
+    {
+        Path normalizedTarget = target.toAbsolutePath().normalize();
+        if (Files.exists(normalizedTarget) && !Files.isSymbolicLink(normalizedTarget)) {
+            try {
+                JsonNode existingTree = mapper.readTree(Files.readString(normalizedTarget, UTF_8));
+                JsonNode newTree = mapper.readTree(newJson);
+                if (existingTree instanceof ObjectNode existingObject && newTree instanceof ObjectNode newObject) {
+                    for (String field : ignoredTopLevelFields) {
+                        existingObject.remove(field);
+                        newObject.remove(field);
+                    }
+                    if (existingObject.equals(newObject)) {
+                        return false;
+                    }
+                }
+            }
+            catch (IOException ignored) {
+                // Fall through and rewrite malformed or unreadable existing files
+            }
+        }
+        writeStringAtomically(normalizedTarget, newJson);
+        return true;
+    }
+
+    public static String utcDayTimestamp()
+    {
+        return roundTimestampToUtcDay(Instant.now());
+    }
+
+    public static String roundTimestampToUtcDay(Instant instant)
+    {
+        return DateTimeFormatter.ISO_INSTANT.format(instant.truncatedTo(ChronoUnit.DAYS));
+    }
+
+    public static long roundDurationMs(long durationMs)
+    {
+        if (durationMs < DURATION_SECOND_THRESHOLD_MS) {
+            return 0L;
+        }
+        if (durationMs < DURATION_FIVE_SECOND_THRESHOLD_MS) {
+            return Math.round(durationMs / DURATION_SECOND_BUCKET_MS) * DURATION_SECOND_THRESHOLD_MS;
+        }
+        return Math.round(durationMs / DURATION_FIVE_SECOND_BUCKET_MS) * 5_000L;
+    }
+
+    public static String stripTrinoQueryIds(String text)
+    {
+        if (text == null || text.isEmpty()) {
+            return text;
+        }
+        return TRINO_QUERY_ID.matcher(text).replaceAll("");
     }
 
     public static int compareVersions(String left, String right)

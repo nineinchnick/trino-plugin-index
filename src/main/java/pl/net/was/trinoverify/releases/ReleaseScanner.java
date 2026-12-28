@@ -38,9 +38,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -120,7 +117,11 @@ public final class ReleaseScanner
             String pluginId = ObjectMappers.validatePluginId(descriptor.id());
             ReleaseHistory history = scanPlugin(pluginId, artifact.repo(), artifact, limit, verifySpiLatest);
             Path outputPath = ObjectMappers.resolveSafeChild(registryDirectory, "reports", pluginId, "releases.json");
-            ObjectMappers.writeStringAtomically(outputPath, jsonMapper.writeValueAsString(history));
+            ObjectMappers.writeJsonIfSemanticallyChanged(
+                    outputPath,
+                    jsonMapper,
+                    jsonMapper.writeValueAsString(history),
+                    ImmutableSet.of("scanned_at"));
             if (updateDescriptors) {
                 maybeUpdateDescriptorArtifact(descriptorPath, artifact, history);
             }
@@ -329,7 +330,7 @@ public final class ReleaseScanner
         return new ReleaseHistory(
                 ObjectMappers.SCHEMA_VERSION,
                 pluginId,
-                DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC)),
+                ObjectMappers.utcDayTimestamp(),
                 releases.build());
     }
 

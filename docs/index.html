@@ -503,9 +503,20 @@ function initTheme() {
   }
 }
 
+function formatDuration(ms) {
+  const value = ms ?? 0;
+  if (value <= 0) {
+    return "< 1 s";
+  }
+  if (value >= 1000 && value % 1000 === 0) {
+    return `${value / 1000} s`;
+  }
+  return `${value} ms`;
+}
+
 function init() {
   initTheme();
-  document.getElementById("gen-pill").textContent = "Generated: " + DATA.generated_at;
+  document.getElementById("gen-pill").textContent = "Generated: " + (DATA.generated_at || "").replace(/T00:00:00Z$/, "");
 
   const total = DATA.plugins.length;
   const connectors = DATA.plugins.filter(p => (p.plugin_types || []).includes("connector")).length;
@@ -884,7 +895,7 @@ function openDrawer(id, targetTrino) {
               <td><code>${esc(ch.id)}</code></td>
               <td>${esc(ch.profile)}</td>
               <td><span class="cell ${cls}" title="${esc(defaultTip)}">${lbl}</span></td>
-              <td>${ch.duration_ms ?? 0} ms</td>
+              <td>${formatDuration(ch.duration_ms)}</td>
               <td>${esc(ch.detail || (ch.caveats || []).join("; ") || "—")}</td>
             </tr>`;
           }).join("")}
@@ -918,7 +929,7 @@ function openDrawer(id, targetTrino) {
       </div>
       ${provBits ? `<div style="margin-top:6px;font-size:0.82rem">${provBits}</div>` : ""}
       <div style="margin-top:6px;color:var(--muted);font-size:0.84rem">
-        <strong>Verified at:</strong> ${esc(shownGenAt || "n/a")}
+        <strong>Verified at:</strong> ${esc((shownGenAt || "").replace(/T00:00:00Z$/, "") || "n/a")}
         ${ext.kind ? ` · <strong>External dependency:</strong> ${esc(ext.kind)} (${esc(ext.backend || "none")})` : ""}
         ${ext.emulator ? ` · <strong>Emulator:</strong> ${esc(ext.emulator)}` : ""}
         ${ext.notes ? `<div style="margin-top:4px">${esc(ext.notes)}</div>` : ""}

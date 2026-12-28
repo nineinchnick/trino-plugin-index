@@ -87,8 +87,9 @@ final class SqlProbeExecutor
         long startNanos = System.nanoTime();
         try {
             Observed observed = probe.run();
-            long elapsedMs = (System.nanoTime() - startNanos) / NANOS_PER_MILLISECOND;
-            return VerificationRunner.applyQuirksToCheck(checkId, profile, observed.state(), observed.detail(), elapsedMs, quirks);
+            long elapsedMs = ObjectMappers.roundDurationMs((System.nanoTime() - startNanos) / NANOS_PER_MILLISECOND);
+            String detail = ObjectMappers.stripTrinoQueryIds(observed.detail());
+            return VerificationRunner.applyQuirksToCheck(checkId, profile, observed.state(), detail, elapsedMs, quirks);
         }
         catch (SQLException exception) {
             return buildFailureCheck(checkId, profile, override, startNanos, exception, isUnsupportedFeature(exception));
@@ -119,7 +120,8 @@ final class SqlProbeExecutor
             if (isUnsupportedFeature(exception)) {
                 return DropResult.UNSUPPORTED;
             }
-            String message = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
+            String rawMessage = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
+            String message = ObjectMappers.stripTrinoQueryIds(rawMessage);
             String truncated = message.substring(0, Math.min(MAX_CLEANUP_MESSAGE_LENGTH, message.length()));
             checks.add(new CheckResult(
                     checkId,
@@ -375,13 +377,14 @@ final class SqlProbeExecutor
             Exception exception,
             boolean unsupported)
     {
-        long elapsedMs = (System.nanoTime() - startNanos) / NANOS_PER_MILLISECOND;
+        long elapsedMs = ObjectMappers.roundDurationMs((System.nanoTime() - startNanos) / NANOS_PER_MILLISECOND);
         if (override != null && override.brokenUpstream() != null) {
             String reason = override.brokenUpstream();
             return new CheckResult(checkId, profile, SupportState.BROKEN_UPSTREAM, elapsedMs, reason, ImmutableList.of(reason));
         }
         SupportState state = unsupported ? SupportState.UNSUPPORTED : SupportState.FAILED;
-        String message = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
+        String rawMessage = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
+        String message = ObjectMappers.stripTrinoQueryIds(rawMessage);
         if (message.length() > MAX_ERROR_MESSAGE_LENGTH) {
             message = message.substring(0, MAX_ERROR_MESSAGE_LENGTH);
         }
