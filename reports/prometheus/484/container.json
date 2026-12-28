@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/prom/prometheus:v3.2.1",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password",
@@ -46,7 +48,7 @@
     "dynamic_filtering" : {
       "state" : "unsupported",
       "profile" : "relational",
-      "evidence" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
+      "evidence" : "Dynamic filter generated on scan, but connector still read 3 row(s)"
     },
     "filter_pushdown" : {
       "state" : "unsupported",
@@ -152,7 +154,7 @@
       "profile" : "readonly",
       "state" : "full",
       "duration_ms" : 0,
-      "detail" : "2 row(s)"
+      "detail" : "3 row(s)"
     },
     {
       "id" : "readonly.table_statistics",
@@ -221,15 +223,15 @@
       "id" : "relational.dynamic_filtering",
       "profile" : "relational",
       "state" : "unsupported",
-      "duration_ms" : 1000,
-      "detail" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
+      "duration_ms" : 2000,
+      "detail" : "Dynamic filter generated on scan, but connector still read 3 row(s)"
     },
     {
       "id" : "fte.read",
       "profile" : "fte",
       "state" : "full",
       "duration_ms" : 0,
-      "detail" : "Task-level FTE SELECT returned 2 row(s)"
+      "detail" : "Task-level FTE SELECT returned 3 row(s)"
     }
   ]
 }

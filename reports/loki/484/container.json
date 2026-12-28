@@ -11,20 +11,28 @@
   "backend_version" : "docker.io/grafana/loki:3.2.0",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
-    "runner" : "cli"
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [ ],
   "capabilities" : {
     "aggregation_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "complex_types" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "ddl" : {
       "state" : "na",
@@ -35,8 +43,11 @@
       "profile" : "dml-ddl"
     },
     "dynamic_filtering" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "filter_pushdown" : {
       "state" : "unknown",
@@ -50,12 +61,18 @@
       "profile" : "lifecycle"
     },
     "join_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "limit_pushdown" : {
-      "state" : "na",
-      "profile" : "relational"
+      "state" : "unknown",
+      "profile" : "relational",
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "projection_pushdown" : {
       "state" : "unknown",

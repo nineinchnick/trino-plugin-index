@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -615,6 +617,13 @@
       "state" : "full",
       "duration_ms" : 0,
       "detail" : "Deleted and verified row on existing table"
+    },
+    {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating schemas"
     },
     {
       "id" : "dml_ddl.create_view",

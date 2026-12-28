@@ -16,7 +16,7 @@ open `docs/index.html`.
 | Apache Hudi                      | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Azure AD / Entra ID, OAuth2                |
 | Apache Iceberg                   | connector, functions          | builtin     | 484          | 484   | container | full    | no      | full    | full    | full          | Azure AD / Entra ID, OAuth2                |
 | Apache Ignite                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
-| Apache Kafka                     | connector                     | builtin     | 484          | 484   | container | full    | no      | no      | no      | partial       | Username / Password, mTLS                  |
+| Apache Kafka                     | connector                     | builtin     | 484          | 484   | container | full    | partial | no      | no      | partial       | Username / Password, mTLS                  |
 | Apache Pinot                     | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | n/a     | n/a     | ?             | Username / Password, mTLS                  |
 | Apache Ranger                    | access-control                | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Black Hole                       | connector                     | builtin     | 484          | 484   | container | n/a     | n/a     | no      | partial | partial       | -                                          |
@@ -31,7 +31,7 @@ open `docs/index.html`.
 | Geospatial Functions             | functions, types              | builtin     | 484          | 484   | container | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | Google BigQuery                  | connector                     | builtin     | 484          | 484   | spi_only  | partial | partial | partial | partial | ?             | Cloud IAM, Username / Password             |
 | Google Sheets                    | connector                     | builtin     | 484          | 484   | spi_only  | partial | no      | partial | no      | ?             | Cloud IAM                                  |
-| Grafana Loki                     | connector                     | builtin     | 484          | 484   | container | partial | no      | n/a     | n/a     | n/a           | -                                          |
+| Grafana Loki                     | connector                     | builtin     | 484          | 484   | container | partial | no      | n/a     | n/a     | ?             | -                                          |
 | HDFS Exchange Manager            | exchange-manager              | builtin     | 484          | 484   | spi_only  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | HTTP Event Listener              | event-listener                | builtin     | 484          | 484   | emulator  | n/a     | n/a     | n/a     | n/a     | n/a           | -                                          |
 | IBM i Db2 (JTOpen)               | connector                     | third-party | 483          | 483   | spi_only  | partial | partial | partial | partial | ?             | Username / Password, mTLS                  |
@@ -71,6 +71,6 @@ open `docs/index.html`.
 | Trino Cloud (AWS)                | connector                     | third-party | v1.0         | 484   | emulator  | full    | partial | partial | no      | full          | AWS Credentials / IAM, Cloud IAM           |
 | Trino Git                        | connector                     | third-party | v2.0         | 484   | container | full    | partial | full    | partial | partial       | Username / Password, Token / API Key       |
 | Trino OpenAPI                    | connector                     | third-party | v2.4         | 484   | emulator  | full    | partial | partial | no      | full          | Username / Password, Bearer Token          |
-| Trino S3 File                    | connector                     | third-party | v0.11        | 484   | container | partial | no      | n/a     | n/a     | n/a           | AWS Credentials / IAM                      |
+| Trino S3 File                    | connector                     | third-party | v0.11        | 484   | container | partial | no      | n/a     | n/a     | ?             | AWS Credentials / IAM                      |
 | Trino-to-Trino                   | connector                     | third-party | trino-484-r2 | 484   | container | full    | full    | n/a     | n/a     | ?             | Username / Password, TLS                   |
 | ViewZoo                          | connector                     | third-party | 483a         | 484   | container | n/a     | n/a     | no      | no      | n/a           | -                                          |

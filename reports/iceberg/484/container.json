@@ -11,10 +11,12 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Azure AD / Entra ID",
@@ -77,7 +79,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"iceberg\".\"verify_db\".\"trino_verify_tmp_ae9c6de8484a\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"iceberg\".\"verify_db\".\"trino_verify_tmp_e9e2c2cdb57e\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "unknown",
@@ -388,13 +390,6 @@
       "detail" : "Verified TRUNCATE TABLE"
     },
     {
-      "id" : "dml_ddl.create_schema",
-      "profile" : "dml-ddl",
-      "state" : "full",
-      "duration_ms" : 0,
-      "detail" : "Verified CREATE/DROP SCHEMA"
-    },
-    {
       "id" : "types.boolean",
       "profile" : "relational",
       "state" : "full",
@@ -628,6 +623,13 @@
       "state" : "full",
       "duration_ms" : 0,
       "detail" : "Verified NULL value round-trip"
+    },
+    {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified CREATE/DROP SCHEMA"
     },
     {
       "id" : "dml_ddl.create_view",

@@ -10,10 +10,12 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "spi_compatibility" : {
     "compatible" : true,
@@ -120,35 +122,10 @@
         "checked_references" : 907
       },
       {
-        "trino_version" : "484",
-        "compatible" : false,
-        "status" : "incompatible",
-        "missing_symbols" : [
-          "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;",
-          "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;",
-          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
-          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V",
-          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)V",
-          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;",
-          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V",
-          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;",
-          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;",
-          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
-          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
-          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
-          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
-          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider()Lio/trino/spi/connector/ConnectorPageSourceProvider;",
-          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
-          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;",
-          "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch",
-          "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V",
-          "io.trino.spi.eventlistener.SplitCompletedEvent",
-          "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;",
-          "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;",
-          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
-          "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;",
-          "io.trino.spi.type.TypeSignature"
-        ],
+        "trino_version" : "476",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
         "checked_references" : 907
       }
     ],
@@ -283,7 +260,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_c8bcfc5bbb2f\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"lance_trino\".\"default\".\"trino_verify_tmp_e62b9f8e7af3\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "na",
@@ -597,13 +574,6 @@
       "detail" : "Verified TRUNCATE TABLE"
     },
     {
-      "id" : "dml_ddl.create_schema",
-      "profile" : "dml-ddl",
-      "state" : "unsupported",
-      "duration_ms" : 0,
-      "detail" : "Query failed: This connector does not support creating schemas"
-    },
-    {
       "id" : "types.boolean",
       "profile" : "relational",
       "state" : "full",
@@ -829,6 +799,13 @@
       "detail" : "Verified NULL value round-trip"
     },
     {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating schemas"
+    },
+    {
       "id" : "dml_ddl.create_view",
       "profile" : "dml-ddl",
       "state" : "unsupported",
@@ -909,7 +886,7 @@
       "id" : "relational.dynamic_filtering",
       "profile" : "relational",
       "state" : "unsupported",
-      "duration_ms" : 1000,
+      "duration_ms" : 2000,
       "detail" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
     },
     {

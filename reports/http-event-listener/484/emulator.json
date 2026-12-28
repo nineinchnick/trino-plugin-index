@@ -11,11 +11,12 @@
   "backend_version" : "docker.io/library/python:3.13-alpine",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -38,6 +39,12 @@
       ]
     },
     "dml_write" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "dynamic_filtering" : {
       "state" : "na",
       "caveats" : [
         "Non-connector Trino plugin"
@@ -85,6 +92,24 @@
         "Non-connector Trino plugin"
       ]
     },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "transactions" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
     "views_mv" : {
       "state" : "na",
       "caveats" : [
@@ -105,7 +130,7 @@
       "profile" : "lifecycle",
       "state" : "full",
       "duration_ms" : 0,
-      "detail" : "Verified query event delivery: {\"createTime\":\"2026-12-27T21:08:53.580775485Z\",\"context\":{\"user\":\"trino-verify\",\"originalUser\":\"trino-verify\",\"originalR"
+      "detail" : "Verified query event delivery: {\"createTime\":\"2026-12-28T12:55:34.006315238Z\",\"context\":{\"user\":\"trino-verify\",\"originalUser\":\"trino-verify\",\"originalR"
     }
   ]
 }

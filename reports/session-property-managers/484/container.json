@@ -10,11 +10,12 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
-    "submitted_by" : "nineinchnick"
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password"
@@ -39,6 +40,12 @@
       ]
     },
     "dml_write" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "dynamic_filtering" : {
       "state" : "na",
       "caveats" : [
         "Non-connector Trino plugin"
@@ -81,6 +88,24 @@
       ]
     },
     "table_functions" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "transactions" : {
       "state" : "na",
       "caveats" : [
         "Non-connector Trino plugin"

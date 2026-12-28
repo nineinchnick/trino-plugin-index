@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/library/mariadb:11.4",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password",
@@ -83,7 +85,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"mariadb\".\"trino_verify\".\"trino_verify_tmp_fc897ed22201\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"mariadb\".\"trino_verify\".\"trino_verify_tmp_fb595e222818\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "full",
@@ -389,13 +391,6 @@
       "detail" : "Verified TRUNCATE TABLE"
     },
     {
-      "id" : "dml_ddl.create_schema",
-      "profile" : "dml-ddl",
-      "state" : "full",
-      "duration_ms" : 0,
-      "detail" : "Verified CREATE/DROP SCHEMA"
-    },
-    {
       "id" : "types.boolean",
       "profile" : "relational",
       "state" : "partial",
@@ -613,6 +608,13 @@
       "detail" : "Verified NULL value round-trip"
     },
     {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified CREATE/DROP SCHEMA"
+    },
+    {
       "id" : "dml_ddl.create_view",
       "profile" : "dml-ddl",
       "state" : "unsupported",
@@ -693,7 +695,7 @@
       "id" : "relational.dynamic_filtering",
       "profile" : "relational",
       "state" : "full",
-      "duration_ms" : 2000,
+      "duration_ms" : 1000,
       "detail" : "Connector pruned scan to 0 rows via dynamic filter"
     },
     {

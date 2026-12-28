@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/library/redis:8.10.3",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password",
@@ -195,7 +197,7 @@
       "id" : "relational.dynamic_filtering",
       "profile" : "relational",
       "state" : "unsupported",
-      "duration_ms" : 1000,
+      "duration_ms" : 2000,
       "detail" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
     },
     {

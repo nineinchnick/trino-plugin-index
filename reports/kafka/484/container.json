@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/redpandadata/redpanda:v24.3.12",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password",
@@ -53,9 +55,9 @@
       "evidence" : "Dynamic filter generated on scan, but connector still read 3 row(s)"
     },
     "filter_pushdown" : {
-      "state" : "unsupported",
+      "state" : "partial",
       "profile" : "readonly",
-      "evidence" : "Filter evaluated in Trino (not pushed down)"
+      "evidence" : "Constraint pushed to connector with residual Trino Filter"
     },
     "fte" : {
       "state" : "full",
@@ -178,6 +180,13 @@
       "detail" : "Query failed: This connector does not support creating tables"
     },
     {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating schemas"
+    },
+    {
       "id" : "dml_ddl.create_view",
       "profile" : "dml-ddl",
       "state" : "unsupported",
@@ -222,9 +231,9 @@
     {
       "id" : "readonly.filter_pushdown",
       "profile" : "readonly",
-      "state" : "unsupported",
+      "state" : "partial",
       "duration_ms" : 1000,
-      "detail" : "Filter evaluated in Trino (not pushed down)"
+      "detail" : "Constraint pushed to connector with residual Trino Filter"
     },
     {
       "id" : "relational.limit_pushdown",

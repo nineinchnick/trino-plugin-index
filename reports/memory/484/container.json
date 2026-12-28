@@ -10,10 +10,12 @@
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -81,7 +83,7 @@
     "read" : {
       "state" : "full",
       "profile" : "readonly",
-      "evidence" : "SELECT * FROM \"memory\".\"default\".\"trino_verify_tmp_3aea6c680218\" LIMIT 5"
+      "evidence" : "SELECT * FROM \"memory\".\"default\".\"trino_verify_tmp_1df1d5a246a6\" LIMIT 5"
     },
     "table_functions" : {
       "state" : "na",
@@ -350,13 +352,6 @@
       "detail" : "Verified TRUNCATE TABLE"
     },
     {
-      "id" : "dml_ddl.create_schema",
-      "profile" : "dml-ddl",
-      "state" : "full",
-      "duration_ms" : 0,
-      "detail" : "Verified CREATE/DROP SCHEMA"
-    },
-    {
       "id" : "types.boolean",
       "profile" : "relational",
       "state" : "full",
@@ -570,6 +565,13 @@
       "detail" : "Verified NULL value round-trip"
     },
     {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified CREATE/DROP SCHEMA"
+    },
+    {
       "id" : "dml_ddl.create_view",
       "profile" : "dml-ddl",
       "state" : "full",
@@ -650,7 +652,7 @@
       "id" : "relational.dynamic_filtering",
       "profile" : "relational",
       "state" : "full",
-      "duration_ms" : 1000,
+      "duration_ms" : 2000,
       "detail" : "Connector pruned scan to 0 rows via dynamic filter"
     },
     {

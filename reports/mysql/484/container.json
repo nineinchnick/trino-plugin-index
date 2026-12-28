@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/library/mysql:8.4",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
-    "runner" : "cli"
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Username / Password",
@@ -358,7 +360,7 @@
       "id" : "dml_ddl.merge",
       "profile" : "dml-ddl",
       "state" : "partial",
-      "duration_ms" : 0,
+      "duration_ms" : 1000,
       "detail" : "PK MERGE succeeded with non_transactional_merge=true"
     },
     {
@@ -388,13 +390,6 @@
       "state" : "full",
       "duration_ms" : 0,
       "detail" : "Verified TRUNCATE TABLE"
-    },
-    {
-      "id" : "dml_ddl.create_schema",
-      "profile" : "dml-ddl",
-      "state" : "full",
-      "duration_ms" : 0,
-      "detail" : "Verified CREATE/DROP SCHEMA"
     },
     {
       "id" : "types.boolean",
@@ -612,6 +607,13 @@
       "state" : "full",
       "duration_ms" : 0,
       "detail" : "Verified NULL value round-trip"
+    },
+    {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified CREATE/DROP SCHEMA"
     },
     {
       "id" : "dml_ddl.create_view",

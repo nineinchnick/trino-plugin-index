@@ -10,11 +10,13 @@
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "container",
-  "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "run_outcome" : "failed",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli"
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "LDAP"
@@ -39,6 +41,12 @@
       ]
     },
     "dml_write" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "dynamic_filtering" : {
       "state" : "na",
       "caveats" : [
         "Non-connector Trino plugin"
@@ -86,6 +94,24 @@
         "Non-connector Trino plugin"
       ]
     },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "transactions" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
     "views_mv" : {
       "state" : "na",
       "caveats" : [
@@ -104,9 +130,9 @@
     {
       "id" : "lifecycle.authenticator",
       "profile" : "lifecycle",
-      "state" : "full",
+      "state" : "failed",
       "duration_ms" : 0,
-      "detail" : "Rejected missing credentials (HTTP 401) and wrong password (HTTP 401) over HTTPS; authenticated 'userbcrypt'"
+      "detail" : "HTTP probe failed for https://localhost:32770/v1/statement: (certificate_unknown) No subject alternative DNS name matching localhost found."
     },
     {
       "id" : "lifecycle.current_groups",

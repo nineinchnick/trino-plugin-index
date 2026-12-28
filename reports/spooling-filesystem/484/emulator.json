@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.2.1-SNAPSHOT",
-    "runner" : "cli"
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Azure AD / Entra ID",
@@ -42,6 +44,12 @@
       ]
     },
     "dml_write" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "dynamic_filtering" : {
       "state" : "na",
       "caveats" : [
         "Non-connector Trino plugin"
@@ -89,6 +97,24 @@
         "Non-connector Trino plugin"
       ]
     },
+    "table_statistics" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "time_travel" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
+    "transactions" : {
+      "state" : "na",
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
+    },
     "views_mv" : {
       "state" : "na",
       "caveats" : [
@@ -108,8 +134,8 @@
       "id" : "lifecycle.spooling_manager",
       "profile" : "lifecycle",
       "state" : "full",
-      "duration_ms" : 1000,
-      "detail" : "Verified spooled query execution (25 row(s)) and segment storage (segments=4 segments/01MAY1B5Q8Q8P5ECN9BERBFJYDC0FC9468730C2E93.json+zstd)"
+      "duration_ms" : 3000,
+      "detail" : "Verified spooled query execution (25 row(s)) and segment storage (segments=4 segments/01MAZN0JM8ARHV2DZRD6N23GGM3E02FB8FE1E1A943.json+zstd)"
     }
   ]
 }

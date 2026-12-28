@@ -11,10 +11,12 @@
   "backend_version" : "docker.io/library/python:3.13-alpine",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T00:00:00Z",
+  "generated_at" : "2026-12-28T00:00:00Z",
   "provenance" : {
-    "tool" : "trino-verify/0.3.1-SNAPSHOT",
-    "runner" : "cli"
+    "tool" : "trino-verify/0.4.1-SNAPSHOT",
+    "runner" : "cli",
+    "ci_run_url" : "https://github.com/nineinchnick/trino-plugin-index/actions/runs/52298749464",
+    "submitted_by" : "github-actions"
   },
   "auth_methods" : [
     "Token / API Key"
@@ -130,7 +132,7 @@
       "profile" : "lifecycle",
       "state" : "full",
       "duration_ms" : 0,
-      "detail" : "Verified query event delivery: {\"eventTime\":\"2026-12-27T22:41:06.836013821Z\",\"producer\":\"https://github.com/trinodb/trino/plugin/trino-openlineage\",\"sc"
+      "detail" : "Verified query event delivery: {\"eventTime\":\"2026-12-28T12:58:29.987198364Z\",\"producer\":\"https://github.com/trinodb/trino/plugin/trino-openlineage\",\"sc"
     }
   ]
 }
