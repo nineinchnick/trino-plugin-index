@@ -43,8 +43,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -590,7 +588,7 @@ public final class MatrixBuilder
             BuiltinInventory inventory)
     {
         if (!deterministic) {
-            return DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC));
+            return ObjectMappers.utcDayTimestamp();
         }
         Instant latest = Instant.EPOCH;
         for (List<VerificationReport> list : reports.values()) {
@@ -611,7 +609,7 @@ public final class MatrixBuilder
         if (inventoryTimestamp.isAfter(latest)) {
             latest = inventoryTimestamp;
         }
-        return DateTimeFormatter.ISO_INSTANT.format(latest.atOffset(ZoneOffset.UTC));
+        return ObjectMappers.roundTimestampToUtcDay(latest);
     }
 
     private static Instant parseInstantOrEpoch(String timestamp)

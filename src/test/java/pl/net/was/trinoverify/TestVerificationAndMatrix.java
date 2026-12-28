@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import pl.net.was.trinoverify.builtin.BuiltinIndexer;
@@ -39,6 +40,7 @@ import pl.net.was.trinoverify.verify.VerificationRunner;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.Map;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -484,5 +486,86 @@ final class TestVerificationAndMatrix
                 null,
                 null);
         assertThat(ReleaseScanner.updateArtifactYamlBlock(yaml, current, older)).isEmpty();
+    }
+
+    @Test
+    void testJsonMapperFormatsArraysOneElementPerLine()
+            throws Exception
+    {
+        String formatted = jsonMapper.writeValueAsString(ImmutableMap.of(
+                "missing_symbols", ImmutableList.of("io.trino.spi.A", "io.trino.spi.B")));
+        assertThat(formatted).isEqualTo(
+                """
+                {
+                  "missing_symbols" : [
+                    "io.trino.spi.A",
+                    "io.trino.spi.B"
+                  ]
+                }""");
+    }
+
+    @Test
+    void testRoundDurationMs()
+    {
+        assertThat(ObjectMappers.roundDurationMs(-10)).isZero();
+        assertThat(ObjectMappers.roundDurationMs(0)).isZero();
+        assertThat(ObjectMappers.roundDurationMs(270)).isZero();
+        assertThat(ObjectMappers.roundDurationMs(999)).isZero();
+        assertThat(ObjectMappers.roundDurationMs(1_000)).isEqualTo(1_000L);
+        assertThat(ObjectMappers.roundDurationMs(1_410)).isEqualTo(1_000L);
+        assertThat(ObjectMappers.roundDurationMs(2_600)).isEqualTo(3_000L);
+        assertThat(ObjectMappers.roundDurationMs(9_499)).isEqualTo(9_000L);
+        assertThat(ObjectMappers.roundDurationMs(9_500)).isEqualTo(10_000L);
+        assertThat(ObjectMappers.roundDurationMs(12_499)).isEqualTo(10_000L);
+        assertThat(ObjectMappers.roundDurationMs(12_500)).isEqualTo(15_000L);
+        assertThat(ObjectMappers.roundDurationMs(27_345)).isEqualTo(25_000L);
+    }
+
+    @Test
+    void testStripTrinoQueryIds()
+    {
+        assertThat(ObjectMappers.stripTrinoQueryIds(null)).isNull();
+        assertThat(ObjectMappers.stripTrinoQueryIds("")).isEmpty();
+        assertThat(ObjectMappers.stripTrinoQueryIds("Query failed (#20261228_082027_00049_dp3ps): Unsupported column type: json"))
+                .isEqualTo("Query failed: Unsupported column type: json");
+        assertThat(ObjectMappers.stripTrinoQueryIds("Verified SELECT"))
+                .isEqualTo("Verified SELECT");
+    }
+
+    @Test
+    void testRoundTimestampToUtcDay()
+    {
+        assertThat(ObjectMappers.roundTimestampToUtcDay(Instant.parse("2026-12-28T09:32:23.123456Z")))
+                .isEqualTo("2026-12-28T00:00:00Z");
+        assertThat(ObjectMappers.roundTimestampToUtcDay(Instant.EPOCH))
+                .isEqualTo("1970-01-01T00:00:00Z");
+    }
+
+    @Test
+    void testWriteJsonIfSemanticallyChanged(@TempDir Path tempDir)
+            throws Exception
+    {
+        Path target = tempDir.resolve("report.json");
+        String initial = jsonMapper.writeValueAsString(ImmutableMap.of(
+                "generated_at", "2026-12-27T00:00:00Z",
+                "status", "passed"));
+        assertThat(ObjectMappers.writeJsonIfSemanticallyChanged(target, jsonMapper, initial, ImmutableSet.of("generated_at")))
+                .isTrue();
+
+        String onlyTimestampChanged = jsonMapper.writeValueAsString(ImmutableMap.of(
+                "generated_at", "2026-12-28T00:00:00Z",
+                "status", "passed"));
+        assertThat(ObjectMappers.writeJsonIfSemanticallyChanged(target, jsonMapper, onlyTimestampChanged, ImmutableSet.of("generated_at")))
+                .isFalse();
+        assertThat(Files.readString(target, UTF_8)).contains("2026-12-27T00:00:00Z");
+
+        String statusChanged = jsonMapper.writeValueAsString(ImmutableMap.of(
+                "generated_at", "2026-12-28T00:00:00Z",
+                "status", "failed"));
+        assertThat(ObjectMappers.writeJsonIfSemanticallyChanged(target, jsonMapper, statusChanged, ImmutableSet.of("generated_at")))
+                .isTrue();
+        assertThat(Files.readString(target, UTF_8))
+                .contains("2026-12-28T00:00:00Z")
+                .contains("failed");
     }
 }

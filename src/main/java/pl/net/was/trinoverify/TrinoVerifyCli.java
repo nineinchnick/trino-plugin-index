@@ -15,6 +15,7 @@ package pl.net.was.trinoverify;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -257,7 +258,12 @@ public final class TrinoVerifyCli
                         .build();
 
                 VerificationReport report = runner.run(options);
-                ObjectMappers.writeStringAtomically(outputPath, ObjectMappers.jsonMapper().writeValueAsString(report));
+                ObjectMapper jsonMapper = ObjectMappers.jsonMapper();
+                ObjectMappers.writeJsonIfSemanticallyChanged(
+                        outputPath,
+                        jsonMapper,
+                        jsonMapper.writeValueAsString(report),
+                        ImmutableSet.of("generated_at"));
                 System.out.printf(
                         "Wrote verification report to %s (plugin=%s, tier=%s, outcome=%s, trino=%s)%n",
                         outputPath,
@@ -407,7 +413,11 @@ public final class TrinoVerifyCli
 
                     String reportVersion = ObjectMappers.validateVersionSegment(report.trinoVersion());
                     Path outputPath = ObjectMappers.resolveSafeChild(registryDirectory, "reports", pluginId, reportVersion, "spi_only.json");
-                    ObjectMappers.writeStringAtomically(outputPath, jsonMapper.writeValueAsString(report));
+                    ObjectMappers.writeJsonIfSemanticallyChanged(
+                            outputPath,
+                            jsonMapper,
+                            jsonMapper.writeValueAsString(report),
+                            ImmutableSet.of("generated_at"));
 
                     List<SpiVersionCheck> checked = report.spiCompatibility() == null
                             ? ImmutableList.of()
