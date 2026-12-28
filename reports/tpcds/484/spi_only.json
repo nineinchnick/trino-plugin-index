@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "tpcds",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:48.983531439Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,25 +18,35 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 886
-    } ],
-    "config_properties" : [ {
-      "name" : "tpcds.split-count",
-      "description" : "Number of split to be created. If not specified the number of splits is computed as 'tpcds.splits-per-node * <number of active nodes>'"
-    }, {
-      "name" : "tpcds.splits-per-node"
-    }, {
-      "name" : "tpcds.with-no-sexism"
-    } ],
-    "implemented_hooks" : [ "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 886
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "tpcds.split-count",
+        "description" : "Number of split to be created. If not specified the number of splits is computed as 'tpcds.splits-per-node * <number of active nodes>'"
+      },
+      {
+        "name" : "tpcds.splits-per-node"
+      },
+      {
+        "name" : "tpcds.with-no-sexism"
+      }
+    ],
+    "implemented_hooks" : [
+      "getTableStatistics"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -87,7 +99,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",
@@ -96,7 +110,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements getTableStatistics); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements getTableStatistics); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "time_travel" : {

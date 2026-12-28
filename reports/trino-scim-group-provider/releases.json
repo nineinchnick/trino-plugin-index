@@ -1,31 +1,40 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-scim-group-provider",
-  "scanned_at" : "2026-12-27T22:04:09.644070360Z",
-  "releases" : [ {
-    "version" : "v0.1.0",
-    "released_at" : "2026-11-23",
-    "download_url" : "https://github.com/baptistegh/trino-scim-group-provider/releases/download/v0.1.0/trino-scim-group-provider-0.1.0.zip",
-    "asset_name" : "trino-scim-group-provider-0.1.0.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "475", "476" ],
-    "trino_compatibility" : {
-      "475" : "verified",
-      "476" : "verified"
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "v0.1.0",
+      "released_at" : "2026-11-23",
+      "download_url" : "https://github.com/baptistegh/trino-scim-group-provider/releases/download/v0.1.0/trino-scim-group-provider-0.1.0.zip",
+      "asset_name" : "trino-scim-group-provider-0.1.0.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "475",
+        "476"
+      ],
+      "trino_compatibility" : {
+        "475" : "verified",
+        "476" : "verified"
+      },
+      "spi_verified" : true
     },
-    "spi_verified" : true
-  }, {
-    "version" : "v0.1.0-rc.1",
-    "released_at" : "2026-11-22",
-    "prerelease" : true,
-    "download_url" : "https://github.com/baptistegh/trino-scim-group-provider/releases/download/v0.1.0-rc.1/trino-scim-group-provider-0.1.0-rc.1.zip",
-    "asset_name" : "trino-scim-group-provider-0.1.0-rc.1.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "475", "476" ],
-    "trino_compatibility" : {
-      "475" : "verified",
-      "476" : "verified"
-    },
-    "spi_verified" : true
-  } ]
+    {
+      "version" : "v0.1.0-rc.1",
+      "released_at" : "2026-11-22",
+      "prerelease" : true,
+      "download_url" : "https://github.com/baptistegh/trino-scim-group-provider/releases/download/v0.1.0-rc.1/trino-scim-group-provider-0.1.0-rc.1.zip",
+      "asset_name" : "trino-scim-group-provider-0.1.0-rc.1.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "475",
+        "476"
+      ],
+      "trino_compatibility" : {
+        "475" : "verified",
+        "476" : "verified"
+      },
+      "spi_verified" : true
+    }
+  ]
 }

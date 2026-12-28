@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "prometheus",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:34.973321250Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,52 +18,73 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 905
-    } ],
-    "config_properties" : [ {
-      "name" : "prometheus.auth.http.header.name",
-      "description" : "Name of the HTTP header to use for authorization"
-    }, {
-      "name" : "prometheus.auth.password",
-      "sensitive" : true
-    }, {
-      "name" : "prometheus.auth.user"
-    }, {
-      "name" : "prometheus.bearer.token.file",
-      "description" : "File holding bearer token if needed for access to Prometheus"
-    }, {
-      "name" : "prometheus.cache.ttl",
-      "description" : "How long values from this config file are cached"
-    }, {
-      "name" : "prometheus.case-insensitive-name-matching",
-      "description" : "Where to match the prometheus metric name case insensitively "
-    }, {
-      "name" : "prometheus.http.additional-headers",
-      "description" : "Comma separated key:value pairs to be sent with the HTTP request to Prometheus as additional headers"
-    }, {
-      "name" : "prometheus.max.query.range.duration",
-      "description" : "Width of overall query to Prometheus, will be divided into prometheus.query.chunk.size.duration queries"
-    }, {
-      "name" : "prometheus.query.chunk.size.duration",
-      "description" : "The duration of each query to Prometheus"
-    }, {
-      "name" : "prometheus.read-timeout",
-      "description" : "How much time a query to Prometheus has before timing out"
-    }, {
-      "name" : "prometheus.uri",
-      "description" : "Where to find Prometheus coordinator host"
-    } ],
-    "implemented_hooks" : [ "applyFilter" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 905
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "prometheus.auth.http.header.name",
+        "description" : "Name of the HTTP header to use for authorization"
+      },
+      {
+        "name" : "prometheus.auth.password",
+        "sensitive" : true
+      },
+      {
+        "name" : "prometheus.auth.user"
+      },
+      {
+        "name" : "prometheus.bearer.token.file",
+        "description" : "File holding bearer token if needed for access to Prometheus"
+      },
+      {
+        "name" : "prometheus.cache.ttl",
+        "description" : "How long values from this config file are cached"
+      },
+      {
+        "name" : "prometheus.case-insensitive-name-matching",
+        "description" : "Where to match the prometheus metric name case insensitively "
+      },
+      {
+        "name" : "prometheus.http.additional-headers",
+        "description" : "Comma separated key:value pairs to be sent with the HTTP request to Prometheus as additional headers"
+      },
+      {
+        "name" : "prometheus.max.query.range.duration",
+        "description" : "Width of overall query to Prometheus, will be divided into prometheus.query.chunk.size.duration queries"
+      },
+      {
+        "name" : "prometheus.query.chunk.size.duration",
+        "description" : "The duration of each query to Prometheus"
+      },
+      {
+        "name" : "prometheus.read-timeout",
+        "description" : "How much time a query to Prometheus has before timing out"
+      },
+      {
+        "name" : "prometheus.uri",
+        "description" : "Where to find Prometheus coordinator host"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter"
+    ]
   },
-  "auth_methods" : [ "Username / Password", "Token / API Key" ],
+  "auth_methods" : [
+    "Username / Password",
+    "Token / API Key"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -88,7 +111,9 @@
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -113,7 +138,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",

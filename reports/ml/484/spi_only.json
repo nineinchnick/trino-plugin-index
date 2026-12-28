@@ -1,14 +1,17 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "ml",
-  "plugin_types" : [ "functions", "types" ],
+  "plugin_types" : [
+    "functions",
+    "types"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:24.861732968Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,16 +19,21 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "functions", "types" ],
+    "detected_plugin_types" : [
+      "functions",
+      "types"
+    ],
     "strict_spi_version_match" : false,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 68
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 68
+      }
+    ],
     "config_properties" : [ ],
     "implemented_hooks" : [ ]
   },
@@ -33,67 +41,99 @@
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dynamic_filtering" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_statistics" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "time_travel" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "transactions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   }
 }

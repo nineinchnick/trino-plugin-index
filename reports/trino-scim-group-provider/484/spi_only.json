@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-scim-group-provider",
-  "plugin_types" : [ "group-provider" ],
+  "plugin_types" : [
+    "group-provider"
+  ],
   "plugin_version" : "v0.1.0",
   "plugin_released_at" : "2026-11-23",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:24.209253635Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli",
@@ -16,159 +18,219 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "group-provider" ],
+    "detected_plugin_types" : [
+      "group-provider"
+    ],
     "strict_spi_version_match" : false,
     "max_classfile_major" : 68,
-    "checked_versions" : [ {
-      "trino_version" : "474",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    }, {
-      "trino_version" : "476",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    }, {
-      "trino_version" : "480",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    }, {
-      "trino_version" : "482",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    }, {
-      "trino_version" : "483",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    }, {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 10
-    } ],
-    "config_properties" : [ {
-      "name" : "scim.authentication.type",
-      "description" : "How the plugin authenticates to the SCIM service"
-    }, {
-      "name" : "scim.base-url",
-      "description" : "Base URL of the SCIM 2.0 service, for example https://idp.example.com/realms/myrealm/scim/v2"
-    }, {
-      "name" : "scim.bearer-token",
-      "description" : "Static bearer token sent to the SCIM service",
-      "sensitive" : true
-    }, {
-      "name" : "scim.cache.maximum-size",
-      "description" : "Maximum number of users whose groups are cached"
-    }, {
-      "name" : "scim.cache.ttl",
-      "description" : "How long the groups of a user are cached; 0s disables caching"
-    }, {
-      "name" : "scim.include-indirect-groups",
-      "description" : "Include groups the user belongs to through a nested group membership"
-    }, {
-      "name" : "scim.oauth2.client-id"
-    }, {
-      "name" : "scim.oauth2.client-secret",
-      "sensitive" : true
-    }, {
-      "name" : "scim.oauth2.scope",
-      "description" : "Optional space-separated scopes to request"
-    }, {
-      "name" : "scim.oauth2.token-url",
-      "description" : "OAuth 2.0 token endpoint used to obtain an access token for the SCIM service"
-    }, {
-      "name" : "scim.retry.initial-delay",
-      "description" : "Delay before the first retry; it doubles with each retry, with random jitter"
-    }, {
-      "name" : "scim.retry.max-attempts",
-      "description" : "Maximum number of attempts of a request to the SCIM service or the token endpoint, including the first one; 1 disables retries"
-    }, {
-      "name" : "scim.retry.max-delay",
-      "description" : "Maximum delay between two attempts, unless the service asks for a longer one with Retry-After"
-    }, {
-      "name" : "scim.retry.max-duration",
-      "description" : "No retry starts later than this after the first attempt, so a request takes at most this long plus one request timeout"
-    }, {
-      "name" : "scim.user-filter-attribute",
-      "description" : "SCIM User attribute that is matched against the Trino user name"
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "474",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      },
+      {
+        "trino_version" : "476",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      },
+      {
+        "trino_version" : "480",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      },
+      {
+        "trino_version" : "482",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      },
+      {
+        "trino_version" : "483",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      },
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 10
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "scim.authentication.type",
+        "description" : "How the plugin authenticates to the SCIM service"
+      },
+      {
+        "name" : "scim.base-url",
+        "description" : "Base URL of the SCIM 2.0 service, for example https://idp.example.com/realms/myrealm/scim/v2"
+      },
+      {
+        "name" : "scim.bearer-token",
+        "description" : "Static bearer token sent to the SCIM service",
+        "sensitive" : true
+      },
+      {
+        "name" : "scim.cache.maximum-size",
+        "description" : "Maximum number of users whose groups are cached"
+      },
+      {
+        "name" : "scim.cache.ttl",
+        "description" : "How long the groups of a user are cached; 0s disables caching"
+      },
+      {
+        "name" : "scim.include-indirect-groups",
+        "description" : "Include groups the user belongs to through a nested group membership"
+      },
+      {
+        "name" : "scim.oauth2.client-id"
+      },
+      {
+        "name" : "scim.oauth2.client-secret",
+        "sensitive" : true
+      },
+      {
+        "name" : "scim.oauth2.scope",
+        "description" : "Optional space-separated scopes to request"
+      },
+      {
+        "name" : "scim.oauth2.token-url",
+        "description" : "OAuth 2.0 token endpoint used to obtain an access token for the SCIM service"
+      },
+      {
+        "name" : "scim.retry.initial-delay",
+        "description" : "Delay before the first retry; it doubles with each retry, with random jitter"
+      },
+      {
+        "name" : "scim.retry.max-attempts",
+        "description" : "Maximum number of attempts of a request to the SCIM service or the token endpoint, including the first one; 1 disables retries"
+      },
+      {
+        "name" : "scim.retry.max-delay",
+        "description" : "Maximum delay between two attempts, unless the service asks for a longer one with Retry-After"
+      },
+      {
+        "name" : "scim.retry.max-duration",
+        "description" : "No retry starts later than this after the first attempt, so a request takes at most this long plus one request timeout"
+      },
+      {
+        "name" : "scim.user-filter-attribute",
+        "description" : "SCIM User attribute that is matched against the Trino user name"
+      }
+    ],
     "implemented_hooks" : [ ]
   },
-  "auth_methods" : [ "Token / API Key", "OAuth2" ],
+  "auth_methods" : [
+    "Token / API Key",
+    "OAuth2"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "complex_types" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "ddl" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dml_write" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "dynamic_filtering" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "filter_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "fte" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "join_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "limit_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "projection_pushdown" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "read" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_functions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "table_statistics" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "time_travel" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "transactions" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     },
     "views_mv" : {
       "state" : "na",
-      "caveats" : [ "Non-connector Trino plugin" ]
+      "caveats" : [
+        "Non-connector Trino plugin"
+      ]
     }
   }
 }

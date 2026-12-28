@@ -1,7 +1,9 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino2trino",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "trino-484-r2",
   "plugin_released_at" : "2026-11-28",
   "trino_version" : "484",
@@ -9,181 +11,597 @@
   "backend_version" : "docker.io/trinodb/trino:484",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:31:10.038329947Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli"
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "474",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.BlocksHashFactory", "io.trino.spi.NodeVersion", "io.trino.spi.block.Bitmap", "io.trino.spi.connector.ColumnMetadata#getComment()Ljava/util/Optional;", "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDropBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanFastForwardBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanRefreshView(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanShowBranches(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;", "io.trino.spi.connector.ConnectorContext#getCurrentNode()Lio/trino/spi/Node;", "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;", "io.trino.spi.connector.ConnectorExpressionEvaluator", "io.trino.spi.connector.ConnectorMergeSink#getCompletedBytes()J", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;ZLio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#branchExists(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)Z", "io.trino.spi.connector.ConnectorMetadata#createBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/connector/SaveMode;Ljava/util/Map;)V", "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V", "io.trino.spi.connector.ConnectorMetadata#denyTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorMetadata#dropBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#dropDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;)V", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Map;", "io.trino.spi.connector.ConnectorMetadata#fastForwardBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;", "io.trino.spi.connector.ConnectorMetadata#getColumnHandlesForTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Set;", "io.trino.spi.connector.ConnectorMetadata#getInfo(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getMaterializedViewFreshness(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Z)Lio/trino/spi/connector/MaterializedViewFreshness;", "io.trino.spi.connector.ConnectorMetadata#getMetrics(Lio/trino/spi/connector/ConnectorSession;)Lio/trino/spi/metrics/Metrics;", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;Z)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorWritableTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#grantTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorMetadata#listBranches(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;)Ljava/util/Collection;", "io.trino.spi.connector.ConnectorMetadata#refreshView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;)V", "io.trino.spi.connector.ConnectorMetadata#revokeTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorMetadata#setDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getMetrics()Lio/trino/spi/metrics/Metrics;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J", "io.trino.spi.connector.ConnectorWritableTableHandle", "io.trino.spi.connector.DynamicFilterSnapshot", "io.trino.spi.connector.MemoryContext", "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z", "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;", "io.trino.spi.expression.Lambda", "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.function.SchemaFunctionName#functionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#schemaName()Ljava/lang/String;", "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V", "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.function.table.TableFunctionSplitProcessor#close()V", "io.trino.spi.metrics.Distribution#getPercentiles([D)[D", "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyCreateBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V", "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyDenyTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyDropBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyFastForwardBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyGrantTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyRefreshView(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyRevokeTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V", "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denySetEntityAuthorization(Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.AccessDeniedException#denyShowBranches(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanCreateBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanDropBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanFastForwardBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanRefreshView(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetEntityAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanShowBranches(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;", "io.trino.spi.type.IntervalField", "io.trino.spi.type.NumberType", "io.trino.spi.type.SqlNumber", "io.trino.spi.type.TrinoNumber", "io.trino.spi.type.TrinoNumber$AsBigDecimal", "io.trino.spi.type.TrinoNumber$BigDecimalValue", "io.trino.spi.type.TrinoNumber$Infinity", "io.trino.spi.type.TrinoNumber$NotANumber", "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;", "io.trino.spi.type.TypeDescriptor", "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;", "io.trino.spi.type.TypeParameter$Numeric", "io.trino.spi.type.TypeParameter$Type", "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;", "io.trino.spi.type.TypeUtils#typeHasNaN(Lio/trino/spi/type/Type;)Z" ],
-      "checked_references" : 1273
-    }, {
-      "trino_version" : "476",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.BlocksHashFactory", "io.trino.spi.NodeVersion", "io.trino.spi.block.Bitmap", "io.trino.spi.connector.ColumnMetadata#getComment()Ljava/util/Optional;", "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDropBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanFastForwardBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanRefreshView(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanShowBranches(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;", "io.trino.spi.connector.ConnectorContext#getCurrentNode()Lio/trino/spi/Node;", "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;", "io.trino.spi.connector.ConnectorExpressionEvaluator", "io.trino.spi.connector.ConnectorMergeSink#getCompletedBytes()J", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;ZLio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#branchExists(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)Z", "io.trino.spi.connector.ConnectorMetadata#createBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/connector/SaveMode;Ljava/util/Map;)V", "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V", "io.trino.spi.connector.ConnectorMetadata#denyTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorMetadata#dropBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#dropDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;)V", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Map;", "io.trino.spi.connector.ConnectorMetadata#fastForwardBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;", "io.trino.spi.connector.ConnectorMetadata#getColumnHandlesForTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Set;", "io.trino.spi.connector.ConnectorMetadata#getMaterializedViewFreshness(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Z)Lio/trino/spi/connector/MaterializedViewFreshness;", "io.trino.spi.connector.ConnectorMetadata#getMetrics(Lio/trino/spi/connector/ConnectorSession;)Lio/trino/spi/metrics/Metrics;", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;Z)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorWritableTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#grantTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorMetadata#listBranches(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;)Ljava/util/Collection;", "io.trino.spi.connector.ConnectorMetadata#refreshView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;)V", "io.trino.spi.connector.ConnectorMetadata#revokeTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.connector.ConnectorMetadata#setDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;Ljava/lang/String;)V", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J", "io.trino.spi.connector.ConnectorWritableTableHandle", "io.trino.spi.connector.DynamicFilterSnapshot", "io.trino.spi.connector.MemoryContext", "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z", "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;", "io.trino.spi.expression.Lambda", "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.function.SchemaFunctionName#functionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#schemaName()Ljava/lang/String;", "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V", "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.function.table.TableFunctionSplitProcessor#close()V", "io.trino.spi.metrics.Distribution#getPercentiles([D)[D", "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyCreateBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V", "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyDenyTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyDropBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyFastForwardBranch(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyGrantTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyRefreshView(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyRevokeTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V", "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyShowBranches(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanCreateBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanDropBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanFastForwardBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanRefreshView(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V", "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanShowBranches(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;", "io.trino.spi.type.IntervalField", "io.trino.spi.type.NumberType", "io.trino.spi.type.SqlNumber", "io.trino.spi.type.TrinoNumber", "io.trino.spi.type.TrinoNumber$AsBigDecimal", "io.trino.spi.type.TrinoNumber$BigDecimalValue", "io.trino.spi.type.TrinoNumber$Infinity", "io.trino.spi.type.TrinoNumber$NotANumber", "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;", "io.trino.spi.type.TypeDescriptor", "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;", "io.trino.spi.type.TypeParameter$Numeric", "io.trino.spi.type.TypeParameter$Type", "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;", "io.trino.spi.type.TypeUtils#typeHasNaN(Lio/trino/spi/type/Type;)Z" ],
-      "checked_references" : 1273
-    }, {
-      "trino_version" : "480",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.BlocksHashFactory", "io.trino.spi.block.Bitmap", "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;", "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;", "io.trino.spi.connector.ConnectorExpressionEvaluator", "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;", "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J", "io.trino.spi.connector.DynamicFilterSnapshot", "io.trino.spi.connector.MemoryContext", "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z", "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;", "io.trino.spi.expression.Lambda", "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;", "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V", "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V", "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V", "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V", "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V", "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V", "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;", "io.trino.spi.type.IntervalField", "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;", "io.trino.spi.type.TypeDescriptor", "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;", "io.trino.spi.type.TypeParameter$Type#type()Lio/trino/spi/type/TypeDescriptor;", "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;" ],
-      "checked_references" : 1273
-    }, {
-      "trino_version" : "482",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.block.Bitmap", "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z", "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;", "io.trino.spi.type.IntervalField", "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;" ],
-      "checked_references" : 1273
-    }, {
-      "trino_version" : "483",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V", "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z", "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V", "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;", "io.trino.spi.type.IntervalField", "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;" ],
-      "checked_references" : 1273
-    }, {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1273
-    } ],
-    "config_properties" : [ {
-      "name" : "aggregation-pushdown.enabled",
-      "description" : "Enable aggregation pushdown"
-    }, {
-      "name" : "complex-expression-pushdown.enabled"
-    }, {
-      "name" : "connection-credential-file",
-      "description" : "Location of the file where credentials are present"
-    }, {
-      "name" : "connection-password",
-      "description" : "Password for JDBC client",
-      "sensitive" : true
-    }, {
-      "name" : "connection-url"
-    }, {
-      "name" : "connection-user",
-      "description" : "user name for JDBC client"
-    }, {
-      "name" : "credential-provider.type"
-    }, {
-      "name" : "decimal-default-scale",
-      "description" : "Default decimal scale for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
-    }, {
-      "name" : "decimal-mapping",
-      "description" : "Decimal mapping for unspecified and exceeding precision decimals. STRICT skips them. MAP_TO_NUMBER maps them to Trino NUMBER. ALLOW_OVERFLOW requires setting proper decimal scale and rounding mode"
-    }, {
-      "name" : "decimal-rounding-mode",
-      "description" : "Rounding mode for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
-    }, {
-      "name" : "deprecated.join-pushdown.with-expressions",
-      "description" : "Enable join pushdown with complex expressions"
-    }, {
-      "name" : "domain-compaction-threshold",
-      "description" : "Maximum ranges to allow in a tuple domain without compacting it"
-    }, {
-      "name" : "dynamic-filtering.enabled",
-      "description" : "Wait for dynamic filters before starting JDBC query"
-    }, {
-      "name" : "dynamic-filtering.wait-timeout",
-      "description" : "Duration to wait for completion of dynamic filters"
-    }, {
-      "name" : "experimental.join-pushdown.automatic.max-join-to-tables-ratio",
-      "description" : "If estimated join output size is greater than or equal to ratio * sum of table sizes, then join pushdown will not be performed"
-    }, {
-      "name" : "experimental.join-pushdown.automatic.max-table-size",
-      "description" : "Maximum table size to be considered for join pushdown"
-    }, {
-      "name" : "insert.non-transactional-insert.enabled",
-      "description" : "Enables support for non-transactional INSERT. This means that the write operation can fail and leave the table in an inconsistent state."
-    }, {
-      "name" : "jdbc-types-mapped-to-varchar"
-    }, {
-      "name" : "jdbc.bulk-list-columns.enabled"
-    }, {
-      "name" : "join-pushdown.enabled",
-      "description" : "Enable join pushdown"
-    }, {
-      "name" : "join-pushdown.strategy"
-    }, {
-      "name" : "keystore-file-path"
-    }, {
-      "name" : "keystore-password",
-      "sensitive" : true
-    }, {
-      "name" : "keystore-password-credential-name"
-    }, {
-      "name" : "keystore-password-credential-password"
-    }, {
-      "name" : "keystore-type"
-    }, {
-      "name" : "keystore-user-credential-name"
-    }, {
-      "name" : "keystore-user-credential-password"
-    }, {
-      "name" : "merge.non-transactional-merge.enabled",
-      "description" : "Enables support for non-transactional MERGE. This means that the write operation can fail and leave the table in an inconsistent state."
-    }, {
-      "name" : "metadata.cache-maximum-size",
-      "description" : "Maximum number of objects stored in the metadata cache"
-    }, {
-      "name" : "metadata.cache-missing",
-      "description" : "Determines if missing information will be cached"
-    }, {
-      "name" : "metadata.cache-ttl",
-      "description" : "Determines how long meta information will be cached"
-    }, {
-      "name" : "metadata.schemas.cache-ttl",
-      "description" : "Determines how long schema names list information will be cached"
-    }, {
-      "name" : "metadata.statistics.cache-ttl",
-      "description" : "Determines how long table statistics information will be cached"
-    }, {
-      "name" : "metadata.tables.cache-ttl",
-      "description" : "Determines how long table names list information will be cached"
-    }, {
-      "name" : "password-credential-name"
-    }, {
-      "name" : "query.comment-format",
-      "description" : "Format in which logs about query execution context should be added as comments sent through jdbc driver."
-    }, {
-      "name" : "query.reuse-connection",
-      "description" : "Enables reusing JDBC connection for metadata queries to data source within a single Trino query"
-    }, {
-      "name" : "remote-delegation.enabled",
-      "description" : "Enable Trino-native remote SQL delegation"
-    }, {
-      "name" : "remote-server.check-interval",
-      "description" : "Time after which the connector checks that the remote server did not restart or change before it plans the next query"
-    }, {
-      "name" : "statistics.enabled"
-    }, {
-      "name" : "topn-pushdown.enabled",
-      "description" : "Enable TopN pushdown"
-    }, {
-      "name" : "unsupported-type-handling",
-      "description" : "Unsupported type handling strategy"
-    }, {
-      "name" : "user-credential-name"
-    }, {
-      "name" : "write.batch-size",
-      "description" : "Maximum number of rows to write in a single batch"
-    }, {
-      "name" : "write.parallelism",
-      "description" : "Maximum number of parallel write tasks"
-    } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyJoin", "applyLimit", "applyProjection", "applyTableFunction", "applyTopN", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "dynamicFilter", "executeDelete", "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "474",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.BlocksHashFactory",
+          "io.trino.spi.NodeVersion",
+          "io.trino.spi.block.Bitmap",
+          "io.trino.spi.connector.ColumnMetadata#getComment()Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDropBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanFastForwardBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanRefreshView(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanShowBranches(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;",
+          "io.trino.spi.connector.ConnectorContext#getCurrentNode()Lio/trino/spi/Node;",
+          "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;",
+          "io.trino.spi.connector.ConnectorExpressionEvaluator",
+          "io.trino.spi.connector.ConnectorMergeSink#getCompletedBytes()J",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;ZLio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#branchExists(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)Z",
+          "io.trino.spi.connector.ConnectorMetadata#createBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/connector/SaveMode;Ljava/util/Map;)V",
+          "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V",
+          "io.trino.spi.connector.ConnectorMetadata#denyTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorMetadata#dropBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#dropDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Map;",
+          "io.trino.spi.connector.ConnectorMetadata#fastForwardBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;",
+          "io.trino.spi.connector.ConnectorMetadata#getColumnHandlesForTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Set;",
+          "io.trino.spi.connector.ConnectorMetadata#getInfo(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getMaterializedViewFreshness(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Z)Lio/trino/spi/connector/MaterializedViewFreshness;",
+          "io.trino.spi.connector.ConnectorMetadata#getMetrics(Lio/trino/spi/connector/ConnectorSession;)Lio/trino/spi/metrics/Metrics;",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;Z)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorWritableTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#grantTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorMetadata#listBranches(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;)Ljava/util/Collection;",
+          "io.trino.spi.connector.ConnectorMetadata#refreshView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;)V",
+          "io.trino.spi.connector.ConnectorMetadata#revokeTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorMetadata#setDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getMetrics()Lio/trino/spi/metrics/Metrics;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J",
+          "io.trino.spi.connector.ConnectorWritableTableHandle",
+          "io.trino.spi.connector.DynamicFilterSnapshot",
+          "io.trino.spi.connector.MemoryContext",
+          "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z",
+          "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;",
+          "io.trino.spi.expression.Lambda",
+          "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.function.SchemaFunctionName#functionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#schemaName()Ljava/lang/String;",
+          "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V",
+          "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.function.table.TableFunctionSplitProcessor#close()V",
+          "io.trino.spi.metrics.Distribution#getPercentiles([D)[D",
+          "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDenyTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDropBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyFastForwardBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyGrantTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyRefreshView(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyRevokeTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denySetEntityAuthorization(Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.AccessDeniedException#denyShowBranches(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanCreateBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDropBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanFastForwardBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanRefreshView(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetEntityAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanShowBranches(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;",
+          "io.trino.spi.type.IntervalField",
+          "io.trino.spi.type.NumberType",
+          "io.trino.spi.type.SqlNumber",
+          "io.trino.spi.type.TrinoNumber",
+          "io.trino.spi.type.TrinoNumber$AsBigDecimal",
+          "io.trino.spi.type.TrinoNumber$BigDecimalValue",
+          "io.trino.spi.type.TrinoNumber$Infinity",
+          "io.trino.spi.type.TrinoNumber$NotANumber",
+          "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;",
+          "io.trino.spi.type.TypeDescriptor",
+          "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;",
+          "io.trino.spi.type.TypeParameter$Numeric",
+          "io.trino.spi.type.TypeParameter$Type",
+          "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;",
+          "io.trino.spi.type.TypeUtils#typeHasNaN(Lio/trino/spi/type/Type;)Z"
+        ],
+        "checked_references" : 1273
+      },
+      {
+        "trino_version" : "476",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.BlocksHashFactory",
+          "io.trino.spi.NodeVersion",
+          "io.trino.spi.block.Bitmap",
+          "io.trino.spi.connector.ColumnMetadata#getComment()Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDropBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanFastForwardBranch(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanRefreshView(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanShowBranches(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;",
+          "io.trino.spi.connector.ConnectorContext#getCurrentNode()Lio/trino/spi/Node;",
+          "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;",
+          "io.trino.spi.connector.ConnectorExpressionEvaluator",
+          "io.trino.spi.connector.ConnectorMergeSink#getCompletedBytes()J",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;ZLio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#branchExists(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;)Z",
+          "io.trino.spi.connector.ConnectorMetadata#createBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/connector/SaveMode;Ljava/util/Map;)V",
+          "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V",
+          "io.trino.spi.connector.ConnectorMetadata#denyTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorMetadata#dropBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#dropDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Map;",
+          "io.trino.spi.connector.ConnectorMetadata#fastForwardBranch(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;",
+          "io.trino.spi.connector.ConnectorMetadata#getColumnHandlesForTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)Ljava/util/Set;",
+          "io.trino.spi.connector.ConnectorMetadata#getMaterializedViewFreshness(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Z)Lio/trino/spi/connector/MaterializedViewFreshness;",
+          "io.trino.spi.connector.ConnectorMetadata#getMetrics(Lio/trino/spi/connector/ConnectorSession;)Lio/trino/spi/metrics/Metrics;",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;Z)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorWritableTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#grantTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorMetadata#listBranches(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;)Ljava/util/Collection;",
+          "io.trino.spi.connector.ConnectorMetadata#refreshView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;)V",
+          "io.trino.spi.connector.ConnectorMetadata#revokeTableBranchPrivileges(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Ljava/util/Set;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.connector.ConnectorMetadata#setDefaultValue(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ColumnHandle;Ljava/lang/String;)V",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewAuthorization(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J",
+          "io.trino.spi.connector.ConnectorWritableTableHandle",
+          "io.trino.spi.connector.DynamicFilterSnapshot",
+          "io.trino.spi.connector.MemoryContext",
+          "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z",
+          "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;",
+          "io.trino.spi.expression.Lambda",
+          "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.function.SchemaFunctionName#functionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#schemaName()Ljava/lang/String;",
+          "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V",
+          "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.function.table.TableFunctionSplitProcessor#close()V",
+          "io.trino.spi.metrics.Distribution#getPercentiles([D)[D",
+          "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDenyTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDropBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyFastForwardBranch(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyGrantTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyRefreshView(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyRevokeTableBranchPrivilege(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyShowBranches(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanCreateBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDenyTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDropBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanFastForwardBranch(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanGrantTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanRefreshView(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanRevokeTableBranchPrivilege(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/security/Privilege;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/lang/String;Lio/trino/spi/security/TrinoPrincipal;Z)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanShowBranches(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;",
+          "io.trino.spi.type.IntervalField",
+          "io.trino.spi.type.NumberType",
+          "io.trino.spi.type.SqlNumber",
+          "io.trino.spi.type.TrinoNumber",
+          "io.trino.spi.type.TrinoNumber$AsBigDecimal",
+          "io.trino.spi.type.TrinoNumber$BigDecimalValue",
+          "io.trino.spi.type.TrinoNumber$Infinity",
+          "io.trino.spi.type.TrinoNumber$NotANumber",
+          "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;",
+          "io.trino.spi.type.TypeDescriptor",
+          "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;",
+          "io.trino.spi.type.TypeParameter$Numeric",
+          "io.trino.spi.type.TypeParameter$Type",
+          "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;",
+          "io.trino.spi.type.TypeUtils#typeHasNaN(Lio/trino/spi/type/Type;)Z"
+        ],
+        "checked_references" : 1273
+      },
+      {
+        "trino_version" : "480",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.BlocksHashFactory",
+          "io.trino.spi.block.Bitmap",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanDeleteFromTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanInsertIntoTable(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSelectFromColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.connector.ConnectorContext#getBlocksHashFactory()Lio/trino/spi/BlocksHashFactory;",
+          "io.trino.spi.connector.ConnectorContext#getExpressionEvaluator()Lio/trino/spi/connector/ConnectorExpressionEvaluator;",
+          "io.trino.spi.connector.ConnectorExpressionEvaluator",
+          "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;ZZZ)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)Ljava/util/Map;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Optional;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/Set;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(ILio/trino/spi/connector/DynamicFilterSnapshot;)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource#getRequestedDynamicFilterWaitTimeoutMillis()J",
+          "io.trino.spi.connector.DynamicFilterSnapshot",
+          "io.trino.spi.connector.MemoryContext",
+          "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z",
+          "io.trino.spi.connector.SystemTable#getTableCredentials(Lio/trino/spi/connector/ConnectorSession;)Ljava/util/Optional;",
+          "io.trino.spi.expression.Lambda",
+          "io.trino.spi.expression.StandardFunctions#BETWEEN_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.expression.StandardFunctions#COALESCE_FUNCTION_NAME:Lio/trino/spi/expression/FunctionName;",
+          "io.trino.spi.function.table.AbstractConnectorTableFunction#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lio/trino/spi/function/table/ReturnTypeSpecification;Ljava/lang/String;)V",
+          "io.trino.spi.function.table.ConnectorTableFunction#getDescription()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.predicate.TupleDomain#strictUnion(Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/ConnectorIdentity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyCreateViewWithSelect(Ljava/lang/String;Ljava/util/Optional;Lio/trino/spi/security/Identity;)V",
+          "io.trino.spi.security.AccessDeniedException#denyDeleteTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyInsertTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Collection;)V",
+          "io.trino.spi.security.AccessDeniedException#denySelectTable(Ljava/lang/String;Ljava/util/Optional;)V",
+          "io.trino.spi.security.AccessDeniedException#denyUpdateTableColumns(Ljava/lang/String;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanCreateViewWithSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanDeleteFromTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanInsertIntoTable(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSelectFromColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanUpdateTableColumns(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;Ljava/util/Optional;Ljava/util/Set;)V",
+          "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;",
+          "io.trino.spi.type.IntervalField",
+          "io.trino.spi.type.Type#getTypeDescriptor()Lio/trino/spi/type/TypeDescriptor;",
+          "io.trino.spi.type.TypeDescriptor",
+          "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;",
+          "io.trino.spi.type.TypeParameter$Type#type()Lio/trino/spi/type/TypeDescriptor;",
+          "io.trino.spi.type.TypeUtils#blockToNativeValue(Lio/trino/spi/type/Type;Lio/trino/spi/block/Block;)Ljava/lang/Object;"
+        ],
+        "checked_references" : 1273
+      },
+      {
+        "trino_version" : "482",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.block.Bitmap",
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z",
+          "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;",
+          "io.trino.spi.type.IntervalField",
+          "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;"
+        ],
+        "checked_references" : 1273
+      },
+      {
+        "trino_version" : "483",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;)V",
+          "io.trino.spi.connector.ConnectorMetadata#createView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Lio/trino/spi/connector/ConnectorViewDefinition;Ljava/util/Map;Lio/trino/spi/connector/SaveMode;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getTableHandleForMaterializedViewExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorAccessControl;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/lang/String;Ljava/util/Map;Lio/trino/spi/connector/RetryMode;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#setMaterializedViewComment(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/SchemaTableName;Ljava/util/Optional;)V",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/Optional;Lio/trino/spi/connector/ConnectorPageSinkId;Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider(Lio/trino/spi/connector/MemoryContext;)Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.SourcePage#trySelectPositions([III)Z",
+          "io.trino.spi.security.AccessDeniedException#denyCommentMaterializedView(Ljava/lang/String;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetMaterializedViewComment(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/CatalogSchemaTableName;)V",
+          "io.trino.spi.security.TrinoPrincipal#getPrincipalName()Ljava/lang/String;",
+          "io.trino.spi.type.IntervalField",
+          "io.trino.spi.type.TypeManager#fromPersistedSqlType(Ljava/lang/String;)Lio/trino/spi/type/Type;"
+        ],
+        "checked_references" : 1273
+      },
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1273
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "aggregation-pushdown.enabled",
+        "description" : "Enable aggregation pushdown"
+      },
+      {
+        "name" : "complex-expression-pushdown.enabled"
+      },
+      {
+        "name" : "connection-credential-file",
+        "description" : "Location of the file where credentials are present"
+      },
+      {
+        "name" : "connection-password",
+        "description" : "Password for JDBC client",
+        "sensitive" : true
+      },
+      {
+        "name" : "connection-url"
+      },
+      {
+        "name" : "connection-user",
+        "description" : "user name for JDBC client"
+      },
+      {
+        "name" : "credential-provider.type"
+      },
+      {
+        "name" : "decimal-default-scale",
+        "description" : "Default decimal scale for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
+      },
+      {
+        "name" : "decimal-mapping",
+        "description" : "Decimal mapping for unspecified and exceeding precision decimals. STRICT skips them. MAP_TO_NUMBER maps them to Trino NUMBER. ALLOW_OVERFLOW requires setting proper decimal scale and rounding mode"
+      },
+      {
+        "name" : "decimal-rounding-mode",
+        "description" : "Rounding mode for mapping unspecified and exceeding precision decimals. Not used when decimal_mapping is set to STRICT or MAP_TO_NUMBER"
+      },
+      {
+        "name" : "deprecated.join-pushdown.with-expressions",
+        "description" : "Enable join pushdown with complex expressions"
+      },
+      {
+        "name" : "domain-compaction-threshold",
+        "description" : "Maximum ranges to allow in a tuple domain without compacting it"
+      },
+      {
+        "name" : "dynamic-filtering.enabled",
+        "description" : "Wait for dynamic filters before starting JDBC query"
+      },
+      {
+        "name" : "dynamic-filtering.wait-timeout",
+        "description" : "Duration to wait for completion of dynamic filters"
+      },
+      {
+        "name" : "experimental.join-pushdown.automatic.max-join-to-tables-ratio",
+        "description" : "If estimated join output size is greater than or equal to ratio * sum of table sizes, then join pushdown will not be performed"
+      },
+      {
+        "name" : "experimental.join-pushdown.automatic.max-table-size",
+        "description" : "Maximum table size to be considered for join pushdown"
+      },
+      {
+        "name" : "insert.non-transactional-insert.enabled",
+        "description" : "Enables support for non-transactional INSERT. This means that the write operation can fail and leave the table in an inconsistent state."
+      },
+      {
+        "name" : "jdbc-types-mapped-to-varchar"
+      },
+      {
+        "name" : "jdbc.bulk-list-columns.enabled"
+      },
+      {
+        "name" : "join-pushdown.enabled",
+        "description" : "Enable join pushdown"
+      },
+      {
+        "name" : "join-pushdown.strategy"
+      },
+      {
+        "name" : "keystore-file-path"
+      },
+      {
+        "name" : "keystore-password",
+        "sensitive" : true
+      },
+      {
+        "name" : "keystore-password-credential-name"
+      },
+      {
+        "name" : "keystore-password-credential-password"
+      },
+      {
+        "name" : "keystore-type"
+      },
+      {
+        "name" : "keystore-user-credential-name"
+      },
+      {
+        "name" : "keystore-user-credential-password"
+      },
+      {
+        "name" : "merge.non-transactional-merge.enabled",
+        "description" : "Enables support for non-transactional MERGE. This means that the write operation can fail and leave the table in an inconsistent state."
+      },
+      {
+        "name" : "metadata.cache-maximum-size",
+        "description" : "Maximum number of objects stored in the metadata cache"
+      },
+      {
+        "name" : "metadata.cache-missing",
+        "description" : "Determines if missing information will be cached"
+      },
+      {
+        "name" : "metadata.cache-ttl",
+        "description" : "Determines how long meta information will be cached"
+      },
+      {
+        "name" : "metadata.schemas.cache-ttl",
+        "description" : "Determines how long schema names list information will be cached"
+      },
+      {
+        "name" : "metadata.statistics.cache-ttl",
+        "description" : "Determines how long table statistics information will be cached"
+      },
+      {
+        "name" : "metadata.tables.cache-ttl",
+        "description" : "Determines how long table names list information will be cached"
+      },
+      {
+        "name" : "password-credential-name"
+      },
+      {
+        "name" : "query.comment-format",
+        "description" : "Format in which logs about query execution context should be added as comments sent through jdbc driver."
+      },
+      {
+        "name" : "query.reuse-connection",
+        "description" : "Enables reusing JDBC connection for metadata queries to data source within a single Trino query"
+      },
+      {
+        "name" : "remote-delegation.enabled",
+        "description" : "Enable Trino-native remote SQL delegation"
+      },
+      {
+        "name" : "remote-server.check-interval",
+        "description" : "Time after which the connector checks that the remote server did not restart or change before it plans the next query"
+      },
+      {
+        "name" : "statistics.enabled"
+      },
+      {
+        "name" : "topn-pushdown.enabled",
+        "description" : "Enable TopN pushdown"
+      },
+      {
+        "name" : "unsupported-type-handling",
+        "description" : "Unsupported type handling strategy"
+      },
+      {
+        "name" : "user-credential-name"
+      },
+      {
+        "name" : "write.batch-size",
+        "description" : "Maximum number of rows to write in a single batch"
+      },
+      {
+        "name" : "write.parallelism",
+        "description" : "Maximum number of parallel write tasks"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyAggregation",
+      "applyFilter",
+      "applyJoin",
+      "applyLimit",
+      "applyProjection",
+      "applyTableFunction",
+      "applyTopN",
+      "beginCreateTable",
+      "beginInsert",
+      "beginMerge",
+      "createSchema",
+      "createTable",
+      "dynamicFilter",
+      "executeDelete",
+      "getTableStatistics"
+    ]
   },
-  "auth_methods" : [ "Username / Password", "TLS", "mTLS" ],
+  "auth_methods" : [
+    "Username / Password",
+    "TLS",
+    "mTLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "full",
@@ -193,7 +611,9 @@
     "complex_types" : {
       "state" : "unknown",
       "profile" : "relational",
-      "caveats" : [ "No CREATE TABLE or complex-type sample columns available to probe" ]
+      "caveats" : [
+        "No CREATE TABLE or complex-type sample columns available to probe"
+      ]
     },
     "ddl" : {
       "state" : "na",
@@ -226,7 +646,9 @@
     "limit_pushdown" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "LIMIT pushed down; TopN (ORDER BY ... LIMIT) partially pushed down" ],
+      "caveats" : [
+        "LIMIT pushed down; TopN (ORDER BY ... LIMIT) partially pushed down"
+      ],
       "evidence" : "LIMIT absorbed into TableScan"
     },
     "projection_pushdown" : {
@@ -252,7 +674,7 @@
     "time_travel" : {
       "state" : "unsupported",
       "profile" : "readonly",
-      "evidence" : "Query failed (#20261227_233101_00052_5qh78): This connector does not support versioned tables"
+      "evidence" : "Query failed: This connector does not support versioned tables"
     },
     "transactions" : {
       "state" : "na",
@@ -263,101 +685,118 @@
       "profile" : "dml-ddl"
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 256,
-    "detail" : "Found catalog trino2trino"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 1291,
-    "detail" : "9 schema(s)"
-  }, {
-    "id" : "lifecycle.show_tables",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 518,
-    "detail" : "8 table(s) in tiny"
-  }, {
-    "id" : "lifecycle.describe_table",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 519,
-    "detail" : "4 column(s)"
-  }, {
-    "id" : "readonly.select_limit",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 1692,
-    "detail" : "5 row(s)"
-  }, {
-    "id" : "readonly.table_statistics",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 389,
-    "detail" : "SHOW STATS returned row_count=25.0, 4 column(s) with stats"
-  }, {
-    "id" : "readonly.time_travel",
-    "profile" : "readonly",
-    "state" : "unsupported",
-    "duration_ms" : 53,
-    "detail" : "Query failed (#20261227_233101_00052_5qh78): This connector does not support versioned tables"
-  }, {
-    "id" : "readonly.column_pruning",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 243,
-    "detail" : "TableScan projected only nationkey"
-  }, {
-    "id" : "readonly.filter_pushdown",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 753,
-    "detail" : "Filter absorbed into TableScan"
-  }, {
-    "id" : "relational.limit_pushdown",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 319,
-    "detail" : "LIMIT absorbed into TableScan"
-  }, {
-    "id" : "relational.topn_pushdown",
-    "profile" : "relational",
-    "state" : "partial",
-    "duration_ms" : 1944,
-    "detail" : "TopN partially pushed to connector with residual Trino TopN"
-  }, {
-    "id" : "relational.aggregation_pushdown",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 195,
-    "detail" : "Aggregation pushed down into TableScan"
-  }, {
-    "id" : "relational.join_pushdown",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 238,
-    "detail" : "Join pushed down into connector"
-  }, {
-    "id" : "relational.dynamic_filtering",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 1990,
-    "detail" : "Connector pruned scan to 0 rows via dynamic filter"
-  }, {
-    "id" : "fte.read",
-    "profile" : "fte",
-    "state" : "full",
-    "duration_ms" : 364,
-    "detail" : "Task-level FTE SELECT returned 5 row(s)"
-  }, {
-    "id" : "functions.table_function",
-    "profile" : "functions",
-    "state" : "full",
-    "duration_ms" : 322,
-    "detail" : "1 row(s)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog trino2trino"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 1000,
+      "detail" : "9 schema(s)"
+    },
+    {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "8 table(s) in tiny"
+    },
+    {
+      "id" : "lifecycle.describe_table",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "4 column(s)"
+    },
+    {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 2000,
+      "detail" : "5 row(s)"
+    },
+    {
+      "id" : "readonly.table_statistics",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "SHOW STATS returned row_count=25.0, 4 column(s) with stats"
+    },
+    {
+      "id" : "readonly.time_travel",
+      "profile" : "readonly",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support versioned tables"
+    },
+    {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "TableScan projected only nationkey"
+    },
+    {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Filter absorbed into TableScan"
+    },
+    {
+      "id" : "relational.limit_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "LIMIT absorbed into TableScan"
+    },
+    {
+      "id" : "relational.topn_pushdown",
+      "profile" : "relational",
+      "state" : "partial",
+      "duration_ms" : 2000,
+      "detail" : "TopN partially pushed to connector with residual Trino TopN"
+    },
+    {
+      "id" : "relational.aggregation_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Aggregation pushed down into TableScan"
+    },
+    {
+      "id" : "relational.join_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Join pushed down into connector"
+    },
+    {
+      "id" : "relational.dynamic_filtering",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 2000,
+      "detail" : "Connector pruned scan to 0 rows via dynamic filter"
+    },
+    {
+      "id" : "fte.read",
+      "profile" : "fte",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Task-level FTE SELECT returned 5 row(s)"
+    },
+    {
+      "id" : "functions.table_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "1 row(s)"
+    }
+  ]
 }

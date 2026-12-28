@@ -1,101 +1,223 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "lance-trino",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "v0.4.1",
   "plugin_released_at" : "2026-11-18",
   "trino_version" : "476",
   "backend_version" : "docker.io/motoserver/moto:5.2.7",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:32:45.593526993Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "cli"
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 68,
-    "checked_versions" : [ {
-      "trino_version" : "474",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorMetadata#getInfo(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorSplitSource#getMetrics()Lio/trino/spi/metrics/Metrics;", "io.trino.spi.security.AccessDeniedException#denySetEntityAuthorization(Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V", "io.trino.spi.security.SystemAccessControl#checkCanSetEntityAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V" ],
-      "checked_references" : 907
-    }, {
-      "trino_version" : "476",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 907
-    }, {
-      "trino_version" : "480",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V", "io.trino.spi.eventlistener.SplitCompletedEvent", "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;" ],
-      "checked_references" : 907
-    }, {
-      "trino_version" : "482",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch", "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V", "io.trino.spi.eventlistener.SplitCompletedEvent", "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;", "io.trino.spi.type.TypeSignature" ],
-      "checked_references" : 907
-    }, {
-      "trino_version" : "483",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch", "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V", "io.trino.spi.eventlistener.SplitCompletedEvent", "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;", "io.trino.spi.type.TypeSignature" ],
-      "checked_references" : 907
-    }, {
-      "trino_version" : "484",
-      "compatible" : false,
-      "status" : "incompatible",
-      "missing_symbols" : [ "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;", "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V", "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)V", "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;", "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V", "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;", "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;", "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;", "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider()Lio/trino/spi/connector/ConnectorPageSourceProvider;", "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;", "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;", "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch", "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V", "io.trino.spi.eventlistener.SplitCompletedEvent", "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;", "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;", "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;", "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;", "io.trino.spi.type.TypeSignature" ],
-      "checked_references" : 907
-    } ],
-    "config_properties" : [ {
-      "name" : "lance.cache.dataset.max_entries",
-      "description" : "Maximum number of cached datasets (default 100)"
-    }, {
-      "name" : "lance.cache.dataset.ttl_minutes",
-      "description" : "Dataset cache TTL in minutes (default 30)"
-    }, {
-      "name" : "lance.cache.session.index_cache_size_bytes",
-      "description" : "Lance session index cache size in bytes (default: Lance default)"
-    }, {
-      "name" : "lance.cache.session.max_entries",
-      "description" : "Maximum number of cached sessions (default 100)"
-    }, {
-      "name" : "lance.cache.session.metadata_cache_size_bytes",
-      "description" : "Lance session metadata cache size in bytes (default: Lance default)"
-    }, {
-      "name" : "lance.cache.session.ttl_minutes",
-      "description" : "Session cache TTL in minutes (default 60)"
-    }, {
-      "name" : "lance.impl",
-      "description" : "Namespace implementation: 'dir', 'rest', 'glue', 'hive2', 'hive3', or full class name"
-    }, {
-      "name" : "lance.max_rows_per_file",
-      "description" : "Maximum number of rows per Lance file"
-    }, {
-      "name" : "lance.max_rows_per_group",
-      "description" : "Maximum number of rows per row group within a Lance file"
-    }, {
-      "name" : "lance.parent",
-      "description" : "Parent namespace prefix for 3+ level namespaces (use $ as delimiter)"
-    }, {
-      "name" : "lance.read_batch_size",
-      "description" : "Number of rows per batch during vectorized reads (default 8192 for optimal OLAP performance)"
-    }, {
-      "name" : "lance.single_level_ns",
-      "description" : "Access 1st level namespace with virtual 'default' schema (no CREATE SCHEMA)"
-    }, {
-      "name" : "lance.write_batch_size",
-      "description" : "Number of rows to batch before writing to Arrow"
-    } ],
-    "implemented_hooks" : [ "applyAggregation", "applyFilter", "applyLimit", "applyProjection", "beginCreateTable", "beginInsert", "beginMerge", "createSchema", "createTable", "getTableStatistics" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "474",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorMetadata#getInfo(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorSplitSource#getMetrics()Lio/trino/spi/metrics/Metrics;",
+          "io.trino.spi.security.AccessDeniedException#denySetEntityAuthorization(Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V",
+          "io.trino.spi.security.SystemAccessControl#checkCanSetEntityAuthorization(Lio/trino/spi/security/SystemSecurityContext;Lio/trino/spi/connector/EntityKindAndName;Lio/trino/spi/security/TrinoPrincipal;)V"
+        ],
+        "checked_references" : 907
+      },
+      {
+        "trino_version" : "476",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 907
+      },
+      {
+        "trino_version" : "480",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V",
+          "io.trino.spi.eventlistener.SplitCompletedEvent",
+          "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;"
+        ],
+        "checked_references" : 907
+      },
+      {
+        "trino_version" : "482",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch",
+          "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V",
+          "io.trino.spi.eventlistener.SplitCompletedEvent",
+          "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;",
+          "io.trino.spi.type.TypeSignature"
+        ],
+        "checked_references" : 907
+      },
+      {
+        "trino_version" : "483",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch",
+          "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V",
+          "io.trino.spi.eventlistener.SplitCompletedEvent",
+          "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;",
+          "io.trino.spi.type.TypeSignature"
+        ],
+        "checked_references" : 907
+      },
+      {
+        "trino_version" : "484",
+        "compatible" : false,
+        "status" : "incompatible",
+        "missing_symbols" : [
+          "io.trino.spi.connector.ConnectorAccessControl#getColumnMask(Lio/trino/spi/connector/ConnectorSecurityContext;Lio/trino/spi/connector/SchemaTableName;Ljava/lang/String;Lio/trino/spi/type/Type;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#applyJoin(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/JoinType;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Lio/trino/spi/connector/JoinStatistics;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#beginRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/RetryMode;Lio/trino/spi/RefreshType;)Lio/trino/spi/connector/ConnectorInsertTableHandle;",
+          "io.trino.spi.connector.ConnectorMetadata#executeTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishMerge(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)V",
+          "io.trino.spi.connector.ConnectorMetadata#finishRefreshMaterializedView(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/ConnectorInsertTableHandle;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/List;Ljava/util/List;)Ljava/util/Optional;",
+          "io.trino.spi.connector.ConnectorMetadata#finishTableExecute(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Ljava/util/Collection;Ljava/util/List;)V",
+          "io.trino.spi.connector.ConnectorMetadata#getStatisticsCollectionMetadataForWrite(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableMetadata;)Lio/trino/spi/statistics/TableStatisticsMetadata;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createMergeSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorMergeTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorMergeSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorInsertTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorOutputTableHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSinkProvider#createPageSink(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableExecuteHandle;Lio/trino/spi/connector/ConnectorPageSinkId;)Lio/trino/spi/connector/ConnectorPageSink;",
+          "io.trino.spi.connector.ConnectorPageSourceProvider#createPageSource(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorSplit;Lio/trino/spi/connector/ConnectorTableHandle;Ljava/util/List;Lio/trino/spi/connector/DynamicFilter;)Lio/trino/spi/connector/ConnectorPageSource;",
+          "io.trino.spi.connector.ConnectorPageSourceProviderFactory#createPageSourceProvider()Lio/trino/spi/connector/ConnectorPageSourceProvider;",
+          "io.trino.spi.connector.ConnectorSplitManager#getSplits(Lio/trino/spi/connector/ConnectorTransactionHandle;Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/connector/ConnectorTableHandle;Lio/trino/spi/connector/DynamicFilter;Lio/trino/spi/connector/Constraint;)Lio/trino/spi/connector/ConnectorSplitSource;",
+          "io.trino.spi.connector.ConnectorSplitSource#getNextBatch(I)Ljava/util/concurrent/CompletableFuture;",
+          "io.trino.spi.connector.ConnectorSplitSource$ConnectorSplitBatch",
+          "io.trino.spi.eventlistener.EventListener#splitCompleted(Lio/trino/spi/eventlistener/SplitCompletedEvent;)V",
+          "io.trino.spi.eventlistener.SplitCompletedEvent",
+          "io.trino.spi.function.SchemaFunctionName#getFunctionName()Ljava/lang/String;",
+          "io.trino.spi.function.SchemaFunctionName#getSchemaName()Ljava/lang/String;",
+          "io.trino.spi.function.table.TableFunctionProcessorProvider#getSplitProcessor(Lio/trino/spi/connector/ConnectorSession;Lio/trino/spi/function/table/ConnectorTableFunctionHandle;Lio/trino/spi/connector/ConnectorSplit;)Lio/trino/spi/function/table/TableFunctionSplitProcessor;",
+          "io.trino.spi.type.Type#getTypeSignature()Lio/trino/spi/type/TypeSignature;",
+          "io.trino.spi.type.TypeSignature"
+        ],
+        "checked_references" : 907
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "lance.cache.dataset.max_entries",
+        "description" : "Maximum number of cached datasets (default 100)"
+      },
+      {
+        "name" : "lance.cache.dataset.ttl_minutes",
+        "description" : "Dataset cache TTL in minutes (default 30)"
+      },
+      {
+        "name" : "lance.cache.session.index_cache_size_bytes",
+        "description" : "Lance session index cache size in bytes (default: Lance default)"
+      },
+      {
+        "name" : "lance.cache.session.max_entries",
+        "description" : "Maximum number of cached sessions (default 100)"
+      },
+      {
+        "name" : "lance.cache.session.metadata_cache_size_bytes",
+        "description" : "Lance session metadata cache size in bytes (default: Lance default)"
+      },
+      {
+        "name" : "lance.cache.session.ttl_minutes",
+        "description" : "Session cache TTL in minutes (default 60)"
+      },
+      {
+        "name" : "lance.impl",
+        "description" : "Namespace implementation: 'dir', 'rest', 'glue', 'hive2', 'hive3', or full class name"
+      },
+      {
+        "name" : "lance.max_rows_per_file",
+        "description" : "Maximum number of rows per Lance file"
+      },
+      {
+        "name" : "lance.max_rows_per_group",
+        "description" : "Maximum number of rows per row group within a Lance file"
+      },
+      {
+        "name" : "lance.parent",
+        "description" : "Parent namespace prefix for 3+ level namespaces (use $ as delimiter)"
+      },
+      {
+        "name" : "lance.read_batch_size",
+        "description" : "Number of rows per batch during vectorized reads (default 8192 for optimal OLAP performance)"
+      },
+      {
+        "name" : "lance.single_level_ns",
+        "description" : "Access 1st level namespace with virtual 'default' schema (no CREATE SCHEMA)"
+      },
+      {
+        "name" : "lance.write_batch_size",
+        "description" : "Number of rows to batch before writing to Arrow"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyAggregation",
+      "applyFilter",
+      "applyLimit",
+      "applyProjection",
+      "beginCreateTable",
+      "beginInsert",
+      "beginMerge",
+      "createSchema",
+      "createTable",
+      "getTableStatistics"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -107,13 +229,20 @@
     "complex_types" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "MAP(VARCHAR, INTEGER): unsupported", "ROW(a INTEGER, b VARCHAR): unsupported", "ARRAY(ROW(id INTEGER, name VARCHAR)): partial" ],
+      "caveats" : [
+        "MAP(VARCHAR, INTEGER): unsupported",
+        "ROW(a INTEGER, b VARCHAR): unsupported",
+        "ARRAY(ROW(id INTEGER, name VARCHAR)): partial"
+      ],
       "evidence" : "Data type probes"
     },
     "ddl" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "ALTER TABLE unsupported: ALTER TABLE ADD/RENAME/DROP COLUMN unsupported", "CREATE/DROP SCHEMA unsupported: Query failed (#20261227_233233_00073_5uyf4): This connector does not support creating schemas" ],
+      "caveats" : [
+        "ALTER TABLE unsupported: ALTER TABLE ADD/RENAME/DROP COLUMN unsupported",
+        "CREATE/DROP SCHEMA unsupported: Query failed: This connector does not support creating schemas"
+      ],
       "evidence" : "CREATE TABLE verified with partial DDL support"
     },
     "dml_write" : {
@@ -163,7 +292,9 @@
     "table_statistics" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "SHOW STATS returned statistics; ANALYZE unsupported or unverified" ],
+      "caveats" : [
+        "SHOW STATS returned statistics; ANALYZE unsupported or unverified"
+      ],
       "evidence" : "SHOW STATS returned row_count=2.0"
     },
     "time_travel" : {
@@ -174,494 +305,626 @@
     "transactions" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_233232_00062_5uyf4): Catalog only supports writes using autocommit: lance_trino"
+      "evidence" : "Query failed: Catalog only supports writes using autocommit: lance_trino"
     },
     "views_mv" : {
       "state" : "unsupported",
       "profile" : "dml-ddl",
-      "evidence" : "Query failed (#20261227_233240_00156_5uyf4): This connector does not support creating views"
+      "evidence" : "Query failed: This connector does not support creating views"
     }
   },
-  "type_mappings" : [ {
-    "trino_type" : "BOOLEAN",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "TINYINT",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "SMALLINT",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "INTEGER",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "BIGINT",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "REAL",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "DOUBLE",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "DECIMAL(10, 2)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233235_00102_5uyf4): Unsupported Trino type for Arrow conversion: decimal(10,2)" ]
-  }, {
-    "trino_type" : "DECIMAL(38, 10)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233235_00103_5uyf4): Unsupported Trino type for Arrow conversion: decimal(38,10)" ]
-  }, {
-    "trino_type" : "VARCHAR",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "CHAR(5)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233236_00108_5uyf4): Unsupported Trino type for Arrow conversion: char(5)" ]
-  }, {
-    "trino_type" : "VARBINARY",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "DATE",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "TIME(3)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233237_00117_5uyf4): Unsupported Trino type for Arrow conversion: time(3)" ]
-  }, {
-    "trino_type" : "TIME(3) WITH TIME ZONE",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233237_00118_5uyf4): Unsupported Trino type for Arrow conversion: time(3) with time zone" ]
-  }, {
-    "trino_type" : "TIMESTAMP(0)",
-    "direction" : "roundtrip",
-    "state" : "broken_upstream",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "trino_type" : "TIMESTAMP(3)",
-    "direction" : "roundtrip",
-    "state" : "broken_upstream",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "trino_type" : "TIMESTAMP(6)",
-    "direction" : "roundtrip",
-    "state" : "broken_upstream",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "trino_type" : "TIMESTAMP(9)",
-    "direction" : "roundtrip",
-    "state" : "broken_upstream",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "INTERVAL YEAR TO MONTH",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233238_00135_5uyf4): Unsupported Trino type for Arrow conversion: interval year to month" ]
-  }, {
-    "trino_type" : "INTERVAL DAY TO SECOND",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233238_00136_5uyf4): Unsupported Trino type for Arrow conversion: interval day to second" ]
-  }, {
-    "trino_type" : "JSON",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233238_00137_5uyf4): Unsupported Trino type for Arrow conversion: json" ]
-  }, {
-    "trino_type" : "IPADDRESS",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233238_00138_5uyf4): Unsupported Trino type for Arrow conversion: ipaddress" ]
-  }, {
-    "trino_type" : "ARRAY(INTEGER)",
-    "direction" : "roundtrip",
-    "state" : "full"
-  }, {
-    "trino_type" : "MAP(VARCHAR, INTEGER)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233239_00143_5uyf4): Unsupported Trino type for Arrow conversion: map(varchar, integer)" ]
-  }, {
-    "trino_type" : "ROW(a INTEGER, b VARCHAR)",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233239_00145_5uyf4): ROW type write is not yet implemented" ]
-  }, {
-    "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
-    "direction" : "roundtrip",
-    "state" : "partial",
-    "caveats" : [ "Value changed across round-trip: returned [null]" ]
-  }, {
-    "trino_type" : "UUID",
-    "direction" : "roundtrip",
-    "state" : "unsupported",
-    "caveats" : [ "Query failed (#20261227_233240_00151_5uyf4): Unsupported Trino type for Arrow conversion: uuid" ]
-  } ],
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 219,
-    "detail" : "Found catalog lance_trino"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 134,
-    "detail" : "1 schema(s)"
-  }, {
-    "id" : "lifecycle.show_tables",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 159,
-    "detail" : "0 table(s) in default"
-  }, {
-    "id" : "dml_ddl.create_table",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 235,
-    "detail" : "Created temporary table"
-  }, {
-    "id" : "dml_ddl.insert",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 357,
-    "detail" : "Inserted and verified 2 rows"
-  }, {
-    "id" : "dml_ddl.delete",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 1003,
-    "detail" : "Deleted row and verified remaining count"
-  }, {
-    "id" : "dml_ddl.update",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 301,
-    "detail" : "Updated row and verified value"
-  }, {
-    "id" : "dml_ddl.merge",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 636,
-    "detail" : "Merged matched update and unmatched insert rows"
-  }, {
-    "id" : "dml_ddl.analyze",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 28,
-    "detail" : "Query failed (#20261227_233232_00059_5uyf4): This connector does not support analyze"
-  }, {
-    "id" : "dml_ddl.transactions",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 210,
-    "detail" : "Query failed (#20261227_233232_00062_5uyf4): Catalog only supports writes using autocommit: lance_trino"
-  }, {
-    "id" : "dml_ddl.alter_table",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 178,
-    "detail" : "ALTER TABLE ADD/RENAME/DROP COLUMN unsupported"
-  }, {
-    "id" : "dml_ddl.truncate",
-    "profile" : "dml-ddl",
-    "state" : "full",
-    "duration_ms" : 363,
-    "detail" : "Verified TRUNCATE TABLE"
-  }, {
-    "id" : "dml_ddl.create_schema",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 12,
-    "detail" : "Query failed (#20261227_233233_00073_5uyf4): This connector does not support creating schemas"
-  }, {
-    "id" : "types.boolean",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 371,
-    "detail" : "returned boolean"
-  }, {
-    "id" : "types.tinyint",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 391,
-    "detail" : "returned tinyint"
-  }, {
-    "id" : "types.smallint",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 306,
-    "detail" : "returned smallint"
-  }, {
-    "id" : "types.integer",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 310,
-    "detail" : "returned integer"
-  }, {
-    "id" : "types.bigint",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 301,
-    "detail" : "returned bigint"
-  }, {
-    "id" : "types.real",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 335,
-    "detail" : "returned real"
-  }, {
-    "id" : "types.double",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 312,
-    "detail" : "returned double"
-  }, {
-    "id" : "types.decimal",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 61,
-    "detail" : "Query failed (#20261227_233235_00102_5uyf4): Unsupported Trino type for Arrow conversion: decimal(10,2)"
-  }, {
-    "id" : "types.decimal_38",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 66,
-    "detail" : "Query failed (#20261227_233235_00103_5uyf4): Unsupported Trino type for Arrow conversion: decimal(38,10)"
-  }, {
-    "id" : "types.varchar",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 374,
-    "detail" : "returned varchar"
-  }, {
-    "id" : "types.char",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 104,
-    "detail" : "Query failed (#20261227_233236_00108_5uyf4): Unsupported Trino type for Arrow conversion: char(5)"
-  }, {
-    "id" : "types.varbinary",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 454,
-    "detail" : "returned varbinary"
-  }, {
-    "id" : "types.date",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 436,
-    "detail" : "returned date"
-  }, {
-    "id" : "types.time",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 71,
-    "detail" : "Query failed (#20261227_233237_00117_5uyf4): Unsupported Trino type for Arrow conversion: time(3)"
-  }, {
-    "id" : "types.timetz_3",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 81,
-    "detail" : "Query failed (#20261227_233237_00118_5uyf4): Unsupported Trino type for Arrow conversion: time(3) with time zone"
-  }, {
-    "id" : "types.timestamp_0",
-    "profile" : "relational",
-    "state" : "broken_upstream",
-    "duration_ms" : 328,
-    "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "id" : "types.timestamp_3",
-    "profile" : "relational",
-    "state" : "broken_upstream",
-    "duration_ms" : 244,
-    "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "id" : "types.timestamp_6",
-    "profile" : "relational",
-    "state" : "broken_upstream",
-    "duration_ms" : 239,
-    "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "id" : "types.timestamp_9",
-    "profile" : "relational",
-    "state" : "broken_upstream",
-    "duration_ms" : 241,
-    "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
-    "caveats" : [ "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)" ]
-  }, {
-    "id" : "types.timestamptz_3",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 332,
-    "detail" : "returned timestamp(3) with time zone"
-  }, {
-    "id" : "types.interval_ym",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 80,
-    "detail" : "Query failed (#20261227_233238_00135_5uyf4): Unsupported Trino type for Arrow conversion: interval year to month"
-  }, {
-    "id" : "types.interval_ds",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 97,
-    "detail" : "Query failed (#20261227_233238_00136_5uyf4): Unsupported Trino type for Arrow conversion: interval day to second"
-  }, {
-    "id" : "types.json",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 89,
-    "detail" : "Query failed (#20261227_233238_00137_5uyf4): Unsupported Trino type for Arrow conversion: json"
-  }, {
-    "id" : "types.ipaddress",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 101,
-    "detail" : "Query failed (#20261227_233238_00138_5uyf4): Unsupported Trino type for Arrow conversion: ipaddress"
-  }, {
-    "id" : "types.array",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 378,
-    "detail" : "returned array(integer)"
-  }, {
-    "id" : "types.map",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 103,
-    "detail" : "Query failed (#20261227_233239_00143_5uyf4): Unsupported Trino type for Arrow conversion: map(varchar, integer)"
-  }, {
-    "id" : "types.row",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 325,
-    "detail" : "Query failed (#20261227_233239_00145_5uyf4): ROW type write is not yet implemented"
-  }, {
-    "id" : "types.nested_complex",
-    "profile" : "relational",
-    "state" : "partial",
-    "duration_ms" : 390,
-    "detail" : "returned array(row(id integer,name varchar)) ([null])",
-    "caveats" : [ "Value changed across round-trip: returned [null]" ]
-  }, {
-    "id" : "types.uuid",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 99,
-    "detail" : "Query failed (#20261227_233240_00151_5uyf4): Unsupported Trino type for Arrow conversion: uuid"
-  }, {
-    "id" : "types.null_roundtrip",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 386,
-    "detail" : "Verified NULL value round-trip"
-  }, {
-    "id" : "dml_ddl.create_view",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 46,
-    "detail" : "Query failed (#20261227_233240_00156_5uyf4): This connector does not support creating views"
-  }, {
-    "id" : "dml_ddl.create_materialized_view",
-    "profile" : "dml-ddl",
-    "state" : "unsupported",
-    "duration_ms" : 7,
-    "detail" : "Query failed (#20261227_233240_00157_5uyf4): This connector does not support creating materialized views"
-  }, {
-    "id" : "readonly.select_limit",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 67,
-    "detail" : "2 row(s)"
-  }, {
-    "id" : "readonly.table_statistics",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 64,
-    "detail" : "SHOW STATS returned row_count=2.0"
-  }, {
-    "id" : "readonly.time_travel",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 117,
-    "detail" : "Verified FOR TIMESTAMP AS OF time-travel query (1 row(s))"
-  }, {
-    "id" : "readonly.column_pruning",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 73,
-    "detail" : "TableScan projected only id"
-  }, {
-    "id" : "readonly.filter_pushdown",
-    "profile" : "readonly",
-    "state" : "full",
-    "duration_ms" : 145,
-    "detail" : "Filter absorbed into TableScan"
-  }, {
-    "id" : "relational.limit_pushdown",
-    "profile" : "relational",
-    "state" : "partial",
-    "duration_ms" : 76,
-    "detail" : "Limit pushed to connector with residual Trino Limit"
-  }, {
-    "id" : "relational.topn_pushdown",
-    "profile" : "relational",
-    "state" : "partial",
-    "duration_ms" : 86,
-    "detail" : "TopN partially pushed to connector with residual Trino TopN"
-  }, {
-    "id" : "relational.aggregation_pushdown",
-    "profile" : "relational",
-    "state" : "full",
-    "duration_ms" : 79,
-    "detail" : "Aggregation pushed down into TableScan"
-  }, {
-    "id" : "relational.join_pushdown",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 147,
-    "detail" : "Join evaluated in Trino"
-  }, {
-    "id" : "relational.dynamic_filtering",
-    "profile" : "relational",
-    "state" : "unsupported",
-    "duration_ms" : 1475,
-    "detail" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
-  }, {
-    "id" : "fte.read",
-    "profile" : "fte",
-    "state" : "full",
-    "duration_ms" : 219,
-    "detail" : "Task-level FTE SELECT returned 2 row(s)"
-  }, {
-    "id" : "fte.write",
-    "profile" : "fte",
-    "state" : "full",
-    "duration_ms" : 505,
-    "detail" : "Task-level FTE CTAS verified"
-  } ]
+  "type_mappings" : [
+    {
+      "trino_type" : "BOOLEAN",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "TINYINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "SMALLINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "INTEGER",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "BIGINT",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "REAL",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "DOUBLE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "DECIMAL(10, 2)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: decimal(10,2)"
+      ]
+    },
+    {
+      "trino_type" : "DECIMAL(38, 10)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: decimal(38,10)"
+      ]
+    },
+    {
+      "trino_type" : "VARCHAR",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "CHAR(5)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: char(5)"
+      ]
+    },
+    {
+      "trino_type" : "VARBINARY",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "DATE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "TIME(3)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: time(3)"
+      ]
+    },
+    {
+      "trino_type" : "TIME(3) WITH TIME ZONE",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: time(3) with time zone"
+      ]
+    },
+    {
+      "trino_type" : "TIMESTAMP(0)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "trino_type" : "TIMESTAMP(3)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "trino_type" : "TIMESTAMP(6)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "trino_type" : "TIMESTAMP(9)",
+      "direction" : "roundtrip",
+      "state" : "broken_upstream",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "trino_type" : "TIMESTAMP(3) WITH TIME ZONE",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "INTERVAL YEAR TO MONTH",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: interval year to month"
+      ]
+    },
+    {
+      "trino_type" : "INTERVAL DAY TO SECOND",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: interval day to second"
+      ]
+    },
+    {
+      "trino_type" : "JSON",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: json"
+      ]
+    },
+    {
+      "trino_type" : "IPADDRESS",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: ipaddress"
+      ]
+    },
+    {
+      "trino_type" : "ARRAY(INTEGER)",
+      "direction" : "roundtrip",
+      "state" : "full"
+    },
+    {
+      "trino_type" : "MAP(VARCHAR, INTEGER)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: map(varchar, integer)"
+      ]
+    },
+    {
+      "trino_type" : "ROW(a INTEGER, b VARCHAR)",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: ROW type write is not yet implemented"
+      ]
+    },
+    {
+      "trino_type" : "ARRAY(ROW(id INTEGER, name VARCHAR))",
+      "direction" : "roundtrip",
+      "state" : "partial",
+      "caveats" : [
+        "Value changed across round-trip: returned [null]"
+      ]
+    },
+    {
+      "trino_type" : "UUID",
+      "direction" : "roundtrip",
+      "state" : "unsupported",
+      "caveats" : [
+        "Query failed: Unsupported Trino type for Arrow conversion: uuid"
+      ]
+    }
+  ],
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog lance_trino"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "1 schema(s)"
+    },
+    {
+      "id" : "lifecycle.show_tables",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "0 table(s) in default"
+    },
+    {
+      "id" : "dml_ddl.create_table",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Created temporary table"
+    },
+    {
+      "id" : "dml_ddl.insert",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Inserted and verified 2 rows"
+    },
+    {
+      "id" : "dml_ddl.delete",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 1000,
+      "detail" : "Deleted row and verified remaining count"
+    },
+    {
+      "id" : "dml_ddl.update",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Updated row and verified value"
+    },
+    {
+      "id" : "dml_ddl.merge",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Merged matched update and unmatched insert rows"
+    },
+    {
+      "id" : "dml_ddl.analyze",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support analyze"
+    },
+    {
+      "id" : "dml_ddl.transactions",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Catalog only supports writes using autocommit: lance_trino"
+    },
+    {
+      "id" : "dml_ddl.alter_table",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "ALTER TABLE ADD/RENAME/DROP COLUMN unsupported"
+    },
+    {
+      "id" : "dml_ddl.truncate",
+      "profile" : "dml-ddl",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified TRUNCATE TABLE"
+    },
+    {
+      "id" : "dml_ddl.create_schema",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating schemas"
+    },
+    {
+      "id" : "types.boolean",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned boolean"
+    },
+    {
+      "id" : "types.tinyint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned tinyint"
+    },
+    {
+      "id" : "types.smallint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned smallint"
+    },
+    {
+      "id" : "types.integer",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned integer"
+    },
+    {
+      "id" : "types.bigint",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned bigint"
+    },
+    {
+      "id" : "types.real",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned real"
+    },
+    {
+      "id" : "types.double",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned double"
+    },
+    {
+      "id" : "types.decimal",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: decimal(10,2)"
+    },
+    {
+      "id" : "types.decimal_38",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: decimal(38,10)"
+    },
+    {
+      "id" : "types.varchar",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned varchar"
+    },
+    {
+      "id" : "types.char",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: char(5)"
+    },
+    {
+      "id" : "types.varbinary",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned varbinary"
+    },
+    {
+      "id" : "types.date",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned date"
+    },
+    {
+      "id" : "types.time",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: time(3)"
+    },
+    {
+      "id" : "types.timetz_3",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: time(3) with time zone"
+    },
+    {
+      "id" : "types.timestamp_0",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 0,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(0) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "id" : "types.timestamp_3",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 0,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(3) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "id" : "types.timestamp_6",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 0,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(6) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "id" : "types.timestamp_9",
+      "profile" : "relational",
+      "state" : "broken_upstream",
+      "duration_ms" : 0,
+      "detail" : "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)",
+      "caveats" : [
+        "lance-trino v0.4.1 fails with 'Failed to write Lance fragments' when writing TIMESTAMP(9) without time zone (TIMESTAMP(3) WITH TIME ZONE works)"
+      ]
+    },
+    {
+      "id" : "types.timestamptz_3",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned timestamp(3) with time zone"
+    },
+    {
+      "id" : "types.interval_ym",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: interval year to month"
+    },
+    {
+      "id" : "types.interval_ds",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: interval day to second"
+    },
+    {
+      "id" : "types.json",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: json"
+    },
+    {
+      "id" : "types.ipaddress",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: ipaddress"
+    },
+    {
+      "id" : "types.array",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "returned array(integer)"
+    },
+    {
+      "id" : "types.map",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: map(varchar, integer)"
+    },
+    {
+      "id" : "types.row",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: ROW type write is not yet implemented"
+    },
+    {
+      "id" : "types.nested_complex",
+      "profile" : "relational",
+      "state" : "partial",
+      "duration_ms" : 0,
+      "detail" : "returned array(row(id integer,name varchar)) ([null])",
+      "caveats" : [
+        "Value changed across round-trip: returned [null]"
+      ]
+    },
+    {
+      "id" : "types.uuid",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: Unsupported Trino type for Arrow conversion: uuid"
+    },
+    {
+      "id" : "types.null_roundtrip",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified NULL value round-trip"
+    },
+    {
+      "id" : "dml_ddl.create_view",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating views"
+    },
+    {
+      "id" : "dml_ddl.create_materialized_view",
+      "profile" : "dml-ddl",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Query failed: This connector does not support creating materialized views"
+    },
+    {
+      "id" : "readonly.select_limit",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "2 row(s)"
+    },
+    {
+      "id" : "readonly.table_statistics",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "SHOW STATS returned row_count=2.0"
+    },
+    {
+      "id" : "readonly.time_travel",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Verified FOR TIMESTAMP AS OF time-travel query (1 row(s))"
+    },
+    {
+      "id" : "readonly.column_pruning",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "TableScan projected only id"
+    },
+    {
+      "id" : "readonly.filter_pushdown",
+      "profile" : "readonly",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Filter absorbed into TableScan"
+    },
+    {
+      "id" : "relational.limit_pushdown",
+      "profile" : "relational",
+      "state" : "partial",
+      "duration_ms" : 0,
+      "detail" : "Limit pushed to connector with residual Trino Limit"
+    },
+    {
+      "id" : "relational.topn_pushdown",
+      "profile" : "relational",
+      "state" : "partial",
+      "duration_ms" : 0,
+      "detail" : "TopN partially pushed to connector with residual Trino TopN"
+    },
+    {
+      "id" : "relational.aggregation_pushdown",
+      "profile" : "relational",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Aggregation pushed down into TableScan"
+    },
+    {
+      "id" : "relational.join_pushdown",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 0,
+      "detail" : "Join evaluated in Trino"
+    },
+    {
+      "id" : "relational.dynamic_filtering",
+      "profile" : "relational",
+      "state" : "unsupported",
+      "duration_ms" : 1000,
+      "detail" : "Dynamic filter generated on scan, but connector still read 2 row(s)"
+    },
+    {
+      "id" : "fte.read",
+      "profile" : "fte",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Task-level FTE SELECT returned 2 row(s)"
+    },
+    {
+      "id" : "fte.write",
+      "profile" : "fte",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Task-level FTE CTAS verified"
+    }
+  ]
 }

@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "opensearch",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:29.194612937Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,98 +18,142 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 983
-    } ],
-    "config_properties" : [ {
-      "name" : "opensearch.auth.password",
-      "sensitive" : true
-    }, {
-      "name" : "opensearch.auth.user"
-    }, {
-      "name" : "opensearch.aws.access-key"
-    }, {
-      "name" : "opensearch.aws.deployment-type"
-    }, {
-      "name" : "opensearch.aws.external-id",
-      "description" : "Optional external id to pass to AWS STS while assuming a role"
-    }, {
-      "name" : "opensearch.aws.iam-role",
-      "description" : "Optional AWS IAM role to assume for authenticating. If set, this role will be used to get credentials to sign requests to ES."
-    }, {
-      "name" : "opensearch.aws.region"
-    }, {
-      "name" : "opensearch.aws.secret-key",
-      "sensitive" : true
-    }, {
-      "name" : "opensearch.backoff-init-delay",
-      "description" : "Initial delay to wait between backpressure retries"
-    }, {
-      "name" : "opensearch.backoff-max-delay",
-      "description" : "Maximum delay to wait between backpressure retries"
-    }, {
-      "name" : "opensearch.connect-timeout",
-      "description" : "OpenSearch connect timeout"
-    }, {
-      "name" : "opensearch.default-schema-name",
-      "description" : "Default schema name to use"
-    }, {
-      "name" : "opensearch.host"
-    }, {
-      "name" : "opensearch.http-thread-count",
-      "description" : "Number of threads handling HTTP connections to OpenSearch cluster"
-    }, {
-      "name" : "opensearch.ignore-publish-address"
-    }, {
-      "name" : "opensearch.max-http-connections",
-      "description" : "Maximum number of persistent HTTP connections to OpenSearch cluster"
-    }, {
-      "name" : "opensearch.max-retry-time",
-      "description" : "Maximum timeout in case of multiple retries"
-    }, {
-      "name" : "opensearch.node-refresh-interval",
-      "description" : "How often to refresh the list of available nodes in the OpenSearch cluster"
-    }, {
-      "name" : "opensearch.port"
-    }, {
-      "name" : "opensearch.projection-pushdown-enabled",
-      "description" : "Read only required fields from a row type"
-    }, {
-      "name" : "opensearch.request-timeout",
-      "description" : "OpenSearch request timeout"
-    }, {
-      "name" : "opensearch.scroll-size",
-      "description" : "Scroll batch size"
-    }, {
-      "name" : "opensearch.scroll-timeout",
-      "description" : "Scroll timeout"
-    }, {
-      "name" : "opensearch.security"
-    }, {
-      "name" : "opensearch.tls.enabled"
-    }, {
-      "name" : "opensearch.tls.keystore-password",
-      "sensitive" : true
-    }, {
-      "name" : "opensearch.tls.keystore-path"
-    }, {
-      "name" : "opensearch.tls.truststore-password",
-      "sensitive" : true
-    }, {
-      "name" : "opensearch.tls.truststore-path"
-    }, {
-      "name" : "opensearch.tls.verify-hostnames"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "applyLimit", "applyProjection", "applyTableFunction" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 983
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "opensearch.auth.password",
+        "sensitive" : true
+      },
+      {
+        "name" : "opensearch.auth.user"
+      },
+      {
+        "name" : "opensearch.aws.access-key"
+      },
+      {
+        "name" : "opensearch.aws.deployment-type"
+      },
+      {
+        "name" : "opensearch.aws.external-id",
+        "description" : "Optional external id to pass to AWS STS while assuming a role"
+      },
+      {
+        "name" : "opensearch.aws.iam-role",
+        "description" : "Optional AWS IAM role to assume for authenticating. If set, this role will be used to get credentials to sign requests to ES."
+      },
+      {
+        "name" : "opensearch.aws.region"
+      },
+      {
+        "name" : "opensearch.aws.secret-key",
+        "sensitive" : true
+      },
+      {
+        "name" : "opensearch.backoff-init-delay",
+        "description" : "Initial delay to wait between backpressure retries"
+      },
+      {
+        "name" : "opensearch.backoff-max-delay",
+        "description" : "Maximum delay to wait between backpressure retries"
+      },
+      {
+        "name" : "opensearch.connect-timeout",
+        "description" : "OpenSearch connect timeout"
+      },
+      {
+        "name" : "opensearch.default-schema-name",
+        "description" : "Default schema name to use"
+      },
+      {
+        "name" : "opensearch.host"
+      },
+      {
+        "name" : "opensearch.http-thread-count",
+        "description" : "Number of threads handling HTTP connections to OpenSearch cluster"
+      },
+      {
+        "name" : "opensearch.ignore-publish-address"
+      },
+      {
+        "name" : "opensearch.max-http-connections",
+        "description" : "Maximum number of persistent HTTP connections to OpenSearch cluster"
+      },
+      {
+        "name" : "opensearch.max-retry-time",
+        "description" : "Maximum timeout in case of multiple retries"
+      },
+      {
+        "name" : "opensearch.node-refresh-interval",
+        "description" : "How often to refresh the list of available nodes in the OpenSearch cluster"
+      },
+      {
+        "name" : "opensearch.port"
+      },
+      {
+        "name" : "opensearch.projection-pushdown-enabled",
+        "description" : "Read only required fields from a row type"
+      },
+      {
+        "name" : "opensearch.request-timeout",
+        "description" : "OpenSearch request timeout"
+      },
+      {
+        "name" : "opensearch.scroll-size",
+        "description" : "Scroll batch size"
+      },
+      {
+        "name" : "opensearch.scroll-timeout",
+        "description" : "Scroll timeout"
+      },
+      {
+        "name" : "opensearch.security"
+      },
+      {
+        "name" : "opensearch.tls.enabled"
+      },
+      {
+        "name" : "opensearch.tls.keystore-password",
+        "sensitive" : true
+      },
+      {
+        "name" : "opensearch.tls.keystore-path"
+      },
+      {
+        "name" : "opensearch.tls.truststore-password",
+        "sensitive" : true
+      },
+      {
+        "name" : "opensearch.tls.truststore-path"
+      },
+      {
+        "name" : "opensearch.tls.verify-hostnames"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "applyLimit",
+      "applyProjection",
+      "applyTableFunction"
+    ]
   },
-  "auth_methods" : [ "Username / Password", "AWS Credentials / IAM", "mTLS" ],
+  "auth_methods" : [
+    "Username / Password",
+    "AWS Credentials / IAM",
+    "mTLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -134,7 +180,9 @@
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -149,24 +197,32 @@
     "limit_pushdown" : {
       "state" : "partial",
       "profile" : "relational",
-      "caveats" : [ "Static bytecode check only (implements applyLimit); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyLimit); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "projection_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyProjection); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "partial",
       "profile" : "functions",
-      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyTableFunction); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "table_statistics" : {

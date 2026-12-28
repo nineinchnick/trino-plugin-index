@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "google-sheets",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:54.201387985Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,48 +18,67 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 872
-    } ],
-    "config_properties" : [ {
-      "name" : "gsheets.connection-timeout",
-      "description" : "Timeout when connection to Google Sheets API"
-    }, {
-      "name" : "gsheets.credentials-key",
-      "description" : "The base64 encoded credentials key",
-      "sensitive" : true
-    }, {
-      "name" : "gsheets.credentials-path",
-      "description" : "Credential file path to google service account"
-    }, {
-      "name" : "gsheets.data-cache-ttl",
-      "description" : "Sheets data expire after write duration"
-    }, {
-      "name" : "gsheets.delegated-user-email",
-      "description" : "Delegated user email to impersonate the service account"
-    }, {
-      "name" : "gsheets.max-data-cache-size",
-      "description" : "Sheet data max cache size"
-    }, {
-      "name" : "gsheets.metadata-sheet-id",
-      "description" : "Metadata sheet id containing table sheet mapping"
-    }, {
-      "name" : "gsheets.read-timeout",
-      "description" : "Timeout when reading from Google Sheets API"
-    }, {
-      "name" : "gsheets.write-timeout",
-      "description" : "Timeout when writing to Google Sheets API"
-    } ],
-    "implemented_hooks" : [ "applyTableFunction", "beginInsert" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 872
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "gsheets.connection-timeout",
+        "description" : "Timeout when connection to Google Sheets API"
+      },
+      {
+        "name" : "gsheets.credentials-key",
+        "description" : "The base64 encoded credentials key",
+        "sensitive" : true
+      },
+      {
+        "name" : "gsheets.credentials-path",
+        "description" : "Credential file path to google service account"
+      },
+      {
+        "name" : "gsheets.data-cache-ttl",
+        "description" : "Sheets data expire after write duration"
+      },
+      {
+        "name" : "gsheets.delegated-user-email",
+        "description" : "Delegated user email to impersonate the service account"
+      },
+      {
+        "name" : "gsheets.max-data-cache-size",
+        "description" : "Sheet data max cache size"
+      },
+      {
+        "name" : "gsheets.metadata-sheet-id",
+        "description" : "Metadata sheet id containing table sheet mapping"
+      },
+      {
+        "name" : "gsheets.read-timeout",
+        "description" : "Timeout when reading from Google Sheets API"
+      },
+      {
+        "name" : "gsheets.write-timeout",
+        "description" : "Timeout when writing to Google Sheets API"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyTableFunction",
+      "beginInsert"
+    ]
   },
-  "auth_methods" : [ "Cloud IAM" ],
+  "auth_methods" : [
+    "Cloud IAM"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -76,7 +97,9 @@
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
@@ -111,12 +134,16 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "partial",
       "profile" : "functions",
-      "caveats" : [ "Static bytecode check only (implements applyTableFunction); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyTableFunction); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "table_statistics" : {

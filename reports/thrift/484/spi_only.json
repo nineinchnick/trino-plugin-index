@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "thrift",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:48.646339320Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,24 +18,35 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 943
-    } ],
-    "config_properties" : [ {
-      "name" : "trino-thrift.lookup-requests-concurrency"
-    }, {
-      "name" : "trino-thrift.max-response-size"
-    }, {
-      "name" : "trino-thrift.metadata-refresh-threads"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "applyProjection" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 943
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "trino-thrift.lookup-requests-concurrency"
+      },
+      {
+        "name" : "trino-thrift.max-response-size"
+      },
+      {
+        "name" : "trino-thrift.metadata-refresh-threads"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "applyProjection"
+    ]
   },
   "auth_methods" : [ ],
   "capabilities" : {
@@ -62,7 +75,9 @@
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -82,13 +97,17 @@
     "projection_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyProjection); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyProjection); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",

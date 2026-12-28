@@ -1,7 +1,9 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "loki",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
@@ -9,7 +11,7 @@
   "backend_version" : "docker.io/grafana/loki:3.2.0",
   "verification_tier" : "container",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:42:26.002342859Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
@@ -39,7 +41,9 @@
     "filter_pushdown" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "fte" : {
       "state" : "unknown",
@@ -56,12 +60,16 @@
     "projection_pushdown" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "read" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "table_functions" : {
       "state" : "full",
@@ -71,12 +79,16 @@
     "table_statistics" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "time_travel" : {
       "state" : "unknown",
       "profile" : "readonly",
-      "caveats" : [ "No sample table available" ]
+      "caveats" : [
+        "No sample table available"
+      ]
     },
     "transactions" : {
       "state" : "na",
@@ -87,23 +99,27 @@
       "profile" : "dml-ddl"
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 275,
-    "detail" : "Found catalog loki"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 127,
-    "detail" : "0 schema(s)"
-  }, {
-    "id" : "functions.table_function",
-    "profile" : "functions",
-    "state" : "full",
-    "duration_ms" : 365,
-    "detail" : "1 row(s)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog loki"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "0 schema(s)"
+    },
+    {
+      "id" : "functions.table_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "1 row(s)"
+    }
+  ]
 }

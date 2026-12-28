@@ -1,6 +1,6 @@
 # Trino Plugin Compatibility Matrix
 
-Generated at `2026-12-28T08:21:39.256848169Z` for 68 plugins.
+Generated at `2026-12-28T00:00:00Z` for 68 plugins.
 For interactive filtering, Trino version lookup, and per-type caveats,
 open `docs/index.html`.
 

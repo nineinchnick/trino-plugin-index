@@ -1,7 +1,9 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "ai-functions",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
@@ -9,12 +11,14 @@
   "backend_version" : "docker.io/library/python:3.13-alpine",
   "verification_tier" : "emulator",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T22:49:01.062176320Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.3.1-SNAPSHOT",
     "runner" : "cli"
   },
-  "auth_methods" : [ "Token / API Key" ],
+  "auth_methods" : [
+    "Token / API Key"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",
@@ -59,7 +63,9 @@
     "read" : {
       "state" : "na",
       "profile" : "readonly",
-      "caveats" : [ "Not a read connector" ]
+      "caveats" : [
+        "Not a read connector"
+      ]
     },
     "table_functions" : {
       "state" : "na",
@@ -82,23 +88,27 @@
       "profile" : "dml-ddl"
     }
   },
-  "checks" : [ {
-    "id" : "lifecycle.show_catalogs",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 223,
-    "detail" : "Found catalog ai_functions"
-  }, {
-    "id" : "lifecycle.show_schemas",
-    "profile" : "lifecycle",
-    "state" : "full",
-    "duration_ms" : 101,
-    "detail" : "0 schema(s)"
-  }, {
-    "id" : "functions.sample_function",
-    "profile" : "functions",
-    "state" : "full",
-    "duration_ms" : 211,
-    "detail" : "Executed sample function query (-> verified-ai-response)"
-  } ]
+  "checks" : [
+    {
+      "id" : "lifecycle.show_catalogs",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Found catalog ai_functions"
+    },
+    {
+      "id" : "lifecycle.show_schemas",
+      "profile" : "lifecycle",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "0 schema(s)"
+    },
+    {
+      "id" : "functions.sample_function",
+      "profile" : "functions",
+      "state" : "full",
+      "duration_ms" : 0,
+      "detail" : "Executed sample function query (-> verified-ai-response)"
+    }
+  ]
 }

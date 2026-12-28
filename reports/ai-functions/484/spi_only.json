@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "ai-functions",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:33:31.129491157Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,46 +18,66 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 876
-    } ],
-    "config_properties" : [ {
-      "name" : "ai.analyze-sentiment.model"
-    }, {
-      "name" : "ai.anthropic.api-key"
-    }, {
-      "name" : "ai.anthropic.endpoint"
-    }, {
-      "name" : "ai.classify.model"
-    }, {
-      "name" : "ai.extract.model"
-    }, {
-      "name" : "ai.fix-grammar.model"
-    }, {
-      "name" : "ai.generate.model"
-    }, {
-      "name" : "ai.mask.model"
-    }, {
-      "name" : "ai.model"
-    }, {
-      "name" : "ai.openai.api-key"
-    }, {
-      "name" : "ai.openai.endpoint"
-    }, {
-      "name" : "ai.provider"
-    }, {
-      "name" : "ai.translate.model"
-    } ],
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 876
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "ai.analyze-sentiment.model"
+      },
+      {
+        "name" : "ai.anthropic.api-key"
+      },
+      {
+        "name" : "ai.anthropic.endpoint"
+      },
+      {
+        "name" : "ai.classify.model"
+      },
+      {
+        "name" : "ai.extract.model"
+      },
+      {
+        "name" : "ai.fix-grammar.model"
+      },
+      {
+        "name" : "ai.generate.model"
+      },
+      {
+        "name" : "ai.mask.model"
+      },
+      {
+        "name" : "ai.model"
+      },
+      {
+        "name" : "ai.openai.api-key"
+      },
+      {
+        "name" : "ai.openai.endpoint"
+      },
+      {
+        "name" : "ai.provider"
+      },
+      {
+        "name" : "ai.translate.model"
+      }
+    ],
     "implemented_hooks" : [ ]
   },
-  "auth_methods" : [ "Token / API Key" ],
+  "auth_methods" : [
+    "Token / API Key"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "na",

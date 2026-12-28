@@ -1,147 +1,190 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-jtopen",
-  "scanned_at" : "2026-12-27T22:03:46.640484391Z",
-  "releases" : [ {
-    "version" : "483",
-    "released_at" : "2026-07-27",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/483/trino-jtopen-483.zip",
-    "asset_name" : "trino-jtopen-483.zip",
-    "target_trino_version" : "483",
-    "compatible_trino_versions" : [ "483" ],
-    "incompatible_trino_versions" : [ "482" ],
-    "trino_compatibility" : {
-      "482" : "strict_version_mismatch",
-      "483" : "verified"
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "483",
+      "released_at" : "2026-07-27",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/483/trino-jtopen-483.zip",
+      "asset_name" : "trino-jtopen-483.zip",
+      "target_trino_version" : "483",
+      "compatible_trino_versions" : [
+        "483"
+      ],
+      "incompatible_trino_versions" : [
+        "482"
+      ],
+      "trino_compatibility" : {
+        "482" : "strict_version_mismatch",
+        "483" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "482",
-    "released_at" : "2026-06-26",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/482/trino-jtopen-482.zip",
-    "asset_name" : "trino-jtopen-482.zip",
-    "target_trino_version" : "482",
-    "compatible_trino_versions" : [ "482" ],
-    "incompatible_trino_versions" : [ "481" ],
-    "trino_compatibility" : {
-      "481" : "incompatible",
-      "482" : "verified"
+    {
+      "version" : "482",
+      "released_at" : "2026-06-26",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/482/trino-jtopen-482.zip",
+      "asset_name" : "trino-jtopen-482.zip",
+      "target_trino_version" : "482",
+      "compatible_trino_versions" : [
+        "482"
+      ],
+      "incompatible_trino_versions" : [
+        "481"
+      ],
+      "trino_compatibility" : {
+        "481" : "incompatible",
+        "482" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "481",
-    "released_at" : "2026-05-15",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/481/trino-jtopen-481.zip",
-    "asset_name" : "trino-jtopen-481.zip",
-    "target_trino_version" : "481",
-    "compatible_trino_versions" : [ "481" ],
-    "incompatible_trino_versions" : [ "480" ],
-    "trino_compatibility" : {
-      "480" : "incompatible",
-      "481" : "verified"
+    {
+      "version" : "481",
+      "released_at" : "2026-05-15",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/481/trino-jtopen-481.zip",
+      "asset_name" : "trino-jtopen-481.zip",
+      "target_trino_version" : "481",
+      "compatible_trino_versions" : [
+        "481"
+      ],
+      "incompatible_trino_versions" : [
+        "480"
+      ],
+      "trino_compatibility" : {
+        "480" : "incompatible",
+        "481" : "verified"
+      },
+      "spi_verified" : true,
+      "strict_spi_version_match" : true
     },
-    "spi_verified" : true,
-    "strict_spi_version_match" : true
-  }, {
-    "version" : "480",
-    "released_at" : "2026-03-26",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/480/trino-jtopen-480.zip",
-    "asset_name" : "trino-jtopen-480.zip",
-    "target_trino_version" : "480",
-    "compatible_trino_versions" : [ "480" ],
-    "trino_compatibility" : {
-      "480" : "declared"
+    {
+      "version" : "480",
+      "released_at" : "2026-03-26",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/480/trino-jtopen-480.zip",
+      "asset_name" : "trino-jtopen-480.zip",
+      "target_trino_version" : "480",
+      "compatible_trino_versions" : [
+        "480"
+      ],
+      "trino_compatibility" : {
+        "480" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "479",
-    "released_at" : "2025-12-30",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/479/trino-jtopen-479.zip",
-    "asset_name" : "trino-jtopen-479.zip",
-    "target_trino_version" : "479",
-    "compatible_trino_versions" : [ "479" ],
-    "trino_compatibility" : {
-      "479" : "declared"
+    {
+      "version" : "479",
+      "released_at" : "2025-12-30",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/479/trino-jtopen-479.zip",
+      "asset_name" : "trino-jtopen-479.zip",
+      "target_trino_version" : "479",
+      "compatible_trino_versions" : [
+        "479"
+      ],
+      "trino_compatibility" : {
+        "479" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "478",
-    "released_at" : "2025-11-12",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/478/trino-jtopen-478.zip",
-    "asset_name" : "trino-jtopen-478.zip",
-    "target_trino_version" : "478",
-    "compatible_trino_versions" : [ "478" ],
-    "trino_compatibility" : {
-      "478" : "declared"
+    {
+      "version" : "478",
+      "released_at" : "2025-11-12",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/478/trino-jtopen-478.zip",
+      "asset_name" : "trino-jtopen-478.zip",
+      "target_trino_version" : "478",
+      "compatible_trino_versions" : [
+        "478"
+      ],
+      "trino_compatibility" : {
+        "478" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "476",
-    "released_at" : "2025-06-13",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/476/trino-jtopen-476.zip",
-    "asset_name" : "trino-jtopen-476.zip",
-    "target_trino_version" : "476",
-    "compatible_trino_versions" : [ "476" ],
-    "trino_compatibility" : {
-      "476" : "declared"
+    {
+      "version" : "476",
+      "released_at" : "2025-06-13",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/476/trino-jtopen-476.zip",
+      "asset_name" : "trino-jtopen-476.zip",
+      "target_trino_version" : "476",
+      "compatible_trino_versions" : [
+        "476"
+      ],
+      "trino_compatibility" : {
+        "476" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "475",
-    "released_at" : "2025-05-08",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/475/trino-jtopen-475.zip",
-    "asset_name" : "trino-jtopen-475.zip",
-    "target_trino_version" : "475",
-    "compatible_trino_versions" : [ "475" ],
-    "trino_compatibility" : {
-      "475" : "declared"
+    {
+      "version" : "475",
+      "released_at" : "2025-05-08",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/475/trino-jtopen-475.zip",
+      "asset_name" : "trino-jtopen-475.zip",
+      "target_trino_version" : "475",
+      "compatible_trino_versions" : [
+        "475"
+      ],
+      "trino_compatibility" : {
+        "475" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "474",
-    "released_at" : "2025-03-25",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/474/trino-jtopen-474.zip",
-    "asset_name" : "trino-jtopen-474.zip",
-    "target_trino_version" : "474",
-    "compatible_trino_versions" : [ "474" ],
-    "trino_compatibility" : {
-      "474" : "declared"
+    {
+      "version" : "474",
+      "released_at" : "2025-03-25",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/474/trino-jtopen-474.zip",
+      "asset_name" : "trino-jtopen-474.zip",
+      "target_trino_version" : "474",
+      "compatible_trino_versions" : [
+        "474"
+      ],
+      "trino_compatibility" : {
+        "474" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "472",
-    "released_at" : "2025-03-14",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/472/trino-jtopen-472.zip",
-    "asset_name" : "trino-jtopen-472.zip",
-    "target_trino_version" : "472",
-    "compatible_trino_versions" : [ "472" ],
-    "trino_compatibility" : {
-      "472" : "declared"
+    {
+      "version" : "472",
+      "released_at" : "2025-03-14",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/472/trino-jtopen-472.zip",
+      "asset_name" : "trino-jtopen-472.zip",
+      "target_trino_version" : "472",
+      "compatible_trino_versions" : [
+        "472"
+      ],
+      "trino_compatibility" : {
+        "472" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "471",
-    "released_at" : "2025-02-20",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/471/trino-jtopen-471.zip",
-    "asset_name" : "trino-jtopen-471.zip",
-    "target_trino_version" : "471",
-    "compatible_trino_versions" : [ "471" ],
-    "trino_compatibility" : {
-      "471" : "declared"
+    {
+      "version" : "471",
+      "released_at" : "2025-02-20",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/471/trino-jtopen-471.zip",
+      "asset_name" : "trino-jtopen-471.zip",
+      "target_trino_version" : "471",
+      "compatible_trino_versions" : [
+        "471"
+      ],
+      "trino_compatibility" : {
+        "471" : "declared"
+      },
+      "spi_verified" : false
     },
-    "spi_verified" : false
-  }, {
-    "version" : "470",
-    "released_at" : "2025-02-17",
-    "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/470/trino-jtopen-470.zip",
-    "asset_name" : "trino-jtopen-470.zip",
-    "target_trino_version" : "470",
-    "compatible_trino_versions" : [ "470" ],
-    "trino_compatibility" : {
-      "470" : "declared"
-    },
-    "spi_verified" : false
-  } ]
+    {
+      "version" : "470",
+      "released_at" : "2025-02-17",
+      "download_url" : "https://github.com/wAVeckx/trino-jtopen/releases/download/470/trino-jtopen-470.zip",
+      "asset_name" : "trino-jtopen-470.zip",
+      "target_trino_version" : "470",
+      "compatible_trino_versions" : [
+        "470"
+      ],
+      "trino_compatibility" : {
+        "470" : "declared"
+      },
+      "spi_verified" : false
+    }
+  ]
 }

@@ -1,14 +1,16 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "kafka",
-  "plugin_types" : [ "connector" ],
+  "plugin_types" : [
+    "connector"
+  ],
   "plugin_version" : "484",
   "plugin_released_at" : "2026-10-16",
   "trino_version" : "484",
   "trino_released_at" : "2026-10-16",
   "verification_tier" : "spi_only",
   "run_outcome" : "passed",
-  "generated_at" : "2026-12-27T23:34:14.471021651Z",
+  "generated_at" : "2026-12-27T00:00:00Z",
   "provenance" : {
     "tool" : "trino-verify/0.4.1-SNAPSHOT",
     "runner" : "index-builtin",
@@ -16,98 +18,134 @@
   },
   "spi_compatibility" : {
     "compatible" : true,
-    "detected_plugin_types" : [ "connector" ],
+    "detected_plugin_types" : [
+      "connector"
+    ],
     "strict_spi_version_match" : true,
     "max_classfile_major" : 69,
-    "checked_versions" : [ {
-      "trino_version" : "484",
-      "compatible" : true,
-      "status" : "compatible",
-      "missing_symbols" : [ ],
-      "checked_references" : 1066
-    } ],
-    "config_properties" : [ {
-      "name" : "kafka.buffer-size",
-      "description" : "Kafka message consumer buffer size"
-    }, {
-      "name" : "kafka.config.resources",
-      "description" : "Optional config files"
-    }, {
-      "name" : "kafka.confluent-schema-registry-client-cache-size",
-      "description" : "The maximum number of subjects that can be stored in the Confluent Schema Registry client cache"
-    }, {
-      "name" : "kafka.confluent-schema-registry-url",
-      "description" : "The url of the Confluent Schema Registry"
-    }, {
-      "name" : "kafka.confluent-subjects-cache-refresh-interval",
-      "description" : "The interval that the topic to subjects cache will be refreshed"
-    }, {
-      "name" : "kafka.default-schema",
-      "description" : "Schema name to use in the connector"
-    }, {
-      "name" : "kafka.empty-field-strategy",
-      "description" : "How to handle struct types with no fields: ignore, add a marker field named '$empty_field_marker' or fail the query"
-    }, {
-      "name" : "kafka.hide-internal-columns",
-      "description" : "Whether internal columns are shown in table metadata or not. Default is no"
-    }, {
-      "name" : "kafka.internal-column-prefix",
-      "description" : "Prefix for internal columns"
-    }, {
-      "name" : "kafka.messages-per-split",
-      "description" : "Count of Kafka messages to be processed by single Trino Kafka connector split"
-    }, {
-      "name" : "kafka.nodes",
-      "description" : "Seed nodes for Kafka cluster. At least one must exist"
-    }, {
-      "name" : "kafka.protobuf-any-support-enabled",
-      "description" : "True to enable supporting encoding google.protobuf.Any types as JSON"
-    }, {
-      "name" : "kafka.security-protocol",
-      "description" : "Kafka communication security protocol"
-    }, {
-      "name" : "kafka.ssl.endpoint-identification-algorithm",
-      "description" : "The endpoint identification algorithm to validate server hostname using server certificate"
-    }, {
-      "name" : "kafka.ssl.key.password",
-      "description" : "The password of the private key in the key store file",
-      "sensitive" : true
-    }, {
-      "name" : "kafka.ssl.keystore.location",
-      "description" : "The location of the key store file. This can be used for two-way authentication for client"
-    }, {
-      "name" : "kafka.ssl.keystore.password",
-      "description" : "The store password for the key store file",
-      "sensitive" : true
-    }, {
-      "name" : "kafka.ssl.keystore.type",
-      "description" : "The file format of the key store file"
-    }, {
-      "name" : "kafka.ssl.truststore.location",
-      "description" : "The location of the trust store file"
-    }, {
-      "name" : "kafka.ssl.truststore.password",
-      "description" : "The password for the trust store file",
-      "sensitive" : true
-    }, {
-      "name" : "kafka.ssl.truststore.type",
-      "description" : "The file format of the trust store file"
-    }, {
-      "name" : "kafka.table-description-dir",
-      "description" : "Folder holding JSON description files for Kafka topics"
-    }, {
-      "name" : "kafka.table-description-supplier",
-      "description" : "The table description supplier to use, default is FILE"
-    }, {
-      "name" : "kafka.table-names",
-      "description" : "Set of tables known to this connector"
-    }, {
-      "name" : "kafka.timestamp-upper-bound-force-push-down-enabled",
-      "description" : "timestamp upper bound force pushing down enabled"
-    } ],
-    "implemented_hooks" : [ "applyFilter", "beginInsert" ]
+    "checked_versions" : [
+      {
+        "trino_version" : "484",
+        "compatible" : true,
+        "status" : "compatible",
+        "missing_symbols" : [ ],
+        "checked_references" : 1066
+      }
+    ],
+    "config_properties" : [
+      {
+        "name" : "kafka.buffer-size",
+        "description" : "Kafka message consumer buffer size"
+      },
+      {
+        "name" : "kafka.config.resources",
+        "description" : "Optional config files"
+      },
+      {
+        "name" : "kafka.confluent-schema-registry-client-cache-size",
+        "description" : "The maximum number of subjects that can be stored in the Confluent Schema Registry client cache"
+      },
+      {
+        "name" : "kafka.confluent-schema-registry-url",
+        "description" : "The url of the Confluent Schema Registry"
+      },
+      {
+        "name" : "kafka.confluent-subjects-cache-refresh-interval",
+        "description" : "The interval that the topic to subjects cache will be refreshed"
+      },
+      {
+        "name" : "kafka.default-schema",
+        "description" : "Schema name to use in the connector"
+      },
+      {
+        "name" : "kafka.empty-field-strategy",
+        "description" : "How to handle struct types with no fields: ignore, add a marker field named '$empty_field_marker' or fail the query"
+      },
+      {
+        "name" : "kafka.hide-internal-columns",
+        "description" : "Whether internal columns are shown in table metadata or not. Default is no"
+      },
+      {
+        "name" : "kafka.internal-column-prefix",
+        "description" : "Prefix for internal columns"
+      },
+      {
+        "name" : "kafka.messages-per-split",
+        "description" : "Count of Kafka messages to be processed by single Trino Kafka connector split"
+      },
+      {
+        "name" : "kafka.nodes",
+        "description" : "Seed nodes for Kafka cluster. At least one must exist"
+      },
+      {
+        "name" : "kafka.protobuf-any-support-enabled",
+        "description" : "True to enable supporting encoding google.protobuf.Any types as JSON"
+      },
+      {
+        "name" : "kafka.security-protocol",
+        "description" : "Kafka communication security protocol"
+      },
+      {
+        "name" : "kafka.ssl.endpoint-identification-algorithm",
+        "description" : "The endpoint identification algorithm to validate server hostname using server certificate"
+      },
+      {
+        "name" : "kafka.ssl.key.password",
+        "description" : "The password of the private key in the key store file",
+        "sensitive" : true
+      },
+      {
+        "name" : "kafka.ssl.keystore.location",
+        "description" : "The location of the key store file. This can be used for two-way authentication for client"
+      },
+      {
+        "name" : "kafka.ssl.keystore.password",
+        "description" : "The store password for the key store file",
+        "sensitive" : true
+      },
+      {
+        "name" : "kafka.ssl.keystore.type",
+        "description" : "The file format of the key store file"
+      },
+      {
+        "name" : "kafka.ssl.truststore.location",
+        "description" : "The location of the trust store file"
+      },
+      {
+        "name" : "kafka.ssl.truststore.password",
+        "description" : "The password for the trust store file",
+        "sensitive" : true
+      },
+      {
+        "name" : "kafka.ssl.truststore.type",
+        "description" : "The file format of the trust store file"
+      },
+      {
+        "name" : "kafka.table-description-dir",
+        "description" : "Folder holding JSON description files for Kafka topics"
+      },
+      {
+        "name" : "kafka.table-description-supplier",
+        "description" : "The table description supplier to use, default is FILE"
+      },
+      {
+        "name" : "kafka.table-names",
+        "description" : "Set of tables known to this connector"
+      },
+      {
+        "name" : "kafka.timestamp-upper-bound-force-push-down-enabled",
+        "description" : "timestamp upper bound force pushing down enabled"
+      }
+    ],
+    "implemented_hooks" : [
+      "applyFilter",
+      "beginInsert"
+    ]
   },
-  "auth_methods" : [ "Username / Password", "mTLS" ],
+  "auth_methods" : [
+    "Username / Password",
+    "mTLS"
+  ],
   "capabilities" : {
     "aggregation_pushdown" : {
       "state" : "unsupported",
@@ -126,7 +164,9 @@
     "dml_write" : {
       "state" : "partial",
       "profile" : "dml-ddl",
-      "caveats" : [ "Static bytecode check only (implements beginInsert); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements beginInsert); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "dynamic_filtering" : {
@@ -137,7 +177,9 @@
     "filter_pushdown" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Static bytecode check only (implements applyFilter); not E2E verified" ],
+      "caveats" : [
+        "Static bytecode check only (implements applyFilter); not E2E verified"
+      ],
       "evidence" : "SPI bytecode introspection"
     },
     "fte" : {
@@ -162,7 +204,9 @@
     "read" : {
       "state" : "partial",
       "profile" : "readonly",
-      "caveats" : [ "Artifact SPI inspection only; live query not executed" ]
+      "caveats" : [
+        "Artifact SPI inspection only; live query not executed"
+      ]
     },
     "table_functions" : {
       "state" : "na",

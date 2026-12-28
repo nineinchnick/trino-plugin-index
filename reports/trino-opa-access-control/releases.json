@@ -1,18 +1,23 @@
 {
   "schema_version" : "1.0",
   "plugin_id" : "trino-opa-access-control",
-  "scanned_at" : "2026-12-27T22:03:47.394552413Z",
-  "releases" : [ {
-    "version" : "v0.1.0",
-    "released_at" : "2026-09-25",
-    "download_url" : "https://github.com/wpunit13/trino-opa-access-control/releases/download/v0.1.0/trino-opa-access-control-0.1.0.jar",
-    "asset_name" : "trino-opa-access-control-0.1.0.jar",
-    "target_trino_version" : "474",
-    "compatible_trino_versions" : [ "473", "474" ],
-    "trino_compatibility" : {
-      "473" : "verified",
-      "474" : "verified"
-    },
-    "spi_verified" : true
-  } ]
+  "scanned_at" : "2026-12-27T00:00:00Z",
+  "releases" : [
+    {
+      "version" : "v0.1.0",
+      "released_at" : "2026-09-25",
+      "download_url" : "https://github.com/wpunit13/trino-opa-access-control/releases/download/v0.1.0/trino-opa-access-control-0.1.0.jar",
+      "asset_name" : "trino-opa-access-control-0.1.0.jar",
+      "target_trino_version" : "474",
+      "compatible_trino_versions" : [
+        "473",
+        "474"
+      ],
+      "trino_compatibility" : {
+        "473" : "verified",
+        "474" : "verified"
+      },
+      "spi_verified" : true
+    }
+  ]
 }
