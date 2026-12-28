@@ -20,11 +20,11 @@ profiles:
 artifact:
   type: github-release-zip
   repo: nineinchnick/trino-openapi
-  tag: v2.3
-  asset: trino-openapi-2.3.zip
-  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.3/trino-openapi-2.3.zip
+  tag: v2.4
+  asset: trino-openapi-2.4.zip
+  url: https://github.com/nineinchnick/trino-openapi/releases/download/v2.4/trino-openapi-2.4.zip
   target_trino_version: "484"
-  released_at: "2026-12-27"
+  released_at: "2026-12-28"
 auth_methods:
   - Username / Password
   - Bearer Token

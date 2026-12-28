@@ -1,6 +1,6 @@
 # Trino Plugin Compatibility Matrix
 
-Generated at `2026-12-28T07:34:48.500915755Z` for 68 plugins.
+Generated at `2026-12-28T08:21:39.256848169Z` for 68 plugins.
 For interactive filtering, Trino version lookup, and per-type caveats,
 open `docs/index.html`.
 
@@ -70,7 +70,7 @@ open `docs/index.html`.
 | TPC-H                            | connector                     | builtin     | 484          | 484   | container | full    | no      | n/a     | n/a     | ?             | -                                          |
 | Trino Cloud (AWS)                | connector                     | third-party | v1.0         | 484   | emulator  | full    | partial | partial | no      | full          | AWS Credentials / IAM, Cloud IAM           |
 | Trino Git                        | connector                     | third-party | v2.0         | 484   | container | full    | partial | full    | partial | partial       | Username / Password, Token / API Key       |
-| Trino OpenAPI                    | connector                     | third-party | v2.3         | 484   | emulator  | full    | partial | partial | no      | full          | Username / Password, Bearer Token          |
+| Trino OpenAPI                    | connector                     | third-party | v2.4         | 484   | emulator  | full    | partial | partial | no      | full          | Username / Password, Bearer Token          |
 | Trino S3 File                    | connector                     | third-party | v0.11        | 484   | container | partial | no      | n/a     | n/a     | n/a           | AWS Credentials / IAM                      |
 | Trino-to-Trino                   | connector                     | third-party | trino-484-r2 | 484   | container | full    | full    | n/a     | n/a     | ?             | Username / Password, TLS                   |
 | ViewZoo                          | connector                     | third-party | 483a         | 484   | container | n/a     | n/a     | no      | no      | n/a           | -                                          |
