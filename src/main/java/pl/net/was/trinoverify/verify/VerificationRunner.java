@@ -514,10 +514,18 @@ public final class VerificationRunner
                         continue;
                     }
                     String valueText = entry.getValue().asText("").trim();
+                    String valueLower = valueText.toLowerCase(Locale.ROOT);
                     if ((keyLower.contains("constraint") || keyLower.contains("tupledomain"))
                             && !valueText.isBlank()
                             && !valueText.equalsIgnoreCase("ALL")
                             && !valueText.equals("{}")) {
+                        hasScanConstraint = true;
+                        break;
+                    }
+                    if (keyLower.equals("table")
+                            && valueLower.contains("constraint=")
+                            && !valueLower.contains("constraint={}")
+                            && !valueLower.contains("constraint=all")) {
                         hasScanConstraint = true;
                         break;
                     }
