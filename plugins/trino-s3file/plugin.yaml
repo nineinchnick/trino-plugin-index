@@ -18,9 +18,9 @@ profiles:
 artifact:
   type: github-release-zip
   repo: marcbp/trino-s3file
-  tag: v0.11
-  asset: trino-s3file-0.11.zip
-  url: https://github.com/marcbp/trino-s3file/releases/download/v0.11/trino-s3file-0.11.zip
+  tag: v0.12
+  asset: trino-s3file-0.12.zip
+  url: https://github.com/marcbp/trino-s3file/releases/download/v0.12/trino-s3file-0.12.zip
   target_trino_version: "484"
   released_at: "2026-12-27"
 auth_methods:
